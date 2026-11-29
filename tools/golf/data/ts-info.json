@@ -1465,6 +1465,25 @@
   ],
   "meter": 9830
  },
+ "133": {
+  "at": 1795984854547,
+  "addr": "제주특별자치도 제주시 조천읍 대흘리 1221-1",
+  "tel": "064-802-8041",
+  "holes": 27,
+  "cart": 100000,
+  "caddie": 150000,
+  "week": 0,
+  "weekend": 0,
+  "type": "퍼블릭",
+  "photos": [
+   "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20221208/7b86bd334bad9aad_202212081539540071.jpg",
+   "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20221208/964699431cfc45bf_202212081539541311.jpg",
+   "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20221208/54a928dff28be163_202212081539542861.jpg",
+   "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20221208/ea99802f23d5eba5_202212081539544451.jpg",
+   "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20221212/30f9b898cd97c4a_202212121159160131.jpg"
+  ],
+  "meter": 3398
+ },
  "134": {
   "at": 1795417786587,
   "addr": "경상남도 양산시 매곡동 산1",
