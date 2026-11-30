@@ -26,7 +26,7 @@ function eventCard(e, favs) {
             <b>${d.getDate()}</b>
             <small>${DOW[d.getDay()]}요일</small>
           </span>
-          ${e.photo ? `<img src="${esc(e.photo)}" alt="${esc(e.title)} ${e.source === 'kopis' || e.source === 'seoul' ? '포스터' : '사진'}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+          ${e.photo ? `<img src="${esc(e.photo)}" alt="${esc(e.type === 'run' && e.photoName ? `${e.photoName}(대회 장소 근처) 사진` : `${e.title} ${e.source === 'kopis' || e.source === 'seoul' ? '포스터' : '사진'}`)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
         </span>
         <span class="card-body">
           <span class="card-tags">

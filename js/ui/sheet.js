@@ -265,7 +265,7 @@ function eventSheet(e) {
       ${e.home ? `<li><b>홈페이지</b> <a href="${esc(e.home)}" target="_blank" rel="noopener noreferrer">대회 홈페이지 열기</a></li>` : ''}
     </ul>` : ''}
     <p class="desc">${esc(e.desc)}</p>
-    ${e.photo ? `<div class="sheet-photo event-photo ${e.source === 'kopis' || e.source === 'seoul' ? 'is-poster' : ''}"><img src="${esc(e.photo)}" alt="${esc(e.title)} ${e.source === 'kopis' || e.source === 'seoul' ? '포스터' : '사진'}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>` : ''}
+    ${e.photo ? `<div class="sheet-photo event-photo ${e.source === 'kopis' || e.source === 'seoul' ? 'is-poster' : ''}"><img src="${esc(e.photo)}" alt="${esc(e.type === 'run' && e.photoName ? `${e.photoName} 사진` : `${e.title} ${e.source === 'kopis' || e.source === 'seoul' ? '포스터' : '사진'}`)}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>${e.type === 'run' && e.photoName ? `<p class="muted run-photo-note">사진: 대회 장소 근처 명소 "${esc(e.photoName)}"</p>` : ''}` : ''}
     <p class="sample-note">${e.sample
       ? '연습용 일정이에요. 실제 날짜와 다를 수 있으니 가기 전에 꼭 확인해 주세요.'
       : e.source === 'roadrun'
