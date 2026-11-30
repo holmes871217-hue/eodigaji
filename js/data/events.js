@@ -5,6 +5,7 @@
 import { addDays, todayISO } from '../core/dates.js';
 
 export const EVENT_TYPES = {
+  run: '마라톤', // 전체 바로 다음에 보이게 맨 앞
   festival: '축제',
   event: '행사',
   show: '전시·볼거리',

@@ -93,5 +93,17 @@ export async function loadLive() {
     events = eventsRes.value.events.map((e) => ({ ...e, sample: false }));
     updatedAt = updatedAt || eventsRes.value.updatedAt || null;
   }
-  return { updatedAt, events };
+  // 마라톤 대회 일정(tools/marathon/collect.mjs, 출처 마라톤온라인): 축제 탭 "마라톤"
+  let runs = [];
+  try {
+    const m = await getJson('data/marathon.json');
+    runs = (m.races || []).map((r) => ({
+      id: `mr-${r.no}`, type: 'run', source: 'roadrun', sample: false, kid: false,
+      title: r.title, start: r.date, end: r.date, region: (String(r.place || '').startsWith(r.area) ? r.place : `${r.area} ${r.place}`).trim(),
+      lat: r.lat, lng: r.lng, geo: r.geo, dist: r.dist || [], distText: r.distText || '',
+      org: r.org || '', tel: r.tel || '', home: r.home || '', link: r.url,
+      desc: [r.distText && `종목 ${r.distText}`, r.place && `장소 ${r.place}`, r.org && `주최 ${r.org}`].filter(Boolean).join(' · '),
+    }));
+  } catch (e) { /* 파일이 없으면 마라톤만 빠진다 */ }
+  return { updatedAt, events, runs };
 }

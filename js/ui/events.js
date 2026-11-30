@@ -35,7 +35,8 @@ function eventCard(e, favs) {
           </span>
           <span class="card-title">${esc(e.title)}</span>
           <span class="card-meta">${esc(rangeText(e.start, e.end))} · ${esc(e.region)}</span>
-          <span class="card-meta">${icon('clock', 14)} 약 ${formatMin(e.min)}${e.fee ? `<span class="card-fee ${/^무료/.test(e.fee) ? 'is-free' : ''}">· ${esc(e.fee)}</span>` : ''}</span>
+          ${e.type === 'run' && e.distText ? `<span class="card-meta run-dist">${esc(e.distText)}</span>` : ''}
+          <span class="card-meta">${icon('clock', 14)} 약 ${formatMin(e.min)}${e.type === 'run' && e.geo === 'region' ? ' <em class="run-approx">지역 기준</em>' : ''}${e.fee ? `<span class="card-fee ${/^무료/.test(e.fee) ? 'is-free' : ''}">· ${esc(e.fee)}</span>` : ''}</span>
         </span>
       </button>
       ${heartBtn('event', e.id, favs.has(favKey('event', e.id)), 'on-card')}
@@ -44,7 +45,8 @@ function eventCard(e, favs) {
 
 export function renderEvents(state, c) {
   const { ui, profile } = state;
-  const byType = (e) => ui.evType === 'all' || e.type === ui.evType;
+  // 마라톤은 "마라톤" 칩에서만 보여 준다(축제 목록에 섞이면 너무 많아서)
+  const byType = (e) => (ui.evType === 'all' ? e.type !== 'run' : e.type === ui.evType);
   const within = (e) => e.min <= ui.maxMin;
 
   const during = c.tripEvents.filter(byType).filter(within);
@@ -59,6 +61,30 @@ export function renderEvents(state, c) {
         .map(([k, label]) => `<button type="button" class="chip ${ui.evType === k ? 'is-on' : ''}" data-action="evtype" data-v="${k}" aria-pressed="${ui.evType === k}">${label}</button>`)
         .join('')}
     </div>`;
+
+  // 마라톤: 가는 날과 상관없이 오늘부터 1년 안 대회를 날짜순으로, 종목(풀·하프·10km·5km)으로 거른다
+  if (ui.evType === 'run') {
+    const RUN_DIST = [['all', '전체'], ['full', '풀코스'], ['half', '하프'], ['10k', '10km'], ['5k', '5km']];
+    const dist = ui.runDist || 'all';
+    const runs = (c.runsAll || []).filter(within).filter((e) => dist === 'all' || (e.dist || []).includes(dist));
+    return `
+    ${summaryBar(state)}
+    <div class="headline">
+      <h1>다가오는 마라톤 대회</h1>
+      <p>${esc(profile.origin.name)}에서 ${esc(timeLabel(ui.maxMin))} · 오늘부터 1년 안</p>
+    </div>
+    <div class="row-between tight"><span class="label">이동시간</span></div>
+    ${timeChips(ui.maxMin)}
+    ${typeChips}
+    <div class="chips run-chips" role="group" aria-label="종목">
+      ${RUN_DIST.map(([k, l]) => `<button type="button" class="chip ${dist === k ? 'is-on' : ''}" data-action="run-dist" data-v="${k}" aria-pressed="${dist === k}">${l}</button>`).join('')}
+    </div>
+    <h2 class="h2 mt">대회 <span class="count">${runs.length}</span></h2>
+    ${runs.length
+      ? `<ol class="list">${runs.map(card).join('')}</ol>
+         <p class="muted">출처: 마라톤온라인 대회일정. 접수 기간·마감은 대회마다 달라요. 신청 전에 대회 공식 홈페이지에서 꼭 확인해 주세요.</p>`
+      : '<div class="empty"><b>이 거리·종목에 맞는 대회가 없어요.</b><span>이동시간을 늘리거나 종목을 "전체"로 바꿔 보세요.</span></div>'}`;
+  }
 
   return `
     ${summaryBar(state)}

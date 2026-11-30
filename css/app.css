@@ -831,3 +831,9 @@ svg { flex: none; }
 .golf-dom-tools .golf-loc-mini { max-width: 110px; }
 .golf-info .golf-copy, .golf-info .golf-tel { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .golf-info .golf-copy small, .golf-info .golf-tel small { display: inline-block; width: auto; margin-left: 0; }
+
+/* 축제 탭 마라톤 */
+.run-chips { margin-top: 8px; }
+.run-dist { color: #c2410c !important; font-weight: 800; }
+.run-approx { font-style: normal; font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--bg); color: var(--ink-2); }
+.datebox.type-run { background: #c2410c; color: #fff; }
