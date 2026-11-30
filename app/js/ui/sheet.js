@@ -253,15 +253,23 @@ function eventSheet(e) {
       </div>
     </div>
     <div class="stats">
-      <div class="stat"><b>약 ${formatMin(e.min)}</b><span>검색 위치에서</span></div>
-      <div class="stat"><b>${Math.round(e.km)}km</b><span>직선거리</span></div>
-      <div class="stat"><b>${e.kid ? '좋음' : '보통'}</b><span>아이 동반</span></div>
+      <div class="stat"><b>${e.geo === 'region' ? '대략 ' : '약 '}${formatMin(e.min)}</b><span>검색 위치에서</span></div>
+      <div class="stat"><b>${e.geo === 'region' ? '지역 기준' : `${Math.round(e.km)}km`}</b><span>직선거리</span></div>
+      ${e.type === 'run' ? `<div class="stat"><b>${(e.dist || []).length || '-'}${(e.dist || []).length ? '종목' : ''}</b><span>종목 수</span></div>` : `<div class="stat"><b>${e.kid ? '좋음' : '보통'}</b><span>아이 동반</span></div>`}
     </div>
     ${e.fee ? `<p class="desc"><b>요금</b> ${esc(e.fee)} <span class="muted">(공식 자료 기준, 바뀔 수 있어요)</span></p>` : ''}
+    ${e.type === 'run' ? `<ul class="golf-info run-info">
+      ${e.distText ? `<li><b>종목</b> <span>${esc(e.distText)}</span></li>` : ''}
+      ${e.org ? `<li><b>주최</b> <span>${esc(e.org)}</span></li>` : ''}
+      ${e.tel ? `<li><b>전화</b> <a class="golf-tel" href="tel:${esc(e.tel.replace(/[^\d+]/g, ''))}">${esc(e.tel)} <small>전화 걸기</small></a></li>` : ''}
+      ${e.home ? `<li><b>홈페이지</b> <a href="${esc(e.home)}" target="_blank" rel="noopener noreferrer">대회 홈페이지 열기</a></li>` : ''}
+    </ul>` : ''}
     <p class="desc">${esc(e.desc)}</p>
     ${e.photo ? `<div class="sheet-photo event-photo ${e.source === 'kopis' || e.source === 'seoul' ? 'is-poster' : ''}"><img src="${esc(e.photo)}" alt="${esc(e.title)} ${e.source === 'kopis' || e.source === 'seoul' ? '포스터' : '사진'}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>` : ''}
     <p class="sample-note">${e.sample
       ? '연습용 일정이에요. 실제 날짜와 다를 수 있으니 가기 전에 꼭 확인해 주세요.'
+      : e.source === 'roadrun'
+        ? `마라톤 일정: 마라톤온라인(marathon.pe.kr) 대회일정 기준이에요. 접수 기간·마감·코스는 대회 공식 홈페이지에서 꼭 확인해 주세요.${e.geo === 'region' ? ' 정확한 장소를 못 찾아 지역 가운데 기준으로 거리를 계산했어요.' : ''}`
       : e.source === 'kopis'
         ? '공연 정보: KOPIS(공연예술통합전산망). 회차와 예매는 공연 정보 페이지에서 확인해 주세요.'
         : e.source === 'manual'
@@ -273,7 +281,7 @@ function eventSheet(e) {
         : '한국관광공사 행사 정보 기준이에요. 일정이 바뀔 수 있으니 가기 전에 꼭 확인해 주세요.'}</p>
     <div class="sheet-actions">
       ${e.link
-        ? `<a class="btn-primary" href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">${e.source === 'seoul' || e.source === 'std' ? '행사 정보 보기' : '공연 정보 보기'}</a>`
+        ? `<a class="btn-primary" href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">${e.source === 'roadrun' ? '대회 정보 보기' : e.source === 'seoul' || e.source === 'std' ? '행사 정보 보기' : '공연 정보 보기'}</a>`
         : `<a class="btn-primary" href="https://search.naver.com/search.naver?query=${q}" target="_blank" rel="noopener noreferrer">네이버에서 일정 확인</a>`}
       <a class="btn-secondary" href="https://map.kakao.com/link/to/${q},${e.lat},${e.lng}" target="_blank" rel="noopener noreferrer">카카오맵 길찾기</a>
     </div>`;

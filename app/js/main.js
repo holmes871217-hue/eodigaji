@@ -11,7 +11,7 @@ import { findShops, SHOP_KINDS } from './core/nearby.js';
 import { findGooglePhotos } from './core/gphotos.js';
 import { loadTaste, saveTaste, togglePref, migratePrefs, recordView, setHidden, setVisited, setRating, clearHidden, makeTasteScorer } from './core/taste.js';
 import { photosOf } from './data/photos.js';
-import { isValidISO, todayISO } from './core/dates.js';
+import { isValidISO, todayISO, addDays } from './core/dates.js';
 import { tripRange, rangeText } from './ui/util.js';
 import { favKey, toggleFav, moveFav, autoRoute, FAV_MAX } from './core/favs.js';
 import { renderFavs } from './ui/favs.js';
@@ -75,7 +75,9 @@ function compute() {
   // 상세 창·찜 목록이 장소를 찾을 때 쓰는 전체 순위: 아이 전용 장소도 빼지 않는다(예전에 찜했거나 직접 열 수 있게)
   // 상세 창은 숨긴 곳도 열 수 있어야 해서(hideHidden:false) 취향 보정이 있으면 전체 순위를 따로 계산한다.
   const rankedAll = !scorer.active && hasChild(p.members) && state.ui.maxMin >= 9999 && state.ui.scope === 'all' ? ranked : rankPlaces(PLACES, p, tripEvents, 9999, 'all', { hideKids: false, taste: scorer, hideHidden: false });
-  return { tripEvents, upcoming, eventsAll, ranked, rankedAll };
+  // 마라톤은 접수가 몇 달 전에 끝나서, 오늘부터 1년 안 대회를 모두 보여 준다(가는 날과 상관없이)
+  const runsAll = upcomingEvents(EVENTS.filter((e) => e.type === 'run'), addDays(todayISO(), -1), p.origin, 366);
+  return { tripEvents, upcoming, eventsAll: [...eventsAll, ...runsAll.filter((r) => !eventsAll.some((x) => x.id === r.id))], ranked, rankedAll, runsAll };
 }
 
 function ensureGolf() {
@@ -633,6 +635,9 @@ root.addEventListener('click', (ev) => {
     case 'map-fit':
       fitMapAll();
       break;
+    case 'run-dist':
+      update(() => { state.ui.runDist = v; });
+      break;
     case 'evtype':
       update(() => { state.ui.evType = v; });
       break;
@@ -935,8 +940,9 @@ render();
 
 // 실제 데이터를 불러오면 다시 그린다(못 불러오면 연습용 데이터 그대로).
 loadLive()
-  .then(({ updatedAt, events }) => {
+  .then(({ updatedAt, events, runs }) => {
     if (events && events.length) EVENTS = events;
+    if (runs && runs.length) EVENTS = [...EVENTS, ...runs];
     liveUpdatedAt = updatedAt;
     if (updatedAt) update(() => {}, { persist: false });
   })

@@ -55,6 +55,7 @@ function defaults() {
       scope: 'all', // near(가까운 소소한 곳) | all(전체) | big(큰 나들이)
       view: 'list', // list | map
       evType: 'all',
+      runDist: 'all', // 축제 탭 마라톤 종목 거르기: all | full | half | 10k | 5k
       sheet: null,
       hint: true,
       geoMsg: '',
