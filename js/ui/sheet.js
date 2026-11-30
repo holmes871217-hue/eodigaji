@@ -269,7 +269,7 @@ function eventSheet(e) {
     <div class="stats">
       <div class="stat"><b>${e.geo === 'region' ? '대략 ' : '약 '}${formatMin(e.min)}</b><span>검색 위치에서</span></div>
       <div class="stat"><b>${e.geo === 'region' ? '지역 기준' : `${Math.round(e.km)}km`}</b><span>직선거리</span></div>
-      ${e.type === 'run' ? `<div class="stat"><b>${(e.dist || []).length || '-'}${(e.dist || []).length ? '종목' : ''}</b><span data-fit="shrink">${e.distText ? `(${esc(e.distText.replace(/\s*,\s*/g, '·'))})` : '종목'}</span></div>` : `<div class="stat"><b>${e.kid ? '좋음' : '보통'}</b><span>아이 동반</span></div>`}
+      ${e.type === 'run' ? (() => { const ds = String(e.distText || '').split(/\s*,\s*/).filter(Boolean); return `<div class="stat"><b>${ds.length || '-'}${ds.length ? '종목' : ''}</b><span data-fit="shrink">${ds.length ? `(${esc(ds.join('·'))})` : '종목'}</span></div>`; })() : `<div class="stat"><b>${e.kid ? '좋음' : '보통'}</b><span>아이 동반</span></div>`}
     </div>
     ${e.fee ? `<p class="desc"><b>요금</b> ${esc(e.fee)} <span class="muted">(공식 자료 기준, 바뀔 수 있어요)</span></p>` : ''}
     ${e.type === 'run' ? runExtra(e) : ''}
