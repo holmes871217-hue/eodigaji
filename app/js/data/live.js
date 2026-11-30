@@ -103,6 +103,8 @@ export async function loadLive() {
       lat: r.lat, lng: r.lng, geo: r.geo, dist: r.dist || [], distText: r.distText || '',
       org: r.org || '', tel: r.tel || '', home: r.home || '', link: r.url,
       photo: r.photo || '', photoName: r.photoName || '', // 카드 썸네일: 대회 장소의 랜드마크(근처 명소) 사진
+      photos: r.photos || [], courseImg: r.courseImg || '', courseUrl: r.courseUrl || '',
+      addr: r.addr || '', time: r.time || '', apply: r.apply || '', intro: r.intro || '',
       desc: [r.distText && `종목 ${r.distText}`, r.place && `장소 ${r.place}`, r.org && `주최 ${r.org}`].filter(Boolean).join(' · '),
     }));
   } catch (e) { /* 파일이 없으면 마라톤만 빠진다 */ }

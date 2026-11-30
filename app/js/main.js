@@ -21,7 +21,7 @@ import { renderEvents } from './ui/events.js';
 import { renderDeals } from './ui/deals.js';
 import { renderGolf, abroadFareNeeds, pickPlan, stayMapPoints } from './ui/golf.js';
 import { onStaysChange } from './core/stays.js';
-import { mountStayMap } from './ui/map.js';
+import { mountStayMap, mountRunMap } from './ui/map.js';
 import { loadGolf, requestFares, loadGolfHours } from './core/golf.js';
 import { renderMy } from './ui/mypage.js';
 import { renderSheet } from './ui/sheet.js';
@@ -135,6 +135,7 @@ function render() {
     </nav>`;
 
   document.body.classList.toggle('has-sheet', Boolean(sheetHtml));
+  document.documentElement.classList.toggle('has-sheet', Boolean(sheetHtml)); // 오래된 브라우저용(:has 미지원)
   watchCardPhotos();
   fitLines(root);
   // 해외 골프장: 보이는 카드의 공항 항공권을 라운딩 일정으로 조회(끝나면 다시 그린다)
@@ -165,6 +166,9 @@ function render() {
     const el = document.getElementById('trend-map');
     if (el) mountTrendMap(el, { regions: getRegions() });
   }
+
+  const runEl = document.getElementById('run-map');
+  if (runEl) mountRunMap(runEl, { lat: Number(runEl.dataset.lat), lng: Number(runEl.dataset.lng), name: runEl.dataset.name || '' });
 
   const stayEl = document.getElementById('stay-map');
   if (stayEl) { const sm = stayMapPoints(); if (sm) mountStayMap(stayEl, sm); }

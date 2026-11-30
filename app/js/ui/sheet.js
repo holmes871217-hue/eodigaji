@@ -243,6 +243,20 @@ function placeSheet(r, tripEvents, gp, tr) {
     </div>`;
 }
 
+/** 마라톤 상세: 출발 위치 지도 · 코스 그림 · 랜드마크와 코스 둘레 사진 명소 */
+function runExtra(e) {
+  const photos = e.photos || [];
+  return `
+    ${photos.length ? `<h3 class="golf-sub">랜드마크 · 코스 둘레 사진 명소 <span class="muted">${photos.length}곳</span></h3>
+    <div class="run-photos">${photos.map((p) => `<figure class="run-photo"><img src="${esc(p.photo)}" alt="${esc(p.name)} 사진" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>${esc(p.name)}${p.km ? ` · ${p.km}km` : ''}</figcaption></figure>`).join('')}</div>` : ''}
+    ${e.geo !== 'region' ? `<h3 class="golf-sub">출발 위치 지도</h3>
+    <div class="run-map" id="run-map" data-lat="${e.lat}" data-lng="${e.lng}" data-name="${esc(e.title)}" aria-label="${esc(e.title)} 출발 위치 지도"></div>` : ''}
+    <h3 class="golf-sub">코스</h3>
+    ${e.courseImg ? `<a class="run-course" href="${esc(e.courseUrl || e.courseImg)}" target="_blank" rel="noopener noreferrer"><img src="${esc(e.courseImg)}" alt="${esc(e.title)} 코스 안내 그림" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('a').outerHTML='<p class=&quot;muted&quot;>코스 그림을 불러오지 못했어요. 대회 홈페이지에서 확인해 주세요.</p>'"><small>대회 홈페이지 코스 안내 · 누르면 크게 보기</small></a>`
+      : e.courseUrl ? `<p class="desc"><a href="${esc(e.courseUrl)}" target="_blank" rel="noopener noreferrer">대회 홈페이지 코스 안내 보기</a></p>`
+      : `<p class="muted">코스 그림을 대회 홈페이지에서 찾지 못했어요.${e.home ? ' 아래 "대회 홈페이지 열기"에서 확인해 주세요.' : ''}</p>`}`;
+}
+
 function eventSheet(e) {
   const q = encodeURIComponent(e.title);
   return `
@@ -258,14 +272,18 @@ function eventSheet(e) {
       ${e.type === 'run' ? `<div class="stat"><b>${(e.dist || []).length || '-'}${(e.dist || []).length ? '종목' : ''}</b><span>종목 수</span></div>` : `<div class="stat"><b>${e.kid ? '좋음' : '보통'}</b><span>아이 동반</span></div>`}
     </div>
     ${e.fee ? `<p class="desc"><b>요금</b> ${esc(e.fee)} <span class="muted">(공식 자료 기준, 바뀔 수 있어요)</span></p>` : ''}
+    ${e.type === 'run' ? runExtra(e) : ''}
     ${e.type === 'run' ? `<ul class="golf-info run-info">
+      ${e.time ? `<li><b>출발</b> <span>${esc(e.time)}</span></li>` : ''}
+      ${e.apply ? `<li><b>접수</b> <span>${esc(e.apply)}</span></li>` : ''}
+      ${e.addr ? `<li><b>주소</b> <button type="button" class="golf-copy" data-action="copy-text" data-v="${esc(e.addr)}" aria-label="주소 복사">${esc(e.addr)} <small>복사</small></button></li>` : ''}
       ${e.distText ? `<li><b>종목</b> <span>${esc(e.distText)}</span></li>` : ''}
       ${e.org ? `<li><b>주최</b> <span>${esc(e.org)}</span></li>` : ''}
       ${e.tel ? `<li><b>전화</b> <a class="golf-tel" href="tel:${esc(e.tel.replace(/[^\d+]/g, ''))}">${esc(e.tel)} <small>전화 걸기</small></a></li>` : ''}
       ${e.home ? `<li><b>홈페이지</b> <a href="${esc(e.home)}" target="_blank" rel="noopener noreferrer">대회 홈페이지 열기</a></li>` : ''}
     </ul>` : ''}
-    <p class="desc">${esc(e.desc)}</p>
-    ${e.photo ? `<div class="sheet-photo event-photo ${e.source === 'kopis' || e.source === 'seoul' ? 'is-poster' : ''}"><img src="${esc(e.photo)}" alt="${esc(e.type === 'run' && e.photoName ? `${e.photoName} 사진` : `${e.title} ${e.source === 'kopis' || e.source === 'seoul' ? '포스터' : '사진'}`)}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>${e.type === 'run' && e.photoName ? `<p class="muted run-photo-note">사진: 대회 장소 근처 명소 "${esc(e.photoName)}"</p>` : ''}` : ''}
+    ${e.type === 'run' ? (e.intro ? `<p class="desc">${esc(e.intro)}</p>` : '') : `<p class="desc">${esc(e.desc)}</p>`}
+    ${e.photo && e.type !== 'run' ? `<div class="sheet-photo event-photo ${e.source === 'kopis' || e.source === 'seoul' ? 'is-poster' : ''}"><img src="${esc(e.photo)}" alt="${esc(e.type === 'run' && e.photoName ? `${e.photoName} 사진` : `${e.title} ${e.source === 'kopis' || e.source === 'seoul' ? '포스터' : '사진'}`)}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>${e.type === 'run' && e.photoName ? `<p class="muted run-photo-note">사진: 대회 장소 근처 명소 "${esc(e.photoName)}"</p>` : ''}` : ''}
     <p class="sample-note">${e.sample
       ? '연습용 일정이에요. 실제 날짜와 다를 수 있으니 가기 전에 꼭 확인해 주세요.'
       : e.source === 'roadrun'
