@@ -19,6 +19,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 body.has-sheet { overflow: hidden; }
+/* 상세 창이 열려 있으면 뒤 화면(html)도 잠근다. html 에 좌우 잠금(overflow-x)을 걸어 두어서 body 잠금만으로는 뒤가 같이 스크롤됐다 */
+html.has-sheet, html:has(body.has-sheet) { overflow: hidden; }
+.scrim { touch-action: none; }
 button, input, select { font: inherit; color: inherit; letter-spacing: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
@@ -331,7 +334,7 @@ svg { flex: none; }
 .sheet {
   position: fixed; left: 50%; bottom: 0; z-index: 21;
   transform: translateX(-50%);
-  width: 100%; max-width: 480px; max-height: 90dvh; overflow-y: auto;
+  width: 100%; max-width: 480px; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; /* 창 끝까지 스크롤해도 뒤 화면으로 넘어가지 않게 */
   padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
   background: var(--surface); border-radius: 32px 32px 0 0;
   box-shadow: 0 -8px 30px rgba(27, 37, 89, 0.2);
@@ -837,3 +840,13 @@ svg { flex: none; }
 .run-dist { color: #c2410c !important; font-weight: 800; }
 .run-approx { font-style: normal; font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--bg); color: var(--ink-2); }
 .datebox.type-run { background: #c2410c; color: #fff; }
+
+/* 마라톤 상세: 사진 여러 장(옆으로 넘기기) · 출발 지도 · 코스 그림 */
+.run-photos { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; margin: 8px -20px 4px; padding: 0 20px 4px; scrollbar-width: none; }
+.run-photo { flex: 0 0 72%; margin: 0; scroll-snap-align: start; }
+.run-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: var(--bg); display: block; }
+.run-photo figcaption { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.run-map { height: 200px; margin-top: 8px; border-radius: 16px; overflow: hidden; background: var(--bg); }
+.run-course { display: grid; gap: 4px; margin-top: 8px; color: var(--ink-2); text-decoration: none; }
+.run-course img { width: 100%; height: auto; display: block; border-radius: 12px; }
+.pin-run { width: 44px; height: 28px; border-radius: 999px; background: #c2410c; font-size: 12px; }

@@ -121,6 +121,7 @@ export function unmountMaps() {
   if (trendMap) { destroy(trendMap); trendMap = null; }
   if (courseMap) { destroy(courseMap); courseMap = null; }
   if (stayMap) { destroy(stayMap); stayMap = null; }
+  if (runMap) { destroy(runMap); runMap = null; }
   if (homeMap) { destroy(homeMap.map); homeMap = null; }
   // 지도를 없앨 때 나오는 마지막 "움직임" 신호가 새로 정한 위치를 옛 핀 위치로 덮어쓰지 않게, 먼저 신호 연결을 끊는다.
   if (pickMap) { pickMap.off(); destroy(pickMap); pickMap = null; pickMarker = null; }
@@ -275,6 +276,21 @@ export async function mountStayMap(el, { points, hotels }) {
   hotels.forEach((h, i) => add(h.lat, h.lng, 'pin-stay', String(i + 1), `${i + 1}. ${h.n}`, 1000 - i));
   const all = [...points, ...hotels].map((p) => [p.lat, p.lng]);
   map.fitBounds(all, { padding: [30, 30], animate: false, maxZoom: 13 });
+}
+
+/** 마라톤 출발 위치 지도(한 점) */
+let runMap = null;
+export async function mountRunMap(el, { lat, lng, name }) {
+  try { await loadLeaflet(); } catch (e) { failed(el); return; }
+  if (!el.isConnected) return;
+  const L = window.L;
+  if (runMap) destroy(runMap);
+  const map = baseMap(el);
+  runMap = map;
+  const label = document.createElement('b');
+  label.textContent = name;
+  L.marker([lat, lng], { icon: L.divIcon({ className: '', html: '<span class="pin pin-run">출발</span>', iconSize: [44, 28], iconAnchor: [22, 14] }), title: name }).addTo(map).bindPopup(label);
+  map.setView([lat, lng], 14, { animate: false });
 }
 
 /** 전국 트렌드 지도: 지역별 점수를 색(파랑→빨강)과 크기로 보여 준다. 자료가 적은 지역(conf l)은 흐리게. */
