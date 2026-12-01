@@ -101,7 +101,7 @@ export async function loadLive() {
       id: `mr-${r.no}`, type: 'run', source: 'roadrun', sample: false, kid: false,
       title: r.title, start: r.date, end: r.date, region: (String(r.place || '').startsWith(r.area) ? r.place : `${r.area} ${r.place}`).trim(),
       lat: r.lat, lng: r.lng, geo: r.geo, dist: r.dist || [], distText: r.distText || '',
-      org: r.org || '', tel: r.tel || '', home: r.home || '', link: r.src && r.src !== 'roadrun' ? (r.home || r.url) : r.url,
+      org: r.org || '', tel: r.tel || '', home: r.home || '', link: r.home || r.url, // 대회 공식 홈페이지로 연결(출처 사이트는 경고가 떠서 홈페이지가 없을 때만 대신 사용)
       photo: r.photo || '', photoName: r.photoName || '', // 카드 썸네일: 대회 장소의 랜드마크(근처 명소) 사진
       photos: r.photos || [], courseImg: r.courseImg || '', courseUrl: r.courseUrl || '',
       addr: r.addr || '', time: r.time || '', apply: r.apply || '', intro: r.intro || '',
