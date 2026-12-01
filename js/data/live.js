@@ -93,7 +93,7 @@ export async function loadLive() {
     events = eventsRes.value.events.map((e) => ({ ...e, sample: false }));
     updatedAt = updatedAt || eventsRes.value.updatedAt || null;
   }
-  // 마라톤 대회 일정(tools/marathon/collect.mjs, 출처 마라톤온라인): 축제 탭 "마라톤"
+  // 마라톤 대회 일정(tools/marathon/collect.mjs, 출처 로드런·마라톤Go 등): 축제 탭 "마라톤"
   let runs = [];
   try {
     const m = await getJson('data/marathon.json');
@@ -101,7 +101,7 @@ export async function loadLive() {
       id: `mr-${r.no}`, type: 'run', source: 'roadrun', sample: false, kid: false,
       title: r.title, start: r.date, end: r.date, region: (String(r.place || '').startsWith(r.area) ? r.place : `${r.area} ${r.place}`).trim(),
       lat: r.lat, lng: r.lng, geo: r.geo, dist: r.dist || [], distText: r.distText || '',
-      org: r.org || '', tel: r.tel || '', home: r.home || '', link: r.url,
+      org: r.org || '', tel: r.tel || '', home: r.home || '', link: r.src && r.src !== 'roadrun' ? (r.home || r.url) : r.url,
       photo: r.photo || '', photoName: r.photoName || '', // 카드 썸네일: 대회 장소의 랜드마크(근처 명소) 사진
       photos: r.photos || [], courseImg: r.courseImg || '', courseUrl: r.courseUrl || '',
       addr: r.addr || '', time: r.time || '', apply: r.apply || '', intro: r.intro || '',
