@@ -1,5 +1,5 @@
 // 마라톤 대회 일정 수집 → app/data/marathon.json (놀픽 축제 탭 "마라톤")
-// 출처: 마라톤온라인(marathon.pe.kr) 대회일정. 실제 목록은 로드런 일정표(roadrun.co.kr/schedule/list.php, EUC-KR).
+// 출처: 로드런 일정표(roadrun.co.kr/schedule/list.php, EUC-KR, 마라톤온라인과 같은 자료) + 보조 출처(마라톤Go·마이레이스42, tools/marathon/sources.mjs)로 빠진 대회를 채운다.
 //  - 지역(서울·경기…)마다, 올해와 내년 목록을 받는다(지역을 알아야 지도·거리 계산을 할 수 있어서).
 //  - 바로 받다가 막히면(해외 접속 차단 등) 서울 서버(KR_BROWSER_TOKEN)로 대신 받는다.
 //  - 장소는 카카오 장소 검색(KAKAO_REST_KEY)으로 좌표를 찾고, 못 찾으면 지역 가운데 좌표를 쓴다(geo: 'region').
@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fetchMarathongo, fetchMyrace42, extrasNotIn, regionOf } from './sources.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const OUT = path.join(ROOT, 'app/data/marathon.json');
@@ -244,6 +245,21 @@ async function geocode(r, cache, key) {
   } catch { return null; }
 }
 
+/** 보조 출처 대회: 지역이 틀린 경우가 있어 장소 이름만으로 찾고, 주소에서 지역을 다시 읽는다 */
+async function geocodeExtra(r, cache, key) {
+  const ck = `x|${r.place}`;
+  if (cache[ck] !== undefined) return cache[ck] || null;
+  if (!key || !r.place) return null;
+  try {
+    const q = r.place.replace(/\(.*$/, '').slice(0, 60);
+    const res = await fetch(`https://dapi.kakao.com/v2/local/search/keyword.json?query=${encodeURIComponent(q)}&size=1`, { headers: { Authorization: `KakaoAK ${key}` }, signal: AbortSignal.timeout(10000) });
+    const d = (await res.json()).documents?.[0];
+    cache[ck] = d ? { lat: Math.round(Number(d.y) * 1e5) / 1e5, lng: Math.round(Number(d.x) * 1e5) / 1e5, area: regionOf(d.address_name), addr: d.road_address_name || d.address_name || '' } : 0;
+    await sleep(120);
+    return cache[ck] || null;
+  } catch { return null; }
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const byNo = new Map();
   let fails = 0;
@@ -257,6 +273,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
       await sleep(400);
     }
   }
+  // 로드런에 없는 대회를 보조 출처에서 채운다(출처가 막혀도 로드런 결과는 그대로 쓴다)
+  const inRange = (r) => r.date >= today && r.date <= limit;
+  const sub = [];
+  for (const [name, fn] of [['마라톤Go', fetchMarathongo], ['마이레이스42', fetchMyrace42]]) {
+    try { const l = (await fn()).filter(inRange); sub.push(l); log(`보조 출처 ${name}: 기간 안 ${l.length}건`); } catch (e) { log(`보조 출처 ${name}: 실패 ${e.message}`); }
+  }
+  const extras = extrasNotIn([...byNo.values()], ...sub);
+  log(`로드런에 없어 보조 출처에서 추가: ${extras.length}건`);
+  for (const x of extras) byNo.set(x.id, { no: x.id, title: x.title, date: x.date, area: x.area, place: x.place, org: x.org, tel: x.tel, home: x.home, distText: x.distText, dist: distKinds(x.distText), extra: x });
   const cache = fs.existsSync(GEO_CACHE) ? JSON.parse(fs.readFileSync(GEO_CACHE, 'utf8')) : {};
   const key = process.env.KAKAO_REST_KEY;
   const marks = loadLandmarks();
@@ -271,11 +296,14 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     if (r.date < today || r.date > limit) continue;
     if (/취소/.test(r.title)) continue;
     // 1) 원문 상세: 정확한 출발 좌표·주소·출발 시간·접수 기간(한 번 받으면 저장)
-    let v = viewCache[r.no];
+    let v = r.extra ? { time: r.extra.time, apply: r.extra.apply, intro: r.extra.intro } : viewCache[r.no];
     if (!v) { try { v = parseView(await fetchText(`${VIEW}${r.no}`, true)); viewCache[r.no] = v; await sleep(250); } catch { v = {}; } }
+    if (r.extra) { const g = await geocodeExtra(r, cache, key); if (g) { if (g.area) r.area = g.area; v.addr = g.addr; v.lat = g.lat; v.lng = g.lng; v.kakao = true; } }
+    if (!REGION[r.area]) { log(`지역을 모르는 대회 건너뜀: ${r.title}`); continue; }
     const spot = matchSpot(r, marks);
     let lat, lng, geo;
-    if (Number.isFinite(v.lat) && v.lat > 30 && v.lat < 39) { lat = v.lat; lng = v.lng; geo = 'exact'; }
+    if (v.kakao) { lat = v.lat; lng = v.lng; geo = 'kakao'; }
+    else if (Number.isFinite(v.lat) && v.lat > 30 && v.lat < 39) { lat = v.lat; lng = v.lng; geo = 'exact'; }
     else if (spot) { lat = spot.lat; lng = spot.lng; geo = 'spot'; }
     else { const g = await geocode(r, cache, key); [lat, lng] = g || REGION[r.area]; geo = g ? 'kakao' : 'region'; }
     // 2) 사진: 랜드마크 + 코스 둘레 사진 명소 최대 6장(관광공사 → 앱 명소 목록). 지역 가운데 좌표면 넣지 않는다
@@ -291,7 +319,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     }
     // 3) 코스: 대회 홈페이지의 코스 안내 그림·주소
     const course = await findCourse(r.home, courseCache);
-    races.push({ ...r, lat, lng, geo, url: `${VIEW}${r.no}`, addr: v.addr || '', time: v.time || '', apply: v.apply || '', intro: v.intro || '',
+    const { extra: _x, ...rr } = r;
+    races.push({ ...rr, lat, lng, geo, url: r.extra ? r.extra.url : `${VIEW}${r.no}`, src: r.extra ? r.extra.src : 'roadrun', addr: v.addr || '', time: v.time || '', apply: v.apply || '', intro: v.intro || '',
       ...(photos.length ? { photo: photos[0].photo, photoName: photos[0].name, photos } : {}),
       ...(course ? { courseUrl: course.courseUrl || '', courseImg: course.courseImg || '' } : {}) });
   }
@@ -301,7 +330,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   fs.writeFileSync(VIEW_CACHE, JSON.stringify(viewCache));
   fs.writeFileSync(COURSE_CACHE, JSON.stringify(courseCache));
   if (!races.length && fails) { log('받은 대회가 없어 저장하지 않음(이전 파일 유지)'); process.exit(1); }
-  fs.writeFileSync(OUT, JSON.stringify({ updatedAt: new Date().toISOString(), source: '마라톤온라인(marathon.pe.kr) 대회일정', races }));
+  fs.writeFileSync(OUT, JSON.stringify({ updatedAt: new Date().toISOString(), source: '로드런·마라톤Go·마이레이스42 대회일정', races }));
   const n = (g) => races.filter((r) => r.geo === g).length;
   log(`저장: 대회 ${races.length}개(오늘~1년), 좌표 원문 ${n('exact')}·명소 ${n('spot')}·카카오 ${n('kakao')}·지역 가운데 ${n('region')}, 사진 있는 대회 ${races.filter((r) => r.photo).length}개(사진 5장 이상 ${races.filter((r) => (r.photos || []).length >= 5).length}개), 코스 그림 ${races.filter((r) => r.courseImg).length}개·코스 안내 주소 ${races.filter((r) => r.courseUrl).length}개, 실패 ${fails} → app/data/marathon.json`);
 }

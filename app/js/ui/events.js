@@ -82,7 +82,7 @@ export function renderEvents(state, c) {
     <h2 class="h2 mt">대회 <span class="count">${runs.length}</span></h2>
     ${runs.length
       ? `<ol class="list">${runs.map(card).join('')}</ol>
-         <p class="muted">출처: 마라톤온라인 대회일정. 접수 기간·마감은 대회마다 달라요. 신청 전에 대회 공식 홈페이지에서 꼭 확인해 주세요.</p>`
+         <p class="muted">출처: 로드런·마라톤Go·마이레이스42 대회일정을 모았어요. 접수 기간·마감은 대회마다 달라요. 신청 전에 대회 공식 홈페이지에서 꼭 확인해 주세요.</p>`
       : '<div class="empty"><b>이 거리·종목에 맞는 대회가 없어요.</b><span>이동시간을 늘리거나 종목을 "전체"로 바꿔 보세요.</span></div>'}`;
   }
 
