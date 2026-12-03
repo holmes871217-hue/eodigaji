@@ -19,6 +19,7 @@ const SHELL = [
   'js/core/geo.js',
   'js/core/locate.js',
   'js/core/scoring.js',
+  'js/core/weather.js',
   'js/core/segments.js',
   'js/core/store.js',
   'js/core/search.js',
