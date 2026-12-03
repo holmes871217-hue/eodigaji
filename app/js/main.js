@@ -3,6 +3,7 @@ import { PLACES, CATEGORIES } from './data/places.js';
 import { getEvents } from './data/events.js';
 import { loadLive } from './data/live.js';
 import { loadState, saveState, defaultMaxMin, newId } from './core/store.js';
+import { loadWeather, tripBad, cellKey, FORECAST_DAYS } from './core/weather.js';
 import { rankPlaces, eventsForTrip, upcomingEvents, hasChild, isKidsEvent } from './core/scoring.js';
 import { CITIES } from './core/geo.js';
 import { nearestLabel } from './core/locate.js';
@@ -47,6 +48,8 @@ state.ui.course = { start: '09:00', end: '18:00', mode: 'car', result: null }; /
 const tasteScorer = () => makeTasteScorer(taste, PLACES, state.favs.filter((f) => f.type === 'place').map((f) => f.id), state.profile.members);
 let EVENTS = getEvents();
 let liveUpdatedAt = null; // 실제 데이터를 모은 시각 (없으면 연습용 데이터)
+const wxAsked = new Set(); // 이미 예보를 요청한 칸
+let wxData = null; // 일기예보(Open-Meteo): 비·눈 오는 날 실내 장소를 위로 올리는 데 쓴다. 못 받으면 날씨는 점수에 영향이 없다.
 let golfData; // 골프 자료(undefined: 아직 안 받음, null: 실패)
 let installEvent = null; // 브라우저가 건네준 "설치 창 띄우기" 손잡이
 
@@ -70,14 +73,16 @@ function compute() {
   // 상세 창·찜 목록이 행사를 찾을 때는 뺀 행사도 포함한다(예전에 찜했거나 직접 열 수 있게)
   const eventsAll = hideKids ? [...eventsForTrip(EVENTS, start, end, p.origin), ...upcomingEvents(EVENTS, end, p.origin)] : [...tripEvents, ...upcoming];
   const scorer = tasteScorer();
-  const ranked = rankPlaces(PLACES, p, tripEvents, state.ui.maxMin, state.ui.scope, { taste: scorer });
+  const weather = wxData ? { cells: wxData.cells, start, end } : null;
+  const ranked = rankPlaces(PLACES, p, tripEvents, state.ui.maxMin, state.ui.scope, { taste: scorer, weather });
   // 상세 창은 이동시간 필터와 상관없이 열 수 있어야 해서 전체 순위도 계산해 둔다.
   // 상세 창·찜 목록이 장소를 찾을 때 쓰는 전체 순위: 아이 전용 장소도 빼지 않는다(예전에 찜했거나 직접 열 수 있게)
   // 상세 창은 숨긴 곳도 열 수 있어야 해서(hideHidden:false) 취향 보정이 있으면 전체 순위를 따로 계산한다.
-  const rankedAll = !scorer.active && hasChild(p.members) && state.ui.maxMin >= 9999 && state.ui.scope === 'all' ? ranked : rankPlaces(PLACES, p, tripEvents, 9999, 'all', { hideKids: false, taste: scorer, hideHidden: false });
+  const rankedAll = !scorer.active && hasChild(p.members) && state.ui.maxMin >= 9999 && state.ui.scope === 'all' ? ranked : rankPlaces(PLACES, p, tripEvents, 9999, 'all', { hideKids: false, taste: scorer, hideHidden: false, weather });
   // 마라톤은 접수가 몇 달 전에 끝나서, 오늘부터 1년 안 대회를 모두 보여 준다(가는 날과 상관없이)
   const runsAll = upcomingEvents(EVENTS.filter((e) => e.type === 'run'), addDays(todayISO(), -1), p.origin, 366);
-  return { tripEvents, upcoming, eventsAll: [...eventsAll, ...runsAll.filter((r) => !eventsAll.some((x) => x.id === r.id))], ranked, rankedAll, runsAll };
+  const wxHere = weather ? tripBad(weather.cells, p.origin, start, end) : null; // 검색 위치의 가는 날 예보(상단 안내용)
+  return { wxHere, wxStatus: !weather ? (wxData === false ? 'fail' : 'wait') : wxHere ? 'ok' : (start > addDays(todayISO(), FORECAST_DAYS - 1) ? 'far' : 'none'), tripEvents, upcoming, eventsAll: [...eventsAll, ...runsAll.filter((r) => !eventsAll.some((x) => x.id === r.id))], ranked, rankedAll, runsAll };
 }
 
 function ensureGolf() {
@@ -91,6 +96,7 @@ onStaysChange(() => update(() => {}, { persist: false })); // 숙소 길찾기 �
 let lastCompute = null;
 let fareRenderTimer = 0;
 function render() {
+  ensureWeather();
   ensureGolf();
   ensureShops();
   ensureGooglePhotos();
@@ -941,6 +947,18 @@ if ('serviceWorker' in navigator) {
 if (Array.isArray(history.state?.sheets)) sheets = history.state.sheets;
 syncSheets();
 render();
+
+// 일기예보는 따로 받아 오고, 도착하면 추천 순위를 다시 계산한다(받지 못해도 앱은 그대로 동작).
+function ensureWeather() { // 검색 위치(집)가 장소 칸에 없으면 그 칸도 함께 받는다
+  const o = state.profile.origin;
+  const k = o ? cellKey(o.lat, o.lng) : '';
+  if (wxAsked.has(k) || (wxData && wxData.cells[k])) return;
+  wxAsked.add(k);
+  loadWeather(o ? [...PLACES, o] : PLACES)
+    .then((w) => { wxData = w || false; if (w) update(() => {}, { persist: false }); })
+    .catch(() => { wxData = false; });
+}
+ensureWeather();
 
 // 실제 데이터를 불러오면 다시 그린다(못 불러오면 연습용 데이터 그대로).
 loadLive()

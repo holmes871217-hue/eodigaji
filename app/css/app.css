@@ -165,6 +165,11 @@ svg { flex: none; }
 .why-up { background: #ffe0ea; color: #8f1f45; }
 .why-down { background: #dde6ff; color: var(--ink); }
 .why-event { background: #ebe1ff; color: #4b2a99; }
+.why-rain-in { background: #d9f0ff; color: #0b4f7a; }
+.why-rain-out { background: #eceaf3; color: #5a5470; }
+.wx-banner { margin: 10px 0 2px; padding: 10px 12px; border-radius: var(--r-md, 14px); background: #fff; border: 1.5px solid #9cc7f5; color: #0b3f66; font-size: var(--fs-sm); line-height: 1.5; }
+.wx-banner b { font-weight: 800; }
+.wx-banner.is-fair { background: #fff; border-color: transparent; color: var(--ink-2); }
 .why-park { display: inline-flex; align-items: center; gap: 4px; background: #dfe9ff; color: #1d3a8a; }
 .why-park i { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 4px; background: #2f5fd0; color: #fff; font-style: normal; font-size: 10px; font-weight: 800; }
 .why-park.is-no { background: var(--steady-soft); color: var(--ink-2); }

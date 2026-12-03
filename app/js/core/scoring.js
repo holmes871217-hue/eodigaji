@@ -12,6 +12,7 @@
 import { segKey, kidStage, memberLabel } from './segments.js';
 import { haversineKm, driveEstimate } from './geo.js';
 import { addDays } from './dates.js';
+import { placeEnv, tripBad, weatherFactor } from './weather.js';
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
@@ -122,6 +123,13 @@ function reasonsFor(row, mode) {
   else if (pct <= -8) out.push({ kind: 'down', text: `검색 ${pct}% · ${crowdLabel(place.crowd)}` });
   else if (mode === 'calm') out.push({ kind: 'down', text: `혼잡 ${crowdLabel(place.crowd)}` });
 
+  // 날씨: 비·눈이 올 때만(맑은 날은 아무 말도 하지 않는다). 야외·실내일 때만 한 줄.
+  const { env, wx } = row;
+  if (wx && wx.bad >= 0.35 && env !== 'mix') {
+    const what = wx.snow ? '눈' : '비';
+    out.push(env === 'in' ? { kind: 'rain-in', text: `${what} 예보 · 실내라 좋아요` } : { kind: 'rain-out', text: `${what} 예보 · 야외라 아쉬워요` });
+  }
+
   // 3) 근처 행사
   if (eventNear) out.push({ kind: 'event', text: `근처 ${eventNear.title}` });
 
@@ -192,7 +200,7 @@ function nearFactor(min, reachMin, amp) {
   return 1 + amp * nearWeight(reachMin) * p;
 }
 
-export function rankPlaces(places, profile, tripEvents, maxMin, scope = 'all', { hideKids = true, taste = null, hideHidden = true } = {}) {
+export function rankPlaces(places, profile, tripEvents, maxMin, scope = 'all', { hideKids = true, taste = null, hideHidden = true, weather = null } = {}) {
   const { members, mode, origin } = profile;
   const rows = [];
   const dropKids = hideKids && !hasChild(members); // 아이가 없는 가족에게는 아이 전용 장소를 추천하지 않는다
@@ -263,7 +271,12 @@ export function rankPlaces(places, profile, tripEvents, maxMin, scope = 'all', {
     const eventNear = nearbyEvents(place, tripEvents)[0]?.e || null; // 상세 창 목록의 1번과 같은 행사
     if (eventNear) raw *= 1.08;
 
-    rows.push({ place, km, min, fam: fam.value, parts: fam.parts, kind: classify(place), raw, eventNear });
+    // 날씨(비·눈 예보): 가는 날 예보가 있을 때만. 비 오는 날은 실내가 위로, 야외가 아래로. 맑으면 1배.
+    const env = placeEnv(place);
+    const wx = weather ? tripBad(weather.cells, place, weather.start, weather.end) : null;
+    if (wx) raw *= weatherFactor(env, wx.bad);
+
+    rows.push({ place, km, min, fam: fam.value, parts: fam.parts, kind: classify(place), raw, eventNear, env, wx });
   }
 
   rows.sort((a, b) => b.raw - a.raw);

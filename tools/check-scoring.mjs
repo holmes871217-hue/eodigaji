@@ -120,6 +120,27 @@ for (const scale of ['big', 'small']) {
   for (const e of no) ok(!isKidsEvent(e), `아이 전용 행사로 보면 안 돼요: ${e.title}`);
 }
 
+// ── 날씨(비·눈 예보) 반영 점검 ──
+{
+  const W = await import('../app/js/core/weather.js');
+  const mk = (id, cat, name) => ({ id, name, cat, lat: 37.5, lng: 127, region: '서울', scale: 'big', interest: { [segKey('m', 38)]: 70 }, kid: { toddler: .5, lower: .5, upper: .5 }, trend: 1, yearly: 80, crowd: 50 });
+  const indoor = mk('i', 'museum', '국립과학관'), outdoor = mk('o', 'nature', '서울숲');
+  const prof = { members: [{ id: 'a', gender: 'm', age: 38, weight: 1 }], mode: 'hot', origin: { lat: 37.5, lng: 127 } };
+  const cell = W.cellKey(37.5, 127);
+  const wx = (d) => ({ cells: { [cell]: { '2026-12-05': d } }, start: '2026-12-05', end: '2026-12-05' });
+  const rank = (w) => rankPlaces([outdoor, indoor], prof, [], 120, 'all', { weather: w }).map((r) => r.place.id).join('');
+  const rainy = { pop: 100, mm: 20, code: 65 }, fair = { pop: 5, mm: 0, code: 0 };
+  const rr = rankPlaces([outdoor, indoor], prof, [], 120, 'all', { weather: wx(rainy) });
+  const ok = (c, m) => { if (!c) problems.push(m); else console.log('✅ ' + m); };
+  ok(W.placeEnv(indoor) === 'in' && W.placeEnv(outdoor) === 'out', '날씨: 박물관=실내, 숲=야외');
+  ok(rank(wx(fair)) === rank(null), '날씨: 맑은 날은 순위가 그대로');
+  ok(rank(wx(rainy)) === 'io', '날씨: 비 오는 날은 실내가 야외보다 위');
+  ok(rr.find((r) => r.place.id === 'i').reasons.some((x) => x.kind === 'rain-in') && rr.find((r) => r.place.id === 'o').reasons.some((x) => x.kind === 'rain-out'), '날씨: 비 예보 사유 문구가 붙음');
+  ok(rank({ cells: {}, start: '2026-12-05', end: '2026-12-05' }) === rank(null), '날씨: 예보가 없으면 영향 없음');
+  ok(W.weatherFactor('out', 1) < W.weatherFactor('mix', 1) && W.weatherFactor('mix', 1) < 1 && W.weatherFactor('in', 1) > 1 && W.weatherFactor('out', 0) === 1, '날씨: 야외 −45%·혼합 −10%·실내 +25%, 맑으면 1배');
+  ok(W.badness({ pop: 100, mm: 45, code: 65 }) === 1 && W.badness({ pop: 7, mm: 0, code: 3 }) === 0, '날씨: 나쁨 정도 계산');
+}
+
 if (problems.length) {
   console.log(`\n❌ 문제 ${problems.length}건`);
   for (const p of problems) console.log(` - ${p}`);

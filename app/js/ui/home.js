@@ -3,6 +3,7 @@ import { CATEGORIES } from '../data/places.js';
 import { photoOf } from '../data/photos.js';
 import { KIND_LABEL } from '../core/scoring.js';
 import { tripLabel } from '../core/geo.js';
+import { FORECAST_DAYS } from '../core/weather.js';
 
 const SCOPES = [
   { v: 'near', label: '가까운 소소한 곳' },
@@ -54,6 +55,21 @@ function placeCard(r, i, favs) {
 
 const MAX_RESULTS = 100; // 추천 결과는 최대 100곳까지만 보여준다(2026-11-16 사용자 요청. 예전에는 최대 200곳)
 
+/** 가는 날 일기예보 한 줄 안내 */
+function wxBanner(profile, c) {
+  const st = c.wxStatus;
+  if (st === 'wait' || st === 'fail') return '';
+  if (st === 'far') return `<p class="wx-banner is-fair">☁️ 일기예보는 오늘부터 ${FORECAST_DAYS}일 뒤까지만 받을 수 있어서, 이 날짜는 날씨를 반영하지 않았어요.</p>`;
+  if (st === 'none' || !c.wxHere) return '';
+  const w = c.wxHere;
+  const kind = w.snow ? '눈' : '비';
+  if (w.bad >= 0.35) {
+    const days = w.days.filter((d) => d.pop >= 50 || d.mm >= 3).map((d) => `${Number(d.date.slice(5, 7))}/${Number(d.date.slice(8))}`).join('·');
+    return `<p class="wx-banner">${w.snow ? '❄️' : '☔'} <b>가는 날 ${kind} 예보</b>${days ? ` (${days})` : ''} · 강수확률 최대 ${w.pop}%. 실내 장소를 위로, 야외 장소를 아래로 옮겼어요.</p>`;
+  }
+  return `<p class="wx-banner is-fair">🌤️ 가는 날 비·눈 예보가 없어요(강수확률 최대 ${w.pop}%). 날씨 때문에 순위를 바꾸지 않았어요.</p>`;
+}
+
 export function renderHome(state, c) {
   const { profile, ui } = state;
   const results = c.ranked.slice(0, MAX_RESULTS);
@@ -89,6 +105,7 @@ export function renderHome(state, c) {
       <p class="headline-date">${esc(fmtLong(profile.date))} · ${esc(nights)}</p>
       <h1>이번 나들이,<br>어디로 갈까요?</h1>
     </div>
+    ${wxBanner(profile, c)}
 
     ${modeToggle(profile.mode)}
     <p class="mode-desc">${profile.mode === 'hot'
