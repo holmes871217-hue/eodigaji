@@ -2,7 +2,7 @@
 import { routeKm, FAV_MAX } from '../core/favs.js';
 import { haversineKm } from '../core/geo.js';
 import { SHOP_KINDS } from '../core/nearby.js';
-import { esc, naverQuery, googleMapUrl, kakaoPinUrl } from './util.js';
+import { esc, icon, naverQuery, googleMapUrl, kakaoPinUrl } from './util.js';
 
 const kmText = (km) => (km < 1 ? `${Math.max(10, Math.round(km * 100) * 10)}m` : km < 10 ? `${km.toFixed(1)}km` : `${Math.round(km)}km`);
 
@@ -48,30 +48,24 @@ export function renderFavs(state, c) {
   const favs = state.favs || [];
   if (!favs.length) {
     return `
-      <div class="headline">
-        <h1>찜·코스</h1>
-      </div>
       <div class="empty fav-empty">
         <b>아직 찜한 곳이 없어요.</b>
-        <span>추천·축제 탭에서 오른쪽 위 ♥를 누르면 여기에 담겨요. 장소 상세의 근처 맛집·카페도 담을 수 있어요.</span>
+        <span>추천·행사 탭에서 ♥를 누르면 여기에 담겨요.</span>
       </div>
-    <div class="trend-tools">
-      <button type="button" class="trend-open" data-action="open-course">🗺 여행 코스 자동 만들기 (시간표)</button>
-      <button type="button" class="trend-open" data-action="open-trend">🔥 전국 지역 트렌드 지도 보기</button>
+    <div class="pick-panel tool-panel">
+      <button type="button" class="tool-tile" data-action="open-course">${icon('clock', 22)}<b>코스 자동 만들기</b><small>찜한 곳으로 시간표</small></button>
+      <button type="button" class="tool-tile" data-action="open-trend">${icon('flame', 22)}<b>지역 트렌드 지도</b><small>요즘 뜨는 전국 지역</small></button>
     </div>
       <div class="sheet-actions">
         <button type="button" class="btn-primary" data-action="tab" data-v="home">추천 보러 가기</button>
-        <button type="button" class="btn-secondary" data-action="tab" data-v="events">축제 보러 가기</button>
+        <button type="button" class="btn-secondary" data-action="tab" data-v="events">행사 보러 가기</button>
       </div>`;
   }
   const km = routeKm(favs);
   return `
-    <div class="headline fav-head">
-      <h1>찜·코스</h1>
-    </div>
-    <div class="trend-tools">
-      <button type="button" class="trend-open" data-action="open-course">🗺 여행 코스 자동 만들기 (시간표)</button>
-      <button type="button" class="trend-open" data-action="open-trend">🔥 전국 지역 트렌드 지도 보기</button>
+    <div class="pick-panel tool-panel">
+      <button type="button" class="tool-tile" data-action="open-course">${icon('clock', 22)}<b>코스 자동 만들기</b><small>찜한 곳으로 시간표</small></button>
+      <button type="button" class="tool-tile" data-action="open-trend">${icon('flame', 22)}<b>지역 트렌드 지도</b><small>요즘 뜨는 전국 지역</small></button>
     </div>
     <div class="map-wrap">
       <div id="fav-map" class="map map-fav" role="application" aria-label="찜한 곳 지도. 번호는 가는 순서예요"></div>
@@ -84,7 +78,7 @@ export function renderFavs(state, c) {
         ${favs.length > 2 ? '<button type="button" class="btn-secondary sm" data-action="fav-auto">가까운 순으로 정리</button>' : ''}
         <button type="button" class="btn-secondary sm" data-action="fav-clear">목록 비우기</button>
     </div>
-    <p class="muted">${favs.length > 1 ? `순서대로 이으면 직선거리로 약 ${kmText(km)}예요. ` : ''}오른쪽 손잡이(≡)를 잡고 끌면 순서가 바뀌어요.</p>
+    <p class="muted">${favs.length > 1 ? `직선거리 약 ${kmText(km)} · ` : ''}손잡이(≡)를 끌어 순서를 바꿔요.</p>
     <ol class="fav-list" id="fav-list">
       ${favs.map((f, i) => favRow(f, i, favs, c)).join('')}
     </ol>
