@@ -933,3 +933,18 @@ svg { flex: none; }
 /* 장소 규모(가까운 소소한 곳/전체/큰 나들이): 이동시간 바로 아래 한 줄 */
 .view > .chips.scope-chips { margin-top: 8px; }
 .view > .chips.scope-chips .chip.is-on { background: var(--accent); color: var(--ink); }
+
+/* 핫플/여유 + 이동시간 + 장소 규모를 흰 판 하나로 잇기 */
+.pick-panel { margin-top: 14px; background: var(--surface); border-radius: 26px; box-shadow: var(--shadow); padding: 5px 5px 4px; }
+.pick-panel .modes { margin: 0; padding: 0; gap: 4px; background: #f1f5fd; box-shadow: none; border-radius: 22px; }
+.pick-panel .mode { min-height: 46px; border-radius: 20px; }
+.pick-row { display: flex; align-items: center; gap: 4px; padding: 6px 4px 6px 10px; }
+.pick-row + .pick-row { border-top: 1px solid #e6ecf8; }
+.pick-panel .modes + .pick-row { margin-top: 4px; }
+.pick-label { flex: none; width: 30px; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.pick-row .chips { flex: 1; min-width: 0; margin: 0; padding: 0; gap: 2px; }
+.pick-row .chips + .chips { margin-top: 0; }
+.view .pick-row .chip { min-height: 36px; padding: 0 12px; font-size: 13px; background: transparent; box-shadow: none; color: var(--ink-2); }
+.view .pick-row .chip.is-on { background: var(--ink); color: #fff; }
+.view .pick-row .scope-chips .chip.is-on { background: var(--accent); color: var(--ink); }
+.view > .chips.scope-chips { margin-top: 0; }

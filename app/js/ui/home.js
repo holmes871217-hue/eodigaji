@@ -101,10 +101,14 @@ export function renderHome(state, c) {
   return `
     ${summaryBar(state)}
 
+    <div class="pick-panel">
     ${modeToggle(profile.mode)}
-    ${timeChips(ui.maxMin)}
+    <div class="pick-row"><span class="pick-label">이동</span>${timeChips(ui.maxMin)}</div>
+    <div class="pick-row"><span class="pick-label">규모</span>
     <div class="chips scope-chips" role="group" aria-label="장소 규모">
       ${SCOPES.map((x) => `<button type="button" class="chip ${ui.scope === x.v ? 'is-on' : ''}" data-action="scope" data-v="${x.v}" aria-pressed="${ui.scope === x.v}">${x.label}</button>`).join('')}
+    </div>
+    </div>
     </div>
     ${wxBanner(profile, c)}
 
