@@ -20,12 +20,13 @@ import { attachSortable } from './ui/sortable.js';
 import { renderHome } from './ui/home.js';
 import { renderEvents } from './ui/events.js';
 import { renderDeals } from './ui/deals.js';
-import { renderGolf, abroadFareNeeds, pickPlan, stayMapPoints } from './ui/golf.js';
+import { renderGolf, abroadFareNeeds, pickPlan, stayMapPoints, abroadTrip } from './ui/golf.js';
 import { onTeeTimesChange } from './core/teetimes.js';
 import { onStaysChange } from './core/stays.js';
 import { mountStayMap, mountRunMap, mountPlanMap } from './ui/map.js';
 import { planOf, planFareNeeds, planMapPoints, snapshotPlan } from './ui/golfplan.js';
 import { onRouteChange } from './core/route.js';
+import { morph } from './ui/morph.js';
 import { loadGolf, requestFares, loadGolfHours } from './core/golf.js';
 import { renderMy } from './ui/mypage.js';
 import { renderSheet } from './ui/sheet.js';
@@ -137,6 +138,11 @@ function render() {
     </div>` : '';
   const sheetHtml = renderSheet(state, c);
   unmountMaps();
+  // 같은 상세 창이 그대로 열려 있으면 창을 새로 만들지 않고 바뀐 곳만 고친다(스크롤·펼침·지도 유지)
+  const oldSheet = root.querySelector('.sheet[data-sheet]');
+  // 창을 잠깐 떼면 브라우저가 스크롤 위치를 잊으므로, 떼기 전에 창과 안쪽 가로 줄들의 위치를 적어 둔다
+  const scrolls = oldSheet ? [oldSheet, ...oldSheet.querySelectorAll('*')].filter((e) => e.scrollTop || e.scrollLeft).map((e) => [e, e.scrollTop, e.scrollLeft]) : [];
+  if (oldSheet) oldSheet.remove();
   root.innerHTML = `
     <header class="top">
       <div class="brand"><b>${tab === 'golf' ? '골픽' : '놀픽'}</b></div>
@@ -154,6 +160,12 @@ function render() {
       ).join('')}
     </nav>`;
 
+  const newSheet = root.querySelector('.sheet[data-sheet]');
+  if (oldSheet && newSheet && oldSheet.dataset.sheet === newSheet.dataset.sheet) {
+    morph(oldSheet, newSheet);
+    newSheet.replaceWith(oldSheet);
+    for (const [e, t, l] of scrolls) if (e.isConnected) { e.scrollTop = t; e.scrollLeft = l; }
+  }
   document.body.classList.toggle('has-sheet', Boolean(sheetHtml));
   document.documentElement.classList.toggle('has-sheet', Boolean(sheetHtml)); // 오래된 브라우저용(:has 미지원)
   watchCardPhotos();
@@ -196,8 +208,11 @@ function render() {
 
   const stayEl = document.getElementById('stay-map');
   if (stayEl) { const sm = stayMapPoints(); if (sm) mountStayMap(stayEl, sm); }
-  const planEl = document.getElementById('plan-map');
-  if (planEl) { const pm = planMapPoints(); if (pm) mountPlanMap(planEl, pm); }
+  // 여행 계획 지도: 점·선이 그대로면(data-keep 같음) 다시 그리지 않는다
+  for (const id of ['plan-map', 'day-map']) {
+    const el = document.getElementById(id);
+    if (el && el._sig !== el.dataset.keep) { const pm = planMapPoints(id); if (pm) { el._sig = el.dataset.keep; mountPlanMap(el, pm); } }
+  }
 
   if (tab === 'favs') {
     const el = document.getElementById('fav-map');
@@ -605,7 +620,7 @@ root.addEventListener('click', (ev) => {
     }
     case 'golf-stay-pick':
       // 여행 계획: 숙소 하나 고르기(다시 누르면 풀기 → 추천으로)
-      update(() => { const P = planOf(state); P.stay = P.stay === v ? '' : v; });
+      update(() => { const P = planOf(state); P.stay = P.stay === v ? '' : v; if (P.stay) P.sOpen = false; });
       break;
     case 'golf-f-air':
       update(() => { const P = planOf(state); P.fAir = v || ''; P.fSel = ''; });
@@ -614,7 +629,7 @@ root.addEventListener('click', (ev) => {
       update(() => { const P = planOf(state); P.fSel = P.fSel === v ? '' : v; });
       break;
     case 'plan-sec':
-      update(() => { const P = planOf(state); P.open[v] = !(P.open[v] ?? v === 'golf'); }, { persist: false });
+      update(() => { const P = planOf(state); P.open[v] = !(P.open[v] ?? el.dataset.def === '1'); }, { persist: false });
       break;
     case 'plan-when':
       update(() => { const P = planOf(state); P.when[id] = v; delete P.tt[id]; });
@@ -641,10 +656,27 @@ root.addEventListener('click', (ev) => {
       update(() => { const P = planOf(state); P.retOff = Number(v); P.fSel = ''; });
       break;
     case 'plan-dates': {
-      const [d, r] = String(v).split(',').map(Number);
-      update(() => { const P = planOf(state); P.depOff = d; P.retOff = r; P.fSel = ''; });
+      // 하루 옮긴 출국·귀국 날짜로 바꾸기
+      const [d, r] = String(v).split(',');
+      if (isValidISO(d) && isValidISO(r) && r > d) update(() => { const g = state.ui.golf; g.abDep = d; g.abRet = r; const P = planOf(state); P.fSel = ''; P.when = {}; P.tt = {}; });
       break;
     }
+    case 'plan-skip':
+      // 이번 여행에서 빼기/넣기(찜에는 남는다)
+      update(() => { const P = planOf(state); if (P.skip[id]) delete P.skip[id]; else P.skip[id] = 1; });
+      break;
+    case 'plan-edit':
+      update(() => { const P = planOf(state); P.edit = P.edit === v ? '' : v; }, { persist: false });
+      break;
+    case 'plan-f-open':
+      update(() => { const P = planOf(state); P.fOpen = !P.fOpen; }, { persist: false });
+      break;
+    case 'plan-s-open':
+      update(() => { const P = planOf(state); P.sOpen = !P.sOpen; }, { persist: false });
+      break;
+    case 'plan-map-day':
+      update(() => { planOf(state).mapDay = v; }, { persist: false });
+      break;
     case 'plan-cmp-dates':
       update(() => { planOf(state).cmpDates = true; }, { persist: false });
       break;
@@ -668,7 +700,7 @@ root.addEventListener('click', (ev) => {
     case 'plan-load': {
       const s = (state.ui.golf.plans || []).find((x) => x.id === v);
       if (s && window.confirm(`"${s.name}" 계획을 불러올까요? 지금 화면의 계획은 바뀌어요(저장해 둔 건 그대로).`)) {
-        update(() => { const g = state.ui.golf; g.picks = [...s.picks]; g.pickN = { ...s.pickN }; g.abDate = s.abDate || ''; g.abNights = s.abNights; g.plan = JSON.parse(JSON.stringify(s.plan)); });
+        update(() => { const g = state.ui.golf; g.picks = [...s.picks]; g.pickN = { ...s.pickN }; g.abDate = s.abDate || ''; g.abNights = s.abNights; g.abDep = s.abDep || ''; g.abRet = s.abRet || ''; g.plan = JSON.parse(JSON.stringify(s.plan)); });
       }
       break;
     }
@@ -986,6 +1018,19 @@ root.addEventListener('change', (ev) => {
     state.ui.course[field === 'course-start' ? 'start' : 'end'] = el.value;
     state.ui.course.result = null;
     update(() => {}, { persist: false });
+  } else if (field === 'golf-ab-dep' || field === 'golf-ab-ret') {
+    // 해외 골프 출국일·귀국일 → 박 수는 자동. 출국일을 귀국일 뒤로 옮기면 귀국일도 같은 박 수만큼 민다
+    if (isValidISO(el.value) && el.value > todayISO()) update(() => {
+      const g = state.ui.golf;
+      const t = abroadTrip(state);
+      if (field === 'golf-ab-dep') {
+        g.abDep = el.value;
+        if (!(t.ret > el.value)) g.abRet = addDays(el.value, Math.max(1, t.nights));
+        else g.abRet = t.ret;
+      } else if (el.value > t.dep) { g.abDep = t.dep; g.abRet = el.value; }
+      const P = planOf(state); P.fSel = ''; P.when = {}; P.tt = {}; // 날짜가 바뀌면 고른 항공편·라운딩 날짜는 새로
+      g.max = 20;
+    });
   } else if (field === 'golf-ab-date') {
     // 해외 라운딩 일정(첫 라운딩 날)
     if (isValidISO(el.value) && el.value > todayISO()) update(() => { state.ui.golf.abDate = el.value; state.ui.golf.max = 20; });

@@ -86,7 +86,9 @@ export function loadState() {
         if (obj(saved.golf.pickN)) state.ui.golf.pickN = Object.fromEntries(Object.entries(saved.golf.pickN).filter(([, n]) => Number.isInteger(n) && n >= 0 && n <= 10));
         if (typeof saved.golf.abDate === 'string' && saved.golf.abDate >= todayISO()) state.ui.golf.abDate = saved.golf.abDate;
         if ([0, 1, 2, 3].includes(saved.golf.abNights)) state.ui.golf.abNights = saved.golf.abNights;
-        if (obj(saved.golf.plan)) state.ui.golf.plan = { ...saved.golf.plan, open: {}, cmpDates: false, fAll: false, teeAll: {} };
+        if (typeof saved.golf.abDep === 'string' && saved.golf.abDep > todayISO()) state.ui.golf.abDep = saved.golf.abDep;
+        if (typeof saved.golf.abRet === 'string' && saved.golf.abRet > (state.ui.golf.abDep || todayISO())) state.ui.golf.abRet = saved.golf.abRet;
+        if (obj(saved.golf.plan)) state.ui.golf.plan = { ...saved.golf.plan, open: {}, cmpDates: false, fAll: false, teeAll: {}, edit: '', fOpen: false, sOpen: false };
         if (Array.isArray(saved.golf.plans)) state.ui.golf.plans = saved.golf.plans.filter((x) => obj(x) && typeof x.id === 'string' && typeof x.name === 'string' && Array.isArray(x.picks) && obj(x.plan)).slice(0, 10);
       }
       if (saved.hint === false) state.ui.hint = false;
@@ -111,7 +113,7 @@ export function saveState(state) {
   try {
     localStorage.setItem(
       KEY,
-      JSON.stringify({ profile: state.profile, maxMin: state.ui.maxMin, hint: state.ui.hint, scope: state.ui.scope, favs: state.favs, golf: { mode: state.ui.golf.mode, maxMin: state.ui.golf.maxMin, picks: state.ui.golf.picks || [], pickN: state.ui.golf.pickN || {}, abDate: state.ui.golf.abDate || '', abNights: state.ui.golf.abNights ?? null, plan: state.ui.golf.plan || null, plans: state.ui.golf.plans || [] } })
+      JSON.stringify({ profile: state.profile, maxMin: state.ui.maxMin, hint: state.ui.hint, scope: state.ui.scope, favs: state.favs, golf: { mode: state.ui.golf.mode, maxMin: state.ui.golf.maxMin, picks: state.ui.golf.picks || [], pickN: state.ui.golf.pickN || {}, abDate: state.ui.golf.abDate || '', abNights: state.ui.golf.abNights ?? null, abDep: state.ui.golf.abDep || '', abRet: state.ui.golf.abRet || '', plan: state.ui.golf.plan || null, plans: state.ui.golf.plans || [] } })
     );
   } catch (e) {
     // 저장 실패는 무시 (앱은 계속 동작)

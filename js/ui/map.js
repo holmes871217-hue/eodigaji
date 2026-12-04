@@ -279,14 +279,14 @@ export async function mountStayMap(el, { points, hotels }) {
 }
 
 /** 해외 골프 여행 지도: 공항 ✈ · 골프장 A·B · 고른 숙소(진하게) · 다른 추천 숙소(흐리게) + 실제 도로 경로 선 */
-let planMap = null;
+const planMaps = new Map(); // 칸 id → 지도(여행 계획 창에는 지역 지도·일정 지도 둘)
 export async function mountPlanMap(el, { points, hotels, others = [], line }) {
   try { await loadLeaflet(); await loadKoMap(); } catch (e) { failed(el); return; }
   if (!el.isConnected) return;
   const L = window.L;
-  if (planMap) destroy(planMap);
+  if (planMaps.has(el.id)) { try { destroy(planMaps.get(el.id)); } catch { /* 이미 떼어진 칸 */ } }
   const map = baseMap(el, { ko: true });
-  planMap = map;
+  planMaps.set(el.id, map);
   const add = (lat, lng, cls, text, title, z) => {
     const label = document.createElement('b');
     label.textContent = title;

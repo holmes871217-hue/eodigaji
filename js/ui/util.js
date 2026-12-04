@@ -99,9 +99,9 @@ export function originCity(o) {
 }
 
 /** 날짜 칸: "12월 5일 (토)"로 보이고, 누르면 바로 달력(투명한 날짜 입력을 칸 전체에 덮음) */
-export function datePill(value, { min = '', field = 'date', id = '', label = '날짜 고르기' } = {}) {
+export function datePill(value, { min = '', field = 'date', id = '', label = '날짜 고르기', year = false } = {}) {
   const d = new Date(`${value}T00:00:00`);
-  const text = Number.isNaN(d.getTime()) ? '날짜 고르기' : `${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`;
+  const text = Number.isNaN(d.getTime()) ? '날짜 고르기' : `${year ? `${String(d.getFullYear()).slice(2)}년 ` : ''}${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`;
   return `<label class="date-pill">${icon('cal', 18)}<span>${text}</span><input type="date" class="ctx-date-in" value="${esc(value || '')}" ${min ? `min="${esc(min)}"` : ''} data-field="${esc(field)}" ${id ? `id="${esc(id)}"` : ''} aria-label="${esc(label)}"></label>`;
 }
 

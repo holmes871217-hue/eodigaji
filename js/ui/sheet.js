@@ -376,7 +376,7 @@ export function renderSheet(state, c) {
   const back = state.ui.sheetDepth > 1; // 다른 상세 창 위에 열린 창이면 "뒤로"
   return `
     <div class="scrim" data-action="close-sheet"></div>
-    <section class="sheet ${s.type === 'place' ? 'has-photo' : ''} ${canFav ? 'has-fav' : ''}" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <section class="sheet ${s.type === 'place' ? 'has-photo' : ''} ${canFav ? 'has-fav' : ''}" data-sheet="${esc(`${s.type}:${s.id ?? ''}:${state.ui.sheetDepth || 1}`)}" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
       ${canFav ? heartBtn(s.type, s.id, favSet(state).has(favKey(s.type, s.id)), 'sheet-fav') : ''}
       <button type="button" class="sheet-close" data-action="close-sheet" aria-label="${back ? '이전 화면으로' : '닫기'}">${back ? '뒤로' : '닫기'}</button>
       ${inner}
