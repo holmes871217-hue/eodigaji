@@ -926,3 +926,6 @@ svg { flex: none; }
 .pcard-chips { gap: 4px; margin-top: 3px; }
 .pcard-chips .why { padding: 3px 8px; font-size: 11px; }
 .why-tap { text-decoration: none; }
+
+/* 오른쪽 위 한 줄 문구 */
+.top-line { flex: 0 1 auto; min-width: 0; font-family: var(--font-display); font-size: 16px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
