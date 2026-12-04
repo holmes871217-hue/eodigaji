@@ -57,14 +57,14 @@ let installEvent = null; // 브라우저가 건네준 "설치 창 띄우기" 손
 const TOP_LINE = {
   home: '이번 나들이, 어디로 갈까요?',
   favs: '찜한 곳으로 코스를 짜 볼까요?',
-  events: '이번엔 어떤 축제에 가 볼까요?',
+  events: '이번엔 어떤 행사에 가 볼까요?',
   deals: '같은 곳, 더 싸게 가 볼까요?',
   golf: '이번 라운딩, 어디서 칠까요?',
   my: '우리 가족에 맞춰 추천해 드려요',
 };
 const TABS = [
   { v: 'home', label: '추천', full: '추천', icon: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>' },
-  { v: 'events', label: '축제', full: '축제·행사', icon: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>' },
+  { v: 'events', label: '행사', full: '행사·축제', icon: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>' },
   { v: 'deals', label: 'NOL', full: 'NOL', icon: '<path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.5"/>' },
   { v: 'golf', label: '골픽', full: '골픽', icon: '<path d="M7 21V3.5l10 4-10 4"/><path d="M4 21h10"/>' },
   { v: 'my', label: '마이', full: '마이페이지', icon: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>' },
