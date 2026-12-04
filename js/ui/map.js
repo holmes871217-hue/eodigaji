@@ -278,6 +278,28 @@ export async function mountStayMap(el, { points, hotels }) {
   map.fitBounds(all, { padding: [30, 30], animate: false, maxZoom: 13 });
 }
 
+/** 해외 골프 여행 지도: 공항 ✈ · 골프장 A·B · 고른 숙소(진하게) · 다른 추천 숙소(흐리게) + 실제 도로 경로 선 */
+let planMap = null;
+export async function mountPlanMap(el, { points, hotels, others = [], line }) {
+  try { await loadLeaflet(); await loadKoMap(); } catch (e) { failed(el); return; }
+  if (!el.isConnected) return;
+  const L = window.L;
+  if (planMap) destroy(planMap);
+  const map = baseMap(el, { ko: true });
+  planMap = map;
+  const add = (lat, lng, cls, text, title, z) => {
+    const label = document.createElement('b');
+    label.textContent = title;
+    L.marker([lat, lng], { icon: L.divIcon({ className: '', html: `<span class="pin ${cls}">${text}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }), title, zIndexOffset: z }).addTo(map).bindPopup(label);
+  };
+  if (line?.length) L.polyline(line, { color: '#2563eb', weight: 4, opacity: 0.75 }).addTo(map);
+  for (const p of points) add(p.lat, p.lng, p.kind === 'air' ? 'pin-air' : 'pin-course', p.kind === 'air' ? '✈' : p.short, p.label, 900);
+  others.forEach((h) => add(h.lat, h.lng, 'pin-stay pin-dim', '·', h.n, 500));
+  hotels.forEach((h) => add(h.lat, h.lng, 'pin-stay', '🏨', h.n, 1000));
+  const all = [...points, ...hotels, ...others].map((p) => [p.lat, p.lng]);
+  if (all.length) map.fitBounds(all, { padding: [30, 30], animate: false, maxZoom: 13 });
+}
+
 /** 마라톤 출발 위치 지도(한 점) */
 let runMap = null;
 export async function mountRunMap(el, { lat, lng, name }) {

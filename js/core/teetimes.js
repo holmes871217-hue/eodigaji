@@ -16,4 +16,4 @@ export function teeTimesOf(id) {
   return null;
 }
 /** 한 칸 [시각, 남은 자리, 관광객 가격, 거주자 가격, 최소 인원, 캐디 포함] → 읽기 쉬운 모양 */
-export const slotOf = (a) => ({ t: a[0], left: a[1], visitor: a[2], local: a[3], min: a[4], caddieIn: Boolean(a[5]) });
+export const slotOf = (a) => ({ t: a[0], left: a[1], visitor: a[2], local: a[3], min: a[4], caddieIn: Boolean(a[5]), course: a[6] || '' });

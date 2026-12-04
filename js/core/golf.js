@@ -205,15 +205,20 @@ export function requestFares(iatas, t, onChange, air = '') {
     const k = fareKey(i, t, air);
     if (fares.has(k)) continue;
     fares.set(k, { state: 'loading' });
-    fareQueue.push([i, k, air]);
+    fareQueue.push([i, k, air, 0, t]);
   }
   const pump = () => {
     while (fareRunning < 3 && fareQueue.length) {
-      const [i, k, a] = fareQueue.shift();
+      const job = fareQueue.shift();
+      const [i, k, a, tries = 0, tt = t] = job;
       fareRunning++;
-      fetch(`${FARE_API}?to=${encodeURIComponent(i)}&dep=${t.dep}&ret=${t.ret}&after=17${a ? `&airlines=${encodeURIComponent(a)}` : ''}`)
-        .then((r) => r.json())
-        .then((j) => fares.set(k, j.pick ? { state: 'ok', ...j } : { state: 'fail' }))
+      fetch(`${FARE_API}?to=${encodeURIComponent(i)}&dep=${tt.dep}&ret=${tt.ret}&after=17${a ? `&airlines=${encodeURIComponent(a)}` : ''}`)
+        .then((r) => {
+          // 서버가 "조회가 많아요"(429)면 잠시 뒤 다시(최대 3번)
+          if (r.status === 429 && tries < 3) { setTimeout(() => { fareQueue.push([i, k, a, tries + 1, tt]); pump(); }, 4000 * (tries + 1)); return 'retry'; }
+          return r.json();
+        })
+        .then((j) => { if (j !== 'retry') fares.set(k, j.pick ? { state: 'ok', ...j } : { state: 'fail' }); })
         .catch(() => fares.set(k, { state: 'fail' }))
         .finally(() => { fareRunning--; onChange(); pump(); });
     }

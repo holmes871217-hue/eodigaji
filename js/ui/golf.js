@@ -3,7 +3,6 @@ import { datePill, esc } from './util.js';
 import { teeLabel, golfHoursReady, hourCost, courseTree, courseList, fareOf, fuelCost, transportCost, FUEL_LABEL, CONTINENTS, CONTINENT_OF, golfDomestic, golfDrive, golfDays, golfCountries, golfAbroad, won, localPrice, COUNTRY_CUR } from '../core/golf.js';
 import { formatMin } from '../core/geo.js';
 import { staysFor, STAY_SRC } from '../core/stays.js';
-import { teeTimesOf, slotOf } from '../core/teetimes.js';
 import { todayISO } from '../core/dates.js';
 import { CITIES } from '../core/geo.js';
 
@@ -311,8 +310,12 @@ export function abroadTrip(state) {
   // 박 수 버튼을 다시 눌러 끄면 0박 = 라운딩 1회(18홀)
   const nights = [0, 1, 2, 3].includes(Number(g.abNights)) && g.abNights !== undefined && g.abNights !== null ? Number(g.abNights) : 0;
   const rounds = nights + 1;
-  const dep = addDays(round, -1), last = addDays(round, nights);
-  return { round, dep, ret: last, out: last, nights: nights + 1, days: nights + 3, golfNights: nights, rounds };
+  // 출국: 첫 라운딩 2일 전·전날(기본)·당일 / 귀국: 마지막 라운딩 날(기본, 저녁·밤 편)·다음 날·이틀 뒤
+  const depOff = [-2, -1, 0].includes(g.plan?.depOff) ? g.plan.depOff : -1;
+  const retOff = [0, 1, 2].includes(g.plan?.retOff) ? g.plan.retOff : 0;
+  const last = addDays(round, nights);
+  const dep = addDays(round, depOff), ret = addDays(last, retOff);
+  return { round, last, dep, ret, out: ret, depOff, retOff, nights: nights + 1, days: nights + 3, golfNights: nights, rounds };
 }
 
 /** 골프장 1인 비용 + 항공권(라운딩 일정 실시간 조회값 → 없으면 모아 둔 예상값) */
@@ -496,163 +499,15 @@ export function pickPlan(state, data) {
 }
 
 /** 항공사 거르기(네이버 항공권에 그 항공사로 다시 조회) */
-const AIRLINES = [['', '전체'], ['KE', '대한항공'], ['OZ', '아시아나'], ['7C', '제주항공'], ['LJ', '진에어'], ['TW', '티웨이'], ['ZE', '이스타'], ['BX', '에어부산'], ['VJ', '비엣젯']];
-const hourOf = (t) => Number(String(t || '').slice(0, 2));
+export const AIRLINES = [['', '전체'], ['KE', '대한항공'], ['OZ', '아시아나'], ['7C', '제주항공'], ['LJ', '진에어'], ['TW', '티웨이'], ['ZE', '이스타'], ['BX', '에어부산'], ['VJ', '비엣젯']];
+export const hourOf = (t) => Number(String(t || '').slice(0, 2));
 const DOW_KO = '일월화수목금토';
 /** 날짜 'YYYY-MM-DD' → '12/17(목)' */
 export const mdw = (iso) => { const d = new Date(`${iso}T00:00:00Z`); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${DOW_KO[d.getUTCDay()]})`; };
-const nextDay = (iso, n = 1) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+export const nextDay = (iso, n = 1) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 /** 도착이 출발보다 이른 시각이면 다음 날 도착 */
-const arrDate = (date, dep, arr) => (String(arr) < String(dep) ? nextDay(date) : date);
+export const arrDate = (date, dep, arr) => (String(arr) < String(dep) ? nextDay(date) : date);
 export const flightSig = (f) => `${f.out}|${f.back}|${f.outDep}|${f.backDep}`;
-
-/** 찜 합계 창의 항공권: 고른 거르기로 조회한 목록과 지금 고른 편 */
-export function picksFlight(state, iata, trip) {
-  const g = state.ui.golf;
-  const air = AIRLINES.some(([k]) => k === g.fAir) ? g.fAir || '' : '';
-  const f = fareOf(iata, trip, air);
-  const all = f?.state === 'ok' ? (f.list?.length ? f.list : [f.pick]) : [];
-  // 귀국일 17시 전에 떠나는 편은 마지막 라운딩과 겹쳐 뒤로 보내고 표시한다
-  const clash = (x) => hourOf(x.backDep) < 17;
-  const list = all.filter((x) => !air || String(x.out).startsWith(air)).sort((x, y) => clash(x) - clash(y) || x.price - y.price);
-  const late = list.find((x) => !clash(x));
-  const chosen = list.find((x) => flightSig(x) === g.fSel) || late || list[0] || null;
-  return { f, air, all, list, chosen };
-}
-
-/** 공식 예약 티타임(있는 골프장만): 고른 날짜·시각과 1인 비용(관광객 가격 + 캐디피, 원화) */
-function teePlan(state, data, c, trip) {
-  const tt = teeTimesOf(c.id);
-  if (!tt) return null;
-  const sel = state.ui.golf.tee?.[c.id] || {};
-  const tripDays = [];
-  for (let d = trip.round; d <= trip.ret; d = nextDay(d)) tripDays.push(d);
-  const open = Object.keys(tt.days).sort();
-  const days = tripDays.filter((d) => tt.days[d]?.length);
-  const date = days.includes(sel.d) ? sel.d : days[0] || null;
-  const slots = date ? tt.days[date].map(slotOf) : [];
-  const slot = slots.find((x) => x.t === sel.t) || null;
-  const rate = data?.fx?.perUnit?.[tt.cur] || null;
-  const krw = (v) => (rate && Number.isFinite(v) ? Math.round(v * rate) : null);
-  const per = slot ? slot.visitor + (slot.caddieIn ? 0 : tt.caddie || 0) : null;
-  return { tt, open, days, date, slots, slot, rate, krw, per, perKrw: per != null ? krw(per) : null };
-}
-
-function teeBlock(state, c, tp) {
-  const { tt, open, days, date, slots, slot, krw } = tp;
-  const cur = tt.cur === 'THB' ? '฿' : ` ${tt.cur}`;
-  const n = (v) => `${Number(v).toLocaleString('ko-KR')}${cur}`;
-  const at = new Date(tt.at);
-  const atTxt = `${at.getMonth() + 1}/${at.getDate()} ${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}`;
-  const link = `${tt.url}?date=${date || open[0] || ''}&hour=all`;
-  if (!days.length) {
-    return `<div class="tee-box"><p class="tee-head">⛳ 공식 예약 티타임</p>
-      <p class="muted">라운딩 날짜(${mdw(abroadTrip(state).round)})는 아직 예약이 열리지 않았어요. 이 골프장은 ${tt.maxAdvanceDays || 30}일 전부터 열려요(지금 ${open.length ? `${mdw(open[0])}~${mdw(open.at(-1))}` : '없음'}).</p>
-      <a class="tee-link" href="${esc(link)}" target="_blank" rel="noopener noreferrer">공식 예약 화면 열기 ›</a></div>`;
-  }
-  const prices = [...new Set(slots.map((x) => x.visitor))];
-  const low = Math.min(...slots.map((x) => x.visitor));
-  const showAll = state.ui.golf.teeAll?.[c.id];
-  const shown = showAll ? slots : slots.slice(0, 8);
-  return `<div class="tee-box">
-    <p class="tee-head">⛳ 공식 예약 티타임 <small>${esc(atTxt)} 수집 · 예약 전 다시 확인</small></p>
-    ${days.length > 1 ? `<div class="chips tee-days" role="group" aria-label="라운딩 날짜">${days.map((d) => `<button type="button" class="chip ${d === date ? 'is-on' : ''}" data-action="golf-tee-date" data-id="${esc(c.id)}" data-v="${d}" aria-pressed="${d === date}">${mdw(d)}</button>`).join('')}</div>` : `<p class="tee-date"><b>${mdw(date)}</b></p>`}
-    ${prices.length === 1 ? `<p class="tee-price">1인 <b>${n(prices[0])}</b>${krw(prices[0]) ? ` (약 ${won(krw(prices[0]))})` : ''} · 모든 시간 같은 값</p>` : ''}
-    <div class="tee-grid" role="group" aria-label="티타임">
-      ${shown.map((x) => `<button type="button" class="tee-slot ${slot && slot.t === x.t ? 'is-on' : ''}" data-action="golf-tee-time" data-id="${esc(c.id)}" data-d="${date}" data-v="${x.t}" aria-pressed="${Boolean(slot && slot.t === x.t)}"><b>${x.t}</b>${prices.length > 1 ? `<small>${n(x.visitor)}${x.visitor === low ? ' 최저' : ''}</small>` : ''}<small>${x.left}자리</small></button>`).join('')}
-    </div>
-    ${slots.length > 8 ? `<button type="button" class="link-btn tee-more" data-action="golf-tee-all" data-id="${esc(c.id)}">${showAll ? '접기' : `모든 시간 보기 (${slots.length}개)`}</button>` : ''}
-    ${slot ? `<p class="tee-sel">고름: <b>${mdw(date)} ${slot.t}</b> · 1인 ${n(slot.visitor)}${tt.caddie && !slot.caddieIn ? ` + 캐디 ${n(tt.caddie)}` : ''}${tp.perKrw ? ` = 약 <b>${won(tp.perKrw)}</b>` : ''}</p>` : '<p class="muted">시간을 고르면 이 값으로 합계를 계산해요. 고르기 전에는 몽키트래블 값을 써요.</p>'}
-    <details class="tee-more-info"><summary>가격·취소 조건</summary>
-      <p>관광객 가격 기준이에요. 현지 거주자 가격(예: ${n(slots[0].local)})은 태국 거주 증빙이 있어야 해요. 캐디피 ${tt.caddie ? n(tt.caddie) : '확인 필요'}(현장 결제) · 카트비 ${tt.cart ? n(tt.cart) : '현장 결제, 금액 확인 필요'} · 최소 ${slots[0].min}명.</p>
-      <p>${esc(tt.cancel || '')}</p>
-      <p>몽키트래블 1회 ${c.price ? won(c.price) : '가격 없음'}(포함 내역이 달라 같은 상품으로 비교하지 않아요).</p>
-    </details>
-    <a class="tee-link" href="${esc(link)}" target="_blank" rel="noopener noreferrer">공식 예약 화면에서 ${mdw(date)} 열기 ›</a>
-  </div>`;
-}
-
-/** 찜 합계 창: 골프장(이름 누르면 상세) → 숙소(최대 5곳 중 고르기) → 항공권(거르고 다시 고르기) → 맨 아래 1인 합계 */
-export function golfPicksSheet(state, data) {
-  const g = state.ui.golf;
-  const { trip, R, rows } = pickPlan(state, data);
-  const md = (iso) => `${Number(iso.slice(5, 7))}/${Number(iso.slice(8, 10))}`;
-  const head = `
-    <div class="sheet-head">
-      <div>
-        <h2 class="sheet-title" id="sheet-title">찜한 골프장 합계</h2>
-        <p class="card-meta">${trip.golfNights ? `${trip.golfNights}박 · 라운딩 ${md(trip.round)}~${md(trip.ret)} ${R}번` : `라운딩 ${md(trip.round)} 1번`} · ${md(trip.dep)} 출발</p>
-      </div>
-    </div>`;
-  if (!rows.length) return `${head}<div class="empty"><b>찜한 골프장이 없어요.</b><span>골프장 카드 오른쪽 위 하트를 누르면 여기에 모여요. 여러 곳을 골라 한 번에 다녀올 때의 합계를 볼 수 있어요.</span></div>`;
-  // 항공권: 라운딩이 가장 많은 골프장의 공항 기준
-  const byAir = new Map();
-  for (const { c, n } of rows) if (c.air?.iata) byAir.set(c.air.iata, (byAir.get(c.air.iata) || 0) + n + 0.001);
-  const iata = [...byAir.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
-  const airC = rows.find((r) => r.c.air?.iata === iata)?.c;
-  const fl = picksFlight(state, iata, trip);
-  const live = Boolean(fl.chosen);
-  const fare = fl.chosen ? fl.chosen.price : airC?.air?.fare || 0;
-  const tps = new Map(rows.map(({ c }) => [c.id, teePlan(state, data, c, trip)]));
-  const unit = (c) => tps.get(c.id)?.perKrw || c.price || 0; // 고른 공식 티타임(관광객 가격+캐디) → 없으면 몽키트래블
-  const golf = rows.reduce((s, { c, n }) => s + unit(c) * n, 0);
-  const used = rows.reduce((s, r) => s + r.n, 0);
-  const airs = [...byAir.keys()];
-  // 숙소: 고른 숙소의 1박 값 × 박수 ÷ 2(2인 1실 기준 1인 몫). 구글 숙소는 값이 없어 합계에 넣지 않는다
-  const places = rows.map(({ c }, i) => ({ lat: c.lat, lng: c.lng, label: courseTitle(c), short: LETTERS[i] }));
-  const sr = staysFor(iata, places, undefined, { withAir: rows.length === 1 });
-  const stay = sr.state === 'ok' ? sr.list.find((x) => x.h.n === g.stay)?.h : null;
-  const nightsN = Math.max(1, Math.round((Date.parse(trip.out) - Date.parse(trip.dep)) / 864e5));
-  const stayPer = stay?.p ? Math.round((stay.p * nightsN) / 2) : 0;
-  const total = golf + fare + stayPer;
-  const naver = iata ? flyLinks({ iata }, trip)[0][1] : '';
-  const city = esc(airC?.air?.name || iata || '현지');
-  const leg = (kind, date, from, to, dep, arr, no) => { const ad = arrDate(date, dep, arr); return `<span class="fl-leg"><em class="fl-kind ${kind === '출국' ? 'is-out' : 'is-back'}">${kind}</em><b class="fl-date">${mdw(date)}</b> ${from} <b>${esc(dep)}</b> → ${to} <b>${esc(arr)}</b>${ad !== date ? ` <span class="fl-next">${mdw(ad)} 도착</span>` : ''} <small>${esc(no)}</small></span>`; };
-  const fmtF = (x) => leg('출국', trip.dep, '인천', city, x.outDep, x.outArr, x.out) + leg('귀국', trip.ret, city, '인천', x.backDep, x.backArr, x.back)
-    + (hourOf(x.backDep) < 17 ? `<span class="fl-warn">⚠ 귀국편이 ${mdw(trip.ret)} ${esc(x.backDep)} 출발이라 마지막 라운딩과 겹쳐요</span>` : '');
-  const chip = (act, v, label, on) => `<button type="button" class="chip ${on ? 'is-on' : ''}" data-action="${act}" data-v="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
-  return `${head}
-    <h3 class="golf-sub">① 골프장 <small>이름을 누르면 상세가 열려요</small></h3>
-    <ul class="golf-picks">
-      ${rows.map(({ c, n }, i) => `<li>
-        <span class="golf-pick-ph">${c.photo ? `<img src="${esc(c.photo)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : ''}</span>
-        <span class="golf-pick-body"><button type="button" class="golf-pick-name" data-action="golf-course" data-id="${esc(c.id)}"><b data-fit="shrink"><span class="golf-pick-letter">${LETTERS[i] || ''}</span>${esc(courseTitle(c))} ›</b></button><small>${c.price ? `1회 ${won(c.price)}` : '가격 없음'} · ${esc(c.air ? `${c.air.name}(${c.air.iata})` : '')}</small>
-          <span class="golf-pick-ctl">
-            <button type="button" class="chip" data-action="golf-pick-n" data-id="${esc(c.id)}" data-v="-1" aria-label="횟수 줄이기">−</button>
-            <b>${n}회</b>
-            <button type="button" class="chip" data-action="golf-pick-n" data-id="${esc(c.id)}" data-v="1" aria-label="횟수 늘리기">+</button>
-            <span>${won(unit(c) * n)}</span>
-            <button type="button" class="link-btn" data-action="golf-pick" data-id="${esc(c.id)}">빼기</button>
-          </span>
-        </span>
-        ${tps.get(c.id) ? teeBlock(state, c, tps.get(c.id)) : ''}
-      </li>`).join('')}
-    </ul>
-    <div class="golf-picks-tools"><button type="button" class="link-btn golf-picks-clear" data-action="golf-picks-clear">찜 전부 삭제</button></div>
-
-    ${stayBlock(iata, places, trip, `② 숙소 <small>${rows.length === 1 ? '공항과 골프장 가운데' : '찜한 골프장 가운데'} · 고르면 합계에 더해져요</small>`, { withAir: rows.length === 1, pickable: true, chosen: g.stay || '' })}
-
-    <h3 class="golf-sub">③ 항공권 <small>네이버 항공권 · 1인 왕복</small></h3>
-    <p class="fl-dates"><span><em class="fl-kind is-out">출국</em><b>${mdw(trip.dep)}</b> 인천 → ${esc(airC?.air?.name || '')}</span><span><em class="fl-kind is-back">귀국</em><b>${mdw(trip.ret)}</b> ${esc(airC?.air?.name || '')} → 인천</span></p>
-    <div class="fl-filters">
-      <div class="chips chips-wrap" role="group" aria-label="항공사">${AIRLINES.map(([k, l]) => chip('golf-f-air', k, l, (fl.air || '') === k)).join('')}</div>
-    </div>
-    ${fl.f?.state === 'loading' ? '<p class="muted">항공권 조회 중… (10초쯤 걸려요)</p>'
-      : fl.f?.state === 'fail' ? `<p class="muted">이 조건으로 항공권을 못 찾았어요.${airC?.air?.fare ? ` 합계는 모아 둔 예상값 약 ${won(airC.air.fare)}로 계산했어요.` : ''}</p>`
-      : fl.list.length ? `<ul class="fl-list">${fl.list.map((x) => `<li><button type="button" class="fl-row ${fl.chosen && flightSig(x) === flightSig(fl.chosen) ? 'is-on' : ''}" data-action="golf-f-sel" data-v="${esc(flightSig(x))}" aria-pressed="${Boolean(fl.chosen && flightSig(x) === flightSig(fl.chosen))}">${fmtF(x)}<b class="fl-price">${won(x.price)}</b></button></li>`).join('')}</ul>`
-      : fl.f?.state === 'ok' ? '<p class="muted">거른 조건에 맞는 편이 없어요. 조건을 풀어 보세요.</p>' : ''}
-    ${naver ? `<p class="muted"><a href="${esc(naver)}" target="_blank" rel="noopener noreferrer">네이버 항공권에서 이 날짜 전체 보기 ›</a> · 목록은 네이버 항공권 상위 결과를 같은 편끼리 묶은 거예요.</p>` : ''}
-
-    <div class="golf-fare golf-total-box">
-      <h3 class="golf-sub">1인 예상 합계</h3>
-      <p>골프 <b>${won(golf)}</b> <small>(${used}번 라운딩)</small></p>
-      <p>숙소 <b>${stay ? (stay.p ? `약 ${won(stayPer)}` : '값 없음') : '고르지 않음'}</b> <small>${stay ? `(${esc(stay.n)} · ${stay.p ? `1박 약 ${won(stay.p)} × ${nightsN}박 ÷ 2인` : `${nightsN}박, 구글 숙소라 값이 없어 합계 제외`})` : '(위 ② 에서 고르면 더해져요)'}</small></p>
-      <p>왕복 항공권 <b>${live ? '' : '약 '}${won(fare)}</b> <small>${fl.chosen ? `(출국 ${mdw(trip.dep)} ${esc(fl.chosen.outDep)} · 귀국 ${mdw(trip.ret)} ${esc(fl.chosen.backDep)})` : '(예상값)'}</small></p>
-      <p class="golf-pick-total">합계 <b>${live && (!stay || stay.p) ? '' : '약 '}${won(total)}</b></p>
-      ${airs.length > 1 ? `<p class="muted">골프장 공항이 서로 달라요(${airs.map(esc).join(', ')}). 항공권은 라운딩이 가장 많은 ${esc(iata)} 기준이고, 다른 지역 이동비는 들어 있지 않아요.</p>` : ''}
-      <p class="muted">숙소는 2인 1실 기준 1인 몫이고, 1박 값은 조회한 날 기준이라 고른 날짜와 다를 수 있어요. 공식 티타임을 고른 골프장은 캐디피까지 넣었고, 카트비·현지 이동비는 아직 넣지 않았어요(확인 필요).</p>
-    </div>`;
-}
 
 /** 상세: 고른 라운딩 일정의 항공권(전날 출발 · 마지막 날 저녁 귀국편) */
 function fareBox(c, a, trip, md) {
@@ -680,7 +535,7 @@ function fareBox(c, a, trip, md) {
 const fareSrc = (s) => (s === 'naver' ? '네이버 항공권' : '구글 항공편');
 
 /** 항공권 최저가 비교 바로가기(인천 출발, 고른 날짜) */
-function flyLinks(a, t) {
+export function flyLinks(a, t) {
   const d1 = t.dep.replace(/-/g, ''), d2 = t.ret.replace(/-/g, '');
   const i = a.iata.toLowerCase();
   return [
@@ -691,7 +546,7 @@ function flyLinks(a, t) {
 }
 
 
-const LETTERS = 'ABCDEFGH';
+export const LETTERS = 'ABCDEFGH';
 /** 숙소 추천 묶음: 지도(공항 ✈ · 골프장 A·B·C · 숙소 1~5) + 숙소 최대 5곳(곳마다 차 시간) */
 let lastStay = null;
 function stayBlock(iata, places, trip, title, { withAir = true, pickable = false, chosen = '' } = {}) {

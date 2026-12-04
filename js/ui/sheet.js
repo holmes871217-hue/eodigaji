@@ -13,7 +13,8 @@ import { esc, icon, rangeText, heartBtn, naverQuery, googleMapUrl, kakaoPinUrl, 
 import { favSet, favKey } from '../core/favs.js';
 import { codeInfo, forecastDays, badness, placeEnv, ENV_LABEL, FORECAST_DAYS } from '../core/weather.js';
 import { fmtDate } from '../core/dates.js';
-import { golfSheet, golfTourSheet, golfCourseSheet, golfStaysSheet, golfLocSheet, golfTeeSheet, golfPicksSheet } from './golf.js';
+import { golfSheet, golfTourSheet, golfCourseSheet, golfStaysSheet, golfLocSheet, golfTeeSheet } from './golf.js';
+import { golfPicksSheet } from './golfplan.js';
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
