@@ -1322,3 +1322,18 @@ svg { flex: none; }
 .pl-bot-l b { font-size: 20px; margin-left: 4px; }
 .pl-bot-sum small { margin-left: 0; white-space: nowrap; font-size: 12px; }
 .pl-bot-btns { margin-left: auto; }
+
+/* v118: 현지 이동비 입력·지도 말풍선·일정표 예약 상태 */
+.pl-local-row { align-items: center; }
+.pl-local { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.pl-local input { width: 120px; min-height: 36px; padding: 0 10px; border: 1px dashed var(--ink-2); border-radius: 10px; font: inherit; font-weight: 700; text-align: right; background: #f7f9fe; color: var(--ink); }
+.pl-local input:not(:placeholder-shown) { border-style: solid; }
+.pl-local small { font-size: 11px; color: var(--ink-2); }
+.map-pop { display: flex; flex-direction: column; gap: 4px; min-width: 150px; }
+.map-pop small { color: #555; }
+.map-pop em { font-style: normal; font-size: 12px; color: #2e8b57; font-weight: 700; }
+.map-pop-btn { margin-top: 4px; }
+.pin-more { background: #6b7a99; font-weight: 800; }
+.pl-itin li li { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.pl-bk { flex: none; font-style: normal; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; color: #b45309; background: #fff4e5; white-space: nowrap; }
+.pl-bk.is-done { color: #1f7a4a; background: #e3f6ec; }

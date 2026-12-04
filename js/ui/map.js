@@ -287,15 +287,16 @@ export async function mountPlanMap(el, { points, hotels, others = [], line }) {
   if (planMaps.has(el.id)) { try { destroy(planMaps.get(el.id)); } catch { /* 이미 떼어진 칸 */ } }
   const map = baseMap(el, { ko: true });
   planMaps.set(el.id, map);
-  const add = (lat, lng, cls, text, title, z) => {
-    const label = document.createElement('b');
-    label.textContent = title;
-    L.marker([lat, lng], { icon: L.divIcon({ className: '', html: `<span class="pin ${cls}">${text}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }), title, zIndexOffset: z }).addTo(map).bindPopup(label);
+  // pop: 플래너가 만든 말풍선 HTML(이름은 이미 이스케이프됨, 버튼은 앱의 data-action 으로 처리)
+  const add = (lat, lng, cls, text, title, z, pop) => {
+    let label = pop;
+    if (!label) { label = document.createElement('b'); label.textContent = title; }
+    L.marker([lat, lng], { icon: L.divIcon({ className: '', html: `<span class="pin ${cls}">${text}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }), title, zIndexOffset: z }).addTo(map).bindPopup(label, { autoPanPaddingTopLeft: [56, 12], autoPanPaddingBottomRight: [12, 12] });
   };
   if (line?.length) L.polyline(line, { color: '#2563eb', weight: 4, opacity: 0.75 }).addTo(map);
-  for (const p of points) add(p.lat, p.lng, p.kind === 'air' ? 'pin-air' : 'pin-course', p.kind === 'air' ? '✈' : p.short, p.label, 900);
-  others.forEach((h) => add(h.lat, h.lng, 'pin-stay pin-dim', '·', h.n, 500));
-  hotels.forEach((h) => add(h.lat, h.lng, 'pin-stay', '🏨', h.n, 1000));
+  for (const p of points) add(p.lat, p.lng, p.kind === 'air' ? 'pin-air' : p.kind === 'more' ? 'pin-course pin-dim pin-more' : 'pin-course', p.kind === 'air' ? '✈' : p.short, p.label, p.kind === 'more' ? 400 : 900, p.pop);
+  others.forEach((h) => add(h.lat, h.lng, 'pin-stay pin-dim', '·', h.n, 500, h.pop));
+  hotels.forEach((h) => add(h.lat, h.lng, 'pin-stay', '🏨', h.n, 1000, h.pop));
   const all = [...points, ...hotels, ...others].map((p) => [p.lat, p.lng]);
   if (all.length) map.fitBounds(all, { padding: [30, 30], animate: false, maxZoom: 13 });
 }
