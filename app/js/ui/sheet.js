@@ -363,7 +363,7 @@ export function renderSheet(state, c) {
   } else if (s.type === 'golf-picks') {
     inner = golfPicksSheet(state, c.golf);
   } else if (s.type === 'golf-dir') {
-    inner = golfDirSheet(state);
+    inner = golfDirSheet(state, c.golf);
   } else if (s.type === 'golf-dir-item') {
     inner = golfDirItemSheet(state, s.id);
   } else if (s.type === 'golf-tee') {

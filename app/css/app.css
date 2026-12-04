@@ -1357,3 +1357,9 @@ svg { flex: none; }
 .gd-msg-h { display: flex; justify-content: space-between; align-items: center; margin: 0 0 4px; }
 .gd-msg-h small { font-size: 13px; }
 .gd-msg pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: inherit; font-size: 13px; }
+.gd-cost { margin: 4px 0 10px; font-size: 13px; }
+.gd-cost summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.gd-cost table { width: 100%; border-collapse: collapse; }
+.gd-cost th, .gd-cost td { text-align: right; padding: 4px 2px; border-bottom: 1px solid var(--line, #e5e7eb); white-space: nowrap; }
+.gd-cost th:first-child, .gd-cost td:first-child { text-align: left; }
+.gd-cost td small { display: block; color: var(--ink-2); font-size: 11px; }
