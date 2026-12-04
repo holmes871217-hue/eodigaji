@@ -39,7 +39,7 @@ export function stayLink(h, dep, out, pax = 2, rooms = 1) {
 
 const LIVE_MAX_AGE = 4 * 24 * 3600; // 4일 넘은 가격은 쓰지 않는다
 // 실시간 가격 줄 → { id, deals:[{v 사이트, n 1박, f 무료취소, b 조식}], s, c, ph, t }
-const liveOf = (r) => ({ id: r[0], s: r[4], c: r[5], st: r[6], ph: r[7], t: r[9], deals: (r[10] || []).map(([v, n, fl]) => ({ v, n, f: /f/.test(fl || ''), b: /b/.test(fl || '') })) });
+const liveOf = (r, base = '') => ({ id: r[0], s: r[4], c: r[5], st: r[6], ph: r[7] && !/^https?:/.test(r[7]) ? base + r[7] : r[7], t: r[9], deals: (r[10] || []).map(([v, n, fl]) => ({ v, n, f: /f/.test(fl || ''), b: /b/.test(fl || '') })) });
 
 export function loadStays() {
   if (data) return Promise.resolve(data);
@@ -57,7 +57,7 @@ export function loadStays() {
           const byId = new Map(all.map((h) => [String(h.id), h]));
           for (const r of lv.hotels) {
             if (!r[10]?.length || now - r[9] > LIVE_MAX_AGE) continue;
-            const L = liveOf(r);
+            const L = liveOf(r, lv.phBase || '');
             const base = r[8] ? byId.get(String(r[8])) : null;
             if (base) {
               base.live = L; base.p = L.deals[0].n; // 가격은 실시간 값으로
