@@ -1,7 +1,7 @@
 import { codeInfo, badness } from '../core/weather.js';
 import { CITIES, haversineKm } from '../core/geo.js';
 // 화면 그리기에 공통으로 쓰는 작은 도우미.
-import { fmtDate, addDays } from '../core/dates.js';
+import { fmtDate, addDays, todayISO } from '../core/dates.js';
 import { TIME_OPTIONS, NIGHT_OPTIONS } from '../core/store.js';
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -106,9 +106,10 @@ export function summaryBar(state, wx = null) {
       <button type="button" class="ctx-chip is-main" data-action="tab" data-v="my" aria-label="검색 위치 바꾸기">
         ${icon('pin')}<span>${esc(originCity(p.origin))}</span>
       </button>
-      <button type="button" class="ctx-chip" data-action="tab" data-v="my" aria-label="날짜와 기간 바꾸기">
+      <label class="ctx-chip ctx-date">
         ${icon('cal')}<span>${esc(rangeText(r.start, r.end))}</span>
-      </button>
+        <input type="date" class="ctx-date-in" value="${esc(p.date)}" min="${todayISO()}" data-field="date" aria-label="가는 날 바꾸기">
+      </label>
       <button type="button" class="ctx-chip" data-action="tab" data-v="my" aria-label="함께 가는 사람 바꾸기">
         ${icon('users')}<span>${p.members.length}명</span>
       </button>

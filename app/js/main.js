@@ -864,6 +864,12 @@ root.addEventListener('click', (ev) => {
   }
 });
 
+// 날짜 칸을 누르면 바로 달력을 띄운다(컴퓨터 브라우저는 showPicker 가 있어야 열린다)
+root.addEventListener('click', (ev) => {
+  const el = ev.target.closest('.ctx-date-in');
+  if (el && typeof el.showPicker === 'function') { try { el.showPicker(); } catch { /* 지원 안 하면 기본 동작 */ } }
+});
+
 // ── 입력값 바꾸기 (입력을 마쳤을 때 반영) ───────────────────
 root.addEventListener('change', (ev) => {
   const el = ev.target.closest('[data-field]');

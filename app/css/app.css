@@ -984,3 +984,9 @@ svg { flex: none; }
 .ctx { display: flex; width: 100%; max-width: 100%; overflow: hidden; touch-action: pan-y; }
 .ctx-chip { flex: 1 1 auto; min-width: 0; justify-content: center; }
 .ctx-chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 날짜 칸: 투명한 날짜 입력을 칸 전체에 덮어 누르면 바로 달력이 뜬다 */
+.ctx-date { position: relative; cursor: pointer; }
+.ctx-date-in { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.ctx-date-in::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ctx-date:focus-within { outline: 2px solid var(--ink); outline-offset: -2px; }
