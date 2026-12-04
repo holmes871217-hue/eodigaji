@@ -103,13 +103,9 @@ export function renderHome(state, c) {
 
     ${modeToggle(profile.mode)}
     ${timeChips(ui.maxMin)}
-    <details class="filter"${ui.scope !== 'all' ? ' open' : ''}>
-      <summary>장소 크기 · ${esc((SCOPES.find((x) => x.v === ui.scope) || SCOPES[1]).label)}</summary>
-      <div class="chips" role="group" aria-label="장소 규모">
-        ${SCOPES.map((x) => `<button type="button" class="chip ${ui.scope === x.v ? 'is-on' : ''}" data-action="scope" data-v="${x.v}" aria-pressed="${ui.scope === x.v}">${x.label}</button>`).join('')}
-      </div>
-      <p class="mode-desc">${SCOPE_DESC[ui.scope] || SCOPE_DESC.all}</p>
-    </details>
+    <div class="chips scope-chips" role="group" aria-label="장소 규모">
+      ${SCOPES.map((x) => `<button type="button" class="chip ${ui.scope === x.v ? 'is-on' : ''}" data-action="scope" data-v="${x.v}" aria-pressed="${ui.scope === x.v}">${x.label}</button>`).join('')}
+    </div>
     ${wxBanner(profile, c)}
 
     <div class="row-between">
