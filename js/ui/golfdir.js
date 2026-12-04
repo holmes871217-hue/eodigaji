@@ -28,7 +28,23 @@ function priceLine(c) {
   return `<small>몽키트래블 1인 ${num(c.price)}원(상품 가격)</small>`;
 }
 
-export function golfDirSheet(state) {
+/** 나라별 1인 예상 비용(골프 1회 + 왕복 항공): 몽키트래블 가격과 모아 둔 항공권 예상값이 둘 다 있는 골프장만, 중간값 */
+function countryCost(golf) {
+  const by = {};
+  for (const c of golf?.courses || []) if (c.price > 0 && c.air?.fare > 0) (by[c.country] ||= []).push([c.price, c.air.fare]);
+  const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+  const rows = Object.entries(by).filter(([, v]) => v.length >= 3)
+    .map(([k, v]) => [k, v.length, med(v.map((x) => x[0])), med(v.map((x) => x[1])), med(v.map((x) => x[0] + x[1]))])
+    .sort((a, b) => a[4] - b[4]);
+  if (!rows.length) return '';
+  return `<details class="gd-cost"><summary>나라별 1인 예상 비용 비교(골프 1회 + 왕복 항공)</summary>
+    <table><thead><tr><th>나라</th><th>합계</th><th>골프</th><th>항공</th></tr></thead><tbody>
+    ${rows.map(([k, n, g, f, t]) => `<tr><td>${esc(k)}<small>${n}곳</small></td><td><b>${num(t)}원</b></td><td>${num(g)}원</td><td>${num(f)}원</td></tr>`).join('')}
+    </tbody></table>
+    <p class="muted">몽키트래블 1인 가격과 모아 둔 항공권 예상값(1인 왕복)이 둘 다 있는 골프장의 중간값이에요. 숙소·현지 이동비는 빠져 있고, 새 6개 나라는 가격 자료가 없어 넣지 않았어요.</p></details>`;
+}
+
+export function golfDirSheet(state, golf) {
   const D = golfDir();
   const g = state.ui.golf;
   if (!D || D.failed) return `<div class="sheet-head"><h2 class="sheet-title" id="sheet-title">골프장 예약 정보</h2></div>${loadingBox(D)}`;
@@ -46,6 +62,7 @@ export function golfDirSheet(state) {
       <h2 class="sheet-title" id="sheet-title">골프장 예약 정보 · 12개 나라</h2>
       <p class="card-meta">공식 예약 시스템이 있는지, 가격·티타임을 자동으로 받을 수 있는지 등급(A~E)으로 보여 줘요.</p>
     </div></div>
+    ${countryCost(golf)}
     <div class="chips chips-wrap" role="group" aria-label="나라">${DIR_ORDER.map((k) => chip('gd-cc', k, `${esc(D.countries?.[k] || k)} <small>${D.stats?.[k]?.n ?? 0}</small>`, k === cc)).join('')}</div>
     <div class="chips chips-wrap" role="group" aria-label="등급">${chip('gd-g', '', `전체 ${st.n || 0}`, !grade)}${'ABCDE'.split('').map((x) => chip('gd-g', x, `${x} ${st[x] || 0}`, x === grade)).join('')}</div>
     <p class="muted gd-legend">${grade ? `${esc(grade)}: ${esc(GRADE_TEXT[grade])}` : 'A 티타임·가격·남은 자리 자동 · B 가격·예약 링크 · C 예약 화면 링크만 · D 홈페이지·전화만 · E 위치만'}</p>
