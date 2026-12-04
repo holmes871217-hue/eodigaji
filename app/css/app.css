@@ -1090,3 +1090,32 @@ svg { flex: none; }
 .my-install span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .my-install b { font-size: 14px; }
 .my-install small { font-size: 12px; color: var(--ink-2); }
+
+/* 항공권: 출국·귀국 표시 */
+.fl-dates { display: flex; flex-direction: column; gap: 4px; margin: 0 0 8px; font-size: 13px; }
+.fl-kind { display: inline-block; min-width: 34px; margin-right: 6px; padding: 1px 6px; border-radius: 6px; font-style: normal; font-size: 11px; font-weight: 700; text-align: center; color: #fff; }
+.fl-kind.is-out { background: #2563eb; }
+.fl-kind.is-back { background: #0f766e; }
+.fl-row .fl-leg { display: block; line-height: 1.6; }
+.fl-row .fl-date { font-size: 13.5px; }
+.fl-row small { color: var(--ink-2); }
+.fl-next { color: #c2410c; font-weight: 700; font-size: 12px; }
+/* 공식 티타임 */
+.golf-picks > li { flex-wrap: wrap; }
+.tee-box { flex-basis: 100%; margin-top: 10px; padding: 10px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+.tee-head { margin: 0 0 6px; font-weight: 700; font-size: 14px; }
+.tee-head small { font-weight: 400; font-size: 11px; color: var(--ink-2); margin-left: 4px; }
+.tee-date, .tee-price, .tee-sel { margin: 4px 0; font-size: 13px; }
+.tee-days { margin-bottom: 6px; }
+.tee-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.tee-slot { display: flex; flex-direction: column; align-items: center; gap: 0; min-height: 44px; padding: 4px 2px; border: 1.5px solid var(--line); border-radius: 12px; background: #f8faff; color: var(--ink); }
+.tee-slot b { font-size: 14px; }
+.tee-slot small { font-size: 10.5px; color: var(--ink-2); }
+.tee-slot.is-on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.tee-slot.is-on small { color: #dbe4ff; }
+.tee-more { margin-top: 4px; }
+.tee-more-info { margin-top: 6px; font-size: 12px; color: var(--ink-2); }
+.tee-more-info summary { cursor: pointer; font-weight: 700; }
+.tee-more-info p { margin: 4px 0; }
+.tee-link { display: inline-block; margin-top: 6px; font-weight: 700; font-size: 13px; }
+.fl-warn { display: block; margin-top: 2px; color: #b91c1c; font-size: 12px; font-weight: 700; }

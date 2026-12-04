@@ -16,6 +16,17 @@ let notify = () => {};
 /** 계산이 끝나면 화면을 다시 그리게 main.js 가 알려 준다 */
 export const onStaysChange = (fn) => { notify = fn; };
 
+/** 숙소 이름을 한글 또는 영어로만. 태국어·일본어·중국어 등이 섞이면 영어 부분만, 없으면 부킹닷컴 주소 이름(예: amari-pattaya → Amari Pattaya) */
+const FOREIGN = /[\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FFF\u0600-\u06FF\u0400-\u04FF\u1000-\u109F\u1780-\u17FF\u0E80-\u0EFF]/;
+export function nameKoEn(n, path = '') {
+  const name = String(n || '').trim();
+  if (!FOREIGN.test(name)) return name;
+  const latin = name.split(/\s+/).filter((w) => !FOREIGN.test(w)).join(' ').replace(/^[\s\-–·|,()]+|[\s\-–·|,(]+$/g, '').trim();
+  if (/[A-Za-z]{3,}/.test(latin)) return latin;
+  const slug = String(path).split('/').pop() || '';
+  return slug ? slug.split('-').filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ') : '';
+}
+
 export function loadStays() {
   if (data) return Promise.resolve(data);
   if (!loading) {
@@ -24,7 +35,9 @@ export function loadStays() {
       .then((j) => {
         data = {
           ...j,
-          hotels: j.hotels.map(([id, n, lat, lng, s, c, st, p, path, ph, loc, src]) => ({ id, n, lat, lng, s, c, st, p, url: src === 'g' ? path : `https://www.booking.com/hotel/${path}.ko.html`, ph, loc, src: src || 'bk' })),
+          hotels: j.hotels.map(([id, n, lat, lng, s, c, st, p, path, ph, loc, src]) => ({ id, n: nameKoEn(n, src === 'g' ? '' : path), lat, lng, s, c, st, p, url: src === 'g' ? path : `https://www.booking.com/hotel/${path}.ko.html`, ph, loc, src: src || 'bk' }))
+            // 추천에는 사진·1박 가격·한글/영어 이름이 모두 있는 숙소만 쓴다(구글 숙소는 사진·가격이 없어 뺀다)
+            .filter((h) => h.ph && h.p > 0 && h.n),
         };
         return data;
       })

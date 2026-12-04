@@ -1,0 +1,36 @@
+# 해외 골프장 공식 예약 시스템 티타임 모으기(지금은 로열 힐스 · Good Drive). 해외 실행 환경(GitHub)에서 돈다.
+# 날짜마다 한 번씩만 부르고 0.8초씩 쉰다. 결과는 app/data/golf-teetimes.json (앱 게시는 04:30 골프 작업이 한다).
+name: 해외 티타임 수집
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 18 * * *' # 매일 한국 시간 03:07
+
+permissions:
+  contents: write
+
+concurrency:
+  group: teetimes
+  cancel-in-progress: false
+
+jobs:
+  teetimes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 티타임 모으기
+        run: node tools/golf/teetimes.mjs
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/data/golf-teetimes.json
+          if git diff --cached --quiet; then echo "바뀐 내용 없음"; exit 0; fi
+          git commit -m "해외 티타임 갱신 $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase -X theirs origin main
+          git push origin HEAD:main
