@@ -1298,3 +1298,27 @@ svg { flex: none; }
 .golf-head .h2 { flex: 0 1 auto; }
 .pl-t { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 .pl-times .golf-pick-letter { width: 18px; height: 18px; font-size: 11px; margin-right: 0; }
+
+/* v118: 항공 날짜·저장 목록·공유 */
+.fl-d { font-size: 11px; color: var(--ink-2); font-weight: 600; margin-right: 2px; min-width: 52px; }
+.pl-fly-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 2px 0 4px; font-size: 13px; }
+.pl-fly-sum svg { color: var(--ink-2); }
+.pl-fly-sum small { color: var(--ink-2); margin-left: 4px; }
+.pl-saved-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pl-saved-list li { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; }
+.pl-saved-list li.is-new { border-color: var(--ink); background: #f3f6fd; }
+.pl-saved-main { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.pl-saved-main small { font-size: 12px; color: var(--ink-2); }
+.pl-new { font-style: normal; font-size: 11px; font-weight: 800; color: var(--hot); }
+.pl-saved-ctl { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+.pl-share-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; }
+.pl-bot-btns { display: flex; gap: 6px; margin-left: 8px; }
+.pl-bot-btn { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; min-width: 44px; min-height: 44px; justify-content: center; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.pl-bot-btn i { font-style: normal; font-size: 11px; font-weight: 700; }
+.pl-bottom { align-items: center; }
+.pl-bottom small { margin-left: auto; }
+.pl-bot-sum { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.pl-bot-l { white-space: nowrap; font-size: 13px; }
+.pl-bot-l b { font-size: 20px; margin-left: 4px; }
+.pl-bot-sum small { margin-left: 0; white-space: nowrap; font-size: 12px; }
+.pl-bot-btns { margin-left: auto; }

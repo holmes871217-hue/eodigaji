@@ -24,7 +24,7 @@ import { renderGolf, abroadFareNeeds, pickPlan, stayMapPoints, abroadTrip } from
 import { onTeeTimesChange } from './core/teetimes.js';
 import { onStaysChange } from './core/stays.js';
 import { mountStayMap, mountRunMap, mountPlanMap } from './ui/map.js';
-import { planOf, planFareNeeds, planMapPoints, snapshotPlan } from './ui/golfplan.js';
+import { planOf, planFareNeeds, planMapPoints, snapshotPlan, planShareText } from './ui/golfplan.js';
 import { onRouteChange } from './core/route.js';
 import { morph } from './ui/morph.js';
 import { loadGolf, requestFares, loadGolfHours } from './core/golf.js';
@@ -701,13 +701,22 @@ root.addEventListener('click', (ev) => {
       const name = window.prompt('여행 계획 이름', snap.name);
       if (name === null) break;
       snap.name = name.trim().slice(0, 30) || snap.name;
-      update(() => { const g = state.ui.golf; g.plans = [snap, ...(g.plans || [])].slice(0, 10); });
+      update(() => { const g = state.ui.golf; g.plans = [snap, ...(g.plans || [])].slice(0, 10); g.lastSaved = snap.id; g.plan.open = { ...(g.plan.open || {}), saved: true }; });
+      requestAnimationFrame(() => document.getElementById('pl-saved')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
       break;
+    }
+    case 'plan-share': {
+      const text = planShareText();
+      if (!text) break;
+      if (navigator.share) { navigator.share({ title: '골프 여행 일정', text }).catch(() => {}); break; }
+      const done = () => window.alert('일정을 복사했어요. 카톡 등에 붙여 넣으세요.');
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done).catch(() => window.prompt('길게 눌러 복사하세요', text));
+      else window.prompt('길게 눌러 복사하세요', text);
     }
     case 'plan-load': {
       const s = (state.ui.golf.plans || []).find((x) => x.id === v);
       if (s && window.confirm(`"${s.name}" 계획을 불러올까요? 지금 화면의 계획은 바뀌어요(저장해 둔 건 그대로).`)) {
-        update(() => { const g = state.ui.golf; g.picks = [...s.picks]; g.pickN = { ...s.pickN }; g.abDate = s.abDate || ''; g.abNights = s.abNights; g.abDep = s.abDep || ''; g.abRet = s.abRet || ''; g.plan = JSON.parse(JSON.stringify(s.plan)); });
+        update(() => { const g = state.ui.golf; g.lastSaved = ''; g.picks = [...s.picks]; g.pickN = { ...s.pickN }; g.abDate = s.abDate || ''; g.abNights = s.abNights; g.abDep = s.abDep || ''; g.abRet = s.abRet || ''; g.plan = JSON.parse(JSON.stringify(s.plan)); });
       }
       break;
     }
@@ -721,6 +730,7 @@ root.addEventListener('click', (ev) => {
       }
       break;
     case 'golf-picks':
+      if (state.ui.golf.lastSaved) { state.ui.golf.lastSaved = ''; if (state.ui.golf.plan?.open) delete state.ui.golf.plan.open.saved; }
       openSheet({ type: 'golf-picks' });
       break;
     case 'golf-pick-n': {
