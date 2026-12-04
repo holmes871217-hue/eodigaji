@@ -5,7 +5,7 @@
 // 칸마다 고른 결과를 한 줄 요약으로 보여 주고, 누를 때만 펼친다. 어느 칸이든 언제든 바꿀 수 있다.
 // 결제는 앱 안에서 하지 않는다. 확인 안 된 값은 만들지 않고 "확인 필요"로 둔다.
 import { esc, icon } from './util.js';
-import { won, fareOf } from '../core/golf.js';
+import { won, fareOf, OUT_AFTER } from '../core/golf.js';
 import { formatMin } from '../core/geo.js';
 import { staysFor, airportPoint, stayLink } from '../core/stays.js';
 import { teeTimesOf, slotOf } from '../core/teetimes.js';
@@ -146,7 +146,10 @@ function flightsOf(state, iata, trip, ctx, mode) {
   const all = f?.state === 'ok' ? (f.list?.length ? f.list : [f.pick]) : [];
   const rows = all.filter((x) => !air || String(x.out).startsWith(air)).map((x) => ({ x, ...flightCheck(x, trip, ctx) }));
   const ok = rows.filter((r) => !r.issues.length);
-  const pool = ok.length ? ok : rows;
+  const base = ok.length ? ok : rows;
+  // 기본은 라운딩 전날 오후·저녁(12시 이후) 출국편 중에서 고른다. 그런 편이 없을 때만 전체에서
+  const pm = base.filter((r) => Number(String(r.x.outDep || '').slice(0, 2)) >= OUT_AFTER);
+  const pool = pm.length ? pm : base;
   const val = (r) => r.x.price + 30000 * r.warns.length;
   const ease = (r) => r.warns.length * 100000 + r.dur * 300 + r.x.price * 0.3;
   const best = (fn) => pool.reduce((a, b) => (fn(b) < fn(a) ? b : a), pool[0]);
