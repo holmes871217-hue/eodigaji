@@ -1,5 +1,5 @@
 // 골프 화면: 국내(차로 갈 수 있는 골프장, 1인 총비용 낮은 순) / 해외(나라·도시별 골프 상품, 가격 낮은 순)
-import { esc } from './util.js';
+import { datePill, esc } from './util.js';
 import { teeLabel, golfHoursReady, hourCost, courseTree, courseList, fareOf, fuelCost, transportCost, FUEL_LABEL, CONTINENTS, CONTINENT_OF, golfDomestic, golfDrive, golfDays, golfCountries, golfAbroad, won, localPrice, COUNTRY_CUR } from '../core/golf.js';
 import { formatMin } from '../core/geo.js';
 import { staysFor, STAY_SRC } from '../core/stays.js';
@@ -97,10 +97,10 @@ function domestic(state, data) {
   return `
     <div class="pick-panel golf-panel">
     <div class="golf-when">
-      <label class="field">
+      <div class="field">
         <span class="field-label">라운딩 일정</span>
-        <input type="date" class="input" id="golf-date" value="${esc(day)}" min="${todayISO()}" data-field="golf-date">
-      </label>
+        ${datePill(day, { min: todayISO(), field: 'golf-date', id: 'golf-date', label: '라운딩 일정 고르기' })}
+      </div>
       <div class="field">
         <span class="field-label">티업 시간</span>
         <button type="button" class="input golf-loc-btn golf-tee-btn" data-action="golf-tee" aria-label="티업 시간 고르기, 지금 ${esc(teeLabel(tee))}">${CLOCK}<span>${esc(teeLabel(tee))}</span></button>
@@ -274,10 +274,10 @@ function abroad(state, data) {
   return `
     <div class="pick-panel golf-panel">
     <div class="golf-when">
-      <label class="field">
+      <div class="field">
         <span class="field-label">라운딩 일정</span>
-        <input type="date" class="input" id="golf-ab-date" value="${esc(t.round)}" min="${esc(addDays(todayISO(), 1))}" data-field="golf-ab-date">
-      </label>
+        ${datePill(t.round, { min: addDays(todayISO(), 1), field: 'golf-ab-date', id: 'golf-ab-date', label: '라운딩 일정 고르기' })}
+      </div>
       ${SHOW_PACKS ? `<div class="field">
         <span class="field-label">상품</span>
         <div class="golf-kind-seg" role="group" aria-label="해외 종류">

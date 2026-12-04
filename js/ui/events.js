@@ -1,5 +1,6 @@
 // 축제·행사 화면
 import { EVENT_TYPES } from '../data/events.js';
+import { tripBad, badness, codeInfo } from '../core/weather.js';
 import { formatMin } from '../core/geo.js';
 import { diffDays, todayISO, parseISO } from '../core/dates.js';
 import { esc, icon, summaryBar, timeChips, rangeText, heartBtn } from './util.js';
@@ -14,7 +15,16 @@ function dday(start, end) {
   return d > 0 ? `D-${d}` : '';
 }
 
-function eventCard(e, favs) {
+/** 행사 자리의 가는 날 예보 한 줄(비·눈이면 파랗게) */
+function wxLine(w) {
+  if (!w) return '';
+  const worst = w.days.reduce((a, x) => (badness(x) > badness(a) ? x : a), w.days[0]);
+  const ci = codeInfo(worst.code);
+  const wet = w.bad >= 0.35;
+  return `<span class="why ${wet ? 'why-rain-in' : 'why-wx'}">${ci.icon} ${wet ? `${w.snow ? '눈' : '비'} 예보 ${w.pop}%` : `${esc(ci.text)} ${Math.round(worst.tmax)}°`}</span>`;
+}
+
+function eventCard(e, favs, w = null) {
   const d = parseISO(e.start);
   const tag = dday(e.start, e.end);
   return `
@@ -35,6 +45,7 @@ function eventCard(e, favs) {
           </span>
           <span class="card-title">${esc(e.title)}</span>
           <span class="card-meta">${esc(rangeText(e.start, e.end))} · ${esc(e.region)}</span>
+          ${wxLine(w)}
           ${e.type === 'run' && e.distText ? `<span class="card-meta run-dist">${esc(e.distText)}</span>` : ''}
           <span class="card-meta">${icon('clock', 14)} 약 ${formatMin(e.min)}${e.type === 'run' && e.geo === 'region' ? ' <em class="run-approx">지역 기준</em>' : ''}${e.fee ? `<span class="card-fee ${/^무료/.test(e.fee) ? 'is-free' : ''}">· ${esc(e.fee)}</span>` : ''}</span>
         </span>
@@ -52,7 +63,14 @@ export function renderEvents(state, c) {
   const during = c.tripEvents.filter(byType).filter(within);
   const later = c.upcoming.filter(byType).filter(within);
   const favs = favSet(state);
-  const card = (e) => eventCard(e, favs);
+  // 가는 날과 겹치는 날의 예보, 안 겹치면(마라톤·그 뒤 행사) 행사 첫날 예보(16일 안일 때만)
+  const wxOf = (e) => {
+    if (!c.weather || !Number.isFinite(e.lat) || !Number.isFinite(e.lng)) return null;
+    let a = e.start > c.wxStart ? e.start : c.wxStart, b = (e.end || e.start) < c.wxEnd ? (e.end || e.start) : c.wxEnd;
+    if (a > b) a = b = e.start;
+    return tripBad(c.weather.cells, e, a, b);
+  };
+  const card = (e) => eventCard(e, favs, wxOf(e));
 
   const wx = { status: c.wxStatus, here: c.wxHere };
   const typeChips = `
