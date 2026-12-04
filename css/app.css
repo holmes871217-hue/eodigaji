@@ -1214,6 +1214,7 @@ svg { flex: none; }
 .pl-card-meta small { margin-left: 3px; font-size: 11px; color: #1d4ed8; }
 .pl-card-price { font-size: 14px; }
 .pl-card-price small { color: var(--muted, #6b7280); font-size: 11px; }
+.pl-deal { display: block; color: var(--muted, #6b7280); font-size: 11px; }
 .pl-edit { width: 100%; min-height: 44px; border-radius: 10px; border: 1px solid var(--line, #d1d5db); background: var(--soft, #f3f4f6); font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
 .pl-edit.is-on { background: transparent; }
 .pl-edit-body { display: grid; gap: 8px; }
