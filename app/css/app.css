@@ -948,3 +948,9 @@ svg { flex: none; }
 .view .pick-row .chip.is-on { background: var(--ink); color: #fff; }
 .view .pick-row .scope-chips .chip.is-on { background: var(--accent); color: var(--ink); }
 .view > .chips.scope-chips { margin-top: 0; }
+
+/* 이동시간은 판 밖에 따로 */
+.time-row { margin-top: 12px; }
+.time-row .chips { gap: 6px; }
+.view .time-row .chip { min-height: 36px; padding: 0 14px; font-size: 13px; background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); }
+.view .time-row .chip.is-on { background: var(--ink); color: #fff; box-shadow: none; }
