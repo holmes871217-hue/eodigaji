@@ -990,3 +990,35 @@ svg { flex: none; }
 .ctx-date-in { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-appearance: none; appearance: none; }
 .ctx-date-in::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .ctx-date:focus-within { outline: 2px solid var(--ink); outline-offset: -2px; }
+
+/* ── 다른 탭도 추천 탭처럼: 흰 판에 고르는 것 묶기 ── */
+/* 행사: 종류 칩을 네 칸 격자로 */
+.pick-panel .type-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 6px 4px 0; overflow: visible; }
+.pick-panel .type-grid .chip, .pick-panel .run-chips .chip { min-height: 40px; padding: 0 4px; justify-content: center; text-align: center; border-radius: 14px; background: #f1f5fd; border: 0; font-size: 13px; white-space: nowrap; }
+.pick-panel .type-grid .chip.is-on, .pick-panel .run-chips .chip.is-on { background: #fff6d6; box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--ink); }
+.pick-panel .run-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 6px 0 0; padding: 0 4px; overflow: visible; }
+/* 찜·코스: 도구 두 칸 */
+.tool-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.tool-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 92px; padding: 12px 6px 10px; border: 0; border-radius: 20px; background: #f1f5fd; color: var(--ink-2); text-align: center; }
+.tool-tile svg { color: var(--hot); margin-bottom: 2px; }
+.tool-tile b { font-family: var(--font-display); font-weight: 400; font-size: 16px; color: var(--ink); }
+.tool-tile small { font-size: 11px; }
+/* NOL: 바로가기 두 칸을 흰 판 안에 */
+.shortcuts.pick-panel { margin-top: 12px; padding: 6px; gap: 6px; }
+/* 마이: 주제마다 흰 판 하나 */
+.my-card { margin-top: 12px; padding: 16px 16px 14px; background: var(--surface); border-radius: 26px; box-shadow: var(--shadow); }
+.my-card > .h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+.my-card > .h2 svg { color: var(--hot); flex: none; }
+.my-card > .muted { margin: 6px 0 0; font-size: 12px; }
+.my-card .loc-now, .my-card .picker { box-shadow: none; }
+/* 골픽: 날짜·티업 + 이동시간을 흰 판에 */
+.golf-panel { margin-top: 12px; padding: 10px 10px 6px; }
+.golf-panel .golf-when { margin: 0; }
+.golf-panel .golf-nights { padding: 8px 0 0; margin: 0; }
+.golf-panel .golf-trip { margin: 6px 4px 4px; font-size: 12px; }
+.golf-panel .pick-time { margin-top: 10px; }
+.golf-panel .golf-times { margin: 0; padding: 0; overflow: visible; }
+.view .golf-panel .golf-times .chip { padding: 0 2px; font-size: 12.5px; white-space: nowrap; letter-spacing: -0.02em; }
+.golf-panel .golf-nights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 10px; padding: 6px 0 0; border-top: 1px solid #e6ecf8; overflow: visible; }
+.golf-panel .golf-nights .chip { justify-content: center; background: transparent; border: 0; }
+.golf-panel .golf-nights .chip.is-on { background: var(--ink); color: #fff; }

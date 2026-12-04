@@ -62,12 +62,8 @@ export function renderMy(state) {
   const p = state.profile;
 
   return `
-    <div class="headline">
-      <h1>마이페이지</h1>
-      <p>여기서 정한 내용에 맞춰 추천과 축제가 자동으로 바뀌어요.</p>
-    </div>
-
-    <h2 class="h2">언제, 얼마나 다녀오세요?</h2>
+    <section class="my-card">
+    <h2 class="h2">${icon('cal', 20)}언제, 얼마나 다녀오세요?</h2>
     <label class="field">
       <span class="field-label">가는 날짜</span>
       <input type="date" class="input" value="${esc(p.date)}" min="${todayISO()}" data-field="date">
@@ -80,10 +76,12 @@ export function renderMy(state) {
         ).join('')}
       </div>
     </div>
-    <p class="muted">기간을 바꾸면 이동시간이 알맞게 맞춰져요(당일 2시간 · 1박 3시간 · 2박 이상 전국).</p>
+    <p class="muted">기간에 맞춰 이동시간도 바뀌어요(당일 2시간 · 1박 3시간 · 2박 이상 전국).</p>
+    </section>
 
-    <h2 class="h2 mt">주요 검색 위치</h2>
-    <p class="muted">이곳을 중심으로 주변을 찾아요. 집이 아니어도 돼요. 약속이 있는 곳 근처를 골라 두면, 그 주변에서 더 시간을 보낼 곳을 찾을 수 있어요.</p>
+    <section class="my-card">
+    <h2 class="h2">${icon('pin', 20)}어디서 출발하세요?</h2>
+    <p class="muted">집이 아니어도 돼요. 약속 장소 근처로 정해도 좋아요.</p>
 
     <div class="loc-now" aria-live="polite">
       ${icon('pin', 20)}
@@ -128,13 +126,19 @@ export function renderMy(state) {
       <p class="picker-label">지도에서 원하는 곳을 한 번 누르면 검색 위치가 그곳으로 옮겨져요. 지금 검색 위치: <b id="pick-label">${esc(p.origin.name)}</b></p>
     </div>
 
-    <h2 class="h2 mt">함께 가는 사람</h2>
-    <p class="muted">가중치가 큰 사람과 같은 성별·연령대가 많이 찾는 곳이 위로 올라와요. 사람마다 취향(선택)을 따로 고르면, 고른 취향에 맞는 곳이 위로 올라와요(가중치가 큰 사람의 취향을 더 반영해요). 고르지 않아도 돼요. 찜·다녀옴·별점·관심 없음 기록도 추천에 반영돼요.</p>
+    </section>
+
+    <section class="my-card">
+    <h2 class="h2">${icon('users', 20)}누구와 가세요?</h2>
+    <p class="muted">같은 성별·연령대가 많이 찾는 곳과 고른 취향(선택)이 위로 올라와요. 찜·다녀옴·별점 기록도 반영돼요.</p>
     ${p.members.map((m, i) => memberCard(m, i, p.members.length, state.ui.taste)).join('')}
     ${state.ui.taste && hiddenCount(state.ui.taste) ? `<p class="muted">관심 없음으로 숨긴 곳 ${hiddenCount(state.ui.taste)}곳 <button type="button" class="link-btn" data-action="taste-unhide-all">모두 다시 보기</button></p>` : ''}
     <button type="button" class="btn-add" data-action="add-member">+ 동행 추가</button>
 
-    <h2 class="h2 mt">내 차 연비</h2>
+    </section>
+
+    <section class="my-card">
+    <h2 class="h2">${icon('car', 20)}내 차 연비</h2>
     <p class="muted" data-fit="shrink">골픽 국내 교통비 계산용 · 왕복 주유·충전비 + 통행료 자동 합산(전기차 감면 반영)</p>
     <div class="car-row">
       <div class="toggle car-fuel" role="group" aria-label="연료">
@@ -147,8 +151,11 @@ export function renderMy(state) {
       </label>
     </div>
 
+    </section>
+
     ${state.ui.installed ? '' : `
-    <h2 class="h2 mt">홈 화면에 설치하기</h2>
+    <section class="my-card">
+    <h2 class="h2">홈 화면에 설치하기</h2>
     <div class="install">
       <img src="icons/icon-192.png" alt="" width="56" height="56">
       <div>
@@ -158,7 +165,8 @@ export function renderMy(state) {
           : '크롬 오른쪽 위 메뉴(점 3개)에서 "홈 화면에 추가"를 누르면 아이콘이 생겨요.'}</p>
       </div>
     </div>
-    ${state.ui.canInstall ? '<button type="button" class="btn-dark wide" data-action="install">홈 화면에 설치</button>' : ''}`}
+    ${state.ui.canInstall ? '<button type="button" class="btn-dark wide" data-action="install">홈 화면에 설치</button>' : ''}
+    </section>`}
 
     <p class="footnote">설정은 이 폰에만 저장돼요. 회원가입이 없고, 위치는 거리 계산에만 쓰여요.</p>
   `;

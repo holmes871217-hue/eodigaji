@@ -95,6 +95,7 @@ function domestic(state, data) {
   const rows = inRange && !waiting ? golfDomestic(data, { origin, day, maxMin: g.maxMin, car: withFuel ? state.profile.car : null, tee }) : [];
   const shown = rows.slice(0, g.max || 20);
   return `
+    <div class="pick-panel golf-panel">
     <div class="golf-when">
       <label class="field">
         <span class="field-label">라운딩 일정</span>
@@ -105,9 +106,9 @@ function domestic(state, data) {
         <button type="button" class="input golf-loc-btn golf-tee-btn" data-action="golf-tee" aria-label="티업 시간 고르기, 지금 ${esc(teeLabel(tee))}">${CLOCK}<span>${esc(teeLabel(tee))}</span></button>
       </div>
     </div>
-    <h2 class="h2 mt">차로 몇 시간까지</h2>
-    <div class="chips" role="group" aria-label="이동시간">
+    <div class="pick-row pick-time"><div class="chips golf-times" role="group" aria-label="차로 몇 시간까지">
       ${GOLF_TIMES.map((m) => `<button type="button" class="chip ${m === g.maxMin ? 'is-on' : ''}" data-action="golf-time" data-v="${m}" aria-pressed="${m === g.maxMin}">${hm(m)}</button>`).join('')}
+    </div></div>
     </div>
     <div class="golf-dom-head mt">
       <h2 class="h2">${esc(dayLabel(day))} · 총 <span data-golf-total>${rows.length}</span>곳</h2>
@@ -271,6 +272,7 @@ function abroad(state, data) {
   const md = (iso) => `${Number(iso.slice(5, 7))}/${Number(iso.slice(8, 10))}`;
   // 국내와 같은 모양: 왼쪽 라운딩 일정(달력) · 오른쪽 골프장/패키지 고르기
   return `
+    <div class="pick-panel golf-panel">
     <div class="golf-when">
       <label class="field">
         <span class="field-label">라운딩 일정</span>
@@ -292,6 +294,7 @@ function abroad(state, data) {
       ${SHOW_PACKS ? `<button type="button" class="chip golf-picks-btn ${(g.picks || []).length ? 'has' : ''}" data-action="golf-picks" aria-label="찜한 골프장 ${(g.picks || []).length}곳, 합계 보기">${HEART_SM}찜 ${(g.picks || []).length}</button>` : ''}
     </div>
     <p class="muted golf-trip">라운딩 ${t.rounds > 1 ? `${md(t.round)}~${md(t.ret)} ${t.rounds}번(${t.rounds * 18}홀)` : `${md(t.round)} 1번(18홀)`} · 항공권은 ${md(t.dep)} 출발, ${md(t.ret)} 저녁 귀국편(다음날 한국 도착) 기준</p>
+    </div>
     ${kind === 'pack' ? abroadPacks(state, data) : abroadCourses(state, data)}`;
 }
 /** 해외 일정: 가는 날짜(처음엔 마이 탭 가는 날짜)와 몇 박 며칠 → 돌아오는 날·체크아웃 날 */

@@ -2,7 +2,7 @@
 import { EVENT_TYPES } from '../data/events.js';
 import { formatMin } from '../core/geo.js';
 import { diffDays, todayISO, parseISO } from '../core/dates.js';
-import { esc, icon, summaryBar, timeChips, timeLabel, rangeText, tripText, heartBtn } from './util.js';
+import { esc, icon, summaryBar, timeChips, rangeText, heartBtn } from './util.js';
 import { favSet, favKey } from '../core/favs.js';
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
@@ -54,8 +54,9 @@ export function renderEvents(state, c) {
   const favs = favSet(state);
   const card = (e) => eventCard(e, favs);
 
+  const wx = { status: c.wxStatus, here: c.wxHere };
   const typeChips = `
-    <div class="chips" role="group" aria-label="종류">
+    <div class="chips type-grid" role="group" aria-label="종류">
       <button type="button" class="chip ${ui.evType === 'all' ? 'is-on' : ''}" data-action="evtype" data-v="all" aria-pressed="${ui.evType === 'all'}">전체</button>
       ${Object.entries(EVENT_TYPES)
         .map(([k, label]) => `<button type="button" class="chip ${ui.evType === k ? 'is-on' : ''}" data-action="evtype" data-v="${k}" aria-pressed="${ui.evType === k}">${label}</button>`)
@@ -68,18 +69,15 @@ export function renderEvents(state, c) {
     const dist = ui.runDist || 'all';
     const runs = (c.runsAll || []).filter(within).filter((e) => dist === 'all' || (e.dist || []).includes(dist));
     return `
-    ${summaryBar(state)}
-    <div class="headline">
-      <h1>다가오는 마라톤 대회</h1>
-      <p>${esc(profile.origin.name)}에서 ${esc(timeLabel(ui.maxMin))} · 오늘부터 1년 안</p>
-    </div>
-    <div class="row-between tight"><span class="label">이동시간</span></div>
-    ${timeChips(ui.maxMin)}
+    ${summaryBar(state, wx)}
+    <div class="pick-panel">
     ${typeChips}
     <div class="chips run-chips" role="group" aria-label="종목">
       ${RUN_DIST.map(([k, l]) => `<button type="button" class="chip ${dist === k ? 'is-on' : ''}" data-action="run-dist" data-v="${k}" aria-pressed="${dist === k}">${l}</button>`).join('')}
     </div>
-    <h2 class="h2 mt">대회 <span class="count">${runs.length}</span></h2>
+    <div class="pick-row pick-time">${timeChips(ui.maxMin)}</div>
+    </div>
+    <h2 class="h2 mt">오늘부터 1년 안 대회 <span class="count">${runs.length}</span></h2>
     ${runs.length
       ? `<ol class="list">${runs.map(card).join('')}</ol>
          <p class="muted">출처: 로드런·마라톤Go·마이레이스42 대회일정을 모았어요. 접수 기간·마감은 대회마다 달라요. 신청 전에 대회 공식 홈페이지에서 꼭 확인해 주세요.</p>`
@@ -87,23 +85,16 @@ export function renderEvents(state, c) {
   }
 
   return `
-    ${summaryBar(state)}
-
-    <div class="headline">
-      <h1>가는 날 열리는 축제·행사</h1>
-      <p>${esc(tripText(profile))} · ${esc(profile.origin.name)}에서 ${esc(timeLabel(ui.maxMin))}</p>
-    </div>
-
-    <div class="row-between tight">
-      <span class="label">이동시간</span>
-    </div>
-    ${timeChips(ui.maxMin)}
+    ${summaryBar(state, wx)}
+    <div class="pick-panel">
     ${typeChips}
+    <div class="pick-row pick-time">${timeChips(ui.maxMin)}</div>
+    </div>
 
     <h2 class="h2 mt">가는 날 열리는 곳 <span class="count">${during.length}</span></h2>
     ${during.length
       ? `<ol class="list">${during.map(card).join('')}</ol>`
-      : `<div class="empty"><b>이 날짜·거리에는 열리는 행사가 없어요.</b><span>이동시간을 늘리거나 마이페이지에서 날짜를 바꿔 보세요.</span></div>`}
+      : `<div class="empty"><b>이 날짜·거리에는 열리는 행사가 없어요.</b><span>이동시간을 늘리거나 위의 날짜를 눌러 바꿔 보세요.</span></div>`}
 
     ${later.length
       ? `<h2 class="h2 mt">그 뒤에 열리는 곳 <span class="count">${later.length}</span></h2>
