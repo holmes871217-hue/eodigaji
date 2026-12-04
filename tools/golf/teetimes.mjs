@@ -17,6 +17,9 @@ const SOURCES = [
   { id: 'mt-992653132', sys: 'softcom', base: 'https://www.thailandgolfbooking.com/panya/', entry: 'customer-pny.html', code: 'PNYGF', name: 'Panya Indra Golf Club',
     caddie: 500, cart: 1000, cartUnit: '대', days: 30,
     cancel: '환불 불가(대회 등 골프장 사정 시 10일 전 안내 후 변경·환불). 티타임 7일 전까지 1회 변경 가능. 티타임 30분 전 도착, 예약 확인서 출력 지참.' },
+  // 같은 SOFTCOM 예약 사이트(thailandgolfbooking.com 첫 화면)에 걸린 골프장. 캐디·카트비는 확인 전이라 비워 둔다.
+  // Lam Luk Ka(lamlukka/customer-llk.html)는 다른 형식의 새 예약 화면이라 아직 못 붙임
+  { id: 'mt-992654433', sys: 'softcom', base: 'https://thailandgolfbooking.com/gwg/', entry: 'customer-gwg.html', code: 'GWGGF', name: 'Greenwood Golf Club', days: 30, cancel: '' },
 ];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -123,7 +126,13 @@ async function softcom(src, today) {
     // 요금표: [Night Golf 앞] 시간대들 + Visitor 줄 값 / [Night Golf 뒤] 시간대 + 패키지(그린피+캐디+카트)
     const [dayPart, nightPart = ''] = text.split('Night Golf');
     const bands = [...dayPart.matchAll(/(\d{2}:\d{2}) - (\d{2}:\d{2})/g)].map((x) => [x[1], x[2]]);
-    const vis = /Visitor((?:\s*[\d,]+\s*฿)+)/.exec(dayPart)?.[1].match(/[\d,]+/g)?.map((x) => Number(x.replace(/,/g, ''))) || [];
+    const num = (x) => Number(x.replace(/,/g, ''));
+    // 판야형: 시간대들을 먼저 쓰고 "Visitor 4,800 ฿ 1,600 ฿" 한 줄 / 그린우드형: 시간대마다 "Guest 1,800 ฿"(Visitor 줄 없음)
+    let vis = /Visitor((?:\s*[\d,]+\s*฿)+)/.exec(dayPart)?.[1].match(/[\d,]+/g)?.map(num) || [];
+    if (!vis.length) {
+      const ms = [...dayPart.matchAll(/(\d{2}:\d{2}) - (\d{2}:\d{2})/g)];
+      vis = ms.map((x, k) => { const seg = dayPart.slice(x.index, ms[k + 1]?.index ?? dayPart.length); const g = /Guest\s*([\d,]+)\s*฿/.exec(seg); return g ? num(g[1]) : 0; });
+    }
     const nb = /(\d{2}:\d{2}) - (\d{2}:\d{2})/.exec(nightPart);
     const pack = /Package Greenfee\+Caddie\+Cart\s*([\d,]+)/.exec(nightPart)?.[1];
     const priceAt = (t) => {

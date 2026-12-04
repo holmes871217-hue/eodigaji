@@ -77,6 +77,14 @@ rows.sort((a, b) => gOrder[a[6]] - gOrder[b[6]] || a[2].localeCompare(b[2]));
 const stats = {};
 for (const cc of Object.keys(COUNTRIES)) stats[cc] = { A: 0, B: 0, C: 0, D: 0, E: 0, n: 0, osmAt: osm.countries?.[cc]?.at || '' };
 for (const r of rows) { stats[r[1]][r[6]]++; stats[r[1]].n++; }
+// 몽키트래블 대체 준비도: 몽키트래블에 있는 골프장 중 몽키트래블 말고도 예약 길(공식 티타임·GORA·홈페이지 예약 화면)이 있는 곳
+// 목표: 이 비율을 높여 몽키트래블 없이도 예약이 되게 한 뒤 몽키트래블을 뺀다(운영자 2026-12-05).
+for (const r of rows) {
+  if (!r[12]) continue;
+  const s = stats[r[1]];
+  s.mtN = (s.mtN || 0) + 1;
+  if (r[7] && r[7] !== 'mt' && r[8]) s.mtAlt = (s.mtAlt || 0) + 1;
+}
 
 const out = {
   v: 1, at: new Date().toISOString(),
