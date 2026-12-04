@@ -197,6 +197,19 @@ export const FARE_API = 'https://golfmon-collector-351935360699.asia-northeast3.
 const fares = new Map();
 const fareQueue = [];
 let fareRunning = 0;
+// 기본으로 고르는 편: 출국은 라운딩 전날 오후·저녁(12시 이후 출발), 귀국은 마지막 날 저녁(17시 이후 출발) 중 가장 싼 것.
+// 둘 다 맞는 편이 없으면 출국 오후·저녁만 → 서버가 고른 편(귀국 저녁 중 최저, 없으면 전체 최저) 순서로 물러선다.
+export const OUT_AFTER = 12;
+const hourOf = (t) => Number(String(t || '').slice(0, 2));
+export function pickDefault(j) {
+  const list = [...(j.list || [])].filter((f) => f.price > 0).sort((a, b) => a.price - b.price);
+  const pmOut = (f) => f.outDep && hourOf(f.outDep) >= OUT_AFTER;
+  const eveBack = (f) => f.backDep && hourOf(f.backDep) >= (j.after ?? 17);
+  const both = list.find((f) => pmOut(f) && eveBack(f));
+  const out = both || list.find(pmOut);
+  if (!out) return { outPm: false };
+  return { pick: out, outPm: true, fitsAfter: Boolean(both) || (j.fitsAfter && eveBack(out)) };
+}
 // air: 항공사 두 글자 코드(예: 'KE'). 비우면 전체
 const fareKey = (iata, t, air = '') => `${iata}|${t.dep}|${t.ret}|${air}`;
 export const fareOf = (iata, t, air = '') => (iata ? fares.get(fareKey(iata, t, air)) : null);
@@ -218,7 +231,7 @@ export function requestFares(iatas, t, onChange, air = '') {
           if (r.status === 429 && tries < 3) { setTimeout(() => { fareQueue.push([i, k, a, tries + 1, tt]); pump(); }, 4000 * (tries + 1)); return 'retry'; }
           return r.json();
         })
-        .then((j) => { if (j !== 'retry') fares.set(k, j.pick ? { state: 'ok', ...j } : { state: 'fail' }); })
+        .then((j) => { if (j !== 'retry') fares.set(k, j.pick ? { state: 'ok', ...j, ...pickDefault(j) } : { state: 'fail' }); })
         .catch(() => fares.set(k, { state: 'fail' }))
         .finally(() => { fareRunning--; onChange(); pump(); });
     }

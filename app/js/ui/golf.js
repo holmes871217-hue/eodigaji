@@ -529,6 +529,7 @@ function fareBox(c, a, trip, md) {
         <li><span><em class="fl-kind is-out">출국</em> <b>${mdw(trip.dep)}</b> 인천 ${esc(p.outDep)} → ${esc(a.name)} ${esc(p.outArr)}${arrDate(trip.dep, p.outDep, p.outArr) !== trip.dep ? ` (${mdw(arrDate(trip.dep, p.outDep, p.outArr))} 도착)` : ''} · ${esc(p.out)}</span><b></b></li>
         <li><span><em class="fl-kind is-back">귀국</em> <b>${mdw(trip.ret)}</b> ${esc(a.name)} ${esc(p.backDep)} → 인천 ${esc(p.backArr)}${arrDate(trip.ret, p.backDep, p.backArr) !== trip.ret ? ` (${mdw(arrDate(trip.ret, p.backDep, p.backArr))} 도착)` : ''} · ${esc(p.back)}</span><b></b></li>
       </ul>
+      ${f.outPm ? '' : '<p class="muted">전날 오후·저녁 출국편이 없어 가장 싼 출국편으로 계산했어요.</p>'}
       ${f.fitsAfter ? '' : '<p class="muted">마지막 날 저녁 귀국편이 없어 가장 싼 편으로 계산했어요.</p>'}
       ${f.min && f.min < p.price ? `<p class="muted">같은 날짜 전체 최저가는 ${won(f.min)}(귀국편이 라운딩 전에 출발)</p>` : ''}`
     : f?.state === 'loading' ? '<p>항공권 조회 중… (10초쯤 걸려요)</p>'
