@@ -1178,3 +1178,4 @@ svg { flex: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pl-sec.is-open .pl-status { color: #93c5fd; } :root:not([data-theme="light"]) .pl-save-box { background: #064e3b; color: #d1fae5; } }
 :root[data-theme="dark"] .pl-sec.is-open .pl-status { color: #93c5fd; }
 :root[data-theme="dark"] .pl-save-box { background: #064e3b; color: #d1fae5; }
+.golf-asof { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }

@@ -20,7 +20,8 @@ const GP_MAX_PAGES = Number(process.env.GOLF_GP_PAGES || 8);
 const KAKAO = process.env.KAKAO_REST_KEY || '';
 const FIRECRAWL = process.env.FIRECRAWL_API_KEY || ''; // 골프몬(한국 밖 접속 차단)을 한국 위치로 열 때 쓴다
 const GOLFMON_DAYS = Number(process.env.GOLF_GM_DAYS || 30); // 골프몬 국내는 앞으로 30일치를
-const GOLFMON_EVERY_DAYS = Number(process.env.GOLF_GM_EVERY || 14); // 14일에 한 번만 받는다(Firecrawl 크레딧 아끼기, 2026-11-24 운영자 지시). 그 사이에는 저장본을 쓴다
+const GOLFMON_EVERY_DAYS = Number(process.env.GOLF_GM_EVERY || 0.5); // 매일 새로 받는다(반나절 넘으면 새로 받음)(서울 서버로 받아 Firecrawl 안 씀. 양도 글은 금방 사라져서 — 2026-12-04 운영자 "둘 다 고쳐". 예전: 14일, 2026-11-24)
+const GOLFMON_MAX_AGE_DAYS = Number(process.env.GOLF_GM_MAX_AGE || 2); // 받은 지 2일 넘은 골프몬 양도 글은 가격에 쓰지 않는다(이미 팔렸거나 내려간 글일 수 있음)
 const DRIVE_CAP = Number(process.env.GOLF_DRIVE_CAP || 3000); // 한 번에 부르는 길찾기 최대 건수(하루 무료 10,000건)
 const DRIVE_TTL_DAYS = 14;
 const DRIVE_BUDGET_MIN = Number(process.env.GOLF_DRIVE_MIN || 12); // 길찾기에 쓰는 시간 상한(분). 못 다 한 것은 다음 날 이어서 한다
@@ -325,7 +326,7 @@ async function golfmonServer(day, ids) {
   return got;
 }
 
-/** 골프몬: 14일에 한 번 30일치를 받아 저장하고, 그 사이에는 저장본(지난 날짜 뺀 것)을 쓴다 */
+/** 골프몬: 매일 30일치를 받아 저장한다. 받기에 실패하면 저장본을 쓰되, 받은 지 2일 넘은 것은 쓰지 않는다 */
 async function collectGolfmonCached(stat) {
   const cache = readJson('golfmon-dom.json', { collectedAt: null, rows: [] });
   const age = cache.collectedAt ? (Date.now() - Date.parse(cache.collectedAt)) / 864e5 : Infinity;
@@ -334,11 +335,12 @@ async function collectGolfmonCached(stat) {
   if ((age < GOLFMON_EVERY_DAYS || process.env.GOLF_GM_CACHE_ONLY) && !process.env.GOLF_GM_FORCE) {
     stat.cached = cache.collectedAt;
     log(`골프몬: 저장본 사용(${cache.collectedAt ? `${cache.collectedAt.slice(0, 10)} 수집, ${Math.floor(age)}일 지남` : '아직 없음'}, ${GOLFMON_EVERY_DAYS}일마다 새로 받음)`);
+    if (age > GOLFMON_MAX_AGE_DAYS) { stat.stale = true; log(`골프몬: 저장본이 ${GOLFMON_MAX_AGE_DAYS}일 넘어 가격에 쓰지 않음`); return []; }
     return cache.rows.filter((r) => r.day >= today);
   }
   const rows = await collectGolfmon(kstDates(GOLFMON_DAYS), stat);
   if (rows.length) writeJson('golfmon-dom.json', { collectedAt: new Date().toISOString(), days: GOLFMON_DAYS, rows });
-  else { log('골프몬 새로 받기 실패 — 저장본 사용'); return cache.rows.filter((r) => r.day >= today); }
+  else { log('골프몬 새로 받기 실패 — 저장본 사용'); if (age > GOLFMON_MAX_AGE_DAYS) { stat.stale = true; return []; } return cache.rows.filter((r) => r.day >= today); }
   return rows;
 }
 
@@ -843,7 +845,7 @@ async function collectFuel() {
   } catch (e) { log('유가 실패 — 이전 값 유지', e.message.slice(0, 80)); }
 }
 
-// 골프몬만 받을 때(golfmon.yml 매일 03:30): 저장본이 14일 넘었으면 30일치 새로 받기. 해외 투어 목록도 받는다.
+// 골프몬만 받을 때(golfmon.yml 매일 03:30): 30일치 새로 받기. 해외 투어 목록도 받는다.
 if (process.env.GOLF_ONLY_GM) {
   const st = { pages: 0, rows: 0, errors: 0 };
   const rows = await collectGolfmonCached(st);
