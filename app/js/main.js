@@ -842,7 +842,7 @@ root.addEventListener('click', (ev) => {
       const r = state.ui.locResults?.[Number(v)];
       if (r) {
         update(() => {
-          state.profile.origin = { type: 'search', name: r.name, lat: r.lat, lng: r.lng };
+          state.profile.origin = { type: 'search', name: r.name, addr: r.addr || '', lat: r.lat, lng: r.lng };
           state.ui.locResults = [];
           state.ui.locMsg = `검색 위치를 "${r.name}"(으)로 정했어요.`;
           state.ui.geoMsg = '';
