@@ -53,6 +53,15 @@ let wxData = null; // 일기예보(Open-Meteo): 비·눈 오는 날 실내 장�
 let golfData; // 골프 자료(undefined: 아직 안 받음, null: 실패)
 let installEvent = null; // 브라우저가 건네준 "설치 창 띄우기" 손잡이
 
+/** 탭마다 오른쪽 위에 보여 주는 한 줄 문구 */
+const TOP_LINE = {
+  home: '이번 나들이, 어디로 갈까요?',
+  favs: '찜한 곳으로 코스를 짜 볼까요?',
+  events: '이번엔 어떤 축제에 가 볼까요?',
+  deals: '같은 곳, 더 싸게 가 볼까요?',
+  golf: '이번 라운딩, 어디서 칠까요?',
+  my: '우리 가족에 맞춰 추천해 드려요',
+};
 const TABS = [
   { v: 'home', label: '추천', full: '추천', icon: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>' },
   { v: 'events', label: '축제', full: '축제·행사', icon: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>' },
@@ -124,9 +133,7 @@ function render() {
   root.innerHTML = `
     <header class="top">
       <div class="brand"><b>${tab === 'golf' ? '골픽' : '놀픽'}</b></div>
-      ${liveUpdatedAt
-        ? `<span class="pill-sample is-live" title="네이버 검색·한국관광공사 데이터">${new Date(liveUpdatedAt).getMonth() + 1}/${new Date(liveUpdatedAt).getDate()} 기준 실제 데이터</span>`
-        : '<span class="pill-sample" title="실제 데이터 연결 전입니다">연습용 데이터</span>'}
+      <span class="top-line"${liveUpdatedAt ? ` title="${new Date(liveUpdatedAt).getMonth() + 1}/${new Date(liveUpdatedAt).getDate()} 기준 실제 데이터"` : ''}>${TOP_LINE[tab] || TOP_LINE.home}</span>
     </header>
     <main class="view" id="view" tabindex="-1">${homeSwitch}${view}</main>
     ${sheetHtml}
