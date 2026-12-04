@@ -166,6 +166,13 @@ function render() {
     newSheet.replaceWith(oldSheet);
     for (const [e, t, l] of scrolls) if (e.isConnected) { e.scrollTop = t; e.scrollLeft = l; }
   }
+  // 좌우로 미는 티타임 줄: 처음 그릴 때 고른 시간이 가운데 오게(그 뒤에는 사용자가 민 위치 유지)
+  for (const el of root.querySelectorAll('.tee-scroll')) {
+    if (el._centered) continue;
+    el._centered = true;
+    const on = el.querySelector('.is-on');
+    if (on) el.scrollLeft = Math.max(0, on.offsetLeft - el.offsetLeft - (el.clientWidth - on.offsetWidth) / 2);
+  }
   document.body.classList.toggle('has-sheet', Boolean(sheetHtml));
   document.documentElement.classList.toggle('has-sheet', Boolean(sheetHtml)); // 오래된 브라우저용(:has 미지원)
   watchCardPhotos();

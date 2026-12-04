@@ -17,6 +17,8 @@ let notify = () => {};
 export const onStaysChange = (fn) => { notify = fn; };
 
 /** 숙소 이름을 한글 또는 영어로만. 태국어·일본어·중국어 등이 섞이면 영어 부분만, 없으면 부킹닷컴 주소 이름(예: amari-pattaya → Amari Pattaya) */
+// 숙소가 아닌 곳(구글 장소 검색에 섞여 들어온 카페·식당·마사지 등)
+const NOT_LODGING = /cafe|café|coffee|restaurant|kitchen|bistro|bar\b|massage|spa\s*only|market|shop|คาเฟ่|ร้านอาหาร|กาแฟ|카페|식당|レストラン|カフェ/i;
 const FOREIGN = /[\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FFF\u0600-\u06FF\u0400-\u04FF\u1000-\u109F\u1780-\u17FF\u0E80-\u0EFF]/;
 export function nameKoEn(n, path = '') {
   const name = String(n || '').trim();
@@ -33,11 +35,14 @@ export function loadStays() {
     loading = fetch('data/golf-stays.json')
       .then((r) => r.json())
       .then((j) => {
+        const all = j.hotels.map(([id, n, lat, lng, s, c, st, p, path, ph, loc, src]) => ({ id, n: nameKoEn(n, src === 'g' ? '' : path), lat, lng, s, c, st, p, url: src === 'g' ? path : `https://www.booking.com/hotel/${path}.ko.html`, ph, loc, src: src || 'bk' }));
         data = {
           ...j,
-          hotels: j.hotels.map(([id, n, lat, lng, s, c, st, p, path, ph, loc, src]) => ({ id, n: nameKoEn(n, src === 'g' ? '' : path), lat, lng, s, c, st, p, url: src === 'g' ? path : `https://www.booking.com/hotel/${path}.ko.html`, ph, loc, src: src || 'bk' }))
-            // 추천에는 사진·1박 가격·한글/영어 이름이 모두 있는 숙소만 쓴다(구글 숙소는 사진·가격이 없어 뺀다)
-            .filter((h) => h.ph && h.p > 0 && h.n),
+          // 추천에는 사진·1박 가격·한글/영어 이름이 모두 있는 숙소만 쓴다(구글 숙소는 사진·가격이 없어 뺀다)
+          hotels: all.filter((h) => h.ph && h.p > 0 && h.n),
+          // 라운딩 플래너(골프장 가까운 숙소): 골프장 옆 리조트는 구글에만 있는 경우가 많아 사진·가격 없어도 넣는다(가격은 "확인 필요")
+          //  카페·식당 등 숙소가 아닌 곳은 뺀다
+          lodging: all.filter((h) => h.n && !NOT_LODGING.test(h.n)),
         };
         return data;
       })
@@ -56,6 +61,17 @@ function km(a, b) {
   const dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+/** 골프장 가까운 숙소 후보: 골프장마다 가장 가까운 숙소 8곳 + 골프장들 가운데쯤 숙소(공항은 보지 않는다) */
+function nearCourses(courses, hotels) {
+  const pick = new Map();
+  for (const c of courses) {
+    const near = hotels.map((h) => ({ h, d: km(h, c) })).filter((x) => x.d <= 60).sort((a, b) => a.d - b.d).slice(0, 8);
+    for (const x of near) pick.set(x.h.id, x.h);
+  }
+  if (courses.length > 1) for (const h of candidates(courses, hotels).slice(0, 6)) pick.set(h.id, h);
+  return [...pick.values()];
 }
 
 function candidates(points, hotels) {
@@ -118,10 +134,10 @@ async function needsFerry(a, b) {
 
 /** iata: 공항 코드, places: [{ lat, lng, label, short }] 골프장들. withAir=false 면 공항은 빼고 골프장들의 가운데만 본다(찜 목록).
  *  처음이면 계산을 시작하고 끝나면 onChange() */
-export function staysFor(iata, places, onChange, { withAir = true } = {}) {
+export function staysFor(iata, places, onChange, { withAir = true, nearGolf = false } = {}) {
   const ps = places.filter((p) => p && Number.isFinite(p.lat) && Number.isFinite(p.lng));
   if ((withAir && !iata) || !ps.length) return { state: 'none' };
-  const key = `${withAir ? iata : 'noair'}|${ps.map((p) => `${p.lat.toFixed(3)},${p.lng.toFixed(3)}`).sort().join('|')}`;
+  const key = `${nearGolf ? 'golf|' : ''}${withAir ? iata : 'noair'}|${ps.map((p) => `${p.lat.toFixed(3)},${p.lng.toFixed(3)}`).sort().join('|')}`;
   if (results.has(key)) return results.get(key);
   const res = { state: 'loading' };
   results.set(key, res);
@@ -131,17 +147,31 @@ export function staysFor(iata, places, onChange, { withAir = true } = {}) {
     if (withAir && !air) { Object.assign(res, { state: 'empty' }); return; }
     const pts = air ? [air, ...ps] : ps;
     // 서로 250km 넘게 떨어진 곳이 섞여 있으면 "가운데 숙소"가 의미 없어 고르지 않는다
-    if (pts.some((a) => pts.some((b) => km(a, b) > 250))) { Object.assign(res, { state: 'far' }); return; }
-    const cand = candidates(pts, d.hotels);
+    if (!nearGolf && pts.some((a) => pts.some((b) => km(a, b) > 250))) { Object.assign(res, { state: 'far' }); return; }
+    const cand = nearGolf ? nearCourses(ps, d.lodging) : candidates(pts, d.hotels);
     if (!cand.length) { Object.assign(res, { state: 'empty' }); return; }
     let m;
     try { m = await matrixGoogle(cand, pts); } catch { m = await matrixOsrm(cand, pts); }
     const rows = cand.map((h, i) => {
       const mins = pts.map((_, k) => { const s = m.sec?.[i]?.[k]; return Number.isFinite(s) ? Math.round(s / 60) : null; });
       if (mins.some((x) => x == null)) return null;
-      const max = Math.max(...mins), min = Math.min(...mins);
-      return { h, mins, max, spread: max - min };
+      const cm = air && nearGolf ? mins.slice(1) : mins; // 골프장 가까운 숙소: 공항 시간은 순위에 안 쓴다
+      const max = Math.max(...cm), min = Math.min(...cm);
+      return { h, mins, max, spread: max - min, avg: cm.reduce((a, b) => a + b, 0) / cm.length };
     }).filter(Boolean);
+    if (nearGolf) {
+      // 골프장까지 평균 차 시간이 짧은 순(같으면 평점) 8곳: 화면에서 일정(라운딩 횟수)에 맞춰 다시 줄 세운다
+      const ordered = rows.sort((a, b) => a.avg - b.avg || b.h.s - a.h.s);
+      const pick = [];
+      for (const r of ordered) {
+        if (pick.length >= 8) break;
+        if (m.src === 'osrm' && islandAway(r.h, ps)) continue;
+        pick.push(r);
+      }
+      if (!pick.length) { Object.assign(res, { state: 'empty' }); return; }
+      Object.assign(res, { state: 'ok', list: pick, src: m.src, points: pts, at: d.at, checkin: d.checkin });
+      return;
+    }
     if (!rows.length) { Object.assign(res, { state: 'empty' }); return; }
     const best = Math.min(...rows.map((r) => r.max));
     // 가장 먼 곳까지 시간이 가장 짧은 숙소 기준 +15분 안을 평점 순으로 먼저, 5곳이 안 되면 +30분, +45분 안에서 평점 순으로 채운다
