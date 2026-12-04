@@ -1251,3 +1251,4 @@ svg { flex: none; }
 .pl-trip-d .date-pill, .golf-when-2 .date-pill { padding-left: 10px; padding-right: 10px; gap: 6px; font-size: 14px; min-width: 0; }
 .pl-trip-d .date-pill span, .golf-when-2 .date-pill span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; letter-spacing: -0.02em; }
 @media (max-width: 380px) { .pl-trip-d .date-pill svg, .golf-when-2 .date-pill svg { display: none; } }
+.golf-asof { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }

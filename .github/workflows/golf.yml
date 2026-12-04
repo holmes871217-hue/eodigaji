@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '30 19 * * *' # 매일 한국 시간 04:30 (다른 수집보다 먼저)
+    # 플랫폼 가격이 하루에도 바뀌어서(임박 할인 등) 낮에도 다시 받는다: 한국 시간 10:30 · 14:30 · 18:30
+    # (공개 저장소라 GitHub Actions 무료, 유료 Firecrawl 안 씀, 카카오 길찾기는 14일 저장본 사용 — 2026-12-04 운영자 "고쳐")
+    - cron: '30 1,5,9 * * *'
 
 permissions:
   contents: write
