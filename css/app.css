@@ -1338,3 +1338,22 @@ svg { flex: none; }
 .pl-itin li li { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .pl-bk { flex: none; font-style: normal; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; color: #b45309; background: #fff4e5; white-space: nowrap; }
 .pl-bk.is-done { color: #1f7a4a; background: #e3f6ec; }
+
+/* 12개 나라 골프장 예약 정보 */
+.gd-entry { margin-top: 8px; }
+.gd-grade { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; font-weight: 800; font-size: 15px; color: #fff; background: #9ca3af; }
+.gd-A { background: #15803d; } .gd-B { background: #2563eb; } .gd-C { background: #7c3aed; } .gd-D { background: #b45309; } .gd-E { background: #6b7280; }
+.gd-legend { margin: 4px 0 8px; font-size: 12px; }
+.gd-search { display: block; margin: 0 0 8px; } .gd-search input { width: 100%; }
+.gd-list { display: grid; gap: 8px; padding: 0; list-style: none; }
+.gd-card { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; }
+.gd-card .card-body { flex: 1; min-width: 0; }
+.gd-card small { display: block; color: var(--ink-2); font-size: 12px; }
+.gd-card > i { font-style: normal; font-size: 20px; color: var(--ink-2); }
+.gd-st { color: var(--accent); }
+.gd-head { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.gd-q-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; }
+.gd-msg { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; }
+.gd-msg-h { display: flex; justify-content: space-between; align-items: center; margin: 0 0 4px; }
+.gd-msg-h small { font-size: 13px; }
+.gd-msg pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: inherit; font-size: 13px; }
