@@ -65,6 +65,7 @@ export function golfDirSheet(state, golf) {
     ${countryCost(golf)}
     <div class="chips chips-wrap" role="group" aria-label="나라">${DIR_ORDER.map((k) => chip('gd-cc', k, `${esc(D.countries?.[k] || k)} <small>${D.stats?.[k]?.n ?? 0}</small>`, k === cc)).join('')}</div>
     <div class="chips chips-wrap" role="group" aria-label="등급">${chip('gd-g', '', `전체 ${st.n || 0}`, !grade)}${'ABCDE'.split('').map((x) => chip('gd-g', x, `${x} ${st[x] || 0}`, x === grade)).join('')}</div>
+    ${st.mtN ? `<p class="muted gd-alt">몽키트래블 없이 예약 가능: <b>${st.mtAlt || 0}</b> / 몽키트래블 상품 ${st.mtN}곳 (공식 티타임·GORA·골프장 예약 화면 기준)</p>` : ''}
     <p class="muted gd-legend">${grade ? `${esc(grade)}: ${esc(GRADE_TEXT[grade])}` : 'A 티타임·가격·남은 자리 자동 · B 가격·예약 링크 · C 예약 화면 링크만 · D 홈페이지·전화만 · E 위치만'}</p>
     <label class="gd-search"><span class="sr-only">골프장 이름 찾기</span><input type="search" class="input sm" placeholder="골프장 이름 찾기" value="${esc(g.dirQ || '')}" data-field="gd-q"></label>
     ${rows.length ? `<ol class="list gd-list">${rows.slice(0, max).map((c) => `
