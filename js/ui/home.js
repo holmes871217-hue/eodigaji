@@ -5,16 +5,10 @@ import { KIND_LABEL } from '../core/scoring.js';
 import { tripLabel } from '../core/geo.js';
 
 const SCOPES = [
-  { v: 'near', label: '가까운 소소한 곳' },
-  { v: 'all', label: '전체' },
-  { v: 'big', label: '큰 나들이' },
+  { v: 'near', label: '가까운 소소한 곳', title: '잠깐 들르기', sub: '가까운 소소한 곳', ic: 'cup' },
+  { v: 'all', label: '전체', title: '전부 보기', sub: '작은 곳·큰 곳 모두', ic: 'grid' },
+  { v: 'big', label: '큰 나들이', title: '하루 나들이', sub: '긴 시간 보낼 곳', ic: 'sun' },
 ];
-/** 장소 규모 칩 밑 한 줄 설명 */
-const SCOPE_SHORT = {
-  near: '짧게 들러서 보고 갈 만한 곳',
-  all: '잠깐 들를 곳부터 하루 보낼 곳까지 모두',
-  big: '긴 시간 머물며 하루를 보낼 수 있는 곳',
-};
 import { fmtLong } from '../core/dates.js';
 import { NIGHT_OPTIONS } from '../core/store.js';
 import { esc, icon, summaryBar, timeChips, timeLabel, modeToggle } from './util.js';
@@ -89,12 +83,9 @@ export function renderHome(state, c) {
 
     <div class="pick-panel">
     ${modeToggle(profile.mode)}
-    <div class="pick-row">
-    <div class="chips scope-chips" role="group" aria-label="장소 규모">
-      ${SCOPES.map((x) => `<button type="button" class="chip ${ui.scope === x.v ? 'is-on' : ''}" data-action="scope" data-v="${x.v}" aria-pressed="${ui.scope === x.v}">${x.label}</button>`).join('')}
+    <div class="scope-grid" role="group" aria-label="장소 규모">
+      ${SCOPES.map((x) => `<button type="button" class="scope ${ui.scope === x.v ? 'is-on' : ''}" data-action="scope" data-v="${x.v}" aria-pressed="${ui.scope === x.v}">${icon(x.ic, 22)}<b>${x.title}</b><small>${x.sub}</small></button>`).join('')}
     </div>
-    </div>
-    <p class="scope-desc">${esc(SCOPE_SHORT[ui.scope] || SCOPE_SHORT.all)}</p>
     <div class="pick-row pick-time">${timeChips(ui.maxMin)}</div>
     </div>
 
