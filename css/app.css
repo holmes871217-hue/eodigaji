@@ -98,15 +98,15 @@ svg { flex: none; }
 .link { flex: none; background: none; border: 0; padding: 4px 6px; font-weight: 700; text-decoration: underline; color: inherit; }
 
 /* 핫플 / 여유 큰 선택 버튼 */
-.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
 .mode {
   display: flex; align-items: center; gap: 10px; text-align: left;
-  min-height: 66px; padding: 0 16px;
+  min-height: 48px; padding: 0 14px;
   border: 0; border-radius: 22px; background: var(--surface); color: var(--ink);
 }
 .mode span { display: grid; min-width: 0; }
-.mode b { font-family: var(--font-display); font-size: 18px; font-weight: 400; white-space: nowrap; }
-.mode small { font-size: var(--fs-xs); font-weight: 500; color: var(--ink-2); }
+.mode b { font-family: var(--font-display); font-size: 16px; font-weight: 400; white-space: nowrap; }
+.mode small { display: none; font-size: var(--fs-xs); font-weight: 500; color: var(--ink-2); }
 .mode.is-on small { color: var(--ink); }
 .mode-hot.is-on { background: var(--accent); }
 .mode-calm.is-on { background: var(--mint); }
@@ -864,3 +864,13 @@ svg { flex: none; }
 .run-course { display: grid; gap: 4px; margin-top: 8px; color: var(--ink-2); text-decoration: none; }
 .run-course img { width: 100%; height: auto; display: block; border-radius: 12px; }
 .pin-run { width: 44px; height: 28px; border-radius: 999px; background: #c2410c; font-size: 12px; }
+
+/* 정리: 장소 크기 필터(접이식) */
+.modes + .chips { margin-top: 10px; }
+.filter { margin-top: 8px; }
+.filter > summary { display: inline-block; cursor: pointer; padding: 6px 12px; border-radius: 16px; background: var(--surface); font-size: var(--fs-sm); font-weight: 700; color: var(--ink-2); list-style: none; }
+.filter > summary::-webkit-details-marker { display: none; }
+.filter > summary::after { content: ' ▾'; }
+.filter[open] > summary::after { content: ' ▴'; }
+.filter .chips { margin-top: 8px; }
+.row-between { margin-top: 16px; }
