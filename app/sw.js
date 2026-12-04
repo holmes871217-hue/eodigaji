@@ -45,6 +45,7 @@ const SHELL = [
   'js/core/teetimes.js',
   'js/core/route.js',
   'js/ui/golfplan.js',
+  'js/ui/morph.js',
   'js/ui/mypage.js',
   'js/ui/sheet.js',
   'js/ui/trust.js',

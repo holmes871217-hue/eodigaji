@@ -273,11 +273,17 @@ function abroad(state, data) {
   // 국내와 같은 모양: 왼쪽 라운딩 일정(달력) · 오른쪽 골프장/패키지 고르기
   return `
     <div class="pick-panel golf-panel">
-    <div class="golf-when">
+    <div class="golf-when golf-when-2">
       <div class="field">
-        <span class="field-label">라운딩 일정</span>
-        ${datePill(t.round, { min: addDays(todayISO(), 1), field: 'golf-ab-date', id: 'golf-ab-date', label: '라운딩 일정 고르기' })}
+        <span class="field-label">출국</span>
+        ${datePill(t.dep, { min: addDays(todayISO(), 1), field: 'golf-ab-dep', id: 'golf-ab-dep', label: '출국 날짜 고르기', year: true })}
       </div>
+      <div class="field">
+        <span class="field-label">귀국</span>
+        ${datePill(t.ret, { min: addDays(t.dep, 1), field: 'golf-ab-ret', id: 'golf-ab-ret', label: '귀국 날짜 고르기', year: true })}
+      </div>
+    </div>
+    <div class="golf-when">
       ${SHOW_PACKS ? `<div class="field">
         <span class="field-label">상품</span>
         <div class="golf-kind-seg" role="group" aria-label="해외 종류">
@@ -286,37 +292,37 @@ function abroad(state, data) {
         </div>
       </div>` : `<div class="field">
         <span class="field-label">찜한 골프장</span>
-        <button type="button" class="input golf-picks-field ${(g.picks || []).length ? 'has' : ''}" data-action="golf-picks" aria-label="찜한 골프장 ${(g.picks || []).length}곳, 합계 보기">${HEART_SM}<span>찜 ${(g.picks || []).length}곳 · 합계</span></button>
+        <button type="button" class="input golf-picks-field ${(g.picks || []).length ? 'has' : ''}" data-action="golf-picks" aria-label="찜한 골프장 ${(g.picks || []).length}곳, 여행 계획 열기">${HEART_SM}<span>찜 ${(g.picks || []).length}곳 · 여행 계획</span></button>
       </div>`}
     </div>
-    <div class="chips golf-nights" role="group" aria-label="머무는 기간">
-      ${[1, 2, 3].map((n) => `<button type="button" class="chip ${t.golfNights === n ? 'is-on' : ''}" data-action="golf-ab-nights" data-v="${n}" aria-pressed="${t.golfNights === n}">${n}박</button>`).join('')}
-      ${SHOW_PACKS ? `<button type="button" class="chip golf-picks-btn ${(g.picks || []).length ? 'has' : ''}" data-action="golf-picks" aria-label="찜한 골프장 ${(g.picks || []).length}곳, 합계 보기">${HEART_SM}찜 ${(g.picks || []).length}</button>` : ''}
-    </div>
-    <p class="muted golf-trip">라운딩 ${t.rounds > 1 ? `${md(t.round)}~${md(t.ret)} ${t.rounds}번(${t.rounds * 18}홀)` : `${md(t.round)} 1번(18홀)`} · 항공권은 ${md(t.dep)} 출발, ${md(t.ret)} 저녁 귀국편(다음날 한국 도착) 기준</p>
+    <p class="golf-trip-line"><b>${t.nights}박 ${t.days}일</b> · 라운딩 최대 ${t.rounds}번 <small>(일정은 찜 → 여행 계획에서 정해요)</small></p>
     </div>
     ${kind === 'pack' ? abroadPacks(state, data) : abroadCourses(state, data)}`;
 }
-/** 해외 일정: 가는 날짜(처음엔 마이 탭 가는 날짜)와 몇 박 며칠 → 돌아오는 날·체크아웃 날 */
-const AB_STAYS = [[2, 3], [3, 4], [3, 5], [4, 6]];
+/** 해외 일정: 출국일·귀국일(직접 고름) → 박 수·라운딩 가능한 날은 자동 계산
+ *  처음 값: 예전 저장값(라운딩 첫날·박 수)이 있으면 그것으로, 없으면 마이 탭 날짜 전날 출국 · 3박 */
 const addDays = (iso, n) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const daysBetween = (a, b) => Math.round((Date.parse(`${a}T00:00:00Z`) - Date.parse(`${b}T00:00:00Z`)) / 864e5);
 export function abroadTrip(state) {
-  // 라운딩 첫날 = 고른 날짜. 항공권은 전날 출발, 3일 라운딩 뒤 마지막 날 저녁 귀국편(다음날 한국 도착). 숙소는 전날 체크인 3박.
   const g = state.ui.golf;
   const min = addDays(todayISO(), 1);
-  const pick = g.abDate || state.profile.date;
-  const round = pick && pick >= min ? pick : min;
-  // N박 = 라운딩 N+1번(1박 → 18홀 2번 = 36홀). 전날 출발, 마지막 라운딩 날 저녁 귀국편(다음날 한국 도착)
-  // 박 수 버튼을 다시 눌러 끄면 0박 = 라운딩 1회(18홀)
-  const nights = [0, 1, 2, 3].includes(Number(g.abNights)) && g.abNights !== undefined && g.abNights !== null ? Number(g.abNights) : 0;
-  const rounds = nights + 1;
-  // 출국: 첫 라운딩 2일 전·전날(기본)·당일 / 귀국: 마지막 라운딩 날(기본, 저녁·밤 편)·다음 날·이틀 뒤
-  const depOff = [-2, -1, 0].includes(g.plan?.depOff) ? g.plan.depOff : -1;
-  const retOff = [0, 1, 2].includes(g.plan?.retOff) ? g.plan.retOff : 0;
-  const last = addDays(round, nights);
-  const dep = addDays(round, depOff), ret = addDays(last, retOff);
-  return { round, last, dep, ret, out: ret, depOff, retOff, nights: nights + 1, days: nights + 3, golfNights: nights, rounds };
+  let dep = g.abDep;
+  if (!(dep >= min)) {
+    const first = g.abDate || state.profile.date;
+    dep = first && addDays(first, -1) >= min ? addDays(first, -1) : min;
+  }
+  let ret = g.abRet;
+  if (!(ret > dep)) {
+    const old = [1, 2, 3].includes(Number(g.abNights)) ? Number(g.abNights) + 1 : 3;
+    ret = addDays(dep, old);
+  }
+  const nights = daysBetween(ret, dep);
+  // 라운딩은 출국 다음 날부터 귀국일까지(귀국편이 저녁·밤이면 귀국일도 라운딩 가능). 플래너에서 날마다 바꿀 수 있다
+  const round = addDays(dep, 1);
+  const rounds = Math.max(1, daysBetween(ret, round) + 1);
+  return { dep, ret, round, last: ret, out: ret, nights, days: nights + 1, golfNights: nights, rounds };
 }
+export { addDays, daysBetween };
 
 /** 골프장 1인 비용 + 항공권(라운딩 일정 실시간 조회값 → 없으면 모아 둔 예상값) */
 export function courseCost(c, trip) {

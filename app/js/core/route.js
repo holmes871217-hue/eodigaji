@@ -49,3 +49,24 @@ export function legMin(route, a, b) {
   for (let x = Math.min(i, k); x < Math.max(i, k); x++) s += route.legs[x]?.min ?? NaN;
   return Number.isFinite(s) ? s : null;
 }
+
+/** 여러 지점 사이 차 시간표(분): 처음 여행 지역 확인용(공항↔골프장, 골프장↔골프장). → { state, min: [[분]] } */
+const tables = new Map();
+export function tableOf(pts) {
+  if (pts.length < 2 || pts.some((p) => !p || !Number.isFinite(p.lat) || !Number.isFinite(p.lng))) return null;
+  const key = pts.map((p) => `${p.lng.toFixed(5)},${p.lat.toFixed(5)}`).join(';');
+  if (tables.has(key)) return tables.get(key);
+  const r = { state: 'loading' };
+  tables.set(key, r);
+  const ctl = new AbortController();
+  setTimeout(() => ctl.abort(), 20000);
+  fetch(`https://router.project-osrm.org/table/v1/driving/${key}?annotations=duration,distance`, { signal: ctl.signal })
+    .then((x) => x.json())
+    .then((j) => {
+      if (j.code !== 'Ok') throw new Error('no table');
+      Object.assign(r, { state: 'ok', min: j.durations.map((row) => row.map((s) => (s == null ? null : Math.round(s / 60)))), km: (j.distances || []).map((row) => row.map((m) => (m == null ? null : Math.round(m / 1000)))) });
+    })
+    .catch(() => Object.assign(r, { state: 'fail' }))
+    .finally(() => notify());
+  return r;
+}
