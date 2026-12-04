@@ -82,7 +82,7 @@ function compute() {
   // 마라톤은 접수가 몇 달 전에 끝나서, 오늘부터 1년 안 대회를 모두 보여 준다(가는 날과 상관없이)
   const runsAll = upcomingEvents(EVENTS.filter((e) => e.type === 'run'), addDays(todayISO(), -1), p.origin, 366);
   const wxHere = weather ? tripBad(weather.cells, p.origin, start, end) : null; // 검색 위치의 가는 날 예보(상단 안내용)
-  return { wxHere, wxStatus: !weather ? (wxData === false ? 'fail' : 'wait') : wxHere ? 'ok' : (start > addDays(todayISO(), FORECAST_DAYS - 1) ? 'far' : 'none'), tripEvents, upcoming, eventsAll: [...eventsAll, ...runsAll.filter((r) => !eventsAll.some((x) => x.id === r.id))], ranked, rankedAll, runsAll };
+  return { weather: wxData || null, wxStart: start, wxEnd: end, wxHere, wxStatus: !weather ? (wxData === false ? 'fail' : 'wait') : wxHere ? 'ok' : (start > addDays(todayISO(), FORECAST_DAYS - 1) ? 'far' : 'none'), tripEvents, upcoming, eventsAll: [...eventsAll, ...runsAll.filter((r) => !eventsAll.some((x) => x.id === r.id))], ranked, rankedAll, runsAll };
 }
 
 function ensureGolf() {
@@ -651,6 +651,9 @@ root.addEventListener('click', (ev) => {
     case 'evtype':
       update(() => { state.ui.evType = v; });
       break;
+    case 'open-weather':
+      openSheet({ type: 'weather', id });
+      break;
     case 'open-place':
       recordView(taste, id); saveTaste(taste); // 조회 기록(C 항목)
       openSheet({ type: 'place', id });
@@ -949,14 +952,16 @@ syncSheets();
 render();
 
 // 일기예보는 따로 받아 오고, 도착하면 추천 순위를 다시 계산한다(받지 못해도 앱은 그대로 동작).
-function ensureWeather() { // 검색 위치(집)가 장소 칸에 없으면 그 칸도 함께 받는다
+function ensureWeather() { // 검색 위치와 (나중에 불러온 동네 장소 포함) 모든 장소의 칸 예보를 받는다. 이미 받은 칸은 건너뛴다.
   const o = state.profile.origin;
-  const k = o ? cellKey(o.lat, o.lng) : '';
-  if (wxAsked.has(k) || (wxData && wxData.cells[k])) return;
-  wxAsked.add(k);
-  loadWeather(o ? [...PLACES, o] : PLACES)
-    .then((w) => { wxData = w || false; if (w) update(() => {}, { persist: false }); })
-    .catch(() => { wxData = false; });
+  const pts = o ? [...PLACES, o] : PLACES;
+  const keys = new Set(pts.map((q) => cellKey(q.lat, q.lng)));
+  const missing = [...keys].filter((k) => !(wxData && wxData.cells[k]) && !wxAsked.has(k));
+  if (!missing.length) return;
+  missing.forEach((k) => wxAsked.add(k));
+  loadWeather(pts, fetch, wxData || null)
+    .then((w) => { if (w) { wxData = w; update(() => {}, { persist: false }); } else if (!wxData) wxData = false; })
+    .catch(() => { if (!wxData) wxData = false; });
 }
 ensureWeather();
 
@@ -966,6 +971,7 @@ loadLive()
     if (events && events.length) EVENTS = events;
     if (runs && runs.length) EVENTS = [...EVENTS, ...runs];
     liveUpdatedAt = updatedAt;
+    ensureWeather(); // 새로 들어온 동네 장소의 칸 예보도 받는다
     if (updatedAt) update(() => {}, { persist: false });
   })
   .catch(() => {});

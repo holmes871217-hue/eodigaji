@@ -43,7 +43,7 @@ function placeCard(r, i, favs) {
           <span class="pcard-title">${esc(p.name)}</span>
           <span class="pcard-meta"><span class="badge badge-${r.kind}">${KIND_LABEL[r.kind]}</span>${p.scale === 'small' ? `${esc(cat.label)} · ` : ''}${esc(p.region)} · ${tripLabel(r.km, r.min)}</span>
           <span class="pcard-chips">
-            ${r.reasons.map((x) => `<span class="why why-${x.kind}">${esc(x.text)}</span>`).join('')}
+            ${r.reasons.map((x) => (x.kind === 'rain-in' || x.kind === 'rain-out' ? `<span class="why why-${x.kind} why-tap" role="button" tabindex="0" data-action="open-weather" data-id="${esc(p.id)}">${esc(x.text)} ›</span>` : `<span class="why why-${x.kind}">${esc(x.text)}</span>`)).join('')}
             ${HOT_CHIP[p.hot] ? `<span class="why why-hot is-${p.hot}">${HOT_CHIP[p.hot]}${p.hotQ === 0 ? ' · 자료 적음' : ''}</span>` : ''}
             ${park.short ? `<span class="why why-park ${park.state === 'no' ? 'is-no' : ''}"><i aria-hidden="true">P</i>${esc(park.short)}</span>` : ''}
           </span>
