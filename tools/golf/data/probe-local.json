@@ -1,0 +1,424 @@
+{
+ "how": "local",
+ "at": "2026-12-04T23:23:35.558Z",
+ "results": [
+  {
+   "cc": "TH",
+   "name": "Royal Hills (Good Drive)",
+   "verdict": "티타임·가격 보임",
+   "status": 200,
+   "title": "Royal Hills Golf Resort & Spa",
+   "url": "https://royalhills.gooddrive.golf/booking",
+   "times": 14,
+   "prices": [
+    "3,200 ฿",
+    "1,700 ฿"
+   ],
+   "iframes": [],
+   "xhr": [
+    "https://royalhills.gooddrive.golf/__manifest"
+   ],
+   "error": "",
+   "target": "https://royalhills.gooddrive.golf/booking"
+  },
+  {
+   "cc": "TH",
+   "name": "Panya Indra (SOFTCOM)",
+   "verdict": "가격 보임(티타임 없음)",
+   "status": 200,
+   "title": "",
+   "url": "https://www.thailandgolfbooking.com/panya/individualbooking/TeetimesResults2.aspx?show_covid=show&date=05/12/2026",
+   "times": 4,
+   "prices": [
+    "300 ฿",
+    "2,000 ฿",
+    "550 ฿",
+    "3,500 ฿",
+    "3,300 ฿",
+    "3,100 ฿"
+   ],
+   "iframes": [],
+   "xhr": [],
+   "error": "",
+   "target": "https://www.thailandgolfbooking.com/panya/customer-pny.html"
+  },
+  {
+   "cc": "TH",
+   "name": "Lam Luk Ka (SOFTCOM 새 화면)",
+   "verdict": "예약 정보 안 보임(문의·폼)",
+   "status": 200,
+   "title": "Golf Booking : Thailand Golf Booking",
+   "url": "https://www.thailandgolfbooking.com/lamlukka/Booking/Default.aspx",
+   "times": 0,
+   "prices": [],
+   "iframes": [],
+   "xhr": [],
+   "error": "",
+   "target": "https://www.thailandgolfbooking.com/lamlukka/customer-llk.html"
+  },
+  {
+   "cc": "JP",
+   "name": "Kisaichi (Accordia)",
+   "verdict": "예약창이 다른 사이트(틀 안)",
+   "status": 200,
+   "title": "アコーディアWeb",
+   "url": "https://www.accordiagolf.com/404.php",
+   "times": 0,
+   "prices": [],
+   "iframes": [
+    "www.googletagmanager.com",
+    "cache.send.microad.jp",
+    "gum.criteo.com"
+   ],
+   "xhr": [
+    "https://w2-c9dea2a81a9e4d3c963d5887958afeb5.ecs.eu-west-1.on.aws/events",
+    "https://gum.criteo.com/sid/json",
+    "https://cdn.microad.jp/track/json/config.json",
+    "https://cdn.microad.jp/track/json/config.json",
+    "https://cdn.microad.jp/track/json/config.json",
+    "https://cdn.microad.jp/track/json/config.json"
+   ],
+   "error": "",
+   "target": "https://www.accordiagolf.com/golfCourse/osaka/kisaichi/"
+  },
+  {
+   "cc": "JP",
+   "name": "Omigawa Tokyu (자체)",
+   "verdict": "가격 보임(티타임 없음)",
+   "status": 200,
+   "title": "ゴルフ場予約検索 | 東急ゴルフリゾート",
+   "url": "https://reservation.tokyu-golf-resort.com/?golf_course_id=16",
+   "times": 0,
+   "prices": [
+    "30,000\n円",
+    "¥5,000",
+    "¥4,227",
+    "¥7,500",
+    "¥6,500",
+    "¥9,900"
+   ],
+   "iframes": [
+    "www.googletagmanager.com"
+   ],
+   "xhr": [
+    "https://kitchen.juicer.cc/version/",
+    "https://log-v4-insight.kaizenplatform.net/kz/insight/event",
+    "https://log-v4-insight.kaizenplatform.net/kz/insight/event",
+    "https://kitchen.juicer.cc/c/",
+    "https://audiencedata.im-apps.net/imuid/get",
+    "https://kitchen.juicer.cc/activity/",
+    "https://kitchen.juicer.cc/activity/set/"
+   ],
+   "error": "",
+   "target": "https://reservation.tokyu-golf-resort.com/?golf_course_id=16"
+  },
+  {
+   "cc": "JP",
+   "name": "Higashi-Chiba (next-golf)",
+   "verdict": "예약 정보 안 보임(문의·폼)",
+   "status": 200,
+   "title": "ゴルフ場予約の記事一覧 | next-golf.jp",
+   "url": "https://next-golf.jp/golf-booking",
+   "times": 0,
+   "prices": [],
+   "iframes": [],
+   "xhr": [],
+   "error": "",
+   "target": "https://next-golf.jp/golf-booking"
+  },
+  {
+   "cc": "JP",
+   "name": "라쿠텐 GORA 골프장 화면",
+   "verdict": "가격 보임(티타임 없음)",
+   "status": 200,
+   "title": "ゴルフ場予約・検索・コース案内・コンペの予約【楽天GORA】",
+   "url": "https://gora.golf.rakuten.co.jp/",
+   "times": 0,
+   "prices": [
+    "5,000円"
+   ],
+   "iframes": [
+    "gum.criteo.com",
+    "www.google.com",
+    "google-bidout-d.openx.net",
+    "cm.g.doubleclick.net"
+   ],
+   "xhr": [
+    "https://gora.golf.rakuten.co.jp/_nuxt/builds/meta/371a8565-a5eb-410a-b360-82b19aed308a.json",
+    "https://gora.golf.rakuten.co.jp/inc/common/top/emergency_info.json",
+    "https://gora.golf.rakuten.co.jp/inc/top/top-slider.json",
+    "https://ep1.adtrafficquality.google/getconfig/sodar",
+    "https://gora.golf.rakuten.co.jp/inc/top/middle.json",
+    "https://api.gora.golf.rakuten.co.jp/golf/api/",
+    "https://gora.golf.rakuten.co.jp/inc/top/middle-slider.json",
+    "https://gora.golf.rakuten.co.jp/inc/gora/terms_of_service.json"
+   ],
+   "error": "",
+   "target": "https://gora.golf.rakuten.co.jp/"
+  },
+  {
+   "cc": "VN",
+   "name": "Montgomerie Links",
+   "verdict": "로그인 필요",
+   "status": 200,
+   "title": "Booking Golf Montgomerie Links",
+   "url": "https://www.montgomerielinks.com/booking-golf",
+   "times": 0,
+   "prices": [],
+   "iframes": [
+    "course.golfscape.com"
+   ],
+   "xhr": [
+    "https://yf-b498ef1790e74b69af7f2475cece9e0e.ecs.us-west-2.on.aws/events",
+    "https://yf-b498ef1790e74b69af7f2475cece9e0e.ecs.us-west-2.on.aws/events"
+   ],
+   "error": "",
+   "target": "https://www.montgomerielinks.com/booking-golf"
+  },
+  {
+   "cc": "TW",
+   "name": "信誼 Hsin Yi",
+   "verdict": "예약창이 다른 사이트(틀 안)",
+   "status": 200,
+   "title": "信誼高爾夫球場",
+   "url": "https://hsinyigolf.com.tw/booking.html",
+   "times": 0,
+   "prices": [],
+   "iframes": [
+    "hsinyigolf.com.tw"
+   ],
+   "xhr": [],
+   "error": "",
+   "target": "https://hsinyigolf.com.tw/booking.html"
+  },
+  {
+   "cc": "PH",
+   "name": "Valley Golf",
+   "verdict": "예약 정보 안 보임(문의·폼)",
+   "status": 200,
+   "title": "Online Venue Reservation – Valley Golf and Country Club, Inc",
+   "url": "https://valleygolf.com.ph/online-venue-reservation/",
+   "times": 0,
+   "prices": [],
+   "iframes": [],
+   "xhr": [
+    "https://valleygolf.com.ph/wp-json/contact-form-7/v1/contact-forms/2965/feedback/schema"
+   ],
+   "error": "",
+   "target": "https://valleygolf.com.ph/online-venue-reservation/"
+  },
+  {
+   "cc": "VN",
+   "name": "Montgomerie Links (Golfscape 예약창)",
+   "verdict": "예약 정보 안 보임(문의·폼)",
+   "status": 200,
+   "title": "golfscape Widget",
+   "url": "https://course.golfscape.com/e15156/vietnam/da-nang/montgomerie-links-golf-club",
+   "times": 1,
+   "prices": [],
+   "iframes": [],
+   "xhr": [
+    "https://yf-b498ef1790e74b69af7f2475cece9e0e.ecs.us-west-2.on.aws/events",
+    "https://yf-b498ef1790e74b69af7f2475cece9e0e.ecs.us-west-2.on.aws/events"
+   ],
+   "error": "",
+   "target": "https://course.golfscape.com/e15156/vietnam/da-nang/montgomerie-links-golf-club"
+  },
+  {
+   "cc": "MY",
+   "name": "Els Ocean (Chronogolf 예약창)",
+   "verdict": "예약창이 다른 사이트(틀 안)",
+   "status": 200,
+   "title": "Booking Widget | CHRONOGOLF",
+   "url": "https://www.chronogolf.com/en/club/19589/widget?medium=widget&source=club",
+   "times": 0,
+   "prices": [],
+   "iframes": [
+    "www.googletagmanager.com",
+    "www.google.com",
+    "js.stripe.com"
+   ],
+   "xhr": [
+    "https://maps.googleapis.com/maps/api/mapsjs/gen_204",
+    "https://www.chronogolf.com/frontend/marketplace/assets/i18n/en.json",
+    "https://www.chronogolf.com/marketplace/organizations/19589",
+    "https://www.chronogolf.com/private_api/clubs/19589/tax",
+    "https://www.chronogolf.com/marketplace/organizations/19589/affiliation_types",
+    "https://www.chronogolf.com/marketplace/clubs/19589/courses",
+    "https://www.chronogolf.com/marketplace/clubs/19589/products",
+    "https://m.stripe.com/6"
+   ],
+   "error": "",
+   "target": "https://www.chronogolf.com/en/club/19589/widget?medium=widget&source=club"
+  },
+  {
+   "cc": "MY",
+   "name": "KL Golf & Country Club",
+   "verdict": "예약창이 다른 사이트(틀 안)",
+   "status": 200,
+   "title": "Booking | Kuala Lumpur Golf & Country Club Berhad",
+   "url": "https://www.klgcc.com/booking",
+   "times": 0,
+   "prices": [],
+   "iframes": [
+    "www.googletagmanager.com",
+    "www.google.com",
+    "11645410.fls.doubleclick.net"
+   ],
+   "xhr": [
+    "https://mpc-prod-24-s6uit34pua-uw.a.run.app/events",
+    "https://www.googleadservices.com/pagead/conversion/10936881710/",
+    "https://p0-b38350eb7d034b0fb67b0b36c767d56f.ecs.us-east-1.on.aws/events",
+    "https://mpc-pilot-3-s6uit34pua-ew.a.run.app/events"
+   ],
+   "error": "",
+   "target": "https://www.klgcc.com/booking"
+  },
+  {
+   "cc": "MY",
+   "name": "Forest City",
+   "verdict": "로그인 필요",
+   "status": 200,
+   "title": "Golf Booking – Forest City Golf Resort",
+   "url": "https://fcgolfresort.com/golf-booking/",
+   "times": 0,
+   "prices": [],
+   "iframes": [
+    "www.google.com"
+   ],
+   "xhr": [],
+   "error": "",
+   "target": "https://fcgolfresort.com/golf-booking/"
+  },
+  {
+   "cc": "MY",
+   "name": "Els Club Desaru",
+   "verdict": "예약창이 다른 사이트(틀 안)",
+   "status": 200,
+   "title": "Book Tee Times at Desaru Coast - The Els Club Malaysia",
+   "url": "https://www.elsclubmalaysia.com/book-tee-times-at-desaru-coast/",
+   "times": 0,
+   "prices": [],
+   "iframes": [
+    "course.golfscape.com",
+    "www.chronogolf.com"
+   ],
+   "xhr": [
+    "https://maps.googleapis.com/maps/api/mapsjs/gen_204",
+    "https://maps.googleapis.com/maps/api/mapsjs/gen_204",
+    "https://www.chronogolf.com/frontend/marketplace/assets/i18n/en.json",
+    "https://www.chronogolf.com/frontend/marketplace/assets/i18n/en.json",
+    "https://www.chronogolf.com/marketplace/organizations/19601",
+    "https://www.chronogolf.com/private_api/clubs/19601/tax",
+    "https://www.chronogolf.com/marketplace/clubs/19601/courses",
+    "https://www.chronogolf.com/marketplace/organizations/19601/affiliation_types"
+   ],
+   "error": "",
+   "target": "https://www.elsclubmalaysia.com/book-tee-times-at-desaru-coast/"
+  },
+  {
+   "cc": "ID",
+   "name": "Bukit Pandawa",
+   "verdict": "예약 정보 안 보임(문의·폼)",
+   "status": 200,
+   "title": "Book Tee Times | Bukit Pandawa Golf & Country Club · Unforgettable Bali Golf Exp",
+   "url": "https://www.bukitpandawagolf.com/booknow/",
+   "times": 0,
+   "prices": [],
+   "iframes": [],
+   "xhr": [],
+   "error": "",
+   "target": "https://www.bukitpandawagolf.com/booknow.php"
+  },
+  {
+   "cc": "ID",
+   "name": "Damai Indah",
+   "verdict": "예약 정보 안 보임(문의·폼)",
+   "status": 200,
+   "title": "Damai Indah Golf",
+   "url": "https://www.damaiindahgolf.com/index.asp?fuseaction=golf_booking",
+   "times": 0,
+   "prices": [],
+   "iframes": [],
+   "xhr": [],
+   "error": "",
+   "target": "https://www.damaiindahgolf.com/index.asp?fuseaction=golf_booking"
+  },
+  {
+   "cc": "ID",
+   "name": "Golf Graha Famili",
+   "verdict": "예약 정보 안 보임(문의·폼)",
+   "status": 200,
+   "title": "Golf Graha Famili .: Book Now :.",
+   "url": "https://golfgraha.com/home/booknow",
+   "times": 1,
+   "prices": [],
+   "iframes": [],
+   "xhr": [],
+   "error": "",
+   "target": "https://golfgraha.com/home/booknow"
+  },
+  {
+   "cc": "SG",
+   "name": "Singapore Orchid",
+   "verdict": "거절(403)",
+   "status": 403,
+   "title": "Just a moment...",
+   "url": "https://occ.ngwt.com.sg/golf/cgi-bin/gf_login.cgi",
+   "times": 0,
+   "prices": [],
+   "iframes": [],
+   "xhr": [],
+   "error": "",
+   "target": "https://www.orchidclub.com/book/book-tee-time"
+  },
+  {
+   "cc": "SG",
+   "name": "Laguna National",
+   "verdict": "거절(404)",
+   "status": 404,
+   "title": "Sitemap",
+   "url": "https://www.lagunanational.com/international-golf-bookings",
+   "times": 1,
+   "prices": [],
+   "iframes": [
+    "www.googletagmanager.com",
+    "weatherwidget.io"
+   ],
+   "xhr": [
+    "https://p0-b38350eb7d034b0fb67b0b36c767d56f.ecs.us-east-1.on.aws/events",
+    "https://forecast7.com/en/1d35103d82/singapore/",
+    "https://www.thehotelsnetwork.com/agent/init-visitor",
+    "https://www.thehotelsnetwork.com/agent/init-visit"
+   ],
+   "error": "",
+   "target": "https://www.lagunanational.com/international-golf-bookings"
+  },
+  {
+   "cc": "CN",
+   "name": "Mission Hills",
+   "verdict": "가격 보임(티타임 없음)",
+   "status": 200,
+   "title": "观澜湖度假酒店线上预订平台",
+   "url": "https://hotelbooking.missionhillschina.com/#/home",
+   "times": 0,
+   "prices": [
+    "CNY1,799.00",
+    "CNY2,580.00"
+   ],
+   "iframes": [],
+   "xhr": [
+    "https://booking.sds.shijicloud.com/api/v1/booking/hotel-configs",
+    "https://booking.sds.shijicloud.com/api/v1/booking/zh-CN/pages/d7de985f-586e-452c-817d-4fca8693d138",
+    "https://booking.sds.shijicloud.com/api/v1/booking/zh-CN/call",
+    "https://booking.sds.shijicloud.com/api/v1/booking/hotel-configs/exchange",
+    "https://booking.sds.shijicloud.com/api/v1/booking/zh-CN/hotels/search",
+    "https://booking.sds.shijicloud.com/api/v1/booking/hotel-configs/footer",
+    "https://booking.sds.shijicloud.com/api/v1/booking/hotel-configs/exchange",
+    "https://booking.sds.shijicloud.com/api/v1/booking/zh-CN/hotels/search"
+   ],
+   "error": "",
+   "target": "https://hotelbooking.missionhillschina.com/"
+  }
+ ]
+}
