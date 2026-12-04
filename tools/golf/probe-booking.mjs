@@ -12,13 +12,15 @@ export const TARGETS = [
   ['TH', 'Royal Hills (Good Drive)', 'https://royalhills.gooddrive.golf/booking'],
   ['TH', 'Panya Indra (SOFTCOM)', 'https://www.thailandgolfbooking.com/panya/customer-pny.html'],
   ['TH', 'Lam Luk Ka (SOFTCOM 새 화면)', 'https://www.thailandgolfbooking.com/lamlukka/customer-llk.html'],
-  ['JP', 'Kisaichi (Accordia)', 'https://accordiagolf.com/golfCourse/osaka/kisaichi/'],
+  ['JP', 'Kisaichi (Accordia)', 'https://www.accordiagolf.com/golfCourse/osaka/kisaichi/'],
   ['JP', 'Omigawa Tokyu (자체)', 'https://reservation.tokyu-golf-resort.com/?golf_course_id=16'],
   ['JP', 'Higashi-Chiba (next-golf)', 'https://next-golf.jp/golf-booking'],
   ['JP', '라쿠텐 GORA 골프장 화면', 'https://gora.golf.rakuten.co.jp/'],
   ['VN', 'Montgomerie Links', 'https://www.montgomerielinks.com/booking-golf'],
   ['TW', '信誼 Hsin Yi', 'https://hsinyigolf.com.tw/booking.html'],
   ['PH', 'Valley Golf', 'https://valleygolf.com.ph/online-venue-reservation/'],
+  ['VN', 'Montgomerie Links (Golfscape 예약창)', 'https://course.golfscape.com/e15156/vietnam/da-nang/montgomerie-links-golf-club'],
+  ['MY', 'Els Ocean (Chronogolf 예약창)', 'https://www.chronogolf.com/en/club/19589/widget?medium=widget&source=club'],
   ['MY', 'KL Golf & Country Club', 'https://www.klgcc.com/booking'],
   ['MY', 'Forest City', 'https://fcgolfresort.com/golf-booking/'],
   ['MY', 'Els Club Desaru', 'https://www.elsclubmalaysia.com/book-tee-times-at-desaru-coast/'],
@@ -46,7 +48,8 @@ export function judge(r) {
   let verdict;
   if (r.error) verdict = '열리지 않음';
   else if ((r.status || 0) >= 400) verdict = `거절(${r.status})`;
-  else if (CAPTCHA.test(r.title || '') || CAPTCHA.test(html.slice(0, 60000)) && text.length < 2000) verdict = '막힘(CAPTCHA·접근 제한)';
+  // 문의 양식에 붙은 스팸 방지(reCAPTCHA)는 막힘이 아니다. 화면 전체가 확인 화면일 때만 막힘
+  else if (CAPTCHA.test(r.title || '') || (CAPTCHA.test(html.slice(0, 60000)) && text.length < 300)) verdict = '막힘(CAPTCHA·접근 제한)';
   else if (times.size >= 5 && prices.length) verdict = '티타임·가격 보임';
   else if (times.size >= 5) verdict = '티타임 보임(가격 없음)';
   else if (prices.length) verdict = '가격 보임(티타임 없음)';
@@ -81,7 +84,11 @@ async function main() {
   const how = process.argv[2] || 'local';
   if (how === 'seoul' && !process.env.KR_BROWSER_TOKEN) { console.log('KR_BROWSER_TOKEN 없음'); process.exit(1); }
   let browser = null;
-  if (how === 'local') browser = await (await import('playwright')).chromium.launch();
+  if (how === 'local') {
+    let pw;
+    try { pw = await import('playwright'); } catch { pw = (await import('node:module')).createRequire(`${process.env.NODE_PATH || '/usr/lib/node_modules'}/`)('playwright'); }
+    browser = await pw.chromium.launch();
+  }
   const out = { how, at: new Date().toISOString(), results: [] };
   for (const [cc, name, url] of TARGETS) {
     const r = how === 'local' ? await openLocal(browser, url) : await openSeoul(url);
