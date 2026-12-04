@@ -137,7 +137,7 @@ for (const scale of ['big', 'small']) {
   ok(rank(wx(rainy)) === 'io', '날씨: 비 오는 날은 실내가 야외보다 위');
   ok(rr.find((r) => r.place.id === 'i').reasons.some((x) => x.kind === 'rain-in') && rr.find((r) => r.place.id === 'o').reasons.some((x) => x.kind === 'rain-out'), '날씨: 비 예보 사유 문구가 붙음');
   ok(rank({ cells: {}, start: '2026-12-05', end: '2026-12-05' }) === rank(null), '날씨: 예보가 없으면 영향 없음');
-  ok(W.weatherFactor('out', 1) < W.weatherFactor('mix', 1) && W.weatherFactor('mix', 1) < 1 && W.weatherFactor('in', 1) > 1 && W.weatherFactor('out', 0) === 1, '날씨: 야외 −45%·혼합 −10%·실내 +25%, 맑으면 1배');
+  ok(W.weatherFactor('out', 1) < W.weatherFactor('mix', 1) && W.weatherFactor('mix', 1) < 1 && W.weatherFactor('in', 1) > 1 && W.weatherFactor('out', 0) === 1, '날씨: 야외 −75%·혼합 −20%·실내 +40%, 맑으면 1배');
   ok(W.badness({ pop: 100, mm: 45, code: 65 }) === 1 && W.badness({ pop: 7, mm: 0, code: 3 }) === 0, '날씨: 나쁨 정도 계산');
 }
 

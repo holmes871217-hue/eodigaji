@@ -11,6 +11,8 @@ import { memberLabel } from '../core/segments.js';
 import { SHOP_KINDS } from '../core/nearby.js';
 import { esc, icon, rangeText, heartBtn, naverQuery, googleMapUrl, kakaoPinUrl, kakaoId } from './util.js';
 import { favSet, favKey } from '../core/favs.js';
+import { codeInfo, forecastDays, badness, placeEnv, ENV_LABEL, FORECAST_DAYS } from '../core/weather.js';
+import { fmtDate } from '../core/dates.js';
 import { golfSheet, golfTourSheet, golfCourseSheet, golfStaysSheet, golfLocSheet, golfTeeSheet, golfPicksSheet } from './golf.js';
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
@@ -305,6 +307,31 @@ function eventSheet(e) {
     </div>`;
 }
 
+/** 비 예보 칩을 누르면 열리는 "그 지역 일기예보" 창 */
+function weatherSheet(place, c, start, end) {
+  const days = forecastDays(c.weather?.cells, place);
+  const env = placeEnv(place);
+  const note = env === 'in' ? '실내 장소라 비·눈이 오면 순위를 올렸어요.' : env === 'out' ? '야외 장소라 비·눈이 오면 순위를 낮췄어요.' : '실내·야외를 함께 즐기는 곳이라 비·눈이 오면 순위를 조금 낮췄어요.';
+  const rows = days.length
+    ? days.map((d) => {
+        const ci = codeInfo(d.code);
+        const trip = d.date >= start && d.date <= end;
+        const wet = badness(d) >= 0.35;
+        return `<li class="wx-row${trip ? ' is-trip' : ''}${wet ? ' is-wet' : ''}"><span class="wx-date">${esc(fmtDate(d.date))}${trip ? '<i>가는 날</i>' : ''}</span><span class="wx-ico" aria-hidden="true">${ci.icon}</span><span class="wx-txt">${esc(ci.text)}</span><span class="wx-pop">☔ ${Math.round(d.pop ?? 0)}%${d.mm >= 0.5 ? ` · ${d.mm.toFixed(1)}mm` : ''}</span><span class="wx-t">${Math.round(d.tmin)}° / ${Math.round(d.tmax)}°</span></li>`;
+      }).join('')
+    : '<li class="wx-empty">이 지역 예보를 아직 받지 못했어요.</li>';
+  return `
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-title" id="sheet-title">${esc(place.name)} 일기예보</h2>
+        <p class="muted">${esc(place.region || '')} · ${esc(ENV_LABEL[env])} 장소</p>
+      </div>
+    </div>
+    <p class="wx-note">${esc(note)}</p>
+    <ul class="wx-list">${rows}</ul>
+    <p class="muted">출처: Open-Meteo(open-meteo.com). 오늘부터 ${FORECAST_DAYS}일 뒤까지의 예보이고, 지역은 가까운 0.5도(약 50km) 칸 기준이에요. 예보는 바뀔 수 있어요.</p>`;
+}
+
 export function renderSheet(state, c) {
   const s = state.ui.sheet;
   if (!s) return '';
@@ -315,6 +342,9 @@ export function renderSheet(state, c) {
   } else if (s.type === 'event') {
     const ev = (c.eventsAll || [...c.tripEvents, ...c.upcoming]).find((e) => e.id === s.id);
     if (ev) inner = eventSheet(ev);
+  } else if (s.type === 'weather') {
+    const row = c.rankedAll.find((r) => r.place.id === s.id);
+    if (row) inner = weatherSheet(row.place, c, c.wxStart, c.wxEnd);
   } else if (s.type === 'trend') {
     inner = trendSheet();
   } else if (s.type === 'course') {

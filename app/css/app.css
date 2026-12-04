@@ -170,6 +170,15 @@ svg { flex: none; }
 .wx-banner { margin: 10px 0 2px; padding: 10px 12px; border-radius: var(--r-md, 14px); background: #fff; border: 1.5px solid #9cc7f5; color: #0b3f66; font-size: var(--fs-sm); line-height: 1.5; }
 .wx-banner b { font-weight: 800; }
 .wx-banner.is-fair { background: #fff; border-color: transparent; color: var(--ink-2); }
+.why-tap { cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.wx-note { margin: 4px 0 10px; font-size: var(--fs-sm); color: var(--ink-2); }
+.wx-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
+.wx-row { display: grid; grid-template-columns: 78px 24px 1fr auto auto; gap: 6px; align-items: center; padding: 8px 10px; border-radius: 12px; background: #fff; font-size: var(--fs-sm); }
+.wx-row.is-trip { outline: 2px solid #5b8def; background: #eef4ff; font-weight: 700; }
+.wx-row.is-wet .wx-pop { color: #0b4f7a; font-weight: 800; }
+.wx-date i { display: block; font-style: normal; font-size: 11px; color: #2f5fd0; }
+.wx-pop, .wx-t { white-space: nowrap; color: var(--ink-2); }
+.wx-empty { padding: 12px; color: var(--ink-2); }
 .why-park { display: inline-flex; align-items: center; gap: 4px; background: #dfe9ff; color: #1d3a8a; }
 .why-park i { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 4px; background: #2f5fd0; color: #fff; font-style: normal; font-size: 10px; font-weight: 800; }
 .why-park.is-no { background: var(--steady-soft); color: var(--ink-2); }
