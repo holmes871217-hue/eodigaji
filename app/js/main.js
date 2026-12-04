@@ -154,7 +154,10 @@ function render() {
   // 해외 골프장: 보이는 카드의 공항 항공권을 라운딩 일정으로 조회(끝나면 다시 그린다)
   const fn = abroadFareNeeds(state, golfData);
   // 항공권 결과가 여러 개 연달아 오면 0.3초 모아서 한 번만 다시 그린다
-  if (fn?.iatas.length) requestFares(fn.iatas, fn.trip, () => { clearTimeout(fareRenderTimer); fareRenderTimer = setTimeout(() => update(() => {}, { persist: false }), 300); });
+  const fareDone = () => { clearTimeout(fareRenderTimer); fareRenderTimer = setTimeout(() => update(() => {}, { persist: false }), 300); };
+  if (fn?.iatas.length) requestFares(fn.iatas, fn.trip, fareDone);
+  // 찜 합계 창에서 항공사를 고르면 그 항공사로 다시 조회
+  if (fn && state.ui.golf.fAir && sheets.some((x) => x.type === 'golf-picks')) requestFares(fn.pickIatas || [], fn.trip, fareDone, state.ui.golf.fAir);
   const slides = document.querySelector('[data-slides]');
   if (slides) syncSlides(slides);
 
@@ -590,6 +593,22 @@ root.addEventListener('click', (ev) => {
       update(() => { state.ui.golf.tee = tee; state.ui.golf.max = 20; }, { persist: false });
       break;
     }
+    case 'golf-stay-pick':
+      // 찜 합계 창: 숙소 하나 고르기(다시 누르면 풀기)
+      update(() => { state.ui.golf.stay = state.ui.golf.stay === v ? '' : v; }, { persist: false });
+      break;
+    case 'golf-f-air':
+      update(() => { state.ui.golf.fAir = v || ''; state.ui.golf.fSel = ''; }, { persist: false });
+      break;
+    case 'golf-f-out':
+      update(() => { state.ui.golf.fOut = v || 'all'; state.ui.golf.fSel = ''; }, { persist: false });
+      break;
+    case 'golf-f-late':
+      update(() => { state.ui.golf.fLate = !state.ui.golf.fLate; state.ui.golf.fSel = ''; }, { persist: false });
+      break;
+    case 'golf-f-sel':
+      update(() => { state.ui.golf.fSel = v; }, { persist: false });
+      break;
     case 'golf-picks-clear':
       // 해외 찜 전부 빼기(확인 후)
       if (window.confirm(`찜한 골프장 ${(state.ui.golf.picks || []).length}곳을 모두 뺄까요?`)) {

@@ -324,13 +324,15 @@ app.get('/fare', async (req, res) => {
   const to = String(req.query.to || '').toUpperCase(), dep = String(req.query.dep || ''), ret = String(req.query.ret || '');
   const after = Math.max(0, Math.min(23, Number(req.query.after ?? 17)));
   if (!/^[A-Z]{3}$/.test(to) || !/^\d{4}-\d{2}-\d{2}$/.test(dep) || !/^\d{4}-\d{2}-\d{2}$/.test(ret)) return res.status(400).json({ error: 'to, dep, ret 필요' });
-  const key = `${to}|${dep}|${ret}|${after}`;
+  // 항공사 거르기(선택): airlines=KE,OZ 처럼 두 글자 코드를 쉼표로
+  const airlines = String(req.query.airlines || '').toUpperCase().split(',').map((x) => x.trim()).filter((x) => /^[A-Z0-9]{2}$/.test(x)).slice(0, 5);
+  const key = `${to}|${dep}|${ret}|${after}|${airlines.join(',')}`;
   const hit = fareCache.get(key);
   if (hit && Date.now() - hit.at < 6 * 3600e3) return res.json({ ...hit.data, cached: true });
   if (fareRunning >= 3) return res.status(429).json({ error: '조회가 많아요. 잠시 후 다시' });
   fareRunning++;
   try {
-    const body = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search_naver_flights', arguments: { departure: 'ICN', arrival: to, departureDate: dep, returnDate: ret } } };
+    const body = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search_naver_flights', arguments: { departure: 'ICN', arrival: to, departureDate: dep, returnDate: ret, ...(airlines.length ? { airlines } : {}) } } };
     const r = await fetch(NAVER_MCP, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' }, body: JSON.stringify(body), signal: AbortSignal.timeout(90000) });
     const raw = await r.text();
     const line = raw.split('\n').find((l) => l.startsWith('data:'));
@@ -341,7 +343,10 @@ app.get('/fare', async (req, res) => {
     const fit = list.filter((f) => f.backDep && hour(f.backDep) >= after).sort((a, b) => a.price - b.price);
     const any = [...list].sort((a, b) => a.price - b.price);
     const pick = fit[0] || any[0] || null;
-    const data = { to, dep, ret, after, src: 'naver', at: new Date().toISOString(), min: any[0]?.price || null, pick, fitsAfter: Boolean(fit[0]), n: list.length };
+    // 앱에서 사용자가 다시 고를 수 있게 같은 편 조합은 가장 싼 것 하나만 남긴 목록도 준다
+    const seen = new Set();
+    const uniq = any.filter((f) => { const k = `${f.out}|${f.back}|${f.outDep}|${f.backDep}`; if (seen.has(k)) return false; seen.add(k); return true; });
+    const data = { to, dep, ret, after, airlines, src: 'naver', at: new Date().toISOString(), min: any[0]?.price || null, pick, fitsAfter: Boolean(fit[0]), n: list.length, list: uniq };
     if (pick) fareCache.set(key, { at: Date.now(), data });
     res.json(data);
   } catch (e) {

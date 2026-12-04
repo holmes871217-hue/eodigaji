@@ -1022,3 +1022,21 @@ svg { flex: none; }
 .golf-panel .golf-nights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 10px; padding: 6px 0 0; border-top: 1px solid #e6ecf8; overflow: visible; }
 .golf-panel .golf-nights .chip { justify-content: center; background: transparent; border: 0; }
 .golf-panel .golf-nights .chip.is-on { background: var(--ink); color: #fff; }
+
+/* 해외 찜 합계 창: 골프장 이름 버튼 · 숙소 고르기 · 항공권 목록 · 맨 아래 합계 */
+.golf-sub small { font-family: var(--font-body, inherit); font-size: 12px; font-weight: 400; color: var(--ink-2); margin-left: 6px; }
+.golf-pick-name { display: block; padding: 0; border: 0; background: none; text-align: left; color: var(--ink); cursor: pointer; max-width: 100%; }
+.golf-pick-name b { text-decoration: underline; text-decoration-color: #c9d4ee; text-underline-offset: 3px; }
+.golf-stays.is-pickable li { display: flex; flex-direction: column; gap: 6px; }
+.golf-stays.is-pickable li.is-chosen { outline: 2px solid var(--accent); border-radius: 18px; background: #fff6d6; }
+.golf-stay-pick { align-self: stretch; min-height: 40px; margin: 0 10px 10px; border: 1.5px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink); font-weight: 700; font-size: 13px; }
+.golf-stays li.is-chosen .golf-stay-pick { background: var(--ink); color: #fff; }
+.fl-filters { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.fl-filters .chip { min-height: 36px; font-size: 12.5px; }
+.fl-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.fl-row { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); text-align: left; font-size: 12.5px; }
+.fl-row .fl-leg { grid-column: 1; }
+.fl-row .fl-price { grid-column: 2; grid-row: 1 / span 2; font-size: 15px; }
+.fl-row.is-on { border-color: var(--ink); background: #f1f5fd; box-shadow: inset 4px 0 0 var(--accent); }
+.golf-total-box { margin-top: 16px; border: 2px solid var(--ink); }
+.golf-total-box .golf-sub { margin-top: 0; }
