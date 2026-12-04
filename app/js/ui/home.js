@@ -43,7 +43,7 @@ function placeCard(r, i, favs) {
           <span class="pcard-title">${esc(p.name)}</span>
           <span class="pcard-meta"><span class="badge badge-${r.kind}">${KIND_LABEL[r.kind]}</span>${p.scale === 'small' ? `${esc(cat.label)} · ` : ''}${esc(p.region)} · ${tripLabel(r.km, r.min)}</span>
           <span class="pcard-chips">
-            ${r.reasons.map((x) => (x.kind === 'rain-in' || x.kind === 'rain-out' ? `<span class="why why-${x.kind} why-tap" role="button" tabindex="0" data-action="open-weather" data-id="${esc(p.id)}">${esc(x.text)} ›</span>` : `<span class="why why-${x.kind}">${esc(x.text)}</span>`)).join('')}
+            ${r.reasons.slice(0, 2).map((x) => (x.kind === 'rain-in' || x.kind === 'rain-out' ? `<span class="why why-${x.kind} why-tap" role="button" tabindex="0" data-action="open-weather" data-id="${esc(p.id)}">${esc(x.text)} ›</span>` : `<span class="why why-${x.kind}">${esc(x.text)}</span>`)).join('')}
             ${HOT_CHIP[p.hot] ? `<span class="why why-hot is-${p.hot}">${HOT_CHIP[p.hot]}${p.hotQ === 0 ? ' · 자료 적음' : ''}</span>` : ''}
             ${park.short ? `<span class="why why-park ${park.state === 'no' ? 'is-no' : ''}"><i aria-hidden="true">P</i>${esc(park.short)}</span>` : ''}
           </span>
@@ -59,15 +59,15 @@ const MAX_RESULTS = 100; // 추천 결과는 최대 100곳까지만 보여준다
 function wxBanner(profile, c) {
   const st = c.wxStatus;
   if (st === 'wait' || st === 'fail') return '';
-  if (st === 'far') return `<p class="wx-banner is-fair">☁️ 일기예보는 오늘부터 ${FORECAST_DAYS}일 뒤까지만 받을 수 있어서, 이 날짜는 날씨를 반영하지 않았어요.</p>`;
+  if (st === 'far') return `<p class="wx-banner is-fair">☁️ 예보는 ${FORECAST_DAYS}일 뒤까지만 있어 날씨는 반영 안 했어요</p>`;
   if (st === 'none' || !c.wxHere) return '';
   const w = c.wxHere;
   const kind = w.snow ? '눈' : '비';
   if (w.bad >= 0.35) {
     const days = w.days.filter((d) => d.pop >= 50 || d.mm >= 3).map((d) => `${Number(d.date.slice(5, 7))}/${Number(d.date.slice(8))}`).join('·');
-    return `<p class="wx-banner">${w.snow ? '❄️' : '☔'} <b>가는 날 ${kind} 예보</b>${days ? ` (${days})` : ''} · 강수확률 최대 ${w.pop}%. 실내 장소를 위로, 야외 장소를 아래로 옮겼어요.</p>`;
+    return `<p class="wx-banner">${w.snow ? '❄️' : '☔'} <b>가는 날 ${kind} 예보</b>${days ? ` (${days})` : ''} · 실내를 위로 올렸어요</p>`;
   }
-  return `<p class="wx-banner is-fair">🌤️ 가는 날 비·눈 예보가 없어요(강수확률 최대 ${w.pop}%). 날씨 때문에 순위를 바꾸지 않았어요.</p>`;
+  return ``;
 }
 
 export function renderHome(state, c) {
@@ -101,29 +101,16 @@ export function renderHome(state, c) {
   return `
     ${summaryBar(state)}
 
-    <div class="headline">
-      <p class="headline-date">${esc(fmtLong(profile.date))} · ${esc(nights)}</p>
-      <h1>이번 나들이,<br>어디로 갈까요?</h1>
-    </div>
-    ${wxBanner(profile, c)}
-
     ${modeToggle(profile.mode)}
-    <p class="mode-desc">${profile.mode === 'hot'
-      ? '요즘 검색이 늘고 있는 곳을 먼저 추천해요.'
-      : '많은 사람이 찾던 곳이지만 요즘 검색이 뜸해진 곳을 먼저 추천해요.'}</p>
-
-    <div class="row-between tight">
-      <span class="label">어디까지 볼까요?</span>
-    </div>
-    <div class="chips" role="group" aria-label="장소 규모">
-      ${SCOPES.map((s) => `<button type="button" class="chip ${ui.scope === s.v ? 'is-on' : ''}" data-action="scope" data-v="${s.v}" aria-pressed="${ui.scope === s.v}">${s.label}</button>`).join('')}
-    </div>
-    <p class="mode-desc">${SCOPE_DESC[ui.scope] || SCOPE_DESC.all}</p>
-
-    <div class="row-between tight">
-      <span class="label">이동시간</span>
-    </div>
     ${timeChips(ui.maxMin)}
+    <details class="filter"${ui.scope !== 'all' ? ' open' : ''}>
+      <summary>장소 크기 · ${esc((SCOPES.find((x) => x.v === ui.scope) || SCOPES[1]).label)}</summary>
+      <div class="chips" role="group" aria-label="장소 규모">
+        ${SCOPES.map((x) => `<button type="button" class="chip ${ui.scope === x.v ? 'is-on' : ''}" data-action="scope" data-v="${x.v}" aria-pressed="${ui.scope === x.v}">${x.label}</button>`).join('')}
+      </div>
+      <p class="mode-desc">${SCOPE_DESC[ui.scope] || SCOPE_DESC.all}</p>
+    </details>
+    ${wxBanner(profile, c)}
 
     <div class="row-between">
       <h2 class="h2">추천 <span class="count">${results.length}</span>곳</h2>
