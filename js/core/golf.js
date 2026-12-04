@@ -197,20 +197,21 @@ export const FARE_API = 'https://golfmon-collector-351935360699.asia-northeast3.
 const fares = new Map();
 const fareQueue = [];
 let fareRunning = 0;
-const fareKey = (iata, t) => `${iata}|${t.dep}|${t.ret}`;
-export const fareOf = (iata, t) => (iata ? fares.get(fareKey(iata, t)) : null);
-export function requestFares(iatas, t, onChange) {
+// air: 항공사 두 글자 코드(예: 'KE'). 비우면 전체
+const fareKey = (iata, t, air = '') => `${iata}|${t.dep}|${t.ret}|${air}`;
+export const fareOf = (iata, t, air = '') => (iata ? fares.get(fareKey(iata, t, air)) : null);
+export function requestFares(iatas, t, onChange, air = '') {
   for (const i of new Set(iatas.filter(Boolean))) {
-    const k = fareKey(i, t);
+    const k = fareKey(i, t, air);
     if (fares.has(k)) continue;
     fares.set(k, { state: 'loading' });
-    fareQueue.push([i, k]);
+    fareQueue.push([i, k, air]);
   }
   const pump = () => {
     while (fareRunning < 3 && fareQueue.length) {
-      const [i, k] = fareQueue.shift();
+      const [i, k, a] = fareQueue.shift();
       fareRunning++;
-      fetch(`${FARE_API}?to=${encodeURIComponent(i)}&dep=${t.dep}&ret=${t.ret}&after=17`)
+      fetch(`${FARE_API}?to=${encodeURIComponent(i)}&dep=${t.dep}&ret=${t.ret}&after=17${a ? `&airlines=${encodeURIComponent(a)}` : ''}`)
         .then((r) => r.json())
         .then((j) => fares.set(k, j.pick ? { state: 'ok', ...j } : { state: 'fail' }))
         .catch(() => fares.set(k, { state: 'fail' }))

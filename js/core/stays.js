@@ -131,13 +131,13 @@ export function staysFor(iata, places, onChange, { withAir = true } = {}) {
     }).filter(Boolean);
     if (!rows.length) { Object.assign(res, { state: 'empty' }); return; }
     const best = Math.min(...rows.map((r) => r.max));
-    // 가장 먼 곳까지 시간이 가장 짧은 숙소 기준 +15분 안을 평점 순으로 먼저, 3곳이 안 되면 +30분, +45분 안에서 평점 순으로 채운다
+    // 가장 먼 곳까지 시간이 가장 짧은 숙소 기준 +15분 안을 평점 순으로 먼저, 5곳이 안 되면 +30분, +45분 안에서 평점 순으로 채운다
     const band = (r) => Math.max(1, Math.ceil((r.max - best) / 15)); // 1: +15분 안, 2: +30분 안, 3: +45분 안
     const ordered = rows.filter((r) => r.max <= best + 45).sort((a, b) => band(a) - band(b) || b.h.s - a.h.s || a.max - b.max);
     // 배를 타야 닿는 섬 숙소는 뺀다(구글은 서버에서 배 없는 길로 계산, 오픈스트리트맵은 숙소→공항 길에 배가 있는지 확인)
     const pick = [];
     for (const r of ordered) {
-      if (pick.length >= 3) break;
+      if (pick.length >= 5) break;
       if (m.src === 'osrm' && (islandAway(r.h, pts) || await needsFerry(r.h, air || ps[0]))) continue;
       pick.push(r);
     }
