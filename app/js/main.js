@@ -23,7 +23,9 @@ import { renderDeals } from './ui/deals.js';
 import { renderGolf, abroadFareNeeds, pickPlan, stayMapPoints } from './ui/golf.js';
 import { onTeeTimesChange } from './core/teetimes.js';
 import { onStaysChange } from './core/stays.js';
-import { mountStayMap, mountRunMap } from './ui/map.js';
+import { mountStayMap, mountRunMap, mountPlanMap } from './ui/map.js';
+import { planOf, planFareNeeds, planMapPoints, snapshotPlan } from './ui/golfplan.js';
+import { onRouteChange } from './core/route.js';
 import { loadGolf, requestFares, loadGolfHours } from './core/golf.js';
 import { renderMy } from './ui/mypage.js';
 import { renderSheet } from './ui/sheet.js';
@@ -103,7 +105,8 @@ function ensureGolf() {
 }
 
 onStaysChange(() => update(() => {}, { persist: false }));
-onTeeTimesChange(() => update(() => {}, { persist: false })); // 공식 티타임 자료를 다 받으면 다시 그린다 // 숙소 길찾기 계산이 끝나면 다시 그린다
+onTeeTimesChange(() => update(() => {}, { persist: false }));
+onRouteChange(() => update(() => {}, { persist: false })); // 일정표 길찾기(도로 경로)가 끝나면 다시 그린다
 let lastCompute = null;
 let fareRenderTimer = 0;
 function render() {
@@ -161,7 +164,8 @@ function render() {
   const fareDone = () => { clearTimeout(fareRenderTimer); fareRenderTimer = setTimeout(() => update(() => {}, { persist: false }), 300); };
   if (fn?.iatas.length) requestFares(fn.iatas, fn.trip, fareDone);
   // 찜 합계 창에서 항공사를 고르면 그 항공사로 다시 조회
-  if (fn && state.ui.golf.fAir && sheets.some((x) => x.type === 'golf-picks')) requestFares(fn.pickIatas || [], fn.trip, fareDone, state.ui.golf.fAir);
+  // 찜 탭 여행 계획: 고른 항공사·다른 출국/귀국 날짜 비교 항공권
+  if (sheets.some((x) => x.type === 'golf-picks')) for (const n of planFareNeeds(state, golfData)) requestFares([n.iata], n.trip, fareDone, n.air);
   const slides = document.querySelector('[data-slides]');
   if (slides) syncSlides(slides);
 
@@ -192,6 +196,8 @@ function render() {
 
   const stayEl = document.getElementById('stay-map');
   if (stayEl) { const sm = stayMapPoints(); if (sm) mountStayMap(stayEl, sm); }
+  const planEl = document.getElementById('plan-map');
+  if (planEl) { const pm = planMapPoints(); if (pm) mountPlanMap(planEl, pm); }
 
   if (tab === 'favs') {
     const el = document.getElementById('fav-map');
@@ -598,23 +604,76 @@ root.addEventListener('click', (ev) => {
       break;
     }
     case 'golf-stay-pick':
-      // 찜 합계 창: 숙소 하나 고르기(다시 누르면 풀기)
-      update(() => { state.ui.golf.stay = state.ui.golf.stay === v ? '' : v; }, { persist: false });
+      // 여행 계획: 숙소 하나 고르기(다시 누르면 풀기 → 추천으로)
+      update(() => { const P = planOf(state); P.stay = P.stay === v ? '' : v; });
       break;
     case 'golf-f-air':
-      update(() => { state.ui.golf.fAir = v || ''; state.ui.golf.fSel = ''; }, { persist: false });
-      break;
-    case 'golf-tee-date':
-      update(() => { const g = state.ui.golf; g.tee ||= {}; g.tee[id] = { d: v }; }, { persist: false });
-      break;
-    case 'golf-tee-time':
-      update(() => { const g = state.ui.golf; g.tee ||= {}; const cur = g.tee[id] || {}; const d = el.dataset.d; g.tee[id] = cur.t === v && cur.d === d ? { d } : { d, t: v }; }, { persist: false }); // 같은 시각을 다시 누르면 풀기
-      break;
-    case 'golf-tee-all':
-      update(() => { const g = state.ui.golf; g.teeAll ||= {}; g.teeAll[id] = !g.teeAll[id]; }, { persist: false });
+      update(() => { const P = planOf(state); P.fAir = v || ''; P.fSel = ''; });
       break;
     case 'golf-f-sel':
-      update(() => { state.ui.golf.fSel = v; }, { persist: false });
+      update(() => { const P = planOf(state); P.fSel = P.fSel === v ? '' : v; });
+      break;
+    case 'plan-sec':
+      update(() => { const P = planOf(state); P.open[v] = !(P.open[v] ?? v === 'golf'); }, { persist: false });
+      break;
+    case 'plan-when':
+      update(() => { const P = planOf(state); P.when[id] = v; delete P.tt[id]; });
+      break;
+    case 'plan-tee':
+      update(() => { const P = planOf(state); P.tt[id] = P.tt[id] === v ? '' : v; }); // 같은 시각을 다시 누르면 풀기(추천으로)
+      break;
+    case 'plan-tee-all':
+      update(() => { const P = planOf(state); P.teeAll ||= {}; P.teeAll[id] = !P.teeAll[id]; }, { persist: false });
+      break;
+    case 'plan-stay-sort':
+      update(() => { planOf(state).staySort = v; }, { persist: false });
+      break;
+    case 'plan-f-sort':
+      update(() => { planOf(state).fSort = v; }, { persist: false });
+      break;
+    case 'plan-f-all':
+      update(() => { const P = planOf(state); P.fAll = !P.fAll; }, { persist: false });
+      break;
+    case 'plan-dep':
+      update(() => { const P = planOf(state); P.depOff = Number(v); P.fSel = ''; });
+      break;
+    case 'plan-ret':
+      update(() => { const P = planOf(state); P.retOff = Number(v); P.fSel = ''; });
+      break;
+    case 'plan-dates': {
+      const [d, r] = String(v).split(',').map(Number);
+      update(() => { const P = planOf(state); P.depOff = d; P.retOff = r; P.fSel = ''; });
+      break;
+    }
+    case 'plan-cmp-dates':
+      update(() => { planOf(state).cmpDates = true; }, { persist: false });
+      break;
+    case 'plan-mode':
+      update(() => { planOf(state).mode = v; });
+      break;
+    case 'plan-pax':
+      update(() => { const P = planOf(state); P.pax = Math.max(1, Math.min(8, P.pax + Number(v))); });
+      break;
+    case 'plan-book':
+      update(() => { const P = planOf(state); const b = P.book[v] || {}; P.book[v] = { ...b, done: !b.done }; });
+      break;
+    case 'plan-save': {
+      const snap = snapshotPlan(state, golfData);
+      const name = window.prompt('여행 계획 이름', snap.name);
+      if (name === null) break;
+      snap.name = name.trim().slice(0, 30) || snap.name;
+      update(() => { const g = state.ui.golf; g.plans = [snap, ...(g.plans || [])].slice(0, 10); });
+      break;
+    }
+    case 'plan-load': {
+      const s = (state.ui.golf.plans || []).find((x) => x.id === v);
+      if (s && window.confirm(`"${s.name}" 계획을 불러올까요? 지금 화면의 계획은 바뀌어요(저장해 둔 건 그대로).`)) {
+        update(() => { const g = state.ui.golf; g.picks = [...s.picks]; g.pickN = { ...s.pickN }; g.abDate = s.abDate || ''; g.abNights = s.abNights; g.plan = JSON.parse(JSON.stringify(s.plan)); });
+      }
+      break;
+    }
+    case 'plan-del':
+      if (window.confirm('이 저장한 여행 계획을 지울까요?')) update(() => { const g = state.ui.golf; g.plans = (g.plans || []).filter((x) => x.id !== v); });
       break;
     case 'golf-picks-clear':
       // 해외 찜 전부 빼기(확인 후)
@@ -633,7 +692,7 @@ root.addEventListener('click', (ev) => {
         // 처음 손대면 지금 보이는 자동 배분을 모두 고정한 뒤 바꾼다
         for (const r of plan.rows) if (!Number.isInteger(state.ui.golf.pickN[r.c.id])) state.ui.golf.pickN[r.c.id] = r.n;
         state.ui.golf.pickN[id] = Math.max(0, Math.min(10, row.n + Number(v)));
-      }, { persist: false });
+      });
       break;
     }
     case 'golf-ab-air':
@@ -642,7 +701,7 @@ root.addEventListener('click', (ev) => {
       break;
     case 'golf-ab-nights':
       // 이미 고른 박 수를 다시 누르면 해제 → 라운딩 1회
-      update(() => { const n = Number(v) || 2; state.ui.golf.abNights = state.ui.golf.abNights === n ? 0 : n; state.ui.golf.max = 20; }, { persist: false });
+      update(() => { const n = Number(v) || 2; state.ui.golf.abNights = state.ui.golf.abNights === n ? 0 : n; state.ui.golf.max = 20; });
       break;
     case 'golf-kind':
       update(() => { state.ui.golf.kind = v === 'pack' ? 'pack' : 'course'; state.ui.golf.cont = ''; state.ui.golf.country = ''; state.ui.golf.city = ''; state.ui.golf.max = 20; }, { persist: false });
@@ -929,7 +988,16 @@ root.addEventListener('change', (ev) => {
     update(() => {}, { persist: false });
   } else if (field === 'golf-ab-date') {
     // 해외 라운딩 일정(첫 라운딩 날)
-    if (isValidISO(el.value) && el.value > todayISO()) update(() => { state.ui.golf.abDate = el.value; state.ui.golf.max = 20; }, { persist: false });
+    if (isValidISO(el.value) && el.value > todayISO()) update(() => { state.ui.golf.abDate = el.value; state.ui.golf.max = 20; });
+  } else if (field === 'plan-book-no' || field === 'plan-book-paid') {
+    // 여행 계획 예약 관리: 예약번호·실제 결제 금액(직접 입력)
+    update(() => {
+      const P = planOf(state);
+      const b = P.book[id] || { done: true };
+      if (field === 'plan-book-no') b.no = el.value.trim().slice(0, 40);
+      else { const n = Math.round(Number(el.value)); b.paid = el.value === '' || !Number.isFinite(n) || n < 0 ? '' : Math.min(n, 1e9); }
+      P.book[id] = b;
+    });
   } else if (field === 'car-eff') {
     const n = Number(String(el.value).replace(',', '.'));
     update(() => { state.profile.car ||= { fuel: '', eff: null }; state.profile.car.eff = n > 0 && n < 100 ? n : null; });

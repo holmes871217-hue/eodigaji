@@ -1119,3 +1119,62 @@ svg { flex: none; }
 .tee-more-info p { margin: 4px 0; }
 .tee-link { display: inline-block; margin-top: 6px; font-weight: 700; font-size: 13px; }
 .fl-warn { display: block; margin-top: 2px; color: #b91c1c; font-size: 12px; font-weight: 700; }
+/* 해외 골프 여행 계획(찜 탭) */
+.pl-list { display: grid; gap: 8px; margin: 10px 0; }
+.pl-sec { border: 1px solid var(--line, #e5e7eb); border-radius: 12px; background: var(--card, #fff); overflow: hidden; }
+.pl-head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 14px; background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 48px; }
+.pl-title { font-weight: 800; font-size: 15px; }
+.pl-status { margin-left: auto; font-size: 13px; color: var(--muted, #6b7280); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; }
+.pl-sec.is-open .pl-status { color: var(--accent, #2563eb); }
+.pl-arrow { color: var(--muted, #6b7280); }
+.pl-body { padding: 0 12px 12px; }
+.pl-h4 { margin: 12px 0 6px; font-size: 14px; }
+.pl-rounds { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.pl-round-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0 0 4px; font-size: 14px; }
+.pl-round-cost { margin-left: auto; font-weight: 700; }
+.pl-round-cost small { color: var(--muted, #6b7280); font-weight: 400; }
+.pl-warn-tag { font-style: normal; font-size: 11px; color: #b45309; background: #fef3c7; border-radius: 6px; padding: 1px 5px; }
+.tee-slot.is-auto { outline: 2px dashed currentColor; outline-offset: -4px; }
+.pl-stay-price { font-weight: 700; color: var(--text, #111827); }
+.pl-dates { display: grid; gap: 4px; margin-bottom: 8px; }
+.pl-dates p { margin: 6px 0 0; }
+.fl-note { display: block; color: #b45309; font-size: 12px; }
+.fl-price small { font-size: 11px; color: var(--accent, #2563eb); }
+.pl-alt { margin-top: 8px; padding: 10px; border-radius: 10px; background: var(--soft, #f3f4f6); }
+.pl-alt p { margin: 6px 0; font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pl-book { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+.pl-book > li { border: 1px solid var(--line, #e5e7eb); border-radius: 10px; padding: 10px; }
+.pl-book > li.is-done { border-color: #16a34a; background: rgba(22, 163, 74, 0.06); }
+.pl-book-head { display: flex; gap: 8px; margin: 0; align-items: baseline; }
+.pl-book-state { margin-left: auto; font-size: 12px; font-weight: 700; color: #b45309; white-space: nowrap; }
+.is-done .pl-book-state { color: #16a34a; }
+.pl-book-sub { margin: 4px 0; font-size: 13px; color: var(--muted, #6b7280); }
+.pl-book details { font-size: 12px; color: var(--muted, #6b7280); }
+.pl-book details p { margin: 4px 0; }
+.pl-book-ctl { display: flex; gap: 8px; margin: 6px 0 0; flex-wrap: wrap; }
+.pl-book-in { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 0; }
+.pl-book-in label { display: grid; gap: 2px; font-size: 12px; }
+.pl-book-in input { min-width: 0; padding: 8px; border: 1px solid var(--line, #d1d5db); border-radius: 8px; font: inherit; font-size: 16px; background: var(--card, #fff); color: inherit; }
+.pl-itin { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.pl-itin > li > b { font-size: 15px; }
+.pl-itin ul { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
+.pl-itin li.is-sure { color: #15803d; }
+.pl-itin li small { font-size: 11px; }
+.pl-modes { margin-bottom: 4px; }
+.pl-total-all { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pl-pax { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+.pl-save-box { margin: 10px 0; padding: 10px; border-radius: 10px; background: #ecfdf5; color: #065f46; }
+.pl-save-box p { margin: 4px 0; font-size: 13px; }
+.pl-actions { margin: 10px 0 0; }
+.pl-saved { display: grid; gap: 4px; margin: 6px 0 4px; padding: 10px; border-radius: 10px; background: var(--soft, #f3f4f6); font-size: 13px; }
+.pl-saved-row { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.pl-saved-row small { color: var(--muted, #6b7280); }
+.pl-del { margin-left: auto; color: #b91c1c; }
+.pin-dim { opacity: 0.55; }
+.pl-sec.is-open .pl-status { color: #1d4ed8; }
+.golf-picks .golf-pick-body { min-width: 0; }
+.golf-picks .golf-pick-name { max-width: 100%; text-align: left; }
+.golf-picks .golf-pick-name b { white-space: normal; overflow-wrap: anywhere; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pl-sec.is-open .pl-status { color: #93c5fd; } :root:not([data-theme="light"]) .pl-save-box { background: #064e3b; color: #d1fae5; } }
+:root[data-theme="dark"] .pl-sec.is-open .pl-status { color: #93c5fd; }
+:root[data-theme="dark"] .pl-save-box { background: #064e3b; color: #d1fae5; }

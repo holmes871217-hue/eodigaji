@@ -164,6 +164,13 @@ git push origin "$(git subtree split --prefix app origin/main)":refs/heads/gh-pa
 - 설정은 `eodigaji.v1` 안의 `golf: {mode, maxMin}` 으로 저장(키 이름은 그대로).
 - 자세한 출처·규칙·한계: `docs/골프-탭-운영법.md`, 조사 보고: `docs/골프-STEP1-분석.md`
 
+### 해외 골프 여행 계획(찜 탭, 2026-12-04)
+- 화면: `app/js/ui/golfplan.js`(① 골프 일정 ② 숙소 ③ 항공권 ④ 예약 관리 ⑤ 일정표·지도 + 1인/전체 비용, 가성비·최저가·편의성, 계획 저장). 길: `app/js/core/route.js`(OSRM 공개 서버 도로 경로).
+- 저장: `eodigaji.v1` 안 `golf.plan`(지금 계획)·`golf.plans`(저장한 계획 10개)·`pickN`·`abDate`·`abNights`. 결제는 앱에서 안 하고 예약 사이트로 연결, 완료는 사용자가 직접 표시.
+- 공식 티타임 수집: `tools/golf/teetimes.mjs`(예약 시스템별 공통: gooddrive, softcom) → `app/data/golf-teetimes.json`, 매일 03:07 KST `.github/workflows/teetimes.yml`.
+  - 로열 힐스(Good Drive, 관광객 3,200฿ + 캐디 350฿), 람차방(Good Drive, 온라인 시간 모두 마감 상태), 판야 인드라(SOFTCOM 공개 예약 화면, 요금표 panyagolf.com/rate-en: 캐디 500฿·카트 1,000฿/대).
+  - 새 골프장은 SOURCES 에 한 줄(같은 시스템이면). 모르는 값(카트비 등)은 null → 화면에 "확인 필요".
+
 ## 유튜브 기반 맛집 검증 (구현 완료, 기본 꺼짐)
 - 운영법: docs/유튜브-맛집-검증-운영법.md, 설계: docs/유튜브-맛집-검증-설계.md. 코드 tools/food-verify/, 점검 tools/check-food-verify.mjs(자동 실행에 연결).
 - 스위치 2개(tools/food-verify/config.json): collect(수집), appEnabled(앱이 승인 식당만 노출). 둘 다 false 가 기본이며 이때 앱은 기존 동작.

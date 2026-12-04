@@ -81,6 +81,13 @@ export function loadState() {
         if ([60, 90, 120, 150, 180].includes(saved.golf.maxMin)) state.ui.golf.maxMin = saved.golf.maxMin;
         if (saved.golf.mode === 'abroad') state.ui.golf.mode = 'abroad';
         if (Array.isArray(saved.golf.picks)) state.ui.golf.picks = saved.golf.picks.filter((x) => typeof x === 'string').slice(0, 10); // 해외 골프 찜
+        // 해외 골프 여행 계획(찜 탭): 지금 계획과 저장한 계획들(앱을 닫아도 남게)
+        const obj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+        if (obj(saved.golf.pickN)) state.ui.golf.pickN = Object.fromEntries(Object.entries(saved.golf.pickN).filter(([, n]) => Number.isInteger(n) && n >= 0 && n <= 10));
+        if (typeof saved.golf.abDate === 'string' && saved.golf.abDate >= todayISO()) state.ui.golf.abDate = saved.golf.abDate;
+        if ([0, 1, 2, 3].includes(saved.golf.abNights)) state.ui.golf.abNights = saved.golf.abNights;
+        if (obj(saved.golf.plan)) state.ui.golf.plan = { ...saved.golf.plan, open: {}, cmpDates: false, fAll: false, teeAll: {} };
+        if (Array.isArray(saved.golf.plans)) state.ui.golf.plans = saved.golf.plans.filter((x) => obj(x) && typeof x.id === 'string' && typeof x.name === 'string' && Array.isArray(x.picks) && obj(x.plan)).slice(0, 10);
       }
       if (saved.hint === false) state.ui.hint = false;
       if (['near', 'all', 'big'].includes(saved.scope)) state.ui.scope = saved.scope;
@@ -104,7 +111,7 @@ export function saveState(state) {
   try {
     localStorage.setItem(
       KEY,
-      JSON.stringify({ profile: state.profile, maxMin: state.ui.maxMin, hint: state.ui.hint, scope: state.ui.scope, favs: state.favs, golf: { mode: state.ui.golf.mode, maxMin: state.ui.golf.maxMin, picks: state.ui.golf.picks || [] } })
+      JSON.stringify({ profile: state.profile, maxMin: state.ui.maxMin, hint: state.ui.hint, scope: state.ui.scope, favs: state.favs, golf: { mode: state.ui.golf.mode, maxMin: state.ui.golf.maxMin, picks: state.ui.golf.picks || [], pickN: state.ui.golf.pickN || {}, abDate: state.ui.golf.abDate || '', abNights: state.ui.golf.abNights ?? null, plan: state.ui.golf.plan || null, plans: state.ui.golf.plans || [] } })
     );
   } catch (e) {
     // 저장 실패는 무시 (앱은 계속 동작)
