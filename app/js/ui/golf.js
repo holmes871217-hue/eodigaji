@@ -282,6 +282,11 @@ function abroad(state, data) {
           <span><b>라운딩 플래너</b><small>${n ? `골프장 ${n}곳 · 라운딩 최대 ${t.rounds}번` : '골프장 카드의 하트를 누르면 담겨요'}</small></span>
           <i aria-hidden="true">›</i>
         </button>
+        <button type="button" class="mode pl-entry gd-entry" data-action="golf-dir" aria-label="12개 나라 골프장 예약 정보 열기">
+          ${icon('pin', 22)}
+          <span><b>골프장 예약 정보 · 12개 나라</b><small>공식 예약 링크 · 등급(A~E) · 문의 문구</small></span>
+          <i aria-hidden="true">›</i>
+        </button>
       </div>
     </div>
     ${kind === 'pack' ? abroadPacks(state, data) : abroadCourses(state, data)}`;
