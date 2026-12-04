@@ -169,6 +169,14 @@
  },
  {
   "kind": "series",
+  "videoId": "ep:40",
+  "channelId": "UC4ZA57iJrf73bJlApKFeLRw",
+  "name": "하이탕마라탕",
+  "role": "visited",
+  "why": "NO_MATCH"
+ },
+ {
+  "kind": "series",
   "videoId": "ep:39",
   "channelId": "UC4ZA57iJrf73bJlApKFeLRw",
   "name": "소라편의점",

@@ -2938,7 +2938,7 @@
  },
  "ep:40": {
   "descHash": "c332184ebb9c6aaf",
-  "extractedAt": 1794921060420,
+  "extractedAt": 1796335180941,
   "region": "서울 구로구",
   "source": "manual",
   "items": [
@@ -2981,8 +2981,8 @@
     "cue": "manual",
     "addr": "서울 구로구 디지털로 306 지1층 B132호",
     "match": {
-     "level": "linked",
-     "key": "1189631661",
+     "level": "none",
+     "key": "",
      "why": ""
     }
    }
