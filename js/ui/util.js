@@ -1,3 +1,4 @@
+import { codeInfo, badness } from '../core/weather.js';
 // 화면 그리기에 공통으로 쓰는 작은 도우미.
 import { fmtDate, addDays } from '../core/dates.js';
 import { TIME_OPTIONS, NIGHT_OPTIONS } from '../core/store.js';
@@ -65,9 +66,21 @@ export function modeToggle(mode) {
     </div>`;
 }
 
+/** 조건 캡슐의 날씨 칸: 가는 날 중 가장 궂은 날의 날씨. 예보가 없으면 빈 값 */
+function wxChip(wx) {
+  if (!wx) return null;
+  if (wx.status === 'far') return { icon: '🗓️', text: '예보 전', wet: false };
+  if (wx.status !== 'ok' || !wx.here) return null;
+  const d = wx.here.days.reduce((a, b) => (badness(b) > badness(a) ? b : a));
+  const ci = codeInfo(d.code);
+  const wet = wx.here.bad >= 0.35;
+  return { icon: ci.icon, text: wet ? `${Math.round(d.pop ?? 0)}%` : `${Math.round(d.tmax)}°`, wet };
+}
+
 /** 상단 조건 띠: 검색 위치 · 날짜 · 인원. 누르면 마이페이지로 이동 */
-export function summaryBar(state) {
+export function summaryBar(state, wx = null) {
   const p = state.profile;
+  const w = wxChip(wx);
   return `
     <div class="ctx" role="group" aria-label="지금 검색 조건">
       <button type="button" class="ctx-chip is-main" data-action="tab" data-v="my" aria-label="검색 위치 바꾸기">
@@ -79,6 +92,7 @@ export function summaryBar(state) {
       <button type="button" class="ctx-chip" data-action="tab" data-v="my" aria-label="함께 가는 사람 바꾸기">
         ${icon('users')}<span>${p.members.length}명</span>
       </button>
+      ${w ? `<button type="button" class="ctx-chip ctx-wx ${w.wet ? 'is-wet' : ''}" data-action="open-weather" data-id="@origin" aria-label="가는 날 일기예보 보기"><span aria-hidden="true">${w.icon}</span><span>${esc(w.text)}</span></button>` : ''}
     </div>`;
 }
 

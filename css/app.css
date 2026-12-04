@@ -954,3 +954,15 @@ svg { flex: none; }
 .time-row .chips { gap: 6px; }
 .view .time-row .chip { min-height: 36px; padding: 0 14px; font-size: 13px; background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); }
 .view .time-row .chip.is-on { background: var(--ink); color: #fff; box-shadow: none; }
+
+/* 조건 캡슐의 날씨 칸 */
+.ctx-wx span[aria-hidden] { font-size: 15px; }
+.ctx-wx.is-wet { color: #0b4f7a; }
+/* 판 안: 규모 칩 밑 한 줄 설명 + 맨 아래 이동시간 */
+.pick-panel .pick-row { padding: 6px 4px 0; }
+.scope-desc { margin: 2px 0 0; padding: 0 14px 8px; font-size: 12px; color: var(--ink-2); }
+.pick-row.pick-time { padding: 6px 4px 4px; border-top: 1px solid #e6ecf8; }
+.ctx { max-width: 100%; }
+.ctx-chip { padding: 0 10px; gap: 5px; }
+.ctx-chip:first-child { padding-left: 12px; }
+.ctx-chip:last-child { padding-right: 12px; }

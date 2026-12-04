@@ -308,10 +308,10 @@ function eventSheet(e) {
 }
 
 /** 비 예보 칩을 누르면 열리는 "그 지역 일기예보" 창 */
-function weatherSheet(place, c, start, end) {
+function weatherSheet(place, c, start, end, origin = false) {
   const days = forecastDays(c.weather?.cells, place);
   const env = placeEnv(place);
-  const note = env === 'in' ? '실내 장소라 비·눈이 오면 순위를 올렸어요.' : env === 'out' ? '야외 장소라 비·눈이 오면 순위를 낮췄어요.' : '실내·야외를 함께 즐기는 곳이라 비·눈이 오면 순위를 조금 낮췄어요.';
+  const note = origin ? '비·눈 예보가 있으면 실내 장소를 위로, 야외 장소를 아래로 옮겨 추천해요.' : env === 'in' ? '실내 장소라 비·눈이 오면 순위를 올렸어요.' : env === 'out' ? '야외 장소라 비·눈이 오면 순위를 낮췄어요.' : '실내·야외를 함께 즐기는 곳이라 비·눈이 오면 순위를 조금 낮췄어요.';
   const rows = days.length
     ? days.map((d) => {
         const ci = codeInfo(d.code);
@@ -324,7 +324,7 @@ function weatherSheet(place, c, start, end) {
     <div class="sheet-head">
       <div>
         <h2 class="sheet-title" id="sheet-title">${esc(place.name)} 일기예보</h2>
-        <p class="muted">${esc(place.region || '')} · ${esc(ENV_LABEL[env])} 장소</p>
+        <p class="muted">${origin ? '검색 위치 · 가는 날은 파란 테두리' : `${esc(place.region || '')} · ${esc(ENV_LABEL[env])} 장소`}</p>
       </div>
     </div>
     <p class="wx-note">${esc(note)}</p>
@@ -342,6 +342,9 @@ export function renderSheet(state, c) {
   } else if (s.type === 'event') {
     const ev = (c.eventsAll || [...c.tripEvents, ...c.upcoming]).find((e) => e.id === s.id);
     if (ev) inner = eventSheet(ev);
+  } else if (s.type === 'weather' && s.id === '@origin') {
+    const o = state.profile.origin;
+    inner = weatherSheet({ ...o, name: o.name }, c, c.wxStart, c.wxEnd, true);
   } else if (s.type === 'weather') {
     const row = c.rankedAll.find((r) => r.place.id === s.id);
     if (row) inner = weatherSheet(row.place, c, c.wxStart, c.wxEnd);

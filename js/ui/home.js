@@ -3,17 +3,17 @@ import { CATEGORIES } from '../data/places.js';
 import { photoOf } from '../data/photos.js';
 import { KIND_LABEL } from '../core/scoring.js';
 import { tripLabel } from '../core/geo.js';
-import { FORECAST_DAYS } from '../core/weather.js';
 
 const SCOPES = [
   { v: 'near', label: '가까운 소소한 곳' },
   { v: 'all', label: '전체' },
   { v: 'big', label: '큰 나들이' },
 ];
-const SCOPE_DESC = {
-  near: `시장·소품샵·공연장·작은 전시처럼 잠깐 들르기 좋은 작은 곳만 보여줘요. 고른 이동시간(위)만큼 범위가 넓어져요.`,
-  all: '큰 나들이 장소와 소소한 곳을 함께 보여줘요. 이동시간을 길게 고를수록 거리보다 우리 가족 또래의 인기를 더 많이 반영해요.',
-  big: '테마파크·동물원·바다처럼 하루를 쓰는 큰 나들이 장소만 보여줘요.',
+/** 장소 규모 칩 밑 한 줄 설명 */
+const SCOPE_SHORT = {
+  near: '짧게 들러서 보고 갈 만한 곳',
+  all: '잠깐 들를 곳부터 하루 보낼 곳까지 모두',
+  big: '긴 시간 머물며 하루를 보낼 수 있는 곳',
 };
 import { fmtLong } from '../core/dates.js';
 import { NIGHT_OPTIONS } from '../core/store.js';
@@ -55,20 +55,6 @@ function placeCard(r, i, favs) {
 
 const MAX_RESULTS = 100; // 추천 결과는 최대 100곳까지만 보여준다(2026-11-16 사용자 요청. 예전에는 최대 200곳)
 
-/** 가는 날 일기예보 한 줄 안내 */
-function wxBanner(profile, c) {
-  const st = c.wxStatus;
-  if (st === 'wait' || st === 'fail') return '';
-  if (st === 'far') return `<p class="wx-banner is-fair">☁️ 예보는 ${FORECAST_DAYS}일 뒤까지만 있어 날씨는 반영 안 했어요</p>`;
-  if (st === 'none' || !c.wxHere) return '';
-  const w = c.wxHere;
-  const kind = w.snow ? '눈' : '비';
-  if (w.bad >= 0.35) {
-    const days = w.days.filter((d) => d.pop >= 50 || d.mm >= 3).map((d) => `${Number(d.date.slice(5, 7))}/${Number(d.date.slice(8))}`).join('·');
-    return `<p class="wx-banner">${w.snow ? '❄️' : '☔'} <b>가는 날 ${kind} 예보</b>${days ? ` (${days})` : ''} · 실내를 위로 올렸어요</p>`;
-  }
-  return ``;
-}
 
 export function renderHome(state, c) {
   const { profile, ui } = state;
@@ -99,18 +85,18 @@ export function renderHome(state, c) {
       : list;
 
   return `
-    ${summaryBar(state)}
+    ${summaryBar(state, { status: c.wxStatus, here: c.wxHere })}
 
     <div class="pick-panel">
     ${modeToggle(profile.mode)}
-    <div class="pick-row"><span class="pick-label">규모</span>
+    <div class="pick-row">
     <div class="chips scope-chips" role="group" aria-label="장소 규모">
       ${SCOPES.map((x) => `<button type="button" class="chip ${ui.scope === x.v ? 'is-on' : ''}" data-action="scope" data-v="${x.v}" aria-pressed="${ui.scope === x.v}">${x.label}</button>`).join('')}
     </div>
     </div>
+    <p class="scope-desc">${esc(SCOPE_SHORT[ui.scope] || SCOPE_SHORT.all)}</p>
+    <div class="pick-row pick-time">${timeChips(ui.maxMin)}</div>
     </div>
-    ${wxBanner(profile, c)}
-    <div class="time-row">${timeChips(ui.maxMin)}</div>
 
     <div class="row-between">
       <h2 class="h2">추천 <span class="count">${results.length}</span>곳</h2>
