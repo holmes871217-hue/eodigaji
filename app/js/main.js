@@ -1051,6 +1051,9 @@ root.addEventListener('change', (ev) => {
   } else if (field === 'golf-ab-date') {
     // 해외 라운딩 일정(첫 라운딩 날)
     if (isValidISO(el.value) && el.value > todayISO()) update(() => { state.ui.golf.abDate = el.value; state.ui.golf.max = 20; });
+  } else if (field === 'plan-local') {
+    // 여행 계획: 현지 이동비(일행 전체, 직접 넣는 대략 금액)
+    update(() => { const P = planOf(state); const n = Math.round(Number(el.value)); P.local = el.value === '' || !Number.isFinite(n) || n <= 0 ? 0 : Math.min(n, 1e8); });
   } else if (field === 'plan-book-no' || field === 'plan-book-paid') {
     // 여행 계획 예약 관리: 예약번호·실제 결제 금액(직접 입력)
     update(() => {
