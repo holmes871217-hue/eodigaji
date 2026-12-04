@@ -979,3 +979,8 @@ svg { flex: none; }
 .pick-row.pick-time { margin-top: 6px; padding: 6px 0 2px; }
 .pick-time .chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 .view .pick-time .chip { padding: 0; text-align: center; }
+
+/* 조건 캡슐: 옆으로 밀리지 않게 잠그고 한 줄 폭에 꽉 맞춘다 */
+.ctx { display: flex; width: 100%; max-width: 100%; overflow: hidden; touch-action: pan-y; }
+.ctx-chip { flex: 1 1 auto; min-width: 0; justify-content: center; }
+.ctx-chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

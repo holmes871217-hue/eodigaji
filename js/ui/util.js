@@ -1,4 +1,5 @@
 import { codeInfo, badness } from '../core/weather.js';
+import { CITIES, haversineKm } from '../core/geo.js';
 // 화면 그리기에 공통으로 쓰는 작은 도우미.
 import { fmtDate, addDays } from '../core/dates.js';
 import { TIME_OPTIONS, NIGHT_OPTIONS } from '../core/store.js';
@@ -81,16 +82,32 @@ function wxChip(wx) {
 }
 
 /** 상단 조건 띠: 검색 위치 · 날짜 · 인원. 누르면 마이페이지로 이동 */
+/** 검색 위치를 시(광역시·시·군) 이름까지만. "현재 위치 (서울 송파 부근)" → "서울", "경기도 성남시 분당구 …" → "성남" */
+export function originCity(o) {
+  let t = String((o?.type === 'search' && o.addr) || o?.name || '').replace(/^현재 위치\s*\(?/, '').replace(/\)$/, '').replace(/\s*(부근|방면)$/, '').trim();
+  if (t === '선택한 위치') return t;
+  if (o?.type === 'search' && !o.addr && Number.isFinite(o.lat)) {
+    const c = CITIES.reduce((a, x) => (haversineKm(o, x) < haversineKm(o, a) ? x : a), CITIES[0]);
+    if (haversineKm(o, c) <= 30) return c.name;
+  }
+  const w = t.split(/\s+/).filter(Boolean);
+  const cut = (x) => (x || '').replace(/(특별자치시|특별시|광역시|특별자치도|시)$/, '');
+  if (!w.length) return '선택한 위치';
+  if (/^(경기|강원|충청|충북|충남|전라|전북|전남|경상|경북|경남|제주)/.test(w[0]) && w[1]) return cut(w[1]);
+  return cut(w[0]) || w[0];
+}
+
 export function summaryBar(state, wx = null) {
   const p = state.profile;
   const w = wxChip(wx);
+  const r = tripRange(p);
   return `
     <div class="ctx" role="group" aria-label="지금 검색 조건">
       <button type="button" class="ctx-chip is-main" data-action="tab" data-v="my" aria-label="검색 위치 바꾸기">
-        ${icon('pin')}<span>${esc(p.origin.name)}</span>
+        ${icon('pin')}<span>${esc(originCity(p.origin))}</span>
       </button>
       <button type="button" class="ctx-chip" data-action="tab" data-v="my" aria-label="날짜와 기간 바꾸기">
-        ${icon('cal')}<span>${esc(tripText(p))}</span>
+        ${icon('cal')}<span>${esc(rangeText(r.start, r.end))}</span>
       </button>
       <button type="button" class="ctx-chip" data-action="tab" data-v="my" aria-label="함께 가는 사람 바꾸기">
         ${icon('users')}<span>${p.members.length}명</span>
