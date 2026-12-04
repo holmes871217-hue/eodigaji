@@ -1252,3 +1252,49 @@ svg { flex: none; }
 .pl-trip-d .date-pill span, .golf-when-2 .date-pill span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; letter-spacing: -0.02em; }
 @media (max-width: 380px) { .pl-trip-d .date-pill svg, .golf-when-2 .date-pill svg { display: none; } }
 .golf-asof { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+
+/* ── 라운딩 플래너 v3 (2026-12-04): 추천 탭 모양 · 바로 고르기 · 좌우로 밀기 · 글자 줄이기 */
+.modes-1 { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+.pl-entry { min-height: 64px; padding: 0 16px; }
+.pl-entry small { display: block; }
+.pl-entry i { margin-left: auto; font-style: normal; font-size: 22px; color: var(--ink-2); }
+.trip-bar .ctx-chip small { font-size: 11px; color: var(--ink-2); font-weight: 500; }
+.pl-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pl-top .ctx { margin-top: 4px; }
+.pl-pax { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px 0 12px; min-height: 40px; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); }
+.pl-pax svg { color: var(--ink-2); }
+.pl-pax .chip { min-width: 36px; min-height: 36px; padding: 0; justify-content: center; }
+.pl-title svg { margin-right: 6px; vertical-align: -4px; color: var(--hot); }
+.pl-swipe { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: 8px -14px 0; padding: 2px 14px; scroll-snap-type: x proximity; }
+.pl-swipe::-webkit-scrollbar { display: none; }
+.pl-swipe > * { flex: none; scroll-snap-align: start; }
+.tee-scroll .tee-slot { min-width: 76px; }
+.pl-pick { margin-top: 4px; }
+.pl-mini { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 8px 0 0; font-size: 12px; color: var(--ink-2); }
+.pl-dim { color: var(--ink-2); font-weight: 400; }
+.pl-card-meta svg { vertical-align: -2px; margin: 0 2px 0 4px; color: var(--ink-2); }
+.pl-card-meta svg:first-child { margin-left: 0; }
+.pl-card-name .golf-pick-letter, .pl-times .golf-pick-letter { margin-right: 4px; }
+.pl-times { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.pl-times svg { vertical-align: -2px; color: var(--ink-2); }
+.pl-sec .fl-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; position: relative; }
+.pl-sec .fl-legs { display: grid; gap: 4px; min-width: 0; }
+.pl-sec .fl-leg { display: flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 14px; }
+.pl-sec .fl-leg svg { color: var(--ink-2); flex: none; }
+.pl-sec .fl-leg small { margin-left: 4px; color: var(--ink-2); font-size: 11px; }
+.pl-sec .fl-next { font-size: 10px; color: var(--hot); font-weight: 700; }
+.pl-sec .fl-price { grid-column: 2; grid-row: 1; font-size: 15px; }
+.pl-sec .fl-warn, .pl-sec .fl-note { grid-column: 1 / -1; font-size: 11px; }
+.pl-sec .fl-on { position: absolute; top: 6px; right: 8px; font-style: normal; font-size: 11px; color: var(--calm); }
+.pl-cards, .pl-card, .pl-stays { grid-template-columns: minmax(0, 1fr); }
+.pl-card > *, .pl-pick { min-width: 0; }
+.pl-swipe, .pl-card .pl-swipe { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+.pl-ph:empty { background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2399a3c0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5'/%3E%3Ccircle cx='7' cy='11' r='1.8'/%3E%3C/svg%3E") center / 40% no-repeat; }
+
+.trip-bar .ctx-chip { padding: 0 8px; gap: 4px; }
+.trip-bar .ctx-date { flex: 1 1 0; }
+.trip-bar .trip-n { flex: 0 0 auto; }
+.golf-head { flex-wrap: wrap; row-gap: 8px; }
+.golf-head .h2 { flex: 0 1 auto; }
+.pl-t { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.pl-times .golf-pick-letter { width: 18px; height: 18px; font-size: 11px; margin-right: 0; }

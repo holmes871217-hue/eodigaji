@@ -1,5 +1,5 @@
 // 골프 화면: 국내(차로 갈 수 있는 골프장, 1인 총비용 낮은 순) / 해외(나라·도시별 골프 상품, 가격 낮은 순)
-import { datePill, esc } from './util.js';
+import { datePill, esc, icon } from './util.js';
 import { teeLabel, golfHoursReady, hourCost, courseTree, courseList, fareOf, fuelCost, transportCost, FUEL_LABEL, CONTINENTS, CONTINENT_OF, golfDomestic, golfDrive, golfDays, golfCountries, golfAbroad, won, localPrice, COUNTRY_CUR } from '../core/golf.js';
 import { formatMin } from '../core/geo.js';
 import { staysFor, STAY_SRC } from '../core/stays.js';
@@ -271,34 +271,31 @@ function abroad(state, data) {
   const kind = SHOW_PACKS && g.kind === 'pack' ? 'pack' : 'course';
   const t = abroadTrip(state);
   const md = (iso) => `${Number(iso.slice(5, 7))}/${Number(iso.slice(8, 10))}`;
-  // 국내와 같은 모양: 왼쪽 라운딩 일정(달력) · 오른쪽 골프장/패키지 고르기
+  const n = (g.picks || []).length;
+  // 추천 탭과 같은 모양: 위 조건 띠(출국 · 귀국 · 박 수) + 큰 버튼(라운딩 플래너)
   return `
+    ${tripBar(t)}
     <div class="pick-panel golf-panel">
-    <div class="golf-when golf-when-2">
-      <div class="field">
-        <span class="field-label">출국</span>
-        ${datePill(t.dep, { min: addDays(todayISO(), 1), field: 'golf-ab-dep', id: 'golf-ab-dep', label: '출국 날짜 고르기', year: true })}
+      <div class="modes modes-1">
+        <button type="button" class="mode mode-hot ${n ? 'is-on' : ''} pl-entry" data-action="golf-picks" aria-label="라운딩 플래너 열기, 골프장 ${n}곳">
+          ${icon('flag', 26)}
+          <span><b>라운딩 플래너</b><small>${n ? `골프장 ${n}곳 · 라운딩 최대 ${t.rounds}번` : '골프장 카드의 하트를 누르면 담겨요'}</small></span>
+          <i aria-hidden="true">›</i>
+        </button>
       </div>
-      <div class="field">
-        <span class="field-label">귀국</span>
-        ${datePill(t.ret, { min: addDays(t.dep, 1), field: 'golf-ab-ret', id: 'golf-ab-ret', label: '귀국 날짜 고르기', year: true })}
-      </div>
-    </div>
-    <div class="golf-when">
-      ${SHOW_PACKS ? `<div class="field">
-        <span class="field-label">상품</span>
-        <div class="golf-kind-seg" role="group" aria-label="해외 종류">
-          <button type="button" class="${kind === 'course' ? 'is-on' : ''}" data-action="golf-kind" data-v="course" aria-pressed="${kind === 'course'}">${ICON_FLAG}<span>골프장</span></button>
-          <button type="button" class="${kind === 'pack' ? 'is-on' : ''}" data-action="golf-kind" data-v="pack" aria-pressed="${kind === 'pack'}">${ICON_BAG}<span>패키지</span></button>
-        </div>
-      </div>` : `<div class="field">
-        <span class="field-label">찜한 골프장</span>
-        <button type="button" class="input golf-picks-field ${(g.picks || []).length ? 'has' : ''}" data-action="golf-picks" aria-label="찜한 골프장 ${(g.picks || []).length}곳, 여행 계획 열기">${HEART_SM}<span>찜 ${(g.picks || []).length}곳 · 여행 계획</span></button>
-      </div>`}
-    </div>
-    <p class="golf-trip-line"><b>${t.nights}박 ${t.days}일</b> · 라운딩 최대 ${t.rounds}번 <small>(일정은 찜 → 여행 계획에서 정해요)</small></p>
     </div>
     ${kind === 'pack' ? abroadPacks(state, data) : abroadCourses(state, data)}`;
+}
+/** 추천 탭 조건 띠와 같은 모양: [✈ 출국 12/17(목)] [귀국 12/20(일)] [🌙 3박 4일]. 올해가 아니면 연도도 붙인다 */
+export function tripBar(t, { ids = true } = {}) {
+  const thisY = todayISO().slice(0, 4);
+  const txt = (iso) => { const d = new Date(`${iso}T00:00:00`); return `${iso.slice(0, 4) !== thisY ? `${iso.slice(2, 4)}.` : ''}${d.getMonth() + 1}/${d.getDate()}(${'일월화수목금토'[d.getDay()]})`; };
+  const pill = (kind, label, iso, field, min) => `<label class="ctx-chip ctx-date ${kind === 'out' ? 'is-main' : ''}">${icon(kind, 16)}<span>${txt(iso)}</span><input type="date" class="ctx-date-in" value="${esc(iso)}" min="${esc(min)}" data-field="${field}"${ids ? ` id="${field}"` : ''} aria-label="${label} 날짜 바꾸기"></label>`;
+  return `<div class="ctx trip-bar" role="group" aria-label="여행 날짜">
+    ${pill('out', '출국', t.dep, 'golf-ab-dep', addDays(todayISO(), 1))}
+    ${pill('back', '귀국', t.ret, 'golf-ab-ret', addDays(t.dep, 1))}
+    <span class="ctx-chip trip-n">${icon('moon', 16)}<span>${t.nights}박${t.days}일</span></span>
+  </div>`;
 }
 /** 해외 일정: 출국일·귀국일(직접 고름) → 박 수·라운딩 가능한 날은 자동 계산
  *  처음 값: 예전 저장값(라운딩 첫날·박 수)이 있으면 그것으로, 없으면 마이 탭 날짜 전날 출국 · 3박 */
@@ -419,7 +416,7 @@ function courseCardGolf(c, rank, picked) {
         ${thumb(c.photo)}
         <span class="golf-break" data-fit="shrink">${esc(c.price ? `몽키트래블 1인 가격 · 항공권 제외` : c.agency ? '예약 대행(그린피 별도 안내)' : '가격 정보 없음')}</span>
       </button>
-      <button type="button" class="heart on-card golf-heart ${picked ? 'is-on' : ''}" data-action="golf-pick" data-id="${esc(c.id)}" aria-pressed="${picked}" aria-label="${picked ? '찜에서 빼기' : '찜하기(여러 골프장 합계 보기)'}">${HEART}</button>
+      <button type="button" class="heart on-card golf-heart ${picked ? 'is-on' : ''}" data-action="golf-pick" data-id="${esc(c.id)}" aria-pressed="${picked}" aria-label="${picked ? '라운딩 플래너에서 빼기' : '라운딩 플래너에 담기'}">${HEART}</button>
     </li>`;
 }
 
@@ -440,7 +437,7 @@ function courseCard(c, cost, rank, picked = false) {
         ${thumb(c.photo)}
         <span class="golf-break" data-fit="shrink">${esc(`${golfTxt}+${fareTxt}`)}</span>
       </button>
-      <button type="button" class="heart on-card golf-heart ${picked ? 'is-on' : ''}" data-action="golf-pick" data-id="${esc(c.id)}" aria-pressed="${picked}" aria-label="${picked ? '찜에서 빼기' : '찜하기(여러 골프장 합계 보기)'}">${HEART}</button>
+      <button type="button" class="heart on-card golf-heart ${picked ? 'is-on' : ''}" data-action="golf-pick" data-id="${esc(c.id)}" aria-pressed="${picked}" aria-label="${picked ? '라운딩 플래너에서 빼기' : '라운딩 플래너에 담기'}">${HEART}</button>
     </li>`;
 }
 /** 해외 골프장 상세 창 */
