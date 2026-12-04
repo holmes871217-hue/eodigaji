@@ -22,6 +22,30 @@
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MX4XWH2W"></script>
+  <!-- 오류 수집(Sentry, 프로젝트 nolpick): 사용자 폰에서 난 오류를 모아 고치는 데 쓴다. 사이트 주소에서만 켜고, 개인 정보는 보내지 않는다. -->
+  <script>
+    (function () {
+      if (location.hostname !== 'holmes871217-hue.github.io') return; // 내 컴퓨터(localhost)에서는 켜지 않는다
+      window.sentryOnLoad = function () {
+        Sentry.init({
+          environment: 'production',
+          sendDefaultPii: false, // 사용자 식별 정보(IP 등)를 붙이지 않는다
+          tracesSampleRate: 0, // 성능 추적 끔(오류만)
+          replaysSessionSampleRate: 0, replaysOnErrorSampleRate: 0, // 화면 녹화 끔
+          // 주소창·요청 주소에 위치 좌표가 섞일 수 있어 요청 기록(fetch/xhr)과 화면 글자는 남기지 않는다
+          beforeBreadcrumb: function (b) { return b.category === 'fetch' || b.category === 'xhr' || b.category === 'ui.input' ? null : b; },
+          beforeSend: function (e) { if (e.request) { delete e.request.cookies; delete e.request.headers; e.request.url = location.origin + location.pathname; } delete e.user; return e; },
+          ignoreErrors: ['ResizeObserver loop', 'Script error.', 'Non-Error promise rejection captured', 'Load failed', 'Failed to fetch', 'NetworkError'],
+          denyUrls: [/extensions\//i, /^chrome:\/\//i, /^moz-extension:\/\//i, /googletagmanager\.com/i],
+        });
+      };
+      var s = document.createElement('script');
+      s.src = 'https://js.sentry-cdn.com/7a5ecef06e3c956628bb0a8862428e23.min.js';
+      s.crossOrigin = 'anonymous';
+      s.async = true;
+      document.head.appendChild(s);
+    })();
+  </script>
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MX4XWH2W" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
