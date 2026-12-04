@@ -21,6 +21,7 @@ import { renderHome } from './ui/home.js';
 import { renderEvents } from './ui/events.js';
 import { renderDeals } from './ui/deals.js';
 import { renderGolf, abroadFareNeeds, pickPlan, stayMapPoints } from './ui/golf.js';
+import { onTeeTimesChange } from './core/teetimes.js';
 import { onStaysChange } from './core/stays.js';
 import { mountStayMap, mountRunMap } from './ui/map.js';
 import { loadGolf, requestFares, loadGolfHours } from './core/golf.js';
@@ -101,7 +102,8 @@ function ensureGolf() {
   loadGolf().then((d) => { golfData = d; state.ui.golfLoading = false; if (state.ui.tab === 'golf' || sheets.some((x) => String(x.type).startsWith('golf'))) update(() => {}, { persist: false }); });
 }
 
-onStaysChange(() => update(() => {}, { persist: false })); // 숙소 길찾기 계산이 끝나면 다시 그린다
+onStaysChange(() => update(() => {}, { persist: false }));
+onTeeTimesChange(() => update(() => {}, { persist: false })); // 공식 티타임 자료를 다 받으면 다시 그린다 // 숙소 길찾기 계산이 끝나면 다시 그린다
 let lastCompute = null;
 let fareRenderTimer = 0;
 function render() {
@@ -602,11 +604,14 @@ root.addEventListener('click', (ev) => {
     case 'golf-f-air':
       update(() => { state.ui.golf.fAir = v || ''; state.ui.golf.fSel = ''; }, { persist: false });
       break;
-    case 'golf-f-out':
-      update(() => { state.ui.golf.fOut = v || 'all'; state.ui.golf.fSel = ''; }, { persist: false });
+    case 'golf-tee-date':
+      update(() => { const g = state.ui.golf; g.tee ||= {}; g.tee[id] = { d: v }; }, { persist: false });
       break;
-    case 'golf-f-late':
-      update(() => { state.ui.golf.fLate = !state.ui.golf.fLate; state.ui.golf.fSel = ''; }, { persist: false });
+    case 'golf-tee-time':
+      update(() => { const g = state.ui.golf; g.tee ||= {}; const cur = g.tee[id] || {}; const d = el.dataset.d; g.tee[id] = cur.t === v && cur.d === d ? { d } : { d, t: v }; }, { persist: false }); // 같은 시각을 다시 누르면 풀기
+      break;
+    case 'golf-tee-all':
+      update(() => { const g = state.ui.golf; g.teeAll ||= {}; g.teeAll[id] = !g.teeAll[id]; }, { persist: false });
       break;
     case 'golf-f-sel':
       update(() => { state.ui.golf.fSel = v; }, { persist: false });
