@@ -114,6 +114,8 @@ function render() {
   const c = needHome ? (lastCompute = compute()) : { ...(lastCompute || { tripEvents: [], upcoming: [], eventsAll: [], ranked: [], rankedAll: [] }) };
   c.golf = golfData; // 골픽 상세 창이 쓴다
   const tab = state.ui.tab;
+  // 행사 탭: 가는 날 열리는 행사 자리의 예보도 받는다(이미 받은 칸은 건너뜀)
+  if (tab === 'events' && wxData) ensureWeather([...(c.tripEvents || []), ...(c.upcoming || [])].filter((e) => Number.isFinite(e.lat) && Number.isFinite(e.lng)));
   const view =
     tab === 'events' ? renderEvents(state, c)
     : tab === 'favs' ? renderFavs(state, c)
@@ -827,9 +829,17 @@ root.addEventListener('click', (ev) => {
     case 'dismiss-hint':
       update(() => { state.ui.hint = false; });
       break;
+    case 'member-open':
+      update(() => { state.ui.memberOpen = state.ui.memberOpen === id ? '' : id; }, { persist: false });
+      break;
+    case 'my-map':
+      update(() => { state.ui.myMap = !state.ui.myMap; }, { persist: false });
+      break;
     case 'add-member':
       update(() => {
-        state.profile.members.push({ id: newId(), label: '', age: 35, gender: 'f', weight: 1 });
+        const nid = newId();
+        state.profile.members.push({ id: nid, label: '', age: 35, gender: 'f', weight: 1 });
+        state.ui.memberOpen = nid;
         state.ui.hint = false;
       });
       break;
@@ -984,9 +994,9 @@ syncSheets();
 render();
 
 // 일기예보는 따로 받아 오고, 도착하면 추천 순위를 다시 계산한다(받지 못해도 앱은 그대로 동작).
-function ensureWeather() { // 검색 위치와 (나중에 불러온 동네 장소 포함) 모든 장소의 칸 예보를 받는다. 이미 받은 칸은 건너뛴다.
+function ensureWeather(extra = []) { // 검색 위치와 (나중에 불러온 동네 장소 포함) 모든 장소의 칸 예보를 받는다. 이미 받은 칸은 건너뛴다.
   const o = state.profile.origin;
-  const pts = o ? [...PLACES, o] : PLACES;
+  const pts = [...PLACES, ...(o ? [o] : []), ...extra];
   const keys = new Set(pts.map((q) => cellKey(q.lat, q.lng)));
   const missing = [...keys].filter((k) => !(wxData && wxData.cells[k]) && !wxAsked.has(k));
   if (!missing.length) return;
