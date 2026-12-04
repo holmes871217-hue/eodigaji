@@ -7,7 +7,7 @@
 import { esc, icon } from './util.js';
 import { won, fareOf } from '../core/golf.js';
 import { formatMin } from '../core/geo.js';
-import { staysFor, airportPoint } from '../core/stays.js';
+import { staysFor, airportPoint, stayLink } from '../core/stays.js';
 import { teeTimesOf, slotOf } from '../core/teetimes.js';
 import { routeOf, legMin, tableOf } from '../core/route.js';
 import { abroadTrip, pickPlan, mdw, flightSig, courseTitle, AIRLINES, nextDay, arrDate, flyLinks, LETTERS, addDays, tripBar } from './golf.js';
@@ -271,7 +271,20 @@ const sec = (P, k, title, status, body, def = false) => {
     ${open ? `<div class="pl-body">${body}</div>` : ''}
   </section>`;
 };
-const stayUrl = (h, trip, pax, rooms) => (h.src === 'g' ? h.url : `${h.url}?checkin=${trip.dep}&checkout=${trip.out}&group_adults=${pax}&no_rooms=${rooms}`);
+const stayUrl = (h, trip, pax, rooms) => stayLink(h, trip.dep, trip.out, pax, rooms);
+/** 숙소 평점 한 줄: 부킹닷컴·구글 평점 + 트리바고(여러 사이트 합산) 평점이 따로 있으면 함께 */
+const stayRating = (h) => {
+  const own = h.src === 'g' ? `★ ${(h.s / 2).toFixed(1)}<span class="pl-dim">/5 구글</span> <span class="pl-dim">(${Number(h.c).toLocaleString('ko-KR')})</span>`
+    : `★ ${h.s}${h.src === 'tv' ? '<span class="pl-dim">/10 트리바고</span>' : '<span class="pl-dim">/10 부킹</span>'} <span class="pl-dim">(${Number(h.c).toLocaleString('ko-KR')})</span>`;
+  const tv = h.live && h.src !== 'tv' && h.live.c ? ` · ${h.live.s}<span class="pl-dim">/10 트리바고 (${Number(h.live.c).toLocaleString('ko-KR')})</span>` : '';
+  return own + tv + (h.st ? ` · ${h.st}성` : '');
+};
+/** 실시간 가격 설명: 최저가 사이트 · 몇 곳 비교 · 무료 취소 */
+const stayDeal = (h) => {
+  if (!h.live) return '';
+  const d = h.live.deals; const top = d[0];
+  return `<small class="pl-deal">${esc(top.v)} 최저${d.length > 1 ? ` · ${d.length}곳 비교` : ' · 1곳 가격'}${top.f ? ' · 무료 취소' : ''}${top.b ? ' · 조식 포함' : ''}</small>`;
+};
 const photo = (src, alt = '') => `<span class="pl-ph">${src ? `<img src="${esc(src)}" alt="${esc(alt)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">` : ''}</span>`;
 
 /** 라운딩 하나의 날짜·티타임 고르기: 날짜 칩 + 시간은 좌우로 밀어서 고른다 */
@@ -404,9 +417,9 @@ export function golfPicksSheet(state, data) {
   const stayCard = (s, pick) => { const h = s.h; const on = stay && stay.h.n === h.n; return `<li class="pl-stay ${on ? 'is-chosen' : ''}">
       <a class="pl-stay-a" href="${esc(stayUrl(h, trip, P.pax, pl.rooms))}" target="_blank" rel="noopener noreferrer">${photo(h.ph, `${h.n} 사진`)}
       <span class="pl-stay-body"><b>${esc(h.n)}</b>
-        <small>★ ${h.src === 'g' ? `${(h.s / 2).toFixed(1)}<span class="pl-dim">/5 구글</span>` : h.s} <span class="pl-dim">(${Number(h.c).toLocaleString('ko-KR')})</span>${h.st ? ` · ${h.st}성` : ''}</small>
+        <small>${stayRating(h)}</small>
         <small class="pl-times">${s.cm.map((m, k) => `<span class="pl-t"><span class="golf-pick-letter">${esc(ptNames[k] || '')}</span>${formatMin(m)}</span>`).join('')}<span class="pl-t">${icon('out', 13)}${formatMin(s.air)}</span></small>
-        <span class="pl-card-price">${h.p ? `${pl.nightsN}박 ${won(h.p * pl.nightsN * pl.rooms)}` : '<span class="pl-unk">가격 확인 필요</span>'}</span>
+        <span class="pl-card-price">${h.p ? `${pl.nightsN}박 ${h.live ? '약 ' : ''}${won(h.p * pl.nightsN * pl.rooms)}` : '<span class="pl-unk">가격 확인 필요</span>'}</span>${stayDeal(h)}
         ${s.why.length ? `<span class="pl-why">${s.why.map((w) => `<em>${esc(w)}</em>`).join('')}</span>` : ''}</span></a>
       ${pick ? `<button type="button" class="golf-stay-pick" data-action="golf-stay-pick" data-v="${esc(h.n)}" aria-pressed="${Boolean(pl.staySel && on)}">${pl.staySel && on ? '✓ 고름' : on ? '자동 선택됨 · 이 숙소로' : '이 숙소로'}</button>` : ''}
     </li>`; };
@@ -418,7 +431,7 @@ export function golfPicksSheet(state, data) {
         <div class="pl-swipe" role="group" aria-label="숙소 정렬">${chip('plan-stay-sort', '', '추천', !P.staySort)}${chip('plan-stay-sort', 'time', '골프장 가까운', P.staySort === 'time')}${chip('plan-stay-sort', 'price', '최저가', P.staySort === 'price')}${chip('plan-stay-sort', 'score', '평점', P.staySort === 'score')}</div>
         <ul class="pl-stays">${sorted.map((s) => stayCard(s, true)).join('')}</ul>
       </div>` : ''}
-      <details class="pl-more"><summary>ⓘ 고른 기준</summary><p>부킹닷컴 숙소 중 골프장까지 실제 차 시간이 짧은 곳(라운딩 횟수만큼 가중). 가격은 ${esc(pl.sr.checkin ? mdw(pl.sr.checkin) : '')} 1박 조회값 · ${P.pax}명 ${pl.rooms}실 · 빈방은 예약 화면에서 확인.</p></details>`;
+      <details class="pl-more"><summary>ⓘ 고른 기준</summary><p>골프장까지 실제 차 시간이 짧은 숙소(라운딩 횟수만큼 가중).${pl.sr.live ? ` 가격은 트리바고에서 부킹닷컴·아고다·Trip.com 등 여러 사이트 값을 서로 비교한 최저가예요(하루 3번 갱신, ${esc(mdw(pl.sr.live.checkin))}~${esc(mdw(pl.sr.live.checkout))} ${pl.sr.live.nights}박·어른 2명·방 1개 기준 1박 값 × ${pl.nightsN}박). 다른 사이트보다 절반 넘게 싼 값은 잘못된 값일 수 있어 뺐어요. 숙소를 누르면 고른 날짜·인원으로 사이트별 가격이 다시 열려요.` : ` 가격은 ${esc(pl.sr.checkin ? mdw(pl.sr.checkin) : '')} 1박 조회값이에요.`} ${P.pax}명 ${pl.rooms}실 · 빈방은 예약 화면에서 확인.</p></details>`;
   const stayStatus = stay ? `${esc(stay.h.n)}` : pl.sr.state === 'loading' ? '계산 중' : '-';
 
   // ── ⑤ 비용·예약
@@ -428,7 +441,7 @@ export function golfPicksSheet(state, data) {
       const url = r.unitSrc === 'official' && tt ? (tt.dateParam ? `${tt.url}?${tt.dateParam}=${r.date}&hour=all` : tt.url) : r.c.url;
       return { key: `r:${r.key}`, title: courseTitle(r.c), sub: `${kd(r.date)}${r.tp.slot ? ` ${r.tp.slot.t}` : ''} · ${P.pax}명`, price: r.unit ? `1인 ${won(r.unit)}` : '가격 확인 필요', who: r.unitSrc === 'official' ? '골프장 공식 예약' : '몽키트래블', pay: r.unitSrc === 'official' ? `${tt.cur} 결제 · 캐디·카트 현장 결제` : '원화 결제', cancel: r.unitSrc === 'official' ? tt.cancel || '확인 필요' : '상품 취소 규정 확인', url };
     }),
-    stay ? { key: 'stay', title: stay.h.n, sub: `${kd(trip.dep)}~${kd(trip.out)} · ${pl.nightsN}박 ${pl.rooms}실`, price: pl.stayAll ? `약 ${won(pl.stayAll)}` : '가격 확인 필요', who: stay.h.src === 'g' ? '숙소 직접 예약(구글 지도)' : '부킹닷컴', pay: '결제 방식·무료 취소는 예약 화면에서', cancel: '객실마다 다름', url: stayUrl(stay.h, trip, P.pax, pl.rooms) } : null,
+    stay ? { key: 'stay', title: stay.h.n, sub: `${kd(trip.dep)}~${kd(trip.out)} · ${pl.nightsN}박 ${pl.rooms}실`, price: pl.stayAll ? `약 ${won(pl.stayAll)}` : '가격 확인 필요', who: stay.h.live ? `트리바고 가격 비교(${stay.h.live.deals[0].v} 최저)` : stay.h.src === 'g' ? '숙소 직접 예약(구글 지도)' : '부킹닷컴', pay: '결제 방식·무료 취소는 예약 화면에서', cancel: '객실마다 다름', url: stayUrl(stay.h, trip, P.pax, pl.rooms) } : null,
     iata ? { key: 'flight', title: '왕복 항공권', sub: `${kd(trip.dep)} 출국 · ${kd(trip.ret)} 귀국`, price: `1인 ${won(pl.fare)}`, who: '네이버 항공권(판매처별)', pay: '판매처 화면에서', cancel: '운임 규정 확인', url: flyLinks({ iata }, trip)[0][1] } : null,
   ].filter(Boolean);
   const done = items.filter((it) => P.book[it.key]?.done).length;

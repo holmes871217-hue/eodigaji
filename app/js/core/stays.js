@@ -29,15 +29,50 @@ export function nameKoEn(n, path = '') {
   return slug ? slug.split('-').filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ') : '';
 }
 
+/** 숙소 예약 링크. 실시간 가격(트리바고)이 있으면 사용자 날짜·인원으로 여러 사이트 가격 비교 화면, 없으면 부킹닷컴/구글 지도 */
+export function stayLink(h, dep, out, pax = 2, rooms = 1) {
+  const ymd = (iso) => String(iso || '').replace(/-/g, '');
+  if (h.live && dep && out) return `https://www.trivago.co.kr/ko-KR/srl?search=${h.live.id};dr-${ymd(dep)}-${ymd(out)};rc-1-${Math.max(1, Math.ceil(pax / Math.max(1, rooms)))}`;
+  if (h.src === 'g') return h.url;
+  return dep && out ? `${h.url}?checkin=${dep}&checkout=${out}&group_adults=${pax}&no_rooms=${rooms}` : h.url;
+}
+
+const LIVE_MAX_AGE = 4 * 24 * 3600; // 4일 넘은 가격은 쓰지 않는다
+// 실시간 가격 줄 → { id, deals:[{v 사이트, n 1박, f 무료취소, b 조식}], s, c, ph, t }
+const liveOf = (r) => ({ id: r[0], s: r[4], c: r[5], st: r[6], ph: r[7], t: r[9], deals: (r[10] || []).map(([v, n, fl]) => ({ v, n, f: /f/.test(fl || ''), b: /b/.test(fl || '') })) });
+
 export function loadStays() {
   if (data) return Promise.resolve(data);
   if (!loading) {
+    const liveP = fetch('data/golf-stays-live.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
     loading = fetch('data/golf-stays.json')
       .then((r) => r.json())
-      .then((j) => {
+      .then(async (j) => {
         const all = j.hotels.map(([id, n, lat, lng, s, c, st, p, path, ph, loc, src]) => ({ id, n: nameKoEn(n, src === 'g' ? '' : path), lat, lng, s, c, st, p, url: src === 'g' ? path : `https://www.booking.com/hotel/${path}.ko.html`, ph, loc, src: src || 'bk' }));
+        // 실시간 가격(하루 3번, 트리바고 = 여러 예약 사이트 가격 비교) 덧붙이기
+        const lv = await liveP;
+        let live = null;
+        if (lv?.hotels?.length) {
+          const now = Date.now() / 1000;
+          const byId = new Map(all.map((h) => [String(h.id), h]));
+          for (const r of lv.hotels) {
+            if (!r[10]?.length || now - r[9] > LIVE_MAX_AGE) continue;
+            const L = liveOf(r);
+            const base = r[8] ? byId.get(String(r[8])) : null;
+            if (base) {
+              base.live = L; base.p = L.deals[0].n; // 가격은 실시간 값으로
+              if (!base.ph && L.ph) base.ph = L.ph;
+              if (base.src === 'g' && L.c > base.c) { base.s = L.s; base.c = L.c; base.src = 'tv'; base.url = ''; } // 구글 숙소는 사진·가격이 없었다 → 트리바고 값으로
+            } else if (L.c >= 20 && L.s >= 6 && L.ph) {
+              // 앱 목록에 없던 숙소(후기 20개 이상만)
+              all.push({ id: `tv:${L.id}`, n: nameKoEn(r[1]), lat: r[2], lng: r[3], s: L.s, c: L.c, st: L.st, p: L.deals[0].n, url: '', ph: L.ph, loc: '', src: 'tv', live: L });
+            }
+          }
+          live = { at: lv.at, checkin: lv.checkin, checkout: lv.checkout, nights: lv.nights };
+        }
         data = {
           ...j,
+          live,
           // 추천에는 사진·1박 가격·한글/영어 이름이 모두 있는 숙소만 쓴다(구글 숙소는 사진·가격이 없어 뺀다)
           hotels: all.filter((h) => h.ph && h.p > 0 && h.n),
           // 라운딩 플래너(골프장 가까운 숙소): 골프장 옆 리조트는 구글에만 있는 경우가 많아 사진·가격 없어도 넣는다(가격은 "확인 필요")
@@ -169,7 +204,7 @@ export function staysFor(iata, places, onChange, { withAir = true, nearGolf = fa
         pick.push(r);
       }
       if (!pick.length) { Object.assign(res, { state: 'empty' }); return; }
-      Object.assign(res, { state: 'ok', list: pick, src: m.src, points: pts, at: d.at, checkin: d.checkin });
+      Object.assign(res, { state: 'ok', list: pick, src: m.src, points: pts, at: d.at, checkin: d.checkin, live: d.live });
       return;
     }
     if (!rows.length) { Object.assign(res, { state: 'empty' }); return; }
@@ -185,7 +220,7 @@ export function staysFor(iata, places, onChange, { withAir = true, nearGolf = fa
       pick.push(r);
     }
     if (!pick.length) { Object.assign(res, { state: 'empty' }); return; }
-    Object.assign(res, { state: 'ok', list: pick, src: m.src, points: pts, at: d.at, checkin: d.checkin });
+    Object.assign(res, { state: 'ok', list: pick, src: m.src, points: pts, at: d.at, checkin: d.checkin, live: d.live });
   })().catch(() => Object.assign(res, { state: 'fail' })).finally(() => (onChange || notify)());
   return res;
 }

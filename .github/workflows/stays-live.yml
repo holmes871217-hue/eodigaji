@@ -1,0 +1,46 @@
+# 해외 골프 숙소 실시간 가격·사진·평점(트리바고: 부킹닷컴·아고다·Trip.com 등 여러 사이트 가격 비교)
+# 하루 3번 모아 app/data/golf-stays-live.json 으로 저장하고 앱에 게시한다(2026-12-04 운영자: "하루 3번은 불러서 업데이트해").
+# 수집: tools/golf/stays-trivago.mjs (40분 넘으면 멈추고 다음 번에 오래된 칸부터)
+name: 해외 숙소 실시간 가격
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 21 * * *' # 한국 시간 06:23
+    - cron: '23 4 * * *'  # 한국 시간 13:23
+    - cron: '23 11 * * *' # 한국 시간 20:23
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: stays-live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 숙소 가격 모으기
+        run: node tools/golf/stays-trivago.mjs
+      - name: 자료 점검
+        run: node tools/check-stays-live.mjs
+      - name: 저장하고 앱에 게시
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/data/golf-stays-live.json tools/golf/data/stays-trivago.json
+          if git diff --cached --quiet; then echo "바뀐 내용 없음"; exit 0; fi
+          git commit -m "해외 숙소 실시간 가격 $(TZ=Asia/Seoul date '+%F %H:%M')"
+          git pull --rebase -X theirs origin main
+          git push origin HEAD:main
+          git push origin "$(git subtree split --prefix app HEAD)":refs/heads/gh-pages --force
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true

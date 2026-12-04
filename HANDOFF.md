@@ -170,6 +170,12 @@ git push origin "$(git subtree split --prefix app origin/main)":refs/heads/gh-pa
 - 공식 티타임 수집: `tools/golf/teetimes.mjs`(예약 시스템별 공통: gooddrive, softcom) → `app/data/golf-teetimes.json`, 매일 03:07 KST `.github/workflows/teetimes.yml`.
   - 로열 힐스(Good Drive, 관광객 3,200฿ + 캐디 350฿), 람차방(Good Drive, 온라인 시간 모두 마감 상태), 판야 인드라(SOFTCOM 공개 예약 화면, 요금표 panyagolf.com/rate-en: 캐디 500฿·카트 1,000฿/대).
   - 새 골프장은 SOURCES 에 한 줄(같은 시스템이면). 모르는 값(카트비 등)은 null → 화면에 "확인 필요".
+- 숙소 실시간 가격(2026-12-04 운영자: "하루 3번은 불러서 업데이트해", 안내 목적이라 사진 사용 허락):
+  - 수집 `tools/golf/stays-trivago.mjs` → `app/data/golf-stays-live.json`(캐시 `tools/golf/data/stays-trivago.json`), 점검 `node tools/check-stays-live.mjs`, 자동 실행 `.github/workflows/stays-live.yml`(06:23·13:23·20:23 KST, 게시까지 함).
+  - 출처: 트리바고 공개 MCP 서버(`https://mcp.trivago.com/mcp`, 로그인 없음). 좌표 검색 반경이 약 2.5km 라 "골프장마다 가까운 숙소 5곳 + 골프장 자리"를 2km 칸(약 1,450칸)으로 묶어 칸마다 부른다. 40분 넘으면 멈추고 다음엔 오래된 칸부터.
+  - 기준: 14일 뒤 첫 목요일 체크인 3박·어른 2명·방 1개. 1박 값 = 총액÷3. 사이트가 2곳 이상인데 최저가가 나머지 가운데값의 절반 미만이면 빼고 다음 값을 쓴다.
+  - 앱(`core/stays.js`): 같은 숙소(150m+이름 겹침 또는 60m)는 기존 부킹닷컴·구글 숙소에 가격·평점을 덧붙이고, 없던 숙소는 후기 20개·평점 6 이상만 추가. 4일 넘은 가격은 안 씀. 예약 링크는 사용자 날짜·인원을 넣은 트리바고 비교 화면(`stayLink`).
+  - 2026-12-04 커넥터 비교 결과: 부킹닷컴 커넥터 가격은 다른 곳보다 2~3배 높게 나와 쓰지 않음. 리뷰 글은 트립어드바이저 커넥터에만 있으나 스크립트로 부를 수 없음(Claude 안에서만).
 
 ## 유튜브 기반 맛집 검증 (구현 완료, 기본 꺼짐)
 - 운영법: docs/유튜브-맛집-검증-운영법.md, 설계: docs/유튜브-맛집-검증-설계.md. 코드 tools/food-verify/, 점검 tools/check-food-verify.mjs(자동 실행에 연결).
