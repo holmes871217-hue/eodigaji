@@ -34,7 +34,9 @@ export function parseGolfpangRows(html) {
     if (tds.length < 11) continue;
     const price = Number(String(tds[7]).replace(/[^\d]/g, ''));
     if (!price) continue;
-    out.push({ id: m[1], region: tds[0], time: tds[2], incl: tds[3], name: tds[4], holes: tds[5], price, caddie: tds[9], kind: tds[10] });
+    // who: 올린 사람 표시(골팡 직영 '팡' / 협력사 '협') — 같은 골프장이라도 글마다 가격이 다르다
+    const who = /alt="협"/.test(m[2]) ? 'partner' : /alt="팡"/.test(m[2]) ? 'gp' : '';
+    out.push({ id: m[1], region: tds[0], time: tds[2], incl: tds[3], name: tds[4], holes: tds[5], price, caddie: tds[9], kind: tds[10], who });
   }
   return out;
 }

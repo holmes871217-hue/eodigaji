@@ -161,10 +161,12 @@ async function teescannerInfo(courses) {
 const GP = 'https://www.golfpang.com';
 const GP_SECTORS = [['5', '한강이남'], ['1', '강북/경춘'], ['4', '충청'], ['8', '원주/영동'], ['16', '영호남/제주']];
 
+let gpCookie = '';
 async function collectGolfpang(dates, stat) {
   // 첫 화면을 열어 받은 쿠키로 부킹표를 부른다(브라우저와 같은 순서).
   const first = await fetch(`${GP}/web/round/booking_list.do`, { headers: { 'User-Agent': 'Mozilla/5.0' } });
   const cookie = (first.headers.getSetCookie?.() || []).map((c) => c.split(';')[0]).join('; ');
+  gpCookie = cookie;
   const agg = new Map(); // key|day → {name, region, day, price, count}
   for (const day of dates) {
     for (const [sector, region] of GP_SECTORS) {
@@ -183,8 +185,12 @@ async function collectGolfpang(dates, stat) {
           if (row.holes && !/18/.test(row.holes)) { stat.not18++; continue; } // 9홀 등은 값이 비교되지 않아 뺀다
           if (isShortCourseName(row.name) || repeatsShortHoles(`${row.incl || ''} ${row.name}`)) { stat.not18++; continue; } // "-퍼9" 처럼 9홀을 두 번 도는 곳
           const k = `${nameKey(row.name)}|${day}`;
-          const a = agg.get(k) || { name: row.name, key: nameKey(row.name), region, day, price: Infinity, count: 0, hours: {} };
+          const a = agg.get(k) || { name: row.name, key: nameKey(row.name), region, day, price: Infinity, count: 0, hours: {}, cands: [] };
           a.count++;
+          // 싼 글 몇 개는 글 번호까지 기억해 둔다(다른 플랫폼보다 싸면 그 글이 아직 있는지 다시 확인)
+          a.cands.push({ id: row.id, price: row.price, time: row.time || null, who: row.who || '', noCaddie: /노캐디/.test(row.caddie || ''), cartIncluded: /카트/.test(row.incl || '') });
+          a.cands.sort((x, y) => x.price - y.price || String(x.time).localeCompare(String(y.time)));
+          if (a.cands.length > 5) a.cands.length = 5;
           addHour(a.hours, row.time, row.price, /노캐디/.test(row.caddie || ''), /카트/.test(row.incl || ''));
           if (row.price < a.price) { a.price = row.price; a.time = row.time || null; a.noCaddie = /노캐디/.test(row.caddie || ''); a.cartIncluded = /카트/.test(row.incl || ''); }
           else if (row.price === a.price && row.time && (!a.time || row.time < a.time)) a.time = row.time;
@@ -248,7 +254,7 @@ async function mergeGolfpang(gpRows, courses, stat, src = 'gp') {
       }
     }
     if (!co) { stat.unplaced.add(g.name); continue; }
-    (co.offers[g.day] ||= []).push({ src, price: g.price, count: g.count, name: g.name, time: g.time || null, hours: g.hours, noCaddie: g.noCaddie, cartIncluded: g.cartIncluded });
+    (co.offers[g.day] ||= []).push({ src, price: g.price, count: g.count, name: g.name, time: g.time || null, hours: g.hours, noCaddie: g.noCaddie, cartIncluded: g.cartIncluded, cands: g.cands, who: g.cands?.find((x) => x.price === g.price)?.who || '' });
     stat.merged++;
   }
   writeJson('gp-geo.json', geo);
@@ -937,6 +943,45 @@ function kgFor(co) {
   return sm ? { seq: Number(seq), low: sm.low, high: sm.high, from: sm.from, to: sm.to, cnt: sm.cnt } : { seq: Number(seq) };
 }
 let par3 = 0;
+// ── 골팡 재확인: 골팡 최저가가 다른 플랫폼보다 싸면, 그 글을 한 번 더 열어 아직 있는지 본다.
+// 양도 글은 수시로 마감·삭제되고, 협력사 글은 한두 건만 싸게 올라오는 일이 많아서(2026-12-04 운영자: "가격이 다르면 한번 더 확인").
+// 글이 없으면 골팡은 빈 기본 화면을 돌려주고, 있으면 "예약문의"가 들어 있다. 없어진 글은 다음으로 싼 글로 넘어가고, 다 없으면 그날 골팡 가격을 뺀다.
+const gpChk = { jobs: 0, ok: 0, gone: 0, dropped: 0, errors: 0 };
+async function gpAlive(id) {
+  const r = await fetch(`${GP}/web/round/booking_addcon.do`, { method: 'POST', body: new URLSearchParams({ idx: id }), headers: { 'X-Requested-With': 'XMLHttpRequest', Referer: `${GP}/web/round/booking_list.do`, 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', Cookie: gpCookie }, signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error(`gp ${r.status}`);
+  return /예약문의/.test(await r.text());
+}
+async function verifyGolfpang(courses) {
+  const jobs = [];
+  for (const co of courses.values()) for (const [day, offers] of Object.entries(co.offers)) {
+    const gp = offers.find((o) => o.src === 'gp');
+    const others = offers.filter((o) => o.src !== 'gp');
+    if (!gp?.cands?.length || !others.length) continue;
+    if (gp.price < Math.min(...others.map((o) => o.price))) jobs.push({ co, day, gp });
+  }
+  gpChk.jobs = jobs.length;
+  let i = 0;
+  const worker = async () => {
+    while (i < jobs.length) {
+      const { co, day, gp } = jobs[i++];
+      let found = null;
+      try {
+        for (const c of gp.cands) { if (await gpAlive(c.id)) { found = c; break; } gpChk.gone++; await sleep(150); }
+      } catch { gpChk.errors++; continue; } // 확인 실패면 그대로 둔다
+      if (found) {
+        gpChk.ok++;
+        gp.price = found.price; gp.time = found.time; gp.who = found.who; gp.noCaddie = found.noCaddie; gp.cartIncluded = found.cartIncluded; gp.checked = true;
+        if (gp.hours) for (const [H, h] of Object.entries(gp.hours)) if (h.p < found.price) delete gp.hours[H];
+      } else { co.offers[day] = co.offers[day].filter((o) => o !== gp); gpChk.dropped++; }
+      await sleep(150);
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  log(`골팡 재확인: ${gpChk.jobs}건 · 있음 ${gpChk.ok} · 없어진 글 ${gpChk.gone} · 골팡 가격 뺌 ${gpChk.dropped} · 실패 ${gpChk.errors}`);
+}
+if (gpCookie) { try { await verifyGolfpang(courses); const s = meta.sources.find((x) => x.id === 'gp'); if (s) s.recheck = gpChk; } catch (e) { log('골팡 재확인 실패', e.message); } }
+
 const list = [];
 const hoursOut = {}; // 티업 시간별 가격 → app/data/golf-hours.json (티업 시간을 고를 때만 앱이 받는다)
 for (const co of courses.values()) {
@@ -949,7 +994,7 @@ for (const co of courses.values()) {
     const dayNoCaddie = offers.some((o) => o.noCaddie === true);
     const priced = offers.map((o) => ({ o, cost: perPersonCost(o.price, co.cartFee, co.caddieFee, { noCaddie: o.noCaddie ?? dayNoCaddie, cartIncluded: o.cartIncluded, ...est }) }));
     const best = priced.reduce((a, b) => (b.cost.total < a.cost.total ? b : a));
-    days[day] = { ...best.cost, src: best.o.src, time: best.o.time || null, deal: best.o.deal || null, offers: priced.map(({ o, cost }) => [o.src, o.price, o.count, cost.total]) }; // 링크는 앱이 만든다(파일 크기 줄이기)
+    days[day] = { ...best.cost, src: best.o.src, time: best.o.time || null, deal: best.o.deal || null, offers: priced.map(({ o, cost }) => (o.src === 'gp' ? [o.src, o.price, o.count, cost.total, [o.time, o.who === 'partner' ? '협력사 글' : o.who === 'gp' ? '골팡 직영 글' : '', o.checked ? '다시 확인함' : ''].filter(Boolean).join(' · ')] : [o.src, o.price, o.count, cost.total])) }; // 링크는 앱이 만든다(파일 크기 줄이기)
     // 티업 시간별 가장 싼 1인 비용: [출처, 1인 총비용, 그린피, 카트비, 캐디피, 시각, 표시(1 노캐디·2 카트 포함·4 카트비 예상·8 캐디피 예상)]
     const hrs = {};
     for (const o of offers) {
