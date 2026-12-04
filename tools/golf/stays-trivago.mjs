@@ -13,6 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const CACHE = path.join(ROOT, 'tools/golf/data/stays-trivago.json');
 const OUT = path.join(ROOT, 'app/data/golf-stays-live.json');
 const MCP = 'https://mcp.trivago.com/mcp';
+const PH_BASE = 'https://imgcy.trivago.com/c_fill,d_dummy.jpeg,e_sharpen:60,f_auto,h_267,q_40,w_400/'; // 사진 주소 공통 앞부분(파일 크기 줄이기)
 const TIME_CAP = 40 * 60 * 1000;
 const WORKERS = 3;
 const KEEP_H = 72; // 이번에 못 찾은 숙소도 72시간까지는 지난 값을 쓴다(그 뒤엔 뺀다)
@@ -181,7 +182,8 @@ async function main() {
   const out = {
     v: 1, at: cache.at, src: 'trivago', checkin: ref.checkin, checkout: ref.checkout, nights: ref.nights, adults: ref.adults, rooms: ref.rooms,
     // [트리바고 id, 이름, 위도, 경도, 평점(10점), 후기 수, 성급, 사진, 같은 앱 숙소 id, 확인 시각(초), [[사이트, 1박 원, 조건(f 무료취소·b 조식·p 현장결제)]...]]
-    hotels: items.map((x) => [x.id, x.n, x.lat, x.lng, x.s, x.c, x.st, x.ph, x.bid, Math.round(x.t / 1000), x.deals.map((d) => [d.v, d.n, d.fl])]),
+    phBase: PH_BASE,
+    hotels: items.map((x) => [x.id, x.n, x.lat, x.lng, x.s, x.c, x.st, x.ph.startsWith(PH_BASE) ? x.ph.slice(PH_BASE.length) : x.ph, x.bid, Math.round(x.t / 1000), x.deals.map((d) => [d.v, d.n, d.fl])]),
   };
   fs.writeFileSync(OUT, JSON.stringify(out));
   log(`끝: 칸 ${done}/${cells.length} · 숙소 ${items.length}곳(앱 숙소와 짝 ${items.filter((x) => x.bid).length}) · 빈 칸 ${empty} · 실패 ${fail} · 이상값 뺌 ${dropped} · ${cache.stat.min}분`);
