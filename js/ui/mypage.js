@@ -138,6 +138,7 @@ export function renderMy(state) {
     <div class="my-qr">
       <img src="icons/install-qr.svg" alt="놀픽 설치 주소 QR 코드" width="168" height="168">
       <p><b>앱 설치 QR</b><small>다른 휴대폰 카메라로 찍으면 놀픽 설치 화면이 열려요.<br>거기서 설치 버튼이나 안내대로 홈 화면에 추가하면 돼요.</small></p>
+      <button type="button" class="my-qr-link" data-action="copy-text" data-v="https://holmes871217-hue.github.io/eodigaji/install.html" aria-label="설치 링크 복사"><span>holmes871217-hue.github.io/eodigaji/install.html</span><small>복사</small></button>
     </div>
   `;
 }
