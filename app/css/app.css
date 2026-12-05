@@ -1386,3 +1386,4 @@ svg { flex: none; }
 .pl-taxi-sum { margin: 6px 0; }
 .pl-cost .pl-taxi p { display: block; }
 .pl-cost .pl-taxi li span { flex: 1; min-width: 0; }
+.pl-night-tot { font-weight: 500; color: var(--ink-2); font-size: 12px; }
