@@ -37,6 +37,7 @@ export function planOf(state) {
   g.plan ||= {};
   const P = g.plan;
   P.tt ||= {}; P.when ||= {}; P.book ||= {}; P.open ||= {}; P.skip ||= {};
+  if (!Array.isArray(P.extra)) P.extra = []; // 추가 금액: [{n: 이름, a: 금액(원), all: true면 일행 전체 금액}]
   if (!MODES.some(([k]) => k === P.mode)) P.mode = 'value';
   if (!(P.pax >= 1 && P.pax <= 8)) P.pax = 2;
   return P;
@@ -165,6 +166,28 @@ function flightsOf(state, iata, trip, ctx, mode) {
 }
 
 /** 계획 전체 계산(화면·절감 비교·저장에 같이 씀) */
+/** 추가 금액 칸: 캐디백 운송료·팁 같은 부대비용을 이름·금액으로 직접 넣는다. 1인 금액/일행 전체 금액을 고를 수 있다 */
+const EXTRA_QUICK = ['캐디백 운송료', '캐디팁', '식비', '기타'];
+function extraBox(P) {
+  const rows = P.extra.map((x, i) => {
+    const a = Number(x.a) > 0 ? Number(x.a) : 0;
+    const perTxt = a ? (x.all ? `1인 ${won(Math.round(a / P.pax))}` : `${P.pax}명 ${won(a * P.pax)}`) : '';
+    return `<li class="pl-ex-row">
+      <input type="text" maxlength="20" placeholder="항목 이름" value="${esc(x.n || '')}" data-field="plan-ex-n" data-id="${i}" aria-label="추가 금액 ${i + 1} 이름">
+      <button type="button" class="chip pl-ex-unit" data-action="plan-ex-all" data-v="${i}" aria-label="금액 기준 바꾸기">${x.all ? '전체' : '1인'}</button>
+      <label class="pl-local"><input type="number" inputmode="numeric" min="0" step="1000" placeholder="✎ 금액" value="${a || ''}" data-field="plan-ex-a" data-id="${i}" aria-label="추가 금액 ${i + 1} 금액(원, ${x.all ? '일행 전체' : '1인'})">${perTxt ? `<small>${perTxt}</small>` : ''}</label>
+      <button type="button" class="link-btn pl-ex-del" data-action="plan-ex-del" data-v="${i}" aria-label="${esc(x.n || '추가 금액')} 지우기">✕</button>
+    </li>`;
+  }).join('');
+  const used = new Set(P.extra.map((x) => x.n));
+  const quick = EXTRA_QUICK.filter((n) => n === '기타' || !used.has(n));
+  return `<div class="pl-extra">
+    <p class="pl-extra-h"><span>추가 금액 <small>(캐디백 운송료·팁 등 직접 넣기)</small></span></p>
+    ${rows ? `<ul>${rows}</ul>` : ''}
+    <div class="chips chips-wrap" role="group" aria-label="추가 금액 넣기">${quick.map((n) => `<button type="button" class="chip" data-action="plan-ex-add" data-v="${esc(n)}">＋ ${esc(n)}</button>`).join('')}</div>
+  </div>`;
+}
+
 /** 현지 이동비 택시 추정 내역: 구간별 거리·요금, 택시 대수, 요금 기준과 출처, 픽업 확인 결과 */
 function taxiBox(pl) {
   const t = pl.taxi;
@@ -261,13 +284,16 @@ export function computePlan(state, data, modeOverride, { lite = false } = {}) {
   const localAll = localIn || taxi?.all || 0; // 일행 전체
   const localSrc = localIn ? 'user' : taxi ? 'taxi' : 'none';
   const localPer = localAll ? Math.round(localAll / P.pax) : 0;
-  const per = golf + fare + stayPer + localPer;
+  // 추가 금액(캐디백 운송료·팁 등 직접 넣는 값): 1인 금액 또는 일행 전체 금액 ÷ 인원
+  const extras = P.extra.filter((x) => Number(x.a) > 0).map((x) => ({ ...x, per: x.all ? Math.round(Number(x.a) / P.pax) : Number(x.a) }));
+  const extraPer = extras.reduce((t, x) => t + x.per, 0);
+  const per = golf + fare + stayPer + localPer + extraPer;
   const unknown = [];
   if (rounds.some((r) => r.unitSrc === 'official' && r.tp.tt?.cart == null && !r.tp.slot?.caddieIn)) unknown.push('카트비');
   if (!localAll) unknown.push('현지 이동비');
   if (localSrc === 'taxi') unknown.push('통행료');
-  unknown.push('골프백 운송비');
-  return { localAll, localPer, localSrc, taxi, pts, P, mode, trip, all, rows, sch, rounds, iata, airC, airPt, sr, stays, stay, staySel, nightsN, rooms, stayAll, stayPer, route, at, ctx, fl, fare, golf, per, unknown };
+  if (!extras.some((x) => /캐디백|골프백/.test(x.n || ''))) unknown.push('골프백 운송비');
+  return { extras, extraPer, localAll, localPer, localSrc, taxi, pts, P, mode, trip, all, rows, sch, rounds, iata, airC, airPt, sr, stays, stay, staySel, nightsN, rooms, stayAll, stayPer, route, at, ctx, fl, fare, golf, per, unknown };
 }
 
 /** 여행 계획이 조회할 항공권(같은 날짜 + 날짜 비교를 켰으면 앞뒤 하루 옮긴 날짜) */
@@ -547,6 +573,7 @@ export function golfPicksSheet(state, data) {
       <p><span>숙박 ${pl.nightsN}박${stay && pl.rooms ? ` <small>(${stay.h.p ? `1박 ${won(stay.h.p)} × ${pl.nightsN}박 × ` : ''}방 ${pl.rooms}개 ÷ ${P.pax}명)</small>` : ''}</span>${stay && pl.stayPer ? `<b>약 ${won(pl.stayPer)}</b>` : `<b class="pl-unk">${stay ? '가격 확인 필요' : '미정'}</b>`}</p>
       <p class="pl-local-row"><span>현지 이동비 <small>(${pl.localSrc === 'taxi' ? `택시 ${pl.taxi.taxis}대 추정` : '일행 전체'} ÷ ${P.pax}명)</small></span><label class="pl-local"><input type="number" inputmode="numeric" min="0" step="1000" placeholder="${pl.taxi ? `택시 약 ${Number(pl.taxi.all).toLocaleString('ko-KR')}` : '✎ 예상 금액'}" data-field="plan-local" value="${pl.localSrc === 'user' ? pl.localAll : ''}" aria-label="현지 이동비(일행 전체, 원). 비워 두면 택시 요금 추정값">${pl.localAll ? `<small>1인 ${pl.localSrc === 'taxi' ? '약 ' : ''}${won(pl.localPer)}</small>` : ''}</label></p>
       ${taxiBox(pl)}
+      ${extraBox(P)}
       <p class="pl-cost-sum"><span>1인 예상${pl.fare ? '' : ' <small>(항공권 빼고)</small>'}</span><b>${won(pl.per)}</b></p>
       <p class="pl-cost-all"><span>${P.pax}명 예상</span><b>${won(pl.per * P.pax)}</b></p>
       <p class="pl-mini">${pl.unknown.map(esc).join('·')} 제외</p>

@@ -703,6 +703,16 @@ root.addEventListener('click', (ev) => {
     case 'plan-mode':
       update(() => { planOf(state).mode = v; });
       break;
+    case 'plan-ex-add':
+      // 추가 금액 한 줄 넣기(캐디백 운송료는 보통 1인 기준, 나머지도 1인으로 시작)
+      update(() => { const P = planOf(state); if (P.extra.length < 10) P.extra.push({ n: v === '기타' ? '' : v, a: 0, all: false }); P.open = { ...(P.open || {}), cost: true }; });
+      break;
+    case 'plan-ex-del':
+      update(() => { const P = planOf(state); P.extra.splice(Number(v), 1); });
+      break;
+    case 'plan-ex-all':
+      update(() => { const P = planOf(state); const x = P.extra[Number(v)]; if (x) x.all = !x.all; });
+      break;
     case 'plan-pax':
       update(() => { const P = planOf(state); P.pax = Math.max(1, Math.min(8, P.pax + Number(v))); });
       break;
@@ -1071,6 +1081,14 @@ root.addEventListener('change', (ev) => {
   } else if (field === 'plan-local') {
     // 여행 계획: 현지 이동비(일행 전체, 직접 넣는 대략 금액)
     update(() => { const P = planOf(state); const n = Math.round(Number(el.value)); P.local = el.value === '' || !Number.isFinite(n) || n <= 0 ? 0 : Math.min(n, 1e8); });
+  } else if (field === 'plan-ex-n' || field === 'plan-ex-a') {
+    // 여행 계획 추가 금액: 이름·금액(원)
+    update(() => {
+      const x = planOf(state).extra[Number(id)];
+      if (!x) return;
+      if (field === 'plan-ex-n') x.n = el.value.trim().slice(0, 20);
+      else { const n = Math.round(Number(el.value)); x.a = el.value === '' || !Number.isFinite(n) || n <= 0 ? 0 : Math.min(n, 1e8); }
+    });
   } else if (field === 'plan-book-no' || field === 'plan-book-paid') {
     // 여행 계획 예약 관리: 예약번호·실제 결제 금액(직접 입력)
     update(() => {
