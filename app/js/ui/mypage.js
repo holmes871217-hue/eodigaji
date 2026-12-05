@@ -134,5 +134,10 @@ export function renderMy(state) {
     </div>`}
 
     <p class="footnote">설정은 이 폰에만 저장돼요. 회원가입이 없고, 위치는 거리 계산에만 쓰여요.</p>
+
+    <div class="my-qr">
+      <img src="icons/install-qr.svg" alt="놀픽 설치 주소 QR 코드" width="168" height="168">
+      <p><b>앱 설치 QR</b><small>다른 휴대폰 카메라로 찍으면 놀픽 설치 화면이 열려요.<br>거기서 설치 버튼이나 안내대로 홈 화면에 추가하면 돼요.</small></p>
+    </div>
   `;
 }
