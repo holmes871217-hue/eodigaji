@@ -1394,3 +1394,17 @@ svg { flex: none; }
 .tee-day-arr { display: inline-grid; justify-items: center; line-height: 1.15; }
 .tee-day-arr > span { display: inline-flex; align-items: center; gap: 2px; }
 .tee-day-arr small { font-size: 10.5px; font-weight: 500; opacity: .8; }
+.pl-extra { margin: 8px 0 4px; }
+.pl-cost .pl-extra p.pl-extra-h { display: block; margin: 0 0 6px; }
+.pl-extra ul { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 6px; }
+.pl-ex-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'name name del' 'unit amt amt'; align-items: start; gap: 6px; padding: 8px; border-radius: 12px; background: #f7f9fe; }
+.pl-ex-row > input { grid-area: name; }
+.pl-ex-row .pl-local { grid-area: amt; }
+.pl-ex-row .pl-ex-unit { grid-area: unit; }
+.pl-ex-row .pl-ex-del { grid-area: del; }
+.pl-ex-row > input { min-width: 0; height: 36px; padding: 0 10px; border: 1px solid var(--line, #d6deef); border-radius: 10px; font: inherit; font-size: 14px; background: var(--card, #fff); color: inherit; }
+.pl-ex-row .pl-local { min-width: 0; }
+.pl-ex-row .pl-local input { width: 100%; }
+.pl-ex-unit { height: 36px; padding: 0 12px; border: 1px solid var(--ink-2); border-radius: 18px; background: #fff; }
+.pl-ex-unit::after { content: ' ⇄'; font-size: 11px; opacity: .6; }
+.pl-ex-del { height: 36px; padding: 0 8px; font-size: 16px; text-decoration: none; }
