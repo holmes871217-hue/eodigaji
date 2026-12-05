@@ -23,6 +23,7 @@ import { renderDeals } from './ui/deals.js';
 import { renderGolf, abroadFareNeeds, pickPlan, stayMapPoints, abroadTrip } from './ui/golf.js';
 import { onTeeTimesChange } from './core/teetimes.js';
 import { onDirChange } from './core/golfdir.js';
+import { onTeePricesChange } from './core/teeprices.js';
 import { onStaysChange } from './core/stays.js';
 import { mountStayMap, mountRunMap, mountPlanMap } from './ui/map.js';
 import { planOf, planFareNeeds, planMapPoints, snapshotPlan, planShareText } from './ui/golfplan.js';
@@ -108,6 +109,7 @@ function ensureGolf() {
 
 onStaysChange(() => update(() => {}, { persist: false }));
 onTeeTimesChange(() => update(() => {}, { persist: false }));
+onTeePricesChange(() => update(() => {}, { persist: false }));
 onDirChange(() => update(() => {}, { persist: false }));
 onRouteChange(() => update(() => {}, { persist: false })); // 일정표 길찾기(도로 경로)가 끝나면 다시 그린다
 let lastCompute = null;
@@ -618,22 +620,6 @@ root.addEventListener('click', (ev) => {
     case 'golf-tee':
       openSheet({ type: 'golf-tee' });
       break;
-    case 'golf-dir':
-      // 12개 나라 골프장 예약 정보(등급·예약 링크·문의 문구)
-      openSheet({ type: 'golf-dir' });
-      break;
-    case 'gd-cc':
-      update(() => { state.ui.golf.dirCc = v; state.ui.golf.dirG = ''; state.ui.golf.dirMax = 30; });
-      break;
-    case 'gd-g':
-      update(() => { state.ui.golf.dirG = v || ''; state.ui.golf.dirMax = 30; }, { persist: false });
-      break;
-    case 'gd-more':
-      update(() => { state.ui.golf.dirMax = (state.ui.golf.dirMax || 30) + 30; }, { persist: false });
-      break;
-    case 'gd-item':
-      openSheet({ type: 'golf-dir-item', id });
-      break;
     case 'gd-book':
       // 예약 상태 표시: 같은 걸 다시 누르면 지움
       update(() => {
@@ -1075,8 +1061,6 @@ root.addEventListener('change', (ev) => {
       const P = planOf(state); P.fSel = ''; P.when = {}; P.tt = {}; // 날짜가 바뀌면 고른 항공편·라운딩 날짜는 새로
       g.max = 20;
     });
-  } else if (field === 'gd-q') {
-    update(() => { state.ui.golf.dirQ = el.value.slice(0, 40); state.ui.golf.dirMax = 30; }, { persist: false });
   } else if (field === 'gd-n') {
     update(() => { state.ui.golf.dirN = Number(el.value) || 4; });
   } else if (field === 'gd-t') {

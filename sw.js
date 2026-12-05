@@ -46,7 +46,7 @@ const SHELL = [
   'js/core/golfdir.js',
   'js/core/route.js',
   'js/ui/golfplan.js',
-  'js/ui/golfdir.js',
+  'js/core/teeprices.js',
   'js/ui/morph.js',
   'js/ui/mypage.js',
   'js/ui/sheet.js',
