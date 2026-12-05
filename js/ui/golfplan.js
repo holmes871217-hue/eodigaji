@@ -563,8 +563,6 @@ export function golfPicksSheet(state, data) {
   ].filter(Boolean);
   const done = items.filter((it) => P.book[it.key]?.done).length;
   const paid = items.reduce((s, it) => s + (Number(P.book[it.key]?.paid) || 0), 0);
-  const alt = computePlanLite(state, data, 'cheap');
-  const allSave = alt && alt.per < pl.per ? pl.per - alt.per : 0;
   const costBody = `
     <div class="pl-cost">
       <p class="pl-cost-cap"><small>1인 기준</small></p>
@@ -579,7 +577,6 @@ export function golfPicksSheet(state, data) {
       <p class="pl-mini">${pl.unknown.map(esc).join('·')} 제외</p>
     </div>
     <div class="chips pl-modes" role="group" aria-label="자동 선택 기준">${MODES.map(([k, l]) => chip('plan-mode', k, l, P.mode === k)).join('')}</div>
-    ${allSave > 0 ? `<p class="pl-save-box">최저가로 고르면 1인 <b>−${won(allSave)}</b> ${chip('plan-mode', 'cheap', '최저가로 바꾸기', false)}</p>` : ''}
     <h4 class="pl-h4">예약 ${done}/${items.length}</h4>
     <ul class="pl-book">${items.map((it) => { const b = P.book[it.key] || {}; return `<li class="${b.done ? 'is-done' : ''}">
       <p class="pl-book-head"><b>${esc(it.title)}</b><span class="pl-book-state">${b.done ? '✓ 예약 완료' : '미예약'}</span></p>
@@ -677,10 +674,6 @@ export function golfPicksSheet(state, data) {
 }
 
 /** 절감 비교용: 직접 고른 값은 그대로, 나머지를 다른 기준으로(값만) */
-function computePlanLite(state, data, mode) {
-  try { const p = computePlan(state, data, mode, { lite: true }); return { per: p.per }; } catch { return null; }
-}
-
 /** 저장할 계획 한 벌 */
 export function snapshotPlan(state, data) {
   const g = state.ui.golf;
