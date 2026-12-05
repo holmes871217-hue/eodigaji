@@ -1391,3 +1391,6 @@ svg { flex: none; }
 .pl-taxi li b { display: grid; text-align: right; }
 .pl-taxi li b small { font-weight: 500; font-size: 11.5px; color: var(--ink-2); margin: 0; }
 .pl-taxi li span small { display: inline-flex; align-items: center; gap: 2px; }
+.tee-day-arr { display: inline-grid; justify-items: center; line-height: 1.15; }
+.tee-day-arr > span { display: inline-flex; align-items: center; gap: 2px; }
+.tee-day-arr small { font-size: 10.5px; font-weight: 500; opacity: .8; }
