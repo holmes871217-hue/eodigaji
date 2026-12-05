@@ -75,9 +75,9 @@ export function loadStays() {
           live,
           // 추천에는 사진·1박 가격·한글/영어 이름이 모두 있는 숙소만 쓴다(구글 숙소는 사진·가격이 없어 뺀다)
           hotels: all.filter((h) => h.ph && h.p > 0 && h.n),
-          // 라운딩 플래너(골프장 가까운 숙소): 골프장 옆 리조트는 구글에만 있는 경우가 많아 사진·가격 없어도 넣는다(가격은 "확인 필요")
-          //  카페·식당 등 숙소가 아닌 곳은 뺀다
-          lodging: all.filter((h) => h.n && !NOT_LODGING.test(h.n)),
+          // 라운딩 플래너(골프장 가까운 숙소): 1박 가격이 있는 숙소만 추천한다(운영자 지시 2026-12-05: 금액 없는 곳은 추천 제외)
+          //  사진은 없어도 된다. 카페·식당 등 숙소가 아닌 곳은 뺀다
+          lodging: all.filter((h) => h.n && h.p > 0 && !NOT_LODGING.test(h.n)),
         };
         return data;
       })
