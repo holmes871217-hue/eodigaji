@@ -327,10 +327,10 @@ const stayDeal = (h) => {
 const photo = (src, alt = '') => `<span class="pl-ph">${src ? `<img src="${esc(src)}" alt="${esc(alt)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">` : ''}</span>`;
 
 /** 라운딩 하나의 날짜·티타임 고르기: 날짜 칩 + 시간은 좌우로 밀어서 고른다 */
-function teePicker(r, days) {
+function teePicker(r, days, arr = null) {
   const { tp } = r;
   const tt = tp.tt;
-  const dayChips = `<div class="pl-swipe tee-days" role="group" aria-label="라운딩 날짜">${days.map((d) => `<button type="button" class="chip ${d === r.date ? 'is-on' : ''}" data-action="plan-when" data-id="${esc(r.key)}" data-v="${d}" aria-pressed="${d === r.date}">${mdw(d)}</button>`).join('')}</div>`;
+  const dayChips = `<div class="pl-swipe tee-days" role="group" aria-label="라운딩 날짜">${days.map((d) => `<button type="button" class="chip ${d === r.date ? 'is-on' : ''}" data-action="plan-when" data-id="${esc(r.key)}" data-v="${d}" aria-pressed="${d === r.date}">${arr && d === arr.d ? `<span class="tee-day-arr"><span>${mdw(d)}${icon('out', 11)}</span><small>${esc(arr.t)} 도착</small></span>` : mdw(d)}</button>`).join('')}</div>`;
   if (!tt && r.best?.bands?.length) {
     // 공식 티타임이 없는 곳: 가장 싼 예약처의 시간대(오전·오후…)를 고른다. 정확한 시각은 그 예약 화면에서
     const b = r.best;
@@ -421,13 +421,15 @@ export function golfPicksSheet(state, data) {
   const areaStatus = `${rows.length}곳`;
 
   // ── ② 라운딩 일정: 요약 카드 + [날짜·티타임 변경]
+  // 고른 항공편이 현지에 내리는 날·시각(현지 시각): 그 날짜 칩에 작은 비행기와 도착 시각을 단다
+  const fArr = fl.chosen?.x?.outArr ? { d: arrDate(trip.dep, fl.chosen.x.outDep, fl.chosen.x.outArr), t: fl.chosen.x.outArr } : null;
   const roundBody = rounds.length ? `<ul class="pl-cards">${rounds.map((r) => `<li class="pl-card">
       <div class="pl-card-row">${photo(r.c.photo)}
         <span class="pl-card-body"><b class="pl-card-name"><span class="golf-pick-letter">${letter(r.c)}</span>${esc(courseTitle(r.c))}</b>
           <span class="pl-card-meta">${icon('cal', 14)}<b>${mdw(r.date)}</b> ${icon('clock', 14)}<b>${r.tp.slot ? r.tp.slot.t : '미정'}</b> ${icon('users', 14)}${P.pax}</span>
           <span class="pl-card-price">${r.unit ? `1인 ${won(r.unit)}` : '가격 ?'}</span></span>
       </div>
-      <div class="pl-pick">${teePicker(r, sch.days)}</div>
+      <div class="pl-pick">${teePicker(r, sch.days, fArr)}</div>
     </li>`).join('')}</ul>` : '<p class="pl-mini">골프장을 넣어 주세요.</p>';
   const timed = rounds.filter((r) => r.tp.slot && !r.tp.auto).length;
   const roundStatus = rounds.length ? `${rounds.length}회` : '-';
