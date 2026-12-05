@@ -327,10 +327,10 @@ const stayDeal = (h) => {
 const photo = (src, alt = '') => `<span class="pl-ph">${src ? `<img src="${esc(src)}" alt="${esc(alt)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">` : ''}</span>`;
 
 /** 라운딩 하나의 날짜·티타임 고르기: 날짜 칩 + 시간은 좌우로 밀어서 고른다 */
-function teePicker(r, days, arr = null) {
+function teePicker(r, days, arr = null) { // arr: [{k:'out'|'back', d, t}]
   const { tp } = r;
   const tt = tp.tt;
-  const dayChips = `<div class="pl-swipe tee-days" role="group" aria-label="라운딩 날짜">${days.map((d) => `<button type="button" class="chip ${d === r.date ? 'is-on' : ''}" data-action="plan-when" data-id="${esc(r.key)}" data-v="${d}" aria-pressed="${d === r.date}">${arr && d === arr.d ? `<span class="tee-day-arr"><span>${mdw(d)}${icon('out', 11)}</span><small>${esc(arr.t)} 도착</small></span>` : mdw(d)}</button>`).join('')}</div>`;
+  const dayChips = `<div class="pl-swipe tee-days" role="group" aria-label="라운딩 날짜">${days.map((d) => `<button type="button" class="chip ${d === r.date ? 'is-on' : ''}" data-action="plan-when" data-id="${esc(r.key)}" data-v="${d}" aria-pressed="${d === r.date}">${(() => { const m = (arr || []).filter((x) => x.d === d); return m.length ? `<span class="tee-day-arr"><span>${mdw(d)}${m.map((x) => icon(x.k, 18)).join('')}</span>${m.map((x) => `<small>${esc(x.t)} ${x.k === 'out' ? '도착' : '출발'}</small>`).join('')}</span>` : mdw(d); })()}</button>`).join('')}</div>`;
   if (!tt && r.best?.bands?.length) {
     // 공식 티타임이 없는 곳: 가장 싼 예약처의 시간대(오전·오후…)를 고른다. 정확한 시각은 그 예약 화면에서
     const b = r.best;
@@ -421,8 +421,13 @@ export function golfPicksSheet(state, data) {
   const areaStatus = `${rows.length}곳`;
 
   // ── ② 라운딩 일정: 요약 카드 + [날짜·티타임 변경]
-  // 고른 항공편이 현지에 내리는 날·시각(현지 시각): 그 날짜 칩에 작은 비행기와 도착 시각을 단다
-  const fArr = fl.chosen?.x?.outArr ? { d: arrDate(trip.dep, fl.chosen.x.outDep, fl.chosen.x.outArr), t: fl.chosen.x.outArr } : null;
+  // 고른 항공편이 현지에 내리는 날·시각(현지 시각): 그 날짜 칩에 비행기와 도착 시각을 단다
+  // 귀국 편은 현지에서 떠나는 날·시각을 단다
+  const fx0 = fl.chosen?.x;
+  const fArr = fx0 ? [
+    fx0.outArr && { k: 'out', d: arrDate(trip.dep, fx0.outDep, fx0.outArr), t: fx0.outArr },
+    fx0.backDep && { k: 'back', d: trip.ret, t: fx0.backDep },
+  ].filter(Boolean) : null;
   const roundBody = rounds.length ? `<ul class="pl-cards">${rounds.map((r) => `<li class="pl-card">
       <div class="pl-card-row">${photo(r.c.photo)}
         <span class="pl-card-body"><b class="pl-card-name"><span class="golf-pick-letter">${letter(r.c)}</span>${esc(courseTitle(r.c))}</b>
