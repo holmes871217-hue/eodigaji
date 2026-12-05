@@ -195,8 +195,8 @@ export function computePlan(state, data, modeOverride, { lite = false } = {}) {
   const sr = uniq.length ? staysFor(iata, places, undefined, { withAir: true, nearGolf: true }) : { state: 'none' };
   const roundsByPoint = uniq.map((c) => rounds.filter((r) => r.c.id === c.id).length);
   const stays = sr.state === 'ok' ? rankStays(sr.list, roundsByPoint) : [];
-  // 자동 선택은 가격이 확인된 숙소 중에서(없으면 전체에서) 고른다
-  const priced = stays.filter((s) => s.h.p > 0); const pool = priced.length ? priced : stays;
+  // 자동 선택도 가격이 확인된 숙소 중에서만 고른다
+  const pool = stays.filter((s) => s.h.p > 0); // 가격 없는 숙소는 추천하지 않는다
   const stayAuto = !pool.length ? null : mode === 'cheap' ? pool.reduce((a, b) => (b.h.p < a.h.p ? b : a)) : mode === 'easy' ? pool.reduce((a, b) => (b.far + b.travel < a.far + a.travel ? b : a)) : pool.reduce((a, b) => (b.score > a.score ? b : a));
   const staySel = stays.find((s) => s.h.n === P.stay) || null;
   const stay = staySel || stayAuto;
