@@ -1387,3 +1387,7 @@ svg { flex: none; }
 .pl-cost .pl-taxi p { display: block; }
 .pl-cost .pl-taxi li span { flex: 1; min-width: 0; }
 .pl-night-tot { font-weight: 500; color: var(--ink-2); font-size: 12px; }
+.pl-cost .pl-taxi .pl-taxi-cap { display: flex; justify-content: space-between; margin: 4px 0 2px; font-size: 11.5px; color: var(--ink-2); }
+.pl-taxi li b { display: grid; text-align: right; }
+.pl-taxi li b small { font-weight: 500; font-size: 11.5px; color: var(--ink-2); margin: 0; }
+.pl-taxi li span small { display: inline-flex; align-items: center; gap: 2px; }

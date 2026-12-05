@@ -51,15 +51,16 @@ export function taxiEstimate({ pts, route, isAir, country, place, pax, fx }) {
   for (let i = 0; i < pts.length - 1; i++) {
     const a = pts[i], b = pts[i + 1];
     if (Math.abs(a.lat - b.lat) < 1e-4 && Math.abs(a.lng - b.lng) < 1e-4) continue; // 같은 곳
-    let km = null, est = false;
+    let km = null, min = null, est = false;
     if (roadOk) {
       const x = route.idx[i], y = route.idx[i + 1];
-      if (x !== y) km = route.legs[Math.min(x, y)]?.km ?? null;
+      if (x !== y) { km = route.legs[Math.min(x, y)]?.km ?? null; min = route.legs[Math.min(x, y)]?.min ?? null; }
     }
     if (km == null) { km = Math.round(kmOf(a, b) * 1.3); est = true; } // 도로가 직선보다 약 30% 길다고 봄(추정)
+    if (min == null) { min = Math.round((km / 40) * 60); est = true; } // 차 시간을 못 받으면 평균 시속 40km로 잡음(추정)
     let fare = rule.fare(Math.max(km, 1));
     if (rule.airport && isAir?.[i]) fare += rule.airport;
-    legs.push({ km, fare, est, from: i, to: i + 1 });
+    legs.push({ km, min, fare, krw: Math.round((fare * rate) / 10) * 10, est, from: i, to: i + 1 });
   }
   const local = legs.reduce((s, l) => s + l.fare, 0);
   const all = Math.round(local * rate * taxis / 100) * 100;
