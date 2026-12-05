@@ -10,6 +10,7 @@ import { formatMin } from '../core/geo.js';
 import { staysFor, airportPoint, stayLink } from '../core/stays.js';
 import { teeTimesOf, slotOf } from '../core/teetimes.js';
 import { teePriceOf } from '../core/teeprices.js';
+import { taxiEstimate } from '../core/taxi.js';
 import { routeOf, legMin, tableOf } from '../core/route.js';
 import { abroadTrip, pickPlan, mdw, flightSig, courseTitle, AIRLINES, nextDay, arrDate, flyLinks, LETTERS, addDays, tripBar } from './golf.js';
 import { todayISO } from '../core/dates.js';
@@ -164,6 +165,26 @@ function flightsOf(state, iata, trip, ctx, mode) {
 }
 
 /** 계획 전체 계산(화면·절감 비교·저장에 같이 씀) */
+/** 현지 이동비 택시 추정 내역: 구간별 거리·요금, 택시 대수, 요금 기준과 출처, 픽업 확인 결과 */
+function taxiBox(pl) {
+  const t = pl.taxi;
+  if (!t) return pl.localSrc === 'user' ? '' : '<p class="pl-mini">이 나라 택시 요금 기준이 없어 현지 이동비를 계산하지 못했어요. 직접 넣어 주세요.</p>';
+  const names = [];
+  const airName = `${pl.airC?.air?.name || ''} 공항`.trim();
+  if (pl.at.air0 != null) names[pl.at.air0] = airName;
+  if (pl.at.air1 != null) names[pl.at.air1] = airName;
+  for (const r of pl.rounds) names[r.at] = `${LETTERS[pl.all.findIndex((x) => x.c.id === r.c.id)] || ''} 골프장`;
+  pl.pts.forEach((_, i) => { names[i] ||= pl.stay ? '숙소' : '?'; });
+  const cur = t.rule.cur;
+  const loc = (v) => `${Math.round(v).toLocaleString('ko-KR')} ${cur}`;
+  return `<details class="pl-taxi"${pl.localSrc === 'user' ? '' : ' open'}><summary>택시 요금 추정 ${pl.localSrc === 'user' ? '(지금은 직접 넣은 값을 써요)' : ''} · 일행 전체 약 ${won(t.all)}</summary>
+    <ul>${t.legs.map((l) => `<li><span>${esc(names[l.from])} → ${esc(names[l.to])}<small>${l.est ? '약 ' : ''}${l.km}km</small></span><b>${loc(l.fare)}</b></li>`).join('')}</ul>
+    <p class="pl-taxi-sum">택시 1대 ${loc(t.local)} × <b>${t.taxis}대</b> × 환율 ${Number(t.rate.toFixed(t.rate < 1 ? 4 : 2)).toLocaleString('ko-KR')}원 = <b>${won(t.all)}</b></p>
+    <p class="pl-mini">캐디백 때문에 택시 1대에 2명까지 탄다고 보고 ${pl.P.pax}명 → ${t.taxis}대로 계산했어요. 요금 기준: ${esc(t.rule.basis)} (<a href="${esc(t.rule.src)}" target="_blank" rel="noopener noreferrer">출처</a>). 통행료·막힐 때 대기 요금·심야 할증은 빠져 있어요.${t.est ? ' 도로 경로를 못 받은 구간은 직선거리 × 1.3으로 잡은 추정값이에요.' : ''}</p>
+    <p class="pl-mini">골프장 무료 픽업: 확인한 자료가 없어요. 몽키트래블은 "골프장 왕복 차량"을 유료 옵션으로 팔지만 가격은 로그인해야 보여 비교하지 못했어요. 그래서 택시로 계산했어요.</p>
+  </details>`;
+}
+
 export function computePlan(state, data, modeOverride, { lite = false } = {}) {
   const P = planOf(state);
   const mode = modeOverride || P.mode;
@@ -232,14 +253,20 @@ export function computePlan(state, data, modeOverride, { lite = false } = {}) {
   const fl = iata ? flightsOf(state, iata, trip, ctx, mode) : { rows: [], chosen: null };
   const fare = fl.chosen ? fl.chosen.x.price : airC?.air?.fare || 0;
   const golf = rounds.reduce((s, r) => s + r.unit, 0);
-  const localAll = Number(P.local) > 0 ? Number(P.local) : 0; // 사용자가 넣은 현지 이동비(일행 전체)
+  // 현지 이동비: 사용자가 넣은 값이 있으면 그 값, 없으면 택시 미터 요금으로 추정(택시 1대에 2명, 캐디백 때문)
+  const isAir = pts.map((_, i) => i === at.air0);
+  const taxi = taxiEstimate({ pts, route, isAir, country: airC?.country, place: `${airC?.city || ''} ${airC?.town || ''}`, pax: P.pax, fx: data?.fx });
+  const localIn = Number(P.local) > 0 ? Number(P.local) : 0;
+  const localAll = localIn || taxi?.all || 0; // 일행 전체
+  const localSrc = localIn ? 'user' : taxi ? 'taxi' : 'none';
   const localPer = localAll ? Math.round(localAll / P.pax) : 0;
   const per = golf + fare + stayPer + localPer;
   const unknown = [];
   if (rounds.some((r) => r.unitSrc === 'official' && r.tp.tt?.cart == null && !r.tp.slot?.caddieIn)) unknown.push('카트비');
   if (!localAll) unknown.push('현지 이동비');
+  if (localSrc === 'taxi') unknown.push('통행료');
   unknown.push('골프백 운송비');
-  return { localAll, localPer, P, mode, trip, all, rows, sch, rounds, iata, airC, airPt, sr, stays, stay, staySel, nightsN, rooms, stayAll, stayPer, route, at, ctx, fl, fare, golf, per, unknown };
+  return { localAll, localPer, localSrc, taxi, pts, P, mode, trip, all, rows, sch, rounds, iata, airC, airPt, sr, stays, stay, staySel, nightsN, rooms, stayAll, stayPer, route, at, ctx, fl, fare, golf, per, unknown };
 }
 
 /** 여행 계획이 조회할 항공권(같은 날짜 + 날짜 비교를 켰으면 앞뒤 하루 옮긴 날짜) */
@@ -510,7 +537,8 @@ export function golfPicksSheet(state, data) {
       <p><span>골프 ${rounds.length}회</span>${rounds.some((r) => !r.unit) ? `<b class="pl-unk">${pl.golf ? `${won(pl.golf)} + 일부 모름` : '모름'}</b>` : `<b>${won(pl.golf)}</b>`}</p>
       <p><span>왕복 항공권</span>${pl.fare ? `<b>${ch ? '' : '약 '}${won(pl.fare)}</b>` : '<b class="pl-unk">조회 중</b>'}</p>
       <p><span>숙박 ${pl.nightsN}박${stay && pl.rooms ? ` <small>(방 ${pl.rooms}개 ÷ ${P.pax}명)</small>` : ''}</span>${stay && pl.stayPer ? `<b>약 ${won(pl.stayPer)}</b>` : `<b class="pl-unk">${stay ? '가격 확인 필요' : '미정'}</b>`}</p>
-      <p class="pl-local-row"><span>현지 이동비 <small>(일행 전체 ÷ ${P.pax}명)</small></span><label class="pl-local"><input type="number" inputmode="numeric" min="0" step="1000" placeholder="✎ 예상 금액" data-field="plan-local" value="${pl.localAll || ''}" aria-label="현지 이동비 예상 금액(일행 전체, 원)">${pl.localAll ? `<small>1인 ${won(pl.localPer)}</small>` : ''}</label></p>
+      <p class="pl-local-row"><span>현지 이동비 <small>(${pl.localSrc === 'taxi' ? `택시 ${pl.taxi.taxis}대 추정` : '일행 전체'} ÷ ${P.pax}명)</small></span><label class="pl-local"><input type="number" inputmode="numeric" min="0" step="1000" placeholder="${pl.taxi ? `택시 약 ${Number(pl.taxi.all).toLocaleString('ko-KR')}` : '✎ 예상 금액'}" data-field="plan-local" value="${pl.localSrc === 'user' ? pl.localAll : ''}" aria-label="현지 이동비(일행 전체, 원). 비워 두면 택시 요금 추정값">${pl.localAll ? `<small>1인 ${pl.localSrc === 'taxi' ? '약 ' : ''}${won(pl.localPer)}</small>` : ''}</label></p>
+      ${taxiBox(pl)}
       <p class="pl-cost-sum"><span>1인 예상${pl.fare ? '' : ' <small>(항공권 빼고)</small>'}</span><b>${won(pl.per)}</b></p>
       <p class="pl-cost-all"><span>${P.pax}명 예상</span><b>${won(pl.per * P.pax)}</b></p>
       <p class="pl-mini">${pl.unknown.map(esc).join('·')} 제외</p>

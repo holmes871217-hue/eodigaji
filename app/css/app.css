@@ -1375,3 +1375,14 @@ svg { flex: none; }
 .fl-d-fit { list-style: none; margin: 8px 0; padding: 8px 10px; border-radius: 10px; background: #f6f7f9; display: grid; gap: 6px; }
 .fl-d-fit small { display: block; color: var(--ink-2); font-size: 11.5px; }
 .fl-d-go { display: inline-block; margin-top: 6px; }
+
+/* 라운딩 플래너: 현지 이동비 택시 추정 내역 */
+.pl-taxi { margin: 4px 0 8px; font-size: 12.5px; }
+.pl-taxi summary { cursor: pointer; font-weight: 700; padding: 4px 0; }
+.pl-taxi ul { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 4px; }
+.pl-taxi li { display: flex; justify-content: space-between; gap: 8px; }
+.pl-taxi li small { margin-left: 6px; color: var(--ink-2); }
+.pl-taxi li b { white-space: nowrap; }
+.pl-taxi-sum { margin: 6px 0; }
+.pl-cost .pl-taxi p { display: block; }
+.pl-cost .pl-taxi li span { flex: 1; min-width: 0; }
