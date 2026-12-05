@@ -1358,3 +1358,20 @@ svg { flex: none; }
 .gd-inq { margin: 10px 0; font-size: 13px; }
 .gd-inq summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .golf-sub-s { margin: 10px 0 4px; font-weight: 700; font-size: 13px; }
+
+/* 라운딩 플래너: 고른 항공편 상세 */
+.fl-detail { margin: -2px 0 4px; padding: 10px 12px; border: 1.5px solid var(--ink); border-top: 0; border-radius: 0 0 14px 14px; background: #fff; font-size: 13px; }
+.fl-d-legs { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 10px; }
+.fl-d-h { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; }
+.fl-d-h small { color: var(--ink-2); }
+.fl-d-t { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; margin: 0; }
+.fl-d-t span { display: grid; min-width: 0; }
+.fl-d-t span:last-child { text-align: right; }
+.fl-d-t b { font-size: 17px; }
+.fl-d-t small, .fl-d-m { color: var(--ink-2); font-size: 12px; }
+.fl-d-t i { font-style: normal; color: var(--ink-2); }
+.fl-d-m { margin: 2px 0 0; }
+.fl-d-p { display: flex; justify-content: space-between; margin: 2px 0; }
+.fl-d-fit { list-style: none; margin: 8px 0; padding: 8px 10px; border-radius: 10px; background: #f6f7f9; display: grid; gap: 6px; }
+.fl-d-fit small { display: block; color: var(--ink-2); font-size: 11.5px; }
+.fl-d-go { display: inline-block; margin-top: 6px; }
