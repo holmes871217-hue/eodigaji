@@ -178,9 +178,10 @@ function taxiBox(pl) {
   const cur = t.rule.cur;
   const loc = (v) => `${Math.round(v).toLocaleString('ko-KR')} ${cur}`;
   return `<details class="pl-taxi"${pl.localSrc === 'user' ? '' : ' open'}><summary>택시 요금 추정 ${pl.localSrc === 'user' ? '(지금은 직접 넣은 값을 써요)' : ''} · 일행 전체 약 ${won(t.all)}</summary>
-    <ul>${t.legs.map((l) => `<li><span>${esc(names[l.from])} → ${esc(names[l.to])}<small>${l.est ? '약 ' : ''}${l.km}km</small></span><b>${loc(l.fare)}</b></li>`).join('')}</ul>
+    <p class="pl-taxi-cap"><span>구간 · 거리 · 택시 시간</span><span>택시 1대 요금</span></p>
+    <ul>${t.legs.map((l) => `<li><span>${esc(names[l.from])} → ${esc(names[l.to])}<small>${l.est ? '약 ' : ''}${l.km}km · ${icon('clock', 12)}${l.est ? '약 ' : ''}${formatMin(l.min)}</small></span><b>${loc(l.fare)}<small>약 ${won(l.krw)}</small></b></li>`).join('')}</ul>
     <p class="pl-taxi-sum">택시 1대 ${loc(t.local)} × <b>${t.taxis}대</b> × 환율 ${Number(t.rate.toFixed(t.rate < 1 ? 4 : 2)).toLocaleString('ko-KR')}원 = <b>${won(t.all)}</b></p>
-    <p class="pl-mini">캐디백 때문에 택시 1대에 2명까지 탄다고 보고 ${pl.P.pax}명 → ${t.taxis}대로 계산했어요. 요금 기준: ${esc(t.rule.basis)} (<a href="${esc(t.rule.src)}" target="_blank" rel="noopener noreferrer">출처</a>). 통행료·막힐 때 대기 요금·심야 할증은 빠져 있어요.${t.est ? ' 도로 경로를 못 받은 구간은 직선거리 × 1.3으로 잡은 추정값이에요.' : ''}</p>
+    <p class="pl-mini">캐디백 때문에 택시 1대에 2명까지 탄다고 보고 ${pl.P.pax}명 → ${t.taxis}대로 계산했어요. 요금 기준: ${esc(t.rule.basis)} (<a href="${esc(t.rule.src)}" target="_blank" rel="noopener noreferrer">출처</a>). 통행료·막힐 때 대기 요금·심야 할증은 빠져 있어요.${t.est ? ' 도로 경로를 못 받은 구간은 직선거리 × 1.3, 시간은 시속 40km로 잡은 추정값이에요. 택시 시간은 막힘 없는 기준이에요.' : ''}</p>
     <p class="pl-mini">골프장 무료 픽업: 확인한 자료가 없어요. 몽키트래블은 "골프장 왕복 차량"을 유료 옵션으로 팔지만 가격은 로그인해야 보여 비교하지 못했어요. 그래서 택시로 계산했어요.</p>
   </details>`;
 }
