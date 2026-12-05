@@ -1,5 +1,6 @@
 # 해외 골프장 공식 예약 시스템 티타임 모으기(로열 힐스·람차방 = Good Drive, 판야 인드라 = SOFTCOM). 해외 실행 환경(GitHub)에서 돈다.
 # 날짜마다 한 번씩만 부르고 0.8~1초씩 쉰다. 결과는 app/data/golf-teetimes.json (앱 게시는 04:30 골프 작업이 한다).
+# 이어서 골프장별 최저가 예약처·티업 시간대 가격(몽키트래블·골프티온·공식 예약 비교)을 모은다 → app/data/golf-teeprices.json
 name: 해외 티타임 수집
 
 on:
@@ -16,8 +17,8 @@ concurrency:
 
 jobs:
   teetimes:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ubuntu-24.04 # 플레이라이트(골프티온)가 지원하는 우분투
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,12 +26,18 @@ jobs:
           node-version: 22
       - name: 티타임 모으기
         run: node tools/golf/teetimes.mjs
+      - name: 플레이라이트 준비(골프티온용, 실패해도 몽키트래블·공식 예약은 모음)
+        continue-on-error: true
+        run: npm i --no-save playwright@1.58 && npx playwright install --with-deps chromium
+      - name: 최저가 예약처·티업 시간대 가격 모으기
+        continue-on-error: true # 30% 미만이면 실패로 끝나고 이전 자료를 그대로 둔다
+        run: node tools/golf/teeprices.mjs
       - name: 저장
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add app/data/golf-teetimes.json
+          git add app/data/golf-teetimes.json app/data/golf-teeprices.json
           if git diff --cached --quiet; then echo "바뀐 내용 없음"; exit 0; fi
-          git commit -m "해외 티타임 갱신 $(TZ=Asia/Seoul date +%F)"
+          git commit -m "해외 티타임·최저가 갱신 $(TZ=Asia/Seoul date +%F)"
           git pull --rebase -X theirs origin main
           git push origin HEAD:main

@@ -16,6 +16,7 @@ export function golfDir() {
         const f = data.fields || [];
         data.list = data.rows.map((r) => Object.fromEntries(f.map((k, i) => [k, r[i]])));
         data.byId = new Map(data.list.map((c) => [c.id, c]));
+        data.byMt = new Map(data.list.filter((c) => c.mt).map((c) => [c.mt, c])); // 골픽 골프장 카드 id → 예약 정보
         notify();
       });
   }

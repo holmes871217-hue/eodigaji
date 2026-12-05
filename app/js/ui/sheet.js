@@ -15,7 +15,6 @@ import { codeInfo, forecastDays, badness, placeEnv, ENV_LABEL, FORECAST_DAYS } f
 import { fmtDate } from '../core/dates.js';
 import { golfSheet, golfTourSheet, golfCourseSheet, golfStaysSheet, golfLocSheet, golfTeeSheet } from './golf.js';
 import { golfPicksSheet } from './golfplan.js';
-import { golfDirSheet, golfDirItemSheet } from './golfdir.js';
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -362,10 +361,6 @@ export function renderSheet(state, c) {
     inner = golfStaysSheet(state, c.golf, s.id);
   } else if (s.type === 'golf-picks') {
     inner = golfPicksSheet(state, c.golf);
-  } else if (s.type === 'golf-dir') {
-    inner = golfDirSheet(state, c.golf);
-  } else if (s.type === 'golf-dir-item') {
-    inner = golfDirItemSheet(state, s.id);
   } else if (s.type === 'golf-tee') {
     inner = golfTeeSheet(state);
   } else if (s.type === 'golf-loc') {

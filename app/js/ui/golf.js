@@ -5,6 +5,8 @@ import { formatMin } from '../core/geo.js';
 import { staysFor, STAY_SRC, stayLink } from '../core/stays.js';
 import { todayISO } from '../core/dates.js';
 import { CITIES } from '../core/geo.js';
+import { teePriceOf, teePricesAt } from '../core/teeprices.js';
+import { golfDir, GRADE_TEXT, inquiryTexts, mapUrl } from '../core/golfdir.js';
 
 const GOLF_TIMES = [60, 90, 120, 150, 180];
 const SRC = { ts: '티스캐너', gp: '골팡', tu: '티업엔조이', gm: '골프몬' };
@@ -282,11 +284,6 @@ function abroad(state, data) {
           <span><b>라운딩 플래너</b><small>${n ? `골프장 ${n}곳 · 라운딩 최대 ${t.rounds}번` : '골프장 카드의 하트를 누르면 담겨요'}</small></span>
           <i aria-hidden="true">›</i>
         </button>
-        <button type="button" class="mode pl-entry gd-entry" data-action="golf-dir" aria-label="12개 나라 골프장 예약 정보 열기">
-          ${icon('pin', 22)}
-          <span><b>골프장 예약 정보 · 12개 나라</b><small>공식 예약 링크 · 등급(A~E) · 문의 문구</small></span>
-          <i aria-hidden="true">›</i>
-        </button>
       </div>
     </div>
     ${kind === 'pack' ? abroadPacks(state, data) : abroadCourses(state, data)}`;
@@ -328,12 +325,18 @@ export function abroadTrip(state) {
 export { addDays, daysBetween };
 
 /** 골프장 1인 비용 + 항공권(라운딩 일정 실시간 조회값 → 없으면 모아 둔 예상값) */
+/** 골프 1인 1회 가격: 최저가 예약처 값(라운딩 날이 주말이면 토요일 기준, 평일이면 수요일 기준) → 없으면 몽키트래블 상품 가격 */
+export function golfPrice(c, trip) {
+  const tp = teePriceOf(c.id, trip?.round);
+  return { pp: tp?.pp || c.price || 0, tp };
+}
 export function courseCost(c, trip) {
-  const golf = (c.price || 0) * (trip.rounds || 1); // 라운딩 횟수만큼
+  const { pp, tp } = golfPrice(c, trip);
+  const golf = pp * (trip.rounds || 1); // 라운딩 횟수만큼
   const f = fareOf(c.air?.iata, trip);
   const live = f?.state === 'ok' ? f.pick.price : null;
   const fare = live || c.air?.fare || 0;
-  return { golf, rounds: trip.rounds || 1, fare, live: Boolean(live), loading: f?.state === 'loading', fareInfo: f?.state === 'ok' ? f : null, total: golf + fare };
+  return { golf, pp, tp, rounds: trip.rounds || 1, fare, live: Boolean(live), loading: f?.state === 'loading', fareInfo: f?.state === 'ok' ? f : null, total: golf + fare };
 }
 
 /** 지금 화면에 보이는 해외 골프장 카드의 공항들(항공권 실시간 조회 대상) */
@@ -361,7 +364,7 @@ function abroadRows(state, data, trip) {
   const holes = ['18', '9', 'all'].includes(g.abHoles) ? g.abHoles : '18';
   // 가격 보기: 'golf' = 1인 골프 가격만(기본), 'total' = 1인 골프 비용 + 항공권
   const view = g.abView === 'total' ? 'total' : 'golf';
-  const costOf = view === 'golf' ? (c) => ({ golf: c.price || 0, rounds: 1, fare: 0, total: c.price || 0, golfOnly: true }) : (c) => courseCost(c, trip);
+  const costOf = view === 'golf' ? (c) => { const { pp, tp } = golfPrice(c, trip); return { golf: pp, pp, tp, rounds: 1, fare: 0, total: pp, golfOnly: true }; } : (c) => courseCost(c, trip);
   const rows = courseList(data.courses, { cont, country, city, holes, costOf });
   return { rows, conts, cont, countries, country, cities, city, holes, view };
 }
@@ -406,8 +409,22 @@ export const courseTitle = (c) => {
 };
 const placeText = (c) => [c.city, c.town].filter((x, i, a) => x && a.indexOf(x) === i).join(' · ');
 
-/** 1인 골프만 보기 카드: 큰 숫자 = 1인 골프 가격(1회), 아래 줄 = 현지 통화와 출처 */
-function courseCardGolf(c, rank, picked) {
+const man = (v) => `${(v / 10000).toFixed(v >= 1e6 ? 0 : 1).replace(/\.0$/, '')}만`;
+const mdd = (iso) => `${Number(iso.slice(5, 7))}/${Number(iso.slice(8, 10))}(${WD[new Date(`${iso}T00:00:00Z`).getUTCDay()]})`;
+/** 예약하러 갈 주소: 몽키트래블이면 라운딩 날짜를 붙인다 */
+const bookUrl = (c, tp, round) => (tp ? (tp.src === 'mt' ? `${tp.url}&checkInDate=${round}` : tp.url) : `${c.url}&checkInDate=${round}`);
+/** 카드 한 줄: 시간대별 1인 가격(같으면 하나로) */
+function bandLine(tp) {
+  if (!tp?.bands?.length) return '';
+  const same = tp.bands.every((b) => b.pp === tp.bands[0].pp);
+  const txt = same ? `${tp.bands.map((b) => b.band).join('·')} ${man(tp.bands[0].pp)}` : tp.bands.map((b) => `${b.band} ${man(b.pp)}`).join(' · ');
+  return `<span class="card-meta golf-bands">${icon('clock', 13)} ${esc(txt)}</span>`;
+}
+const priceNote = (c, tp) => (tp ? `${tp.name} 최저가 · ${mdd(tp.date)} 4인 기준` : c.price ? '몽키트래블 1인 가격' : c.agency ? '예약 대행(그린피 별도 안내)' : '가격 정보 없음');
+
+/** 1인 골프만 보기 카드: 큰 숫자 = 가장 싼 예약처의 1인 가격(1회), 아래 = 시간대별 가격과 예약처 */
+function courseCardGolf(c, cost, rank, picked) {
+  const pp = cost.pp || c.price;
   return `
     <li class="golf-item">
       <button type="button" class="card golf-card" data-action="golf-course" data-id="${esc(c.id)}" aria-label="${rank}위 ${esc(courseTitle(c))} 상세 보기">
@@ -416,19 +433,21 @@ function courseCardGolf(c, rank, picked) {
           <span class="card-title" data-fit="shrink">${esc(courseTitle(c))}</span>
           <span class="card-meta">${[gradeText(c.grade), c.holes ? `${c.holes}홀` : '', c.rating ? `★ ${c.rating} (${Number(c.reviews || 0).toLocaleString('ko-KR')})` : ''].filter(Boolean).map(esc).join(' · ')}</span>
           <span class="card-meta">${esc(c.air ? `${c.air.name}(${c.air.iata}) 공항${c.air.km ? `에서 약 ${c.air.km}km` : ''}` : placeText(c))}</span>
-          <span class="golf-price" data-fit><b>${c.price ? won(c.price) : '-'}</b> <small>1인 골프(18홀 1회)</small></span>
+          ${bandLine(cost.tp)}
+          <span class="golf-price" data-fit><b>${pp ? won(pp) : '-'}</b> <small>1인 골프(18홀 1회)</small></span>
         </span>
         ${thumb(c.photo)}
-        <span class="golf-break" data-fit="shrink">${esc(c.price ? `몽키트래블 1인 가격 · 항공권 제외` : c.agency ? '예약 대행(그린피 별도 안내)' : '가격 정보 없음')}</span>
+        <span class="golf-break" data-fit="shrink">${esc(`${priceNote(c, cost.tp)}${pp ? ' · 항공권 제외' : ''}`)}</span>
       </button>
       <button type="button" class="heart on-card golf-heart ${picked ? 'is-on' : ''}" data-action="golf-pick" data-id="${esc(c.id)}" aria-pressed="${picked}" aria-label="${picked ? '라운딩 플래너에서 빼기' : '라운딩 플래너에 담기'}">${HEART}</button>
     </li>`;
 }
 
 function courseCard(c, cost, rank, picked = false) {
-  if (cost.golfOnly) return courseCardGolf(c, rank, picked);
+  if (cost.golfOnly) return courseCardGolf(c, cost, rank, picked);
+  const pp = cost.pp || c.price;
   const fareTxt = cost.loading ? '항공권 조회 중…' : cost.fare ? `항공권 ${won(cost.fare)}(${cost.live ? '네이버 항공권' : '예상'})` : '항공권 확인 불가';
-  const golfTxt = c.price ? `골프 ${cost.rounds > 1 ? `${won(c.price)}×${cost.rounds}회` : won(c.price)}(몽키트래블)` : c.agency ? '골프 예약 대행(그린피 별도)' : '골프 가격 없음';
+  const golfTxt = pp ? `골프 ${cost.rounds > 1 ? `${won(pp)}×${cost.rounds}회` : won(pp)}(${cost.tp ? cost.tp.name : '몽키트래블'})` : c.agency ? '골프 예약 대행(그린피 별도)' : '골프 가격 없음';
   return `
     <li class="golf-item">
       <button type="button" class="card golf-card" data-action="golf-course" data-id="${esc(c.id)}" aria-label="${rank}위 ${esc(courseTitle(c))} 상세 보기">
@@ -437,6 +456,7 @@ function courseCard(c, cost, rank, picked = false) {
           <span class="card-title" data-fit="shrink">${esc(courseTitle(c))}</span>
           <span class="card-meta">${[gradeText(c.grade), c.holes ? `${c.holes}홀` : '', c.rating ? `★ ${c.rating} (${Number(c.reviews || 0).toLocaleString('ko-KR')})` : ''].filter(Boolean).map(esc).join(' · ')}</span>
           <span class="card-meta">${esc(c.air ? `${c.air.name}(${c.air.iata}) 공항${c.air.km ? `에서 약 ${c.air.km}km` : ''}` : placeText(c))}</span>
+          ${bandLine(cost.tp)}
           <span class="golf-price" data-fit><b>${cost.total ? won(cost.total) : '-'}</b> <small>1인 골프+항공</small></span>
         </span>
         ${thumb(c.photo)}
@@ -445,18 +465,74 @@ function courseCard(c, cost, rank, picked = false) {
       <button type="button" class="heart on-card golf-heart ${picked ? 'is-on' : ''}" data-action="golf-pick" data-id="${esc(c.id)}" aria-pressed="${picked}" aria-label="${picked ? '라운딩 플래너에서 빼기' : '라운딩 플래너에 담기'}">${HEART}</button>
     </li>`;
 }
+
+/** 상세: 가장 싼 예약처의 티업 시간대별 1인 가격 */
+function teeBandBox(c, tp, trip, data) {
+  if (!tp) return '';
+  const rate = tp.cur && tp.cur !== 'KRW' ? data?.fx?.perUnit?.[tp.cur] : null;
+  return `
+    <h3 class="golf-sub">티업 시간대별 가격 <small class="golf-asof">${esc(mdd(tp.date))} 기준 · 4인 18홀 1인</small></h3>
+    <ul class="golf-bands-list">${tp.bands.map((b) => `<li><span><b>${esc(b.band)}</b> ${esc(b.from === b.to ? b.from : `${b.from}~${b.to}`)}<small>열린 시간 ${b.n}개${b.local ? ` · 현지 ${Number(b.local).toLocaleString('ko-KR')} ${esc(tp.cur)}` : ''}</small></span><b>${won(b.pp)}</b></li>`).join('')}</ul>
+    <p class="muted">예약처: <b>${esc(tp.name)}</b>${tp.inc ? ` · 포함: ${esc(tp.inc)}` : ''}${tp.plan ? ` · ${esc(tp.plan)}` : ''}${rate ? ` · 원화는 환율 1 ${esc(tp.cur)} = ${rate.toLocaleString('ko-KR')}원으로 바꾼 값` : ''}</p>
+    <p class="muted">${tp.weekend ? '주말' : '평일'} 기준일(${esc(mdd(tp.date))}) 값이에요. 라운딩 날(${esc(mdd(trip.round))}) 가격과 열린 시간은 예약 화면에서 다시 확인해 주세요.</p>`;
+}
+
+const DIR_BOOK = { asked: '문의함', ok: '예약 확정', no: '취소' };
+/** 상세: 골프장 예약 정보(등급·예약 시스템·전화·링크·문의 문구·내 예약 상태). 예전 "골프장 예약 정보" 화면 내용 */
+function dirBox(state, c, trip) {
+  const D = golfDir();
+  if (!D) return '<p class="muted">골프장 예약 정보 불러오는 중…</p>';
+  const d = D.byMt?.get(c.id);
+  if (!d) return '';
+  const g = state.ui.golf;
+  const n = [1, 2, 3, 4].includes(Number(g.dirN)) ? Number(g.dirN) : 4;
+  const time = /^\d\d:\d\d$/.test(g.dirT || '') ? g.dirT : '08:00';
+  const b = (g.dirBook || {})[d.id] || {};
+  const sysName = d.sys ? D.sysNames?.[d.sys] || d.sys : '';
+  const link = (u, label) => (u ? `<a class="golf-src" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>` : '');
+  const gd = d.goraDays ? Object.entries(d.goraDays) : [];
+  const texts = inquiryTexts(d.cc, trip.round, n, time);
+  const times = ['06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00'];
+  const official = d.book && d.sys !== 'mt' ? d.book : '';
+  return `
+    <h3 class="golf-sub">골프장 예약 정보</h3>
+    <p class="gd-head"><span class="gd-grade gd-${esc(d.grade)}" aria-label="등급 ${esc(d.grade)}">${esc(d.grade)}</span> <span>${esc(GRADE_TEXT[d.grade] || '')}</span></p>
+    <ul class="golf-info">
+      <li><b>예약 시스템</b><span>${sysName ? esc(sysName) : '찾지 못함'}</span></li>
+      ${d.local ? `<li><b>현지 이름</b><span>${esc(d.local)}</span></li>` : ''}
+      ${d.phone ? `<li><b>전화</b><span><a href="tel:${esc(d.phone.replace(/[^\d+]/g, ''))}">${esc(d.phone)}</a></span></li>` : ''}
+      ${gd.length ? `<li><b>라쿠텐 GORA</b><span>${gd.map(([k, v]) => `${esc(k.slice(5).replace('-', '/'))}: ${v[0] ? `1인 ${Number(v[0]).toLocaleString('ko-KR')}엔부터 · 바로 예약 플랜 ${v[1]}개` : '바로 예약 플랜 없음'}${v[2] ? ` · 요청 예약 ${v[2]}개` : ''}`).join('<br>')}<small>${esc(kst(D.sources?.gora))} 조회</small></span></li>` : ''}
+    </ul>
+    <div class="golf-fly">${link(official, '골프장 예약 화면')}${link(d.web, '홈페이지')}${link(mapUrl(d), '구글 지도')}</div>
+    <details class="gd-inq"><summary>예약 문의 문구(메일·메신저에 붙여 넣기)</summary>
+      <div class="gd-q-opts">
+        <label>인원 <select class="input sm" data-field="gd-n">${[1, 2, 3, 4].map((x) => `<option value="${x}" ${x === n ? 'selected' : ''}>${x}명</option>`).join('')}</select></label>
+        <label>희망 시각 <select class="input sm" data-field="gd-t">${times.map((x) => `<option ${x === time ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+        <span class="muted">날짜 ${esc(trip.round)}(라운딩 첫날)</span>
+      </div>
+      ${texts.map(([lang, t]) => `<div class="gd-msg"><p class="gd-msg-h"><b>${esc(lang)}</b><button type="button" class="btn-mini" data-action="copy-text" data-v="${esc(t)}"><small>복사</small></button></p><pre>${esc(t)}</pre></div>`).join('')}
+      ${['KH', 'LA', 'PH', 'GU', 'SG'].includes(d.cc) ? '<p class="muted">이 나라는 영어 문구만 넣었어요(현지어 문구의 정확성을 확인하지 못함).</p>' : ''}
+    </details>
+    <p class="golf-sub-s">내 예약 상태</p>
+    <div class="chips" role="group" aria-label="예약 상태">${Object.entries(DIR_BOOK).map(([k, v]) => `<button type="button" class="chip ${b.s === k ? 'is-on' : ''}" data-action="gd-book" data-v="${k}" data-id="${esc(d.id)}" aria-pressed="${b.s === k}">${v}</button>`).join('')}</div>
+    ${b.s ? `<p class="muted">${esc(DIR_BOOK[b.s])} · ${esc(kst(b.at))} 표시 (이 기기에만 저장)</p>` : ''}
+    <p class="muted">현지 이름·전화·홈페이지·위치: © OpenStreetMap contributors(ODbL). 예약 시스템은 골프장 홈페이지에서 찾은 링크 기준이라 바뀌었을 수 있어요.</p>`;
+}
+
 /** 해외 골프장 상세 창 */
 export function golfCourseSheet(state, data, id) {
   const c = (data?.courses || []).find((x) => x.id === id);
   if (!c) return '';
   const trip = abroadTrip(state);
+  const { pp, tp } = golfPrice(c, trip);
   const cur = COUNTRY_CUR[c.country];
-  const local = c.price && cur && cur !== 'KRW' ? localPrice(data.fx, c.price, cur) : null;
+  const local = !tp && c.price && cur && cur !== 'KRW' ? localPrice(data.fx, c.price, cur) : null;
   const a = c.air;
   const md = (iso) => (iso ? `${Number(iso.slice(5, 7))}/${Number(iso.slice(8, 10))}` : '');
   const row = (k, v) => `<li><b>${k}</b><span>${v}</span></li>`;
   const flight = a ? (a.direct ? `인천→${esc(a.name)}(${esc(a.iata)}) 직항 ${hm(a.direct)}${a.airlines?.length ? `<small>${esc(a.airlines.join(' · '))}</small>` : ''}`
     : a.transfer ? `인천→${esc(a.name)}(${esc(a.iata)}) 경유 ${hm(a.transfer)}<small>${esc(a.via)} 경유 · 그날 직항 없음</small>` : `${esc(a.name)}(${esc(a.iata)}) · 항공 정보 확인 불가`) : '가까운 공항 확인 불가';
+  const mtAt = (data.sources || []).find((x) => x.id === 'mt');
   return `
     <div class="sheet-head">
       <div>
@@ -466,10 +542,11 @@ export function golfCourseSheet(state, data, id) {
     </div>
     ${photoSlides(c)}
     <div class="stats">
-      <div class="stat"><b>${c.price ? won(c.price) : '-'}</b><span>1인당</span></div>
+      <div class="stat"><b>${pp ? won(pp) : '-'}</b><span>1인 최저</span></div>
       <div class="stat"><b>${c.holes ? `${c.holes}홀` : '-'}</b><span>${c.par ? `파${c.par}` : '홀 수'}</span></div>
       <div class="stat"><b>${c.grade ? gradeText(c.grade) : '-'}</b><span>${c.rating ? `★ ${c.rating} (${Number(c.reviews || 0).toLocaleString('ko-KR')})` : '등급'}</span></div>
     </div>
+    ${teeBandBox(c, tp, trip, data)}
     <ul class="golf-info">
       ${local ? row('현지 가격', `약 ${local} ${cur} = ${won(c.price)}`) : ''}
       ${c.agency ? row('예약', `몽키트래블 예약 대행 상품이에요${c.agencyFee ? `<small>대행 수수료 ${won(c.agencyFee)} · 그린피는 예약 후 따로 안내</small>` : ''}`) : ''}
@@ -477,6 +554,10 @@ export function golfCourseSheet(state, data, id) {
       ${a ? row('공항', `${esc(a.name)}(${esc(a.iata)})${a.km ? `에서 직선 약 ${a.km}km` : ''}`) : ''}
       ${row('비행', flight)}
     </ul>
+    <div class="sheet-actions golf-actions">
+      <a class="btn-primary" href="${esc(bookUrl(c, tp, trip.round))}" target="_blank" rel="noopener noreferrer">예약하러 가기(${esc(tp ? tp.name : '몽키트래블')})</a>
+    </div>
+    ${dirBox(state, c, trip)}
     ${a ? fareBox(c, a, trip, md) : ''}
     ${a?.fare ? `<div class="golf-fare">
       <p class="golf-fare-cmp-t">모아 둔 예상값(날짜 고정 조회)</p>
@@ -488,10 +569,7 @@ export function golfCourseSheet(state, data, id) {
     </div>` : ''}
     ${a ? `<div class="golf-fly">${flyLinks(a, trip).map(([n, u]) => `<a class="golf-src" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join('')}</div>` : ''}
     ${c.air?.iata && Number.isFinite(c.lat) ? `<button type="button" class="shop-btn golf-stay-btn" data-action="golf-stays" data-id="${esc(c.id)}"><span class="shop-btn-icon" aria-hidden="true">🏨</span><span><b>숙소 추천</b><small>공항과 골프장 가운데 · 평점 높은 순 3곳</small></span></button>` : ''}
-    <div class="sheet-actions golf-actions">
-      <a class="btn-primary" href="${esc(`${c.url}&checkInDate=${trip.round}`)}" target="_blank" rel="noopener noreferrer">예약하러 가기(몽키트래블)</a>
-    </div>
-    <p class="sample-note">1인당 가격·등급·평점·사진은 ${esc(kst((data.sources || []).find((x) => x.id === 'mt')?.at || data.updatedAt))}에 몽키트래블에 올라온 값이에요(${esc(md((data.sources || []).find((x) => x.id === 'mt')?.checkIn || ''))} 라운드 기준). 포함 내역(그린피·캐디·카트)은 예약 화면에서 확인해 주세요. 항공권은 ${esc(fareSrc(a?.fareSrc))} 조회값이라 날짜에 따라 달라져요.</p>`;
+    <p class="sample-note">${tp ? `1인 최저가·시간대 가격은 ${esc(kst(teePricesAt()))}에 몽키트래블·골프티온·골프장 공식 예약 화면을 조회해, 포함 내역(캐디·카트)이 같은 것끼리 비교한 가장 싼 곳이에요.` : `1인당 가격은 ${esc(kst(mtAt?.at || data.updatedAt))}에 몽키트래블에 올라온 값이에요(${esc(md(mtAt?.checkIn || ''))} 라운드 기준). 포함 내역(그린피·캐디·카트)은 예약 화면에서 확인해 주세요.`} 등급·평점·사진은 몽키트래블 자료예요. 항공권은 ${esc(fareSrc(a?.fareSrc))} 조회값이라 날짜에 따라 달라져요.</p>`;
 }
 
 /** 찜한 골프장 라운딩 횟수: 사용자가 정한 값, 없으면 일정의 라운딩 횟수를 골프장마다 고르게 나눈다 */
@@ -537,7 +615,7 @@ function fareBox(c, a, trip, md) {
   return `<h3 class="golf-sub">항공권 더하면 (출국 ${mdw(trip.dep)} · 귀국 ${mdw(trip.ret)})</h3>
     <div class="golf-fare">
       ${body}
-      ${c.price && cost.fare ? `<p>골프 ${won(c.price)}×${cost.rounds}회(${cost.rounds * 18}홀) + 항공권 = <b>${cost.live ? '' : '약 '}${won(cost.total)}</b></p>` : ''}
+      ${cost.pp && cost.fare ? `<p>골프 ${won(cost.pp)}×${cost.rounds}회(${cost.rounds * 18}홀) + 항공권 = <b>${cost.live ? '' : '약 '}${won(cost.total)}</b></p>` : ''}
     </div>`;
 }
 

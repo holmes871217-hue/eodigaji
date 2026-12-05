@@ -189,7 +189,7 @@ export function courseList(list, { cont, country, city, holes = '18', costOf = (
   return (list || [])
     .filter((c) => (!cont || (CONTINENT_OF[c.country] || '기타') === cont) && (!country || c.country === country) && (!city || c.city === city) && holesOk(c, holes))
     .map((c) => ({ c, cost: costOf(c) }))
-    .sort((a, b) => (a.c.price ? 0 : 1) - (b.c.price ? 0 : 1) || a.cost.total - b.cost.total || (b.c.rating || 0) - (a.c.rating || 0));
+    .sort((a, b) => ((a.cost.pp || a.c.price) ? 0 : 1) - ((b.cost.pp || b.c.price) ? 0 : 1) || a.cost.total - b.cost.total || (b.c.rating || 0) - (a.c.rating || 0));
 }
 
 // ── 라운딩 일정 기준 항공권: 서울 서버(/fare)가 네이버 항공권으로 조회. 같은 질문은 이 화면에서 한 번만 ─────────

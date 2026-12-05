@@ -1340,26 +1340,21 @@ svg { flex: none; }
 .pl-bk.is-done { color: #1f7a4a; background: #e3f6ec; }
 
 /* 12개 나라 골프장 예약 정보 */
-.gd-entry { margin-top: 8px; }
 .gd-grade { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; font-weight: 800; font-size: 15px; color: #fff; background: #9ca3af; }
 .gd-A { background: #15803d; } .gd-B { background: #2563eb; } .gd-C { background: #7c3aed; } .gd-D { background: #b45309; } .gd-E { background: #6b7280; }
-.gd-legend { margin: 4px 0 8px; font-size: 12px; }
-.gd-search { display: block; margin: 0 0 8px; } .gd-search input { width: 100%; }
-.gd-list { display: grid; gap: 8px; padding: 0; list-style: none; }
-.gd-card { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; }
-.gd-card .card-body { flex: 1; min-width: 0; }
-.gd-card small { display: block; color: var(--ink-2); font-size: 12px; }
-.gd-card > i { font-style: normal; font-size: 20px; color: var(--ink-2); }
-.gd-st { color: var(--accent); }
 .gd-head { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
 .gd-q-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; }
 .gd-msg { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; }
 .gd-msg-h { display: flex; justify-content: space-between; align-items: center; margin: 0 0 4px; }
 .gd-msg-h small { font-size: 13px; }
 .gd-msg pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: inherit; font-size: 13px; }
-.gd-cost { margin: 4px 0 10px; font-size: 13px; }
-.gd-cost summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
-.gd-cost table { width: 100%; border-collapse: collapse; }
-.gd-cost th, .gd-cost td { text-align: right; padding: 4px 2px; border-bottom: 1px solid var(--line, #e5e7eb); white-space: nowrap; }
-.gd-cost th:first-child, .gd-cost td:first-child { text-align: left; }
-.gd-cost td small { display: block; color: var(--ink-2); font-size: 11px; }
+
+/* 골프장 카드: 티업 시간대별 가격 한 줄 · 상세: 시간대 표 */
+.golf-bands { display: flex; align-items: center; gap: 4px; color: var(--ink); font-weight: 600; }
+.golf-bands-list { display: grid; gap: 6px; margin: 8px 0 6px; padding: 0; list-style: none; font-size: var(--fs-sm); }
+.golf-bands-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; }
+.golf-bands-list li > b { white-space: nowrap; font-weight: 800; }
+.golf-bands-list small { display: block; font-size: 12px; color: var(--ink-2); }
+.gd-inq { margin: 10px 0; font-size: 13px; }
+.gd-inq summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.golf-sub-s { margin: 10px 0 4px; font-weight: 700; font-size: 13px; }
