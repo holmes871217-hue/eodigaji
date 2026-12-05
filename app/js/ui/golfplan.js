@@ -14,6 +14,8 @@ import { routeOf, legMin, tableOf } from '../core/route.js';
 import { abroadTrip, pickPlan, mdw, flightSig, courseTitle, AIRLINES, nextDay, arrDate, flyLinks, LETTERS, addDays, tripBar } from './golf.js';
 import { todayISO } from '../core/dates.js';
 
+// 편명 앞 두 글자(항공사 코드) → 이름. 모르는 코드는 편명만 보여 준다
+const AIR_NAME = { KE: '대한항공', OZ: '아시아나항공', '7C': '제주항공', LJ: '진에어', TW: '티웨이항공', ZE: '이스타항공', BX: '에어부산', RS: '에어서울', YP: '에어프레미아', VJ: '비엣젯항공', VZ: '타이 비엣젯', VN: '베트남항공', QH: '뱀부항공', TG: '타이항공', FD: '타이 에어아시아', XJ: '타이 에어아시아 X', D7: '에어아시아 X', AK: '에어아시아', MH: '말레이시아항공', SQ: '싱가포르항공', TR: '스쿠트', PR: '필리핀항공', '5J': '세부퍼시픽', Z2: '필리핀 에어아시아', CX: '캐세이퍼시픽', BR: '에바항공', CI: '중화항공', JL: '일본항공', NH: '전일본공수(ANA)', MM: '피치항공', GK: '젯스타 재팬', CA: '중국국제항공', MU: '중국동방항공', CZ: '중국남방항공', GA: '가루다 인도네시아', UA: '유나이티드항공' };
 const ROUND_MIN = 300; // 18홀 라운딩 + 식사·샤워 예상(5시간)
 const BEFORE_TEE = 40; // 티타임 전 골프장 도착 여유
 const AIRPORT_BEFORE = 180; // 국제선 출발 3시간 전 공항 도착
@@ -407,7 +409,46 @@ export function golfPicksSheet(state, data) {
   // 한 줄: [출국 아이콘] 17:05 → 21:25 ZE0511 (+1 = 다음 날 도착)
   const leg = (kind, date, dep, arr, no) => { const ad = arrDate(date, dep, arr); return `<span class="fl-leg"><small class="fl-d">${mdw(date)}</small>${icon(kind, 15)}<b>${esc(dep)}</b>→<b>${esc(arr)}</b>${ad !== date ? '<sup class="fl-next">+1</sup>' : ''}<small>${esc(no)}</small></span>`; };
   const fLegs = (x) => leg('out', trip.dep, x.outDep, x.outArr, x.out) + leg('back', trip.ret, x.backDep, x.backArr, x.back);
-  const fRow = (r) => { const x = r.x; const on = fl.chosen && flightSig(x) === flightSig(fl.chosen.x); return `<li><button type="button" class="fl-row ${on ? 'is-on' : ''} ${r.issues.length ? 'has-issue' : ''}" data-action="golf-f-sel" data-v="${esc(flightSig(x))}" aria-pressed="${on}"><span class="fl-legs">${fLegs(x)}</span>${r.issues.length ? `<span class="fl-warn">⚠ ${esc(r.issues[0])}</span>` : r.warns.length ? `<span class="fl-note">${esc(r.warns[0])}</span>` : ''}<b class="fl-price">${won(x.price)}</b>${on ? '<i class="fl-on" aria-hidden="true">✓</i>' : ''}</button></li>`; };
+  // 고른 항공편 상세: 구간별 날짜·시각(현지)·비행 시간, 항공사, 일정과의 여유, 같은 편 가격들
+  const fDetail = (r) => {
+    const x = r.x;
+    const ret = trip.ret;
+    const oD = arrDate(trip.dep, x.outDep, x.outArr), bD = arrDate(ret, x.backDep, x.backArr);
+    const air = (no) => { const n = AIR_NAME[String(no || '').slice(0, 2)]; return n ? `${esc(no)} · ${esc(n)}` : esc(no || '편명 없음'); };
+    const dur = (m) => (m ? `비행 ${Math.floor(m / 60)}시간${m % 60 ? ` ${m % 60}분` : ''}` : '비행 시간 정보 없음');
+    const seg = (kind, title, d1, t1, p1, d2, t2, p2, no, m) => `<li><p class="fl-d-h">${icon(kind, 15)}<b>${title}</b> <small>${air(no)}</small></p>
+      <p class="fl-d-t"><span><b>${esc(t1)}</b><small>${mdw(d1)} ${p1}</small></span><i aria-hidden="true">→</i><span><b>${esc(t2)}</b><small>${mdw(d2)} ${p2}</small></span></p>
+      <p class="fl-d-m">${dur(m)}</p></li>`;
+    const ctx = pl.ctx || {};
+    const arrive = dayDiff(oD, trip.dep) * 1440 + toMin(x.outArr);
+    const depAbs = dayDiff(ret, trip.dep) * 1440 + toMin(x.backDep);
+    const gap = (m) => `${m < 0 ? '−' : ''}${Math.floor(Math.abs(m) / 60)}시간${Math.abs(m) % 60 ? ` ${Math.abs(m) % 60}분` : ''}`;
+    const fit = [];
+    if (ctx.first) {
+      const ready = arrive + ARRIVAL_MIN + (ctx.airToFirst ?? 0) + BEFORE_TEE; // 입국·짐 + 골프장까지 + 티타임 전 도착
+      fit.push(`첫 라운딩 ${kd(ctx.first.date)} ${hmOf(ctx.first.tee)} 전 여유 <b>${gap(ctx.first.tee - ready)}</b><small>입국·짐 찾기 ${ARRIVAL_MIN}분${ctx.airToFirst != null ? ` + 공항→골프장 차 ${formatMin(ctx.airToFirst)}` : ''} + 티타임 ${BEFORE_TEE}분 전 도착 기준</small>`);
+    }
+    if (ctx.last) {
+      const need = ctx.last.tee + ROUND_MIN + (ctx.lastToAir ?? 0) + AIRPORT_BEFORE;
+      fit.push(`마지막 라운딩 뒤 출국까지 여유 <b>${gap(depAbs - need)}</b><small>라운딩·샤워 ${ROUND_MIN / 60}시간${ctx.lastToAir != null ? ` + 골프장→공항 차 ${formatMin(ctx.lastToAir)}` : ''} + 출발 ${AIRPORT_BEFORE / 60}시간 전 공항 도착 기준</small>`);
+    }
+    const same = fl.rows.filter((o) => flightSig(o.x) === flightSig(x)).map((o) => o.x.price);
+    const lo = Math.min(...same), hi = Math.max(...same);
+    return `<div class="fl-detail">
+      <ul class="fl-d-legs">
+        ${seg('out', '가는 편', trip.dep, x.outDep, '인천(ICN)', oD, x.outArr, `${city}(${esc(iata || '')})`, x.out, x.outMin)}
+        ${seg('back', '오는 편', ret, x.backDep, `${city}(${esc(iata || '')})`, bD, x.backArr, '인천(ICN)', x.back, x.backMin)}
+      </ul>
+      <p class="fl-d-p"><span>1인 왕복</span><b>${won(x.price)}</b></p>
+      <p class="fl-d-p"><span>${P.pax}명</span><b>${won(x.price * P.pax)}</b></p>
+      ${same.length > 1 ? `<p class="pl-mini">같은 편 가격 ${same.length}개 · ${won(lo)}${hi > lo ? `~${won(hi)}` : ''} (판매처마다 다름, 가장 싼 값으로 계산)</p>` : ''}
+      ${fit.length ? `<ul class="fl-d-fit">${fit.map((t) => `<li>${t}</li>`).join('')}</ul>` : ''}
+      ${r.issues.map((t) => `<p class="fl-warn">⚠ ${esc(t)}</p>`).join('')}${r.warns.map((t) => `<p class="fl-note">${esc(t)}</p>`).join('')}
+      <p class="pl-mini">시각은 각 공항 현지 시각이에요. 직항·경유 여부, 수하물, 좌석 조건은 네이버 항공권 조회 결과에 없어 예약 화면에서 확인해 주세요.</p>
+      ${iata ? `<a class="btn-mini fl-d-go" href="${esc(flyLinks({ iata }, trip)[0][1])}" target="_blank" rel="noopener noreferrer">네이버 항공권에서 예약 ›</a>` : ''}
+    </div>`;
+  };
+  const fRow = (r) => { const x = r.x; const on = fl.chosen && flightSig(x) === flightSig(fl.chosen.x); const open = on && P.fSel === flightSig(x); return `<li><button type="button" class="fl-row ${on ? 'is-on' : ''} ${r.issues.length ? 'has-issue' : ''}" data-action="golf-f-sel" data-v="${esc(flightSig(x))}" aria-pressed="${on}" aria-expanded="${open}"><span class="fl-legs">${fLegs(x)}</span>${r.issues.length ? `<span class="fl-warn">⚠ ${esc(r.issues[0])}</span>` : r.warns.length ? `<span class="fl-note">${esc(r.warns[0])}</span>` : ''}<b class="fl-price">${won(x.price)}</b>${on ? '<i class="fl-on" aria-hidden="true">✓</i>' : ''}</button>${open ? fDetail(r) : ''}</li>`; };
   const ch = fl.chosen;
   const altRows = P.cmpDates ? altTrips(state).map((t) => { const f = fareOf(iata, t, ''); const b = f?.state === 'ok' ? [...(f.list || [f.pick])].sort((a, c) => a.price - c.price)[0] : null; return { t, f, b }; }) : [];
   // 필터마다 5개만. 고른 편이 5개 밖이면 맨 위에 붙인다
