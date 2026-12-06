@@ -168,7 +168,7 @@ git push origin "$(git subtree split --prefix app origin/main)":refs/heads/gh-pa
 - 새 판매처 Golfdigg(태국): `tools/golf/golfdigg.mjs`가 공개 골프장 화면(robots Allow, 약관에 수집 금지 없음)의 schema.org 자료·평일/주말 그린피·캐디/카트비를 7일마다 읽음 → `tools/golf/data/golfdigg.json`. 내부 API(api.golfdigg.com)는 공개 문서가 없어 부르지 않음(자동 안전장치도 막음).
 - `tools/golf/sellers.mjs`: 몽키트래블 골프장과 짝(이름 5km / 1km 안 하나뿐) → `app/data/golf-sellers.json`, 짝 없는 곳은 golf.json 에 `gd-…` 골프장으로 더함(1km 안 몽키트래블 골프장이 있으면 보류). golf.yml 이 collect 뒤에 돌림.
 - 화면: 해외 상세 "판매처별 가격 비교"(접힘), 새 골프장 카드·플래너 링크는 판매처 이름(`sellerName`/`datedUrl`, core/golf.js). 공개 요금표는 신뢰도 C라 카드 "최저가"는 바꾸지 않음. 점검 `node tools/check-golf-sellers.mjs`.
-- AGL OTA API(TIGER GDS): `tools/golf/agl.mjs` 읽기 전용 수집기 준비(비밀값 AGL_API_KEY·AGL_CLIENT_ID 있을 때만, 없으면 건너뜀). 예약·결제 API는 승인 전 사용 안 함.
+- AGL OTA API(TIGER GDS): `tools/golf/agl.mjs` 읽기 전용 수집기 준비(비밀값 AGL_API_KEY·AGL_CLIENT_ID 있을 때만, 없으면 건너뜀). 예약·결제 API는 승인 전 사용 안 함. **2026-12-06 운영자: "제휴문의는 비용이 발생할것같아서 안했으면 좋겠어." → AGL·GOVIGO 등 제휴 문의는 권하지 않는다. Golfscape·Deemples는 이용약관상 수집 금지.**
 - 제외: Deemples(약관에 스크레이핑 금지), GOVIGO(API 키 필요 → 승인 대기). 보고: `docs/골프-최저가-확장-보고.md`.
 
 ### 해외 골프 여행 계획(찜 탭, 2026-12-04)
