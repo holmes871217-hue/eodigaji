@@ -201,7 +201,8 @@ function taxiBox(pl) {
   pl.pts.forEach((_, i) => { names[i] ||= pl.stay ? '숙소' : '?'; });
   const cur = t.rule.cur;
   const loc = (v) => `${Math.round(v).toLocaleString('ko-KR')} ${cur}`;
-  return `<details class="pl-taxi"${pl.localSrc === 'user' ? '' : ' open'}><summary>택시 요금 추정 ${pl.localSrc === 'user' ? '(지금은 직접 넣은 값을 써요)' : ''} · 일행 전체 약 ${won(t.all)}</summary>
+  // 접힌 채로 시작(눌러서 상세 보기) — 2026-12-06 운영자 "택시 요금 추정은 접혀있는게 기본으로"
+  return `<details class="pl-taxi"><summary>택시 요금 추정 ${pl.localSrc === 'user' ? '(지금은 직접 넣은 값을 써요)' : ''} · 일행 전체 약 ${won(t.all)}</summary>
     <p class="pl-taxi-cap"><span>구간 · 거리 · 택시 시간</span><span>택시 1대 요금</span></p>
     <ul>${t.legs.map((l) => `<li><span>${esc(names[l.from])} → ${esc(names[l.to])}<small>${l.est ? '약 ' : ''}${l.km}km · ${icon('clock', 12)}${l.est ? '약 ' : ''}${formatMin(l.min)}</small></span><b>${loc(l.fare)}<small>약 ${won(l.krw)}</small></b></li>`).join('')}</ul>
     <p class="pl-taxi-sum">택시 1대 ${loc(t.local)} × <b>${t.taxis}대</b> × 환율 ${Number(t.rate.toFixed(t.rate < 1 ? 4 : 2)).toLocaleString('ko-KR')}원 = <b>${won(t.all)}</b></p>
@@ -332,7 +333,8 @@ function altTrips(state) {
 const maps = {};
 export function planMapPoints(id) { return maps[id] || null; }
 const sigOf = (m) => { const s = JSON.stringify([m.points.map((p) => [p.lat.toFixed(4), p.lng.toFixed(4), p.short || '']), m.hotels.map((h) => h.n), (m.others || []).length, m.line ? m.line.length : 0]); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); };
-const mapDiv = (id, m, label) => { maps[id] = m; return `<div class="golf-stay-map" id="${id}" data-keep="${sigOf(m)}" aria-label="${esc(label)}"></div>`; };
+// 좌표가 없는 곳(패키지 상품 등)은 지도에서 뺀다 — 넣으면 플래너가 열리지 않았음(2026-12-06)
+const mapDiv = (id, m, label) => { const ok = (p) => Number.isFinite(p?.lat) && Number.isFinite(p?.lng); m = { ...m, points: (m.points || []).filter(ok), hotels: (m.hotels || []).filter((h) => !('lat' in h) || ok(h)), others: (m.others || []).filter(ok) }; maps[id] = m; return `<div class="golf-stay-map" id="${id}" data-keep="${sigOf(m)}" aria-label="${esc(label)}"></div>`; };
 
 const SEC_ICON = { area: 'map', round: 'flag', fly: 'out', stay: 'bed', cost: 'wallet', itin: 'route', saved: 'heart' };
 let shareText = '';
