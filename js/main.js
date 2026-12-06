@@ -24,6 +24,7 @@ import { renderGolf, abroadFareNeeds, pickPlan, stayMapPoints, abroadTrip } from
 import { onTeeTimesChange } from './core/teetimes.js';
 import { onDirChange } from './core/golfdir.js';
 import { onTeePricesChange } from './core/teeprices.js';
+import { onMtLiveChange } from './core/mtlive.js';
 import { onStaysChange } from './core/stays.js';
 import { mountStayMap, mountRunMap, mountPlanMap } from './ui/map.js';
 import { planOf, planFareNeeds, planMapPoints, snapshotPlan, planShareText } from './ui/golfplan.js';
@@ -110,6 +111,7 @@ function ensureGolf() {
 onStaysChange(() => update(() => {}, { persist: false }));
 onTeeTimesChange(() => update(() => {}, { persist: false }));
 onTeePricesChange(() => update(() => {}, { persist: false }));
+onMtLiveChange(() => update(() => {}, { persist: false })); // 몽키트래블 실시간 티업 시각을 받으면 다시 그림
 onDirChange(() => update(() => {}, { persist: false }));
 onRouteChange(() => update(() => {}, { persist: false })); // 일정표 길찾기(도로 경로)가 끝나면 다시 그린다
 let lastCompute = null;
