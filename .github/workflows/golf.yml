@@ -21,7 +21,7 @@ concurrency:
 jobs:
   golf:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,6 +51,9 @@ jobs:
           GOLF_GM_CACHE_ONLY: '1' # 골프몬 국내는 골프몬 작업(golfmon.yml)이 받아 둔 저장본만 읽는다
         run: node tools/golf/collect.mjs
 
+      - name: 국내 골프장 코스 정보 (골프존 코스 소개, 골프장마다 7일에 한 번 새로)
+        run: node tools/golf/golfzon-course.mjs || echo "코스 정보 실패 — 저장본 유지"
+
       - name: 수집 결과 점검
         run: node tools/check-golf.mjs
 
@@ -60,7 +63,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add app/data/golf.json app/data/golf-hours.json app/data/golf-stays.json app/data/fuel.json tools/golf/data
+          git add app/data/golf.json app/data/golf-hours.json app/data/golf-course.json app/data/golf-stays.json app/data/fuel.json tools/golf/data
           if git diff --cached --quiet; then echo "바뀐 내용 없음"; exit 0; fi
           git commit -m "골프 자료 갱신 $(TZ=Asia/Seoul date +%F)"
           git pull --rebase -X theirs origin main

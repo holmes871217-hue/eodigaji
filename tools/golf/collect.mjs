@@ -15,7 +15,7 @@ const DATA = path.join(ROOT, 'tools/golf/data');
 const OUT = path.join(ROOT, 'app/data/golf.json');
 fs.mkdirSync(DATA, { recursive: true });
 
-const DAYS = Number(process.env.GOLF_DAYS || 7);
+const DAYS = Number(process.env.GOLF_DAYS || 30); // 티스캐너·골팡·티업엔조이를 앞으로 30일치(오늘 포함) 모은다. 예전 7일이라 다음 주말부터 골프장이 확 줄었음(2026-12-06 운영자 "국내골프 왜이렇게 적어? 업데이트 해줘"). 티스캐너는 약 3주 뒤까지 판다
 const GP_MAX_PAGES = Number(process.env.GOLF_GP_PAGES || 8);
 const KAKAO = process.env.KAKAO_REST_KEY || '';
 const FIRECRAWL = process.env.FIRECRAWL_API_KEY || ''; // 골프몬(한국 밖 접속 차단)을 한국 위치로 열 때 쓴다

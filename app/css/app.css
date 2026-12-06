@@ -683,6 +683,24 @@ svg { flex: none; }
 .golf-links a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; border-radius: 16px; background: var(--bg); color: var(--ink); text-decoration: none; }
 .golf-links a span { font-size: 13px; color: var(--ink-2); min-width: 0; }
 .golf-links a i { font-style: normal; font-size: 20px; color: var(--ink-2); }
+/* 국내 골프장 코스 정보(골프존): 평균 타수 줄, 코스별 홀 그림 가로 넘기기 */
+.ci-wait { margin-top: 12px; }
+.ci-avg { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2, rgba(127,127,127,.08)); }
+.ci-avg-h { font-size: var(--fs-sm); color: var(--ink-2); }
+.ci-avg-h b { color: var(--ink); font-weight: 800; }
+.ci-avg ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 8px; text-align: center; }
+.ci-avg li b { display: block; font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+.ci-avg li span { font-size: var(--fs-xs, .75rem); color: var(--ink-2); }
+.ci-desc { white-space: normal; font-size: var(--fs-sm); color: var(--ink-2); }
+.ci-stats .stat b { font-size: var(--fs-lg); white-space: nowrap; }
+.ci-part { margin-top: 14px; }
+.ci-part-h { font-size: var(--fs-sm); color: var(--ink-2); }
+.ci-part-h b { color: var(--ink); font-weight: 800; margin-right: 4px; }
+.ci-holes { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding: 8px 0 4px; margin: 0; list-style: none; -webkit-overflow-scrolling: touch; }
+.ci-holes li { flex: 0 0 100px; scroll-snap-align: start; font-size: var(--fs-xs, .75rem); color: var(--ink-2); line-height: 1.35; }
+.ci-holes img, .ci-noimg { display: block; width: 100px; height: 154px; object-fit: cover; border-radius: 10px; background: rgba(127,127,127,.12); }
+.ci-holes li > b { display: block; margin-top: 6px; font-size: var(--fs-sm); color: var(--ink); font-weight: 800; }
+.ci-holes li > b em { font-style: normal; font-weight: 700; color: var(--ink-2); margin-left: 2px; }
 .golf-info { display: grid; gap: 10px; margin-top: 12px; font-size: var(--fs-sm); color: var(--ink-2); }
 .golf-info li { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 10px; align-items: start; }
 .golf-info b { color: var(--ink); font-weight: 800; }
