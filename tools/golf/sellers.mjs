@@ -37,7 +37,7 @@ export function matchCourses(gdList, mtList) {
   const pts = mtList.filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lng));
   const out = new Map(); // 판매처 골프장 key → [골프장 id]
   const byName = new Set();
-  const nameSim = (g, c) => (g.ko && sim(g.ko, c.name)) || sim(g.name, c.nameEn || '') || sim(g.name, c.name || '');
+  const nameSim = (g, c) => (g.ko && sim(g.ko, c.name)) || sim(g.name, c.nameEn || '') || sim(g.name, c.name || '') || (c.alias || []).some((a) => sim(g.name, a));
   const ok = Object.entries(gdList).filter(([, g]) => Number.isFinite(g.lat) && Number.isFinite(g.lng));
   for (const [slug, g] of ok) {
     const named = pts.filter((c) => haversineKm(g, c) <= 5 && nameSim(g, c));
@@ -90,7 +90,7 @@ function main() {
   ];
   for (const [s, entries] of SRC) {
     const st = (stat[s] = { all: entries.length, matched: 0, added: 0, held: 0 });
-    const pool = golf.courses.filter((c) => /^mt-/.test(c.id) || c.seller); // 몽키트래블 + 앞 판매처가 더한 골프장
+    const pool = golf.courses.filter((c) => /^mt-/.test(c.id) || c.seller).map((c) => ({ ...c, alias: c._alias || [] })); // 몽키트래블 + 앞 판매처가 더한 골프장
     const list = Object.fromEntries(entries.filter(([, g]) => g.country && mtCountries.has(g.country)));
     const byCountry = {};
     for (const [k, g] of Object.entries(list)) (byCountry[g.country] ||= {})[k] = g;
@@ -101,7 +101,16 @@ function main() {
       // Deemples 카트비 단위: 같은 골프장의 Golfdigg 자료에 같은 금액이 있으면 그 단위(대당/1인)를 쓴다
       const unitOf = (id) => { const x = (sellers[id] || []).find((r) => r.s === 'gd'); return x && x.cart === g.cart ? x.cartUnit : null; };
       const row = (id) => (s === 'gd' ? rowGd(g) : s === 'dm' ? rowDm(g, unitOf(id)) : rowGs(g));
-      if (ids) { for (const id of ids) push(id, row(id)); st.matched++; continue; }
+      if (ids) {
+        for (const id of ids) {
+          const r = row(id);
+          if (s !== 'gs' || r.from > 0) push(id, r); // Golfscape 는 시작가가 있는 곳만
+          // 짝지은 판매처의 영어 이름을 별칭으로 남겨 다음 판매처 짝짓기에 쓴다
+          const c = golf.courses.find((x) => x.id === id);
+          if (c && g.name && !(c._alias ||= []).includes(g.name)) c._alias.push(g.name);
+        }
+        st.matched++; continue;
+      }
       const price = s === 'gs' ? g.from : g.wd || g.from;
       if (!Number.isFinite(g.lat) || !(price > 0) || notCourse(g)) continue;
       if (nearMt(g, pool)) { held.push(`${NAMES[s]}:${g.name}`); st.held++; continue; }
@@ -149,6 +158,7 @@ function main() {
     fx: Object.fromEntries(Object.entries(fx).filter(([k]) => ['THB', 'VND', 'PHP', 'MYR', 'USD', 'TWD', 'JPY', 'CNY'].includes(k))),
     courses: sellers,
   }));
+  for (const c of golf.courses) delete c._alias;
   golf.sellersAt = new Date().toISOString();
   fs.writeFileSync(GOLF, JSON.stringify(golf));
   const rows = Object.values(sellers).flat();
