@@ -533,6 +533,10 @@ function sellerBox(c, tp, trip, data) {
   if (tp) rows.push({ pp: tp.pp, name: tp.name, url: bookUrl(c, tp, trip.round), tag: '날짜별 조회', sub: `${mdd(tp.date)} ${tp.weekend ? '주말' : '평일'} 기준일 최저${tp.inc ? ` · 포함: ${tp.inc}` : ''}` });
   if (!c.seller && c.price && tp?.src !== 'mt') rows.push({ pp: c.price, name: '몽키트래블', url: datedUrl(c, trip.round), tag: '상품가', sub: '몽키트래블 대표 상품 1인 가격' });
   for (const x of sl) {
+    if (x.live) {
+      rows.push({ pp: x.krw, name: x.name, url: x.url, tag: '날짜별 티타임', sub: `${mdd(x.date)} ${x.weekend ? '주말' : '평일'} 기준일 4인 티타임 ${x.n}개${x.now ? ' · 즉시 확정 있음' : ''}${x.inc ? ` · 포함: ${x.inc.slice(0, 60)}` : ''}${x.url ? '' : ' · 예약 화면 링크 없음(API 예약 전용)'}` });
+      continue;
+    }
     const fee = [x.green ? `그린피 ${lc(x.green, x.cur)}` : '', x.caddie === 0 ? '캐디 포함' : x.caddie ? `캐디 ${lc(x.caddie, x.cur)}` : '', x.cart === 0 ? '카트 포함' : x.cart ? `카트 ${lc(x.cart, x.cur)}${x.cartUnit === 'cart' ? '/대(2명이 1대)' : '/인'}` : ''].filter(Boolean).join(' + ');
     rows.push({ pp: x.krw, name: x.name, url: x.url, tag: '공개 요금표', sub: `${x.weekend ? '주말' : '평일'} ${fee}${x.pp ? ` = 1인 ${lc(x.pp, x.cur)}` : ' · 캐디·카트비 확인 필요(합계 없음)'}` });
   }
@@ -542,7 +546,7 @@ function sellerBox(c, tp, trip, data) {
   const rate = data?.fx?.perUnit?.THB;
   return `
     <details class="gd-inq sl-cmp"><summary>판매처별 가격 비교 (${rows.length}곳)</summary>
-      <ul class="golf-fare-list">${rows.map((r) => `<li class="${r.pp && r.pp === low ? 'is-pick' : ''}"><span><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(r.name)}</b></a> <small class="sl-tag">${esc(r.tag)}</small><small>${esc(r.sub)}</small></span><b>${r.pp ? `${won(r.pp)}${r.pp === low ? ' 가장 쌈' : ''}` : '-'}</b></li>`).join('')}</ul>
+      <ul class="golf-fare-list">${rows.map((r) => `<li class="${r.pp && r.pp === low ? 'is-pick' : ''}"><span>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(r.name)}</b></a>` : `<b>${esc(r.name)}</b>`} <small class="sl-tag">${esc(r.tag)}</small><small>${esc(r.sub)}</small></span><b>${r.pp ? `${won(r.pp)}${r.pp === low ? ' 가장 쌈' : ''}` : '-'}</b></li>`).join('')}</ul>
       <p class="muted">1인 18홀, 4인 기준이에요. "공개 요금표"는 판매처 화면에 적힌 평일·주말 요금이라 날짜별 빈자리·실제 가격이 아니에요${sellersAt() ? `(${esc(kst(sellersAt()))} 확인)` : ''}. 캐디 팁은 넣지 않았어요.${rate ? ` 원화는 1฿ = ${rate.toFixed(1)}원으로 바꾼 값이에요.` : ''} 놀픽이 확인한 판매처 중에서만 비교한 값이에요.</p>
     </details>`;
 }

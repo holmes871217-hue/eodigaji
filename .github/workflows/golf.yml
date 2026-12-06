@@ -57,6 +57,12 @@ jobs:
       - name: 태국 판매처 Golfdigg 공개 요금표 (골프장마다 7일에 한 번 새로)
         run: node tools/golf/golfdigg.mjs || echo "Golfdigg 실패 — 저장본 유지"
 
+      - name: AGL OTA API 날짜별 티타임 (열쇠가 있을 때만, 읽기 전용)
+        env:
+          AGL_API_KEY: ${{ secrets.AGL_API_KEY }}
+          AGL_CLIENT_ID: ${{ secrets.AGL_CLIENT_ID }}
+        run: node tools/golf/agl.mjs || echo "AGL 실패 — 저장본 유지"
+
       - name: 골프장에 다른 판매처 붙이기 (몽키트래블에 없는 골프장은 목록에 더함)
         run: node tools/golf/sellers.mjs || echo "판매처 붙이기 실패 — 몽키트래블 자료만 게시"
 

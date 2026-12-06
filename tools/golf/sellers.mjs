@@ -1,6 +1,6 @@
 // 해외 골프장 하나에 여러 판매처를 붙인다 → app/data/golf-sellers.json, 그리고 몽키트래블에 없는 골프장은 golf.json 골프장 목록에 더한다.
 // 2026-12-06 운영자 기획서 "NOLPICK 해외골프 최저가 검색 및 글로벌 골프 데이터 확장" Phase 1
-// 지금 붙는 판매처: Golfdigg(tools/golf/golfdigg.mjs 가 모은 공개 요금표). 새 판매처는 SELLERS 에 한 줄 + 수집기 하나.
+// 지금 붙는 판매처: Golfdigg(tools/golf/golfdigg.mjs 가 모은 공개 요금표), AGL OTA API(tools/golf/agl.mjs, 날짜별 티타임·제휴 열쇠가 있을 때만).
 // 규칙
 //  - 같은 골프장인지: (한국어 이름이 같거나 한쪽이 다른 쪽을 품고 5km 안) 또는 (0.8km 안 + 2km 안에 다른 몽키트래블 골프장 없음). 애매하면 붙이지 않는다.
 //  - 1인 가격은 4인 18홀 기준: 그린피(평일/주말) + 캐디피 + 카트비(대당이면 2명이 나눔). 카트·캐디비를 모르면 합계를 만들지 않는다(그린피만 따로 보여 줌).
@@ -71,6 +71,17 @@ function main() {
   };
   let matched = 0, added = 0;
   const held = [];
+  // AGL(날짜별 티타임 4인 1인 가격, 원화). 예약 화면 링크가 없어(API 예약 전용) 새 골프장으로는 넣지 않고 짝지은 곳에만 붙인다
+  const agl = rd('./data/agl.json', { clubs: {}, tee: {} });
+  const aglList = Object.fromEntries(Object.values(agl.clubs || {}).filter((c) => Number.isFinite(c.lat)).map((c) => [c.id, { lat: c.lat, lng: c.lng, ko: c.ko, name: c.en }]));
+  const aglMatch = matchCourses(aglList, golf.courses.filter((c) => /^mt-/.test(c.id)));
+  let aglN = 0;
+  for (const [aid, ids] of aglMatch) {
+    const c = agl.clubs[aid], days = agl.tee?.[aid]?.days || {};
+    if (!Object.keys(days).length) continue;
+    for (const id of ids) (sellers[id] ||= []).push({ s: 'agl', url: '', cur: 'KRW', days, inc: c.inc || '', exc: c.exc || '', cancel: c.cancel || '', at: agl.tee[aid].at });
+    aglN++;
+  }
   for (const [slug, ids] of match) { for (const id of ids) add(id, gd.list[slug]); matched++; }
   // 몽키트래블에 없는 골프장 → 해외 골프장 목록에 더한다(사진·평점·좌표·요금은 Golfdigg 공개 화면 값)
   for (const [slug, g] of Object.entries(gd.list)) {
@@ -100,15 +111,15 @@ function main() {
   }
   fs.writeFileSync(OUT, JSON.stringify({
     v: 1, at: new Date().toISOString(),
-    names: { gd: 'Golfdigg' },
+    names: { gd: 'Golfdigg', agl: 'AGL(타이거 GDS)' },
     basis: '4인 18홀 1인 가격(그린피 + 캐디피 + 카트비, 카트는 2명이 1대). 판매처 공개 요금표 값(날짜별 빈자리·가격 아님)',
-    src: { gd: gd.at || '' }, fx: fx.THB ? { THB: fx.THB } : {},
+    src: { gd: gd.at || '', agl: agl.at || '' }, fx: fx.THB ? { THB: fx.THB } : {},
     courses: sellers,
   }));
   golf.sellersAt = new Date().toISOString();
   fs.writeFileSync(GOLF, JSON.stringify(golf));
   const n = Object.keys(gd.list).length;
-  console.log(`판매처 붙이기: Golfdigg ${n}곳 중 몽키트래블 골프장과 짝 ${matched}곳, 새 골프장 ${added}곳 더함, 애매해서 보류 ${held.length}곳${held.length ? `(${held.join(', ')})` : ''} (합계까지 계산된 곳 ${Object.values(sellers).flat().filter((x) => x.krwWd).length}건)`);
+  console.log(`판매처 붙이기: Golfdigg ${n}곳 중 몽키트래블 골프장과 짝 ${matched}곳, 새 골프장 ${added}곳 더함, 애매해서 보류 ${held.length}곳${held.length ? `(${held.join(', ')})` : ''} (합계까지 계산된 곳 ${Object.values(sellers).flat().filter((x) => x.krwWd).length}건) · AGL 골프장 ${Object.keys(agl.clubs || {}).length}곳 중 짝지어 티타임 붙인 곳 ${aglN}곳`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main();

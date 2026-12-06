@@ -18,6 +18,22 @@ const m = matchCourses({ a: { lat: 13.0, lng: 100.0, ko: '방콕 골프 클럽' 
 assert.deepEqual(m.get('a'), ['mt-1'], '이름이 맞으면 5km 안');
 assert.equal(m.has('b'), false, '가까운 골프장이 여럿이면 거리만으로 붙이지 않음');
 
+// AGL 티타임 요약 규칙(명세 v2.0 예시 모양)
+{
+  const { daySummary, perPerson4 } = await import('./golf/agl.mjs');
+  assert.equal(perPerson4({ amounts: [{ groupSize: 4, amount: { currency: 'KRW', amountType: 'teeTimeSumAmount', amount: 400000, amountCents: 40000000 } }] }), 100000, '4인 합계는 4로 나눔');
+  assert.equal(perPerson4({ amounts: [{ groupSize: 4, amount: { currency: 'KRW', amountType: 'teeTimeAmount', amount: 95000 } }] }), 95000);
+  assert.equal(perPerson4({ amounts: [{ groupSize: 2, amount: { currency: 'KRW', amountType: 'teeTimeAmount', amount: 95000 } }] }), null, '4인 값 없으면 비움');
+  assert.equal(perPerson4({ amounts: [{ groupSize: 4, amount: { currency: 'KRW', amountType: 'teeTimeAmount', amount: 0 } }] }), null, '0원 금지');
+  const s = daySummary({ courses: [{ teeTimes: [
+    { teeTimeAt: '07:10', confirmationType: 'immediate', acceptedGroupSizes: [2, 3, 4], amounts: [{ groupSize: 4, amount: { currency: 'KRW', amountType: 'teeTimeAmount', amount: 90000 } }] },
+    { teeTimeAt: '13:00', acceptedGroupSizes: [4], amounts: [{ groupSize: 4, amount: { currency: 'KRW', amountType: 'teeTimeAmount', amount: 80000 } }] },
+    { teeTimeAt: '14:00', acceptedGroupSizes: [2], amounts: [{ groupSize: 2, amount: { currency: 'KRW', amountType: 'teeTimeAmount', amount: 50000 } }] },
+  ] }] });
+  assert.deepEqual(s, { pp: 80000, n: 2, now: true, bands: [['오전', '07:10', '07:10', 90000, 1], ['오후', '13:00', '13:00', 80000, 1]] });
+  assert.equal(daySummary({ courses: [] }), null);
+}
+
 // 자료 점검
 const rd = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
 if (fs.existsSync(new URL('../app/data/golf-sellers.json', import.meta.url))) {
@@ -29,6 +45,10 @@ if (fs.existsSync(new URL('../app/data/golf-sellers.json', import.meta.url))) {
     assert.ok(ids.has(id), `골프장 목록에 없는 id ${id}`);
     for (const x of list) {
       n++;
+      if (x.s === 'agl') {
+        for (const [d, v] of Object.entries(x.days || {})) assert.ok(/^\d{4}-\d\d-\d\d$/.test(d) && v.pp > 10000 && v.pp < 3000000 && v.n > 0, `${id} AGL ${d} 값 이상`);
+        continue;
+      }
       assert.ok(/^https:\/\/golfdigg\.com\//.test(x.url), `링크 이상 ${id}`);
       for (const k of ['wd', 'we', 'ppWd', 'ppWe', 'krwWd', 'krwWe', 'caddie', 'cart']) assert.ok(x[k] == null || (Number.isFinite(x[k]) && x[k] >= 0), `${id} ${k} 값 이상`);
       for (const k of ['wd', 'we', 'ppWd', 'ppWe', 'krwWd', 'krwWe']) assert.ok(x[k] !== 0, `${id} ${k} 0원`);
