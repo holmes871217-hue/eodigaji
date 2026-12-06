@@ -1224,11 +1224,17 @@ const STD_TYPE = (t = '') =>
   : 'event';
 
 /** 지자체 축제(전국문화축제) + 공연·행사(전국공연행사정보) 중 앞으로 열리는 것. others 와 겹치면 뺀다. */
+// 공공데이터 행사 중 제목만 봐서는 무슨 행사인지 알 수 없는 것은 뺀다.
+// 2026-12-06 운영자 "집 뭐야 … 삭제해" — 인천 미추홀구 '공간 듬' 전시 시리즈 이름이 〈집〉(5/15~12/31)이라 제목이 "집" 한 글자로 들어왔음
+const STD_DROP_TITLES = new Set(['집']);
+const stdDropped = (ev) => STD_DROP_TITLES.has(String(ev.title || '').trim()); // 한 글자 제목을 모두 빼면 진짜 공연(전주 〈결〉)도 빠져서 목록으로만 뺀다
+
 async function collectStdEvents(others) {
   const today0 = ymd(today);
   const out = [];
   let dup = 0, adult = 0, noPos = 0;
   const push = (ev) => {
+    if (stdDropped(ev)) return;
     if (others.some((o) => sameEvent(ev, o)) || out.some((o) => sameEvent(ev, o))) { dup++; return; }
     out.push(ev);
   };
