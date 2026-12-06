@@ -175,6 +175,20 @@ export function localPrice(fx, krw, cur) {
   return v >= 100 ? Math.round(v).toLocaleString('ko-KR') : (Math.round(v * 10) / 10).toLocaleString('ko-KR');
 }
 
+/** 현지 통화 금액 → "약 N원"(환율을 모르면 빈 글자) */
+export function krwText(fx, v, cur) {
+  const per = cur === 'KRW' ? 1 : fx?.perUnit?.[cur] || fx?.[cur];
+  if (!per || !(v > 0)) return '';
+  const w = Math.round((v * per) / 100) * 100;
+  return `약 ${w.toLocaleString('ko-KR')}원`;
+}
+/** 현지 통화 표기: 1,700฿ (약 65,900원) */
+export function localWithKrw(fx, v, cur) {
+  const sym = cur === 'THB' ? '฿' : cur === 'VND' ? '₫' : cur === 'JPY' ? '엔' : ` ${cur}`;
+  const k = cur === 'KRW' ? '' : krwText(fx, v, cur);
+  return `${Number(v).toLocaleString('ko-KR')}${sym}${k ? ` (${k})` : ''}`;
+}
+
 export const COUNTRY_CUR = { 대만: 'TWD', 괌: 'USD', 태국: 'THB', 베트남: 'VND', 필리핀: 'PHP', 말레이시아: 'MYR', 일본: 'JPY', 중국: 'CNY', '괌(미국)': 'USD', '사이판(미국)': 'USD', 라오스: 'USD', 인도네시아: 'USD' };
 
 // ── 해외 골프장(몽키트래블) ───────────────────────────────

@@ -5,7 +5,7 @@
 // 칸마다 고른 결과를 한 줄 요약으로 보여 주고, 누를 때만 펼친다. 어느 칸이든 언제든 바꿀 수 있다.
 // 결제는 앱 안에서 하지 않는다. 확인 안 된 값은 만들지 않고 "확인 필요"로 둔다.
 import { esc, icon } from './util.js';
-import { won, fareOf, OUT_AFTER, sellerName, datedUrl } from '../core/golf.js';
+import { won, fareOf, OUT_AFTER, sellerName, datedUrl, localWithKrw } from '../core/golf.js';
 import { formatMin } from '../core/geo.js';
 import { staysFor, airportPoint, stayLink } from '../core/stays.js';
 import { teeTimesOf, slotOf } from '../core/teetimes.js';
@@ -365,7 +365,7 @@ const stayDeal = (h) => {
 const photo = (src, alt = '') => `<span class="pl-ph">${src ? `<img src="${esc(src)}" alt="${esc(alt)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">` : ''}</span>`;
 
 /** 라운딩 하나의 날짜·티타임 고르기: 날짜 칩 + 시간은 좌우로 밀어서 고른다 */
-function teePicker(r, days, arr = null) { // arr: [{k:'out'|'back', d, t}]
+function teePicker(r, days, arr = null, fx = null) { // arr: [{k:'out'|'back', d, t}]
   const { tp } = r;
   const tt = tp.tt;
   const dayChips = `<div class="pl-swipe tee-days" role="group" aria-label="라운딩 날짜">${days.map((d) => `<button type="button" class="chip ${d === r.date ? 'is-on' : ''}" data-action="plan-when" data-id="${esc(r.key)}" data-v="${d}" aria-pressed="${d === r.date}">${(() => { const m = (arr || []).filter((x) => x.d === d); return m.length ? `<span class="tee-day-arr"><span>${mdw(d)}${m.map((x) => icon(x.k, 18)).join('')}</span>${m.map((x) => `<small>${esc(x.t)} ${x.k === 'out' ? '도착' : '출발'}</small>`).join('')}</span>` : mdw(d); })()}</button>`).join('')}</div>`;
@@ -392,8 +392,9 @@ function teePicker(r, days, arr = null) { // arr: [{k:'out'|'back', d, t}]
       <p class="pl-mini">${icon('clock', 14)} ${r.band ? `${esc(r.band.band)} 시간대로 예약해요` : '시간대를 고르지 않으면 가장 싼 시간대로 계산해요'} · ${esc(b.name)} ${b.weekend ? '주말' : '평일'} 기준일 값 · 정확한 시각은 <a href="${esc(b.src === 'mt' ? `${b.url}&checkInDate=${r.date}` : b.url)}" target="_blank" rel="noopener noreferrer">예약 화면 ›</a>에서</p>`;
   }
   if (!tt) return `${dayChips}<p class="pl-mini">${icon('clock', 14)} 시간은 예약할 때 정해요 <a href="${esc(datedUrl(r.c, r.date))}" target="_blank" rel="noopener noreferrer">${esc(sellerName(r.c))} ›</a></p>`;
-  const cur = tt.cur === 'THB' ? '฿' : ` ${tt.cur}`;
-  const n = (v) => `${Number(v).toLocaleString('ko-KR')}${cur}`;
+  const n = (v) => localWithKrw(fx, v, tt.cur);
+  // 시간 칸은 좁아서 원화를 "만" 단위로: 1,700฿·6.6만
+  const ns = (v) => { const per = fx?.perUnit?.[tt.cur]; const sym = tt.cur === 'THB' ? '฿' : ` ${tt.cur}`; return `${Number(v).toLocaleString('ko-KR')}${sym}${per ? `·${(v * per / 10000).toFixed(1).replace(/\.0$/, '')}만` : ''}`; };
   const link = tt.dateParam ? `${tt.url}?${tt.dateParam}=${r.date}&hour=all` : tt.url;
   if (tp.status !== 'ok') {
     const why = tp.status === 'full' ? '온라인 예약 마감' : tp.status === 'notopen' ? `아직 예약 전${tt.maxAdvanceDays ? `(${tt.maxAdvanceDays}일 전 오픈)` : ''}` : '열린 시간 없음';
@@ -405,7 +406,7 @@ function teePicker(r, days, arr = null) { // arr: [{k:'out'|'back', d, t}]
   const s = tp.slot;
   return `${dayChips}
     <div class="pl-swipe tee-scroll" role="group" aria-label="티타임(좌우로 밀어서 보기)">
-      ${slots.map((x) => `<button type="button" class="tee-slot ${s && s.t === x.t ? 'is-on' : ''}" data-action="plan-tee" data-id="${esc(r.key)}" data-v="${x.t}" aria-pressed="${Boolean(s && s.t === x.t)}"><b>${x.t}</b><small>${prices.length > 1 ? `${n(x.visitor)}${x.visitor === low ? '↓' : ''}` : x.left != null ? `${x.left}자리` : x.course ? esc(x.course) : ''}</small></button>`).join('')}
+      ${slots.map((x) => `<button type="button" class="tee-slot ${s && s.t === x.t ? 'is-on' : ''}" data-action="plan-tee" data-id="${esc(r.key)}" data-v="${x.t}" aria-pressed="${Boolean(s && s.t === x.t)}"><b>${x.t}</b><small>${prices.length > 1 ? `${ns(x.visitor)}${x.visitor === low ? '↓' : ''}` : x.left != null ? `${x.left}자리` : x.course ? esc(x.course) : ''}</small></button>`).join('')}
     </div>
     <details class="pl-more"><summary>${icon('wallet', 14)} 요금·취소</summary>
       <p>${esc(tt.priceBasis || '관광객 가격')} ${prices.length === 1 ? n(prices[0]) : ''} · 캐디 ${tt.caddie ? n(tt.caddie) : '?'} · 카트 ${tt.cart ? `${n(tt.cart)}${tt.cartUnit ? `/${esc(tt.cartUnit)}` : ''}` : '?'}${slots[0].min ? ` · 최소 ${slots[0].min}명` : ''}</p>
@@ -488,7 +489,7 @@ export function golfPicksSheet(state, data) {
           <span class="pl-card-meta">${icon('cal', 14)}<b>${mdw(r.date)}</b> ${icon('clock', 14)}<b>${r.tp.slot ? r.tp.slot.t : r.liveSlot ? r.liveSlot.t : '미정'}</b> ${icon('users', 14)}${P.pax}</span>
           <span class="pl-card-price">${r.unit ? `1인 ${won(r.unit)}` : '가격 ?'}</span></span>
       </div>
-      <div class="pl-pick">${teePicker(r, sch.days, fArr)}</div>
+      <div class="pl-pick">${teePicker(r, sch.days, fArr, data?.fx)}</div>
     </li>`).join('')}</ul>` : '<p class="pl-mini">골프장을 넣어 주세요.</p>';
   const timed = rounds.filter((r) => r.tp.slot && !r.tp.auto).length;
   const roundStatus = rounds.length ? `${rounds.length}회` : '-';
