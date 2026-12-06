@@ -1,6 +1,7 @@
 // 골프 탭 계산: 자료(data/golf.json)를 읽고, 출발지에서 차로 갈 수 있는 골프장을 1인 총비용 낮은 순으로 고른다.
 // 자료는 GitHub Actions 가 매일 모은다(tools/golf/collect.mjs). 여기서는 계산만 한다.
 import { driveEstimate } from './geo.js';
+import { todayISO } from './dates.js';
 
 let golfPromise = null;
 /** 골프 자료를 한 번만 받아 온다. 실패하면 null. */
@@ -111,11 +112,24 @@ export function hourCost(c, day, hours) {
   return { ...base, src, total, green, cart: cart || null, caddie: caddie || null, noCaddie: flags & 1 ? true : undefined, cartIncluded: flags & 2 ? true : undefined, estimated: estimated.length ? estimated : undefined, time: time || null, deal: src === base.src && time === base.time ? base.deal : null, byHour: true };
 }
 
+/** 오늘(당일) 가격: 이미 지난 티타임은 뺀다. 지금 시각 + 1시간 이후 시간대 중 가장 싼 것 */
+function todayCost(c, day, tee) {
+  const now = new Date();
+  const after = now.getHours() * 60 + now.getMinutes() + 60; // 골프장까지 가는 시간도 있으니 최소 1시간 뒤
+  const hours = (tee.length ? tee : Array.from({ length: 24 }, (_, h) => h)).map(Number).filter((h) => h * 60 + 59 >= after);
+  const byH = hourCost(c, day, hours);
+  const ok = (x) => { const m = /^(\d\d):(\d\d)/.exec(x?.time || ''); return m ? Number(m[1]) * 60 + Number(m[2]) >= after : false; };
+  if (byH) return ok(byH) ? byH : null;
+  const base = c.days?.[day];
+  return !tee.length && ok(base) ? base : null;
+}
+
 export function golfDomestic(data, { origin, day, maxMin, car, tee = [] }) {
   const out = [];
+  const today = todayISO();
   for (const c of data?.domestic || []) {
     if (isShortCourse(c)) continue; // 18홀이 안 되는 곳(9홀×2, 6홀×3 등)은 뺀다
-    const cost = !tee.length ? c.days?.[day] : hourCost(c, day, tee);
+    const cost = day === today ? todayCost(c, day, tee) : !tee.length ? c.days?.[day] : hourCost(c, day, tee);
     if (!cost) continue;
     const drive = golfDrive(c, origin);
     if (drive.min > maxMin) continue;

@@ -52,7 +52,7 @@ async function loadHubs() {
 function kstDates(n) {
   const out = [];
   const now = new Date(Date.now() + 9 * 3600e3);
-  for (let i = 1; i <= n; i++) {
+  for (let i = 0; i < n; i++) { // 오늘(당일)부터 n일치 — 2026-12-06 운영자 "국내골프는 당일까지는 포함해줘"
     const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i));
     out.push(d.toISOString().slice(0, 10));
   }
