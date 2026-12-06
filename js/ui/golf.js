@@ -552,7 +552,7 @@ function sellerBox(c, tp, trip, data) {
   return `
     <details class="gd-inq sl-cmp"><summary>판매처별 가격 비교 (${rows.length}곳)</summary>
       <ul class="golf-fare-list">${rows.map((r) => `<li class="${r.pp && r.pp === low ? 'is-pick' : ''}"><span>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(r.name)}</b></a>` : `<b>${esc(r.name)}</b>`} <small class="sl-tag">${esc(r.tag)}</small><small>${esc(r.sub)}</small></span><b>${r.pp ? `${won(r.pp)}${r.pp === low ? ' 가장 쌈' : ''}` : r.show ? `<small>${esc(r.show)}</small>` : '-'}</b></li>`).join('')}</ul>
-      <p class="muted">1인 18홀, 4인 기준이에요. "공개 요금표"는 판매처 화면에 적힌 평일·주말 요금이라 날짜별 빈자리·실제 가격이 아니에요${sellersAt() ? `(${esc(kst(sellersAt()))} 확인)` : ''}. 캐디 팁은 넣지 않았어요.${rate ? ` 원화는 1฿ = ${rate.toFixed(1)}원 등 그날 환율로 바꾼 값이에요.` : ''} "공개 시작가"는 포함 항목을 몰라 비교하지 않았어요. 놀픽이 확인한 판매처 중에서만 비교한 값이에요.</p>
+      <p class="muted">1인 18홀, 4인 기준이에요. "공개 요금표"는 판매처 화면에 적힌 평일·주말 요금이라 날짜별 빈자리·실제 가격이 아니에요${sellersAt() ? `(${esc(kst(sellersAt()))} 확인)` : ''}. 캐디 팁은 넣지 않았어요.${rate ? ` 원화는 1฿ = ${rate.toFixed(1)}원 등 그날 환율로 바꾼 값이에요.` : ''} ${rows.some((r) => r.show) ? '"공개 시작가"는 포함 항목을 몰라 비교하지 않았어요. ' : ''}놀픽이 확인한 판매처 중에서만 비교한 값이에요.</p>
     </details>`;
 }
 
