@@ -164,6 +164,12 @@ git push origin "$(git subtree split --prefix app origin/main)":refs/heads/gh-pa
 - 설정은 `eodigaji.v1` 안의 `golf: {mode, maxMin}` 으로 저장(키 이름은 그대로).
 - 자세한 출처·규칙·한계: `docs/골프-탭-운영법.md`, 조사 보고: `docs/골프-STEP1-분석.md`
 
+### 해외 골프 판매처 비교(2026-12-06, 운영자 기획서 "해외골프 최저가 검색 확장" Phase 1)
+- 새 판매처 Golfdigg(태국): `tools/golf/golfdigg.mjs`가 공개 골프장 화면(robots Allow, 약관에 수집 금지 없음)의 schema.org 자료·평일/주말 그린피·캐디/카트비를 7일마다 읽음 → `tools/golf/data/golfdigg.json`. 내부 API(api.golfdigg.com)는 공개 문서가 없어 부르지 않음(자동 안전장치도 막음).
+- `tools/golf/sellers.mjs`: 몽키트래블 골프장과 짝(이름 5km / 1km 안 하나뿐) → `app/data/golf-sellers.json`, 짝 없는 곳은 golf.json 에 `gd-…` 골프장으로 더함(1km 안 몽키트래블 골프장이 있으면 보류). golf.yml 이 collect 뒤에 돌림.
+- 화면: 해외 상세 "판매처별 가격 비교"(접힘), 새 골프장 카드·플래너 링크는 판매처 이름(`sellerName`/`datedUrl`, core/golf.js). 공개 요금표는 신뢰도 C라 카드 "최저가"는 바꾸지 않음. 점검 `node tools/check-golf-sellers.mjs`.
+- 제외: Deemples(약관에 스크레이핑 금지), TIGER GDS·AGL·GOVIGO(API 키·제휴 필요 → 운영자 승인 대기). 보고: `docs/골프-최저가-확장-보고.md`.
+
 ### 해외 골프 여행 계획(찜 탭, 2026-12-04)
 - 화면: `app/js/ui/golfplan.js`(① 골프 일정 ② 숙소 ③ 항공권 ④ 예약 관리 ⑤ 일정표·지도 + 1인/전체 비용, 가성비·최저가·편의성, 계획 저장). 길: `app/js/core/route.js`(OSRM 공개 서버 도로 경로).
 - 저장: `eodigaji.v1` 안 `golf.plan`(지금 계획)·`golf.plans`(저장한 계획 10개)·`pickN`·`abDate`·`abNights`. 결제는 앱에서 안 하고 예약 사이트로 연결, 완료는 사용자가 직접 표시.

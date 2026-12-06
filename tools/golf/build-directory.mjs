@@ -5,6 +5,7 @@
 //  - app/data/golf-teetimes.json       : 공식 예약 시스템 티타임(Good Drive · SOFTCOM)
 //  - app/data/golf-gora.json           : 라쿠텐 GORA 가격·빈자리(열쇠가 있을 때만 생김)
 //  - tools/golf/data/booking-scan.json : 홈페이지에서 찾은 예약 시스템
+//  - app/data/golf-sellers.json        : 다른 판매처(Golfdigg 공개 요금표, tools/golf/sellers.mjs)
 // 등급
 //  A 티타임·가격·남은 자리·예약 링크를 공식 예약 시스템에서 자동으로 받음
 //  B 가격과 예약 링크가 있음(티타임은 자동 아님: 라쿠텐 GORA 날짜별 최저가·빈자리 상태, 또는 몽키트래블 상품가)
@@ -22,10 +23,15 @@ const golf = rd('../../app/data/golf.json', { courses: [] });
 const tee = rd('../../app/data/golf-teetimes.json', { courses: {} });
 const gora = rd('../../app/data/golf-gora.json', { courses: {} });
 const scan = rd('./data/booking-scan.json', { sites: {} });
+const sellers = rd('../../app/data/golf-sellers.json', { courses: {} });
 const KO2CC = Object.fromEntries(Object.entries(COUNTRIES).map(([k, v]) => [v, k]));
 const SYS_NAME = Object.fromEntries([...SYSTEMS.map((s) => [s.sys, s.name]), ['own', '자체 온라인 예약'], ['mt', '몽키트래블(예약 대행)']]);
 
-const mtById = new Map((golf.courses || []).map((c) => [c.id, c]));
+// 몽키트래블 골프장만(판매처에서 더한 골프장 gd-… 은 따로)
+const mtById = new Map((golf.courses || []).filter((c) => /^mt-/.test(c.id)).map((c) => [c.id, c]));
+const gdOnly = (golf.courses || []).filter((c) => c.seller === 'gd' && Number.isFinite(c.lat));
+const usedGd = new Set();
+const km = (a, b) => { const R = 6371, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lng - a.lng) * r; const x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 const goraByMt = new Map(), goraByOsm = new Map();
 for (const [gid, g] of Object.entries(gora.courses || {})) {
   if (g.mt) goraByMt.set(g.mt, [gid, g]);
@@ -49,6 +55,9 @@ function add(base) {
   if (mt && !mt.price && mt.url && grade !== 'C') { grade = 'C'; sys = 'mt'; book = mt.url; }
   if (mt?.price) { grade = 'B'; if (!sys) sys = 'mt'; price = mt.price; cur = 'KRW'; if (!book) book = mt.url; }
   if (gp && goraMin(gp[1])) { grade = 'B'; sys = 'gora'; book = gp[1].url || book; price = goraMin(gp[1]); cur = 'JPY'; note = `gora:${gp[0]}`; }
+  // 다른 판매처(Golfdigg 공개 요금표): 가격 + 예약 링크 → B. 몽키트래블만 있던 곳은 몽키트래블 없이도 예약할 길이 생긴다
+  const sl = (sellers.courses?.[base.mt] || [])[0];
+  if (sl && grade !== 'A' && (grade !== 'B' || sys === 'mt')) { grade = 'B'; sys = 'golfdigg'; book = sl.url; price = sl.wd || sl.we || null; cur = sl.cur || 'THB'; note = 'gd'; }
   if (tt && Object.keys(tt.days || {}).length && !tt.stale) { grade = 'A'; sys = tt.sys; book = tt.url; cur = tt.cur || cur; price = null; }
   rows.push([
     base.id, base.cc, base.name, base.local || '', base.lat, base.lng, grade, sys, book || '', base.web || '', base.phone || '',
@@ -61,15 +70,20 @@ for (const [cc, v] of Object.entries(osm.countries || {})) {
   for (const c of v.courses || []) {
     if (c.mt && usedMt.has(c.mt)) c.mt = ''; // 몽키트래블 골프장 하나에 지도 점 하나만
     if (c.mt) usedMt.add(c.mt);
+    // 지도 골프장 가까이(0.8km) 판매처에서 더한 골프장이 있으면 같은 곳으로 본다(카드 id 를 mt 자리에)
+    if (!c.mt && Number.isFinite(c.lat)) {
+      const g = gdOnly.filter((x) => !usedGd.has(x.id)).map((x) => [x, km(c, x)]).filter(([, d]) => d <= 0.8).sort((a, b) => a[1] - b[1])[0];
+      if (g) { usedGd.add(g[0].id); add({ ...c, cc, mt: g[0].id, holes: c.holes || g[0].holes }); continue; }
+    }
     add({ ...c, cc });
   }
 }
 // 지도 목록에 없는 몽키트래블 골프장도 넣는다(이름·위치·가격은 몽키트래블 값)
 for (const c of golf.courses || []) {
-  if (usedMt.has(c.id) || !Number.isFinite(c.lat)) continue;
+  if (usedMt.has(c.id) || usedGd.has(c.id) || !Number.isFinite(c.lat)) continue;
   const cc = KO2CC[c.country];
   if (!cc) continue;
-  add({ id: c.id, cc, name: c.name, local: '', lat: c.lat, lng: c.lng, web: '', phone: '', holes: c.holes, mt: c.id, city: c.city });
+  add({ id: c.id, cc, name: c.name, local: c.nameEn || '', lat: c.lat, lng: c.lng, web: c.web || '', phone: c.tel || '', holes: c.holes, mt: c.id, city: c.city });
 }
 
 const gOrder = { A: 0, B: 1, C: 2, D: 3, E: 4 };
@@ -80,7 +94,7 @@ for (const r of rows) { stats[r[1]][r[6]]++; stats[r[1]].n++; }
 // 몽키트래블 대체 준비도: 몽키트래블에 있는 골프장 중 몽키트래블 말고도 예약 길(공식 티타임·GORA·홈페이지 예약 화면)이 있는 곳
 // 목표: 이 비율을 높여 몽키트래블 없이도 예약이 되게 한 뒤 몽키트래블을 뺀다(운영자 2026-12-05).
 for (const r of rows) {
-  if (!r[12]) continue;
+  if (!/^mt-/.test(r[12] || '')) continue;
   const s = stats[r[1]];
   s.mtN = (s.mtN || 0) + 1;
   if (r[7] && r[7] !== 'mt' && r[8]) s.mtAlt = (s.mtAlt || 0) + 1;
@@ -92,7 +106,7 @@ const out = {
   countries: COUNTRIES, sysNames: SYS_NAME, stats,
   sources: {
     osm: osm.at || '', mt: (golf.sources || []).find((s) => s.id === 'mt')?.at || golf.updatedAt || '',
-    tee: tee.at || '', gora: gora.at || '', scan: scan.at || '',
+    tee: tee.at || '', gora: gora.at || '', scan: scan.at || '', sellers: sellers.at || '',
   },
   rows,
 };

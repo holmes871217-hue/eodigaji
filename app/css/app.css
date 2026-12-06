@@ -1436,3 +1436,7 @@ svg { flex: none; }
 .my-qr-link small { flex: none; padding: 8px 12px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; }
 .tee-slot .tee-now { display: block; font-style: normal; font-size: 10px; font-weight: 700; color: #0f7b4b; }
 .tee-slot.is-on .tee-now { color: #a7f3d0; }
+/* 해외 골프장 판매처별 가격 비교(상세, 접힘) */
+.sl-cmp .golf-fare-list li > span small { display: block; }
+.sl-cmp .golf-fare-list li > span small.sl-tag { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: var(--chip-bg, rgba(127,127,127,.15)); font-size: 11px; }
+.sl-cmp .golf-fare-list li > b { white-space: nowrap; }

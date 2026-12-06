@@ -76,7 +76,7 @@ async function main() {
   const list = want.length ? want : Object.keys(COUNTRIES);
   const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : { countries: {} };
   const golf = JSON.parse(fs.readFileSync(GOLF, 'utf8'));
-  const mt = (golf.courses || []).filter((c) => Number.isFinite(c.lat));
+  const mt = (golf.courses || []).filter((c) => /^mt-/.test(c.id) && Number.isFinite(c.lat)); // 몽키트래블 골프장만(판매처에서 더한 gd-… 빼고)
   let failed = 0;
   for (const cc of list) {
     const els = await ask(cc);
