@@ -7,6 +7,7 @@ import { todayISO } from '../core/dates.js';
 import { CITIES } from '../core/geo.js';
 import { teePriceOf, teePricesAt } from '../core/teeprices.js';
 import { golfDir, GRADE_TEXT, inquiryTexts, mapUrl } from '../core/golfdir.js';
+import { courseInfoOf } from '../core/courseinfo.js';
 
 const GOLF_TIMES = [60, 90, 120, 150, 180];
 const SRC = { ts: '티스캐너', gp: '골팡', tu: '티업엔조이', gm: '골프몬' };
@@ -216,6 +217,49 @@ function kakaoLink(c, day) {
   return `<li><a href="https://www.kakao.golf/golf/${encodeURIComponent(kg)}?date=${day.replace(/-/g, '')}" target="_blank" rel="noopener noreferrer"><b>카카오골프</b><span>${esc(info || '가격은 카카오골프에서 확인')}<small>정확한 시간별 가격은 카카오골프 로그인 후 확인</small></span><i aria-hidden="true">›</i></a></li>`;
 }
 
+/**
+ * 코스 정보: 총 전장·파·코스별 홀 그림(홀마다 파와 티별 거리)·평균 타수. 골프존 코스 소개 자료(tools/golf/golfzon-course.mjs).
+ * 2026-12-06 운영자 "상세탭에 코스 소개 이미지 넣어줘. 총 전장은 얼만지 평균 타수는 얼만지 같은거 네이버에 나와있는것처럼"
+ * (네이버·스마트스코어는 자동 수집을 막아 골프존 자료를 쓰고, 평균 타수는 스크린골프 기록이라고 밝힌다)
+ */
+const GZ_GRADE = [['EA', '독수리'], ['FA', '매'], ['CR', '학'], ['MA', '까치'], ['SP', '참새']];
+function courseInfoBox(c) {
+  const r = courseInfoOf(c.id);
+  if (r === 'loading') return '<p class="muted ci-wait">코스 정보 불러오는 중…</p>';
+  if (!r) return '';
+  const { info: x, img, thumb } = r;
+  const m = (n) => `${Number(n).toLocaleString('ko-KR')}m`;
+  const holes = x.parts.reduce((s, p) => s + p.h.length, 0);
+  const par18 = x.par || (x.parts.length === 2 ? x.parts.reduce((s, p) => s + p.h.reduce((t, h) => t + h[0], 0), 0) : 0);
+  const len = x.len || (x.parts.length === 2 ? x.parts.reduce((s, p) => s + p.len, 0) : 0);
+  const avg = x.avg ? GZ_GRADE.filter(([k]) => x.avg[k]) : [];
+  const avgDay = x.avgAt ? new Date(x.avgAt * 1000) : null;
+  return `
+    <h3 class="golf-sub">코스 정보 <small class="golf-asof">골프존 코스 소개 기준</small></h3>
+    <div class="stats ci-stats">
+      <div class="stat"><b>${len ? m(len) : `${x.parts.length}개 코스`}</b><span>${len ? '총 전장(18홀·백티)' : '코스별 전장은 아래'}</span></div>
+      <div class="stat"><b>${par18 ? `파${par18}` : `${holes}홀`}</b><span>${x.parts.length > 2 ? `9홀 코스 ${x.parts.length}개` : `${holes}홀`}</span></div>
+      <div class="stat"><b>${x.dc || '-'} · ${x.dg || '-'}</b><span>난이도 코스·그린(10점)</span></div>
+    </div>
+    ${avg.length ? `<div class="ci-avg" role="group" aria-label="실력 등급별 평균 타수">
+      <p class="ci-avg-h"><b>평균 타수</b> <small>골프존 스크린골프 실력 등급별${avgDay ? ` · ${avgDay.getMonth() + 1}/${avgDay.getDate()} 기준 지난주` : ''}${x.rounds ? ` · ${x.rounds.toLocaleString('ko-KR')}라운드` : ''}</small></p>
+      <ul>${avg.map(([k, n]) => `<li><b>${x.avg[k]}타</b><span>${n}</span></li>`).join('')}</ul>
+    </div>` : ''}
+    ${x.desc ? `<p class="desc ci-desc">${esc(x.desc).replace(/\n/g, '<br>')}</p>` : ''}
+    ${x.parts.map((p) => `
+      <div class="ci-part">
+        <p class="ci-part-h"><b>${esc(p.name)}</b> <span>${p.h.length}홀 · 파${p.h.reduce((s, h) => s + h[0], 0)} · ${m(p.len)}(백티)</span></p>
+        <ol class="ci-holes" aria-label="${esc(p.name)} 코스 홀별 그림, 옆으로 넘겨 보세요">
+          ${p.h.map((h, i) => `<li>
+            ${h[6] ? `<a href="${esc(img + h[6])}" target="_blank" rel="noopener noreferrer" aria-label="${i + 1}번 홀 그림 크게 보기"><img src="${esc(thumb + h[6])}" alt="${esc(p.name)} ${i + 1}번 홀 파${h[0]} 그림" loading="lazy" referrerpolicy="no-referrer" width="100" height="154"></a>` : '<span class="ci-noimg" aria-hidden="true"></span>'}
+            <b>${i + 1}H <em>파${h[0]}</em></b>
+            <small>${[['백', h[1]], ['화이트', h[3]], ['레드', h[5]]].filter(([, d]) => d > 0).map(([t, d]) => `${t} ${d}m`).join('<br>')}</small>
+          </li>`).join('')}
+        </ol>
+      </div>`).join('')}
+    <p class="sample-note">코스 정보·홀 그림은 골프존 코스 소개(<a href="https://www.golfzon.com/course/detail/${x.gz[0]}" target="_blank" rel="noopener noreferrer">golfzon.com</a>) 자료예요. 스크린골프용 자료라 실제 골프장 전장·코스 이름과 조금 다를 수 있어요. 평균 타수는 골프존 스크린골프에서 친 기록이에요(실제 필드 기록 아님).</p>`;
+}
+
 /** 국내 골프장 상세 창 */
 export function golfSheet(state, data, id) {
   const c = (data?.domestic || []).find((x) => x.id === id);
@@ -249,6 +293,7 @@ export function golfSheet(state, data, id) {
       ${offers.map(([src, price, count, total, note]) => `<li><a href="${esc(offerUrl(c, src, day))}" target="_blank" rel="noopener noreferrer"><b>${SRC[src] || esc(src)}</b><span>그린피 ${won(price)} · ${count}${src === 'gp' ? '건' : '타임'}${total ? ` · 1인 ${won(total)}` : ''}${src === 'gm' && gmAt ? `<small>양도 글 · ${esc(kst(gmAt))} 자료</small>` : ''}${src === 'gp' && note ? `<small>최저가 글: ${esc(note)} · 골팡 목록에서 이 시각을 찾으세요</small>` : ''}</span><i aria-hidden="true">›</i></a></li>`).join('')}
       ${kakaoLink(c, day)}
     </ul>` : ''}
+    ${courseInfoBox(c)}
     <ul class="golf-info">
       ${c.addr ? `<li><b>주소</b> <button type="button" class="golf-copy" data-action="copy-text" data-v="${esc(c.addr)}" aria-label="주소 복사">${esc(c.addr)} <small>복사</small></button></li>` : ''}
       ${c.tel ? `<li><b>전화</b> <a class="golf-tel" href="tel:${esc(String(c.tel).replace(/[^\d+]/g, ''))}">${esc(c.tel)} <small>전화 걸기</small></a></li>` : ''}
