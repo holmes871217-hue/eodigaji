@@ -49,6 +49,7 @@ const SHELL = [
   'js/core/teeprices.js',
   'js/core/mtlive.js',
   'js/core/courseinfo.js',
+  'js/core/sellers.js',
   'js/core/taxi.js',
   'js/ui/morph.js',
   'js/ui/mypage.js',

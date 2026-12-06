@@ -161,6 +161,10 @@ export function golfAbroad(data, { country, city }) {
 }
 
 /** 1,234,000 → '1,234,000원' */
+/** 해외 골프장 카드의 판매처 이름(몽키트래블 골프장이 아니면 그 판매처) */
+export const sellerName = (c) => c?.sellerName || '몽키트래블';
+/** 예약 화면 주소: 몽키트래블이면 라운딩 날짜를 붙인다 */
+export const datedUrl = (c, d) => (/monkeytravel\.com/.test(c?.url || '') && d ? `${c.url}&checkInDate=${d}` : c?.url || '');
 export const won = (n) => `${Math.round(n).toLocaleString('ko-KR')}원`;
 
 /** 원화 → 현지 통화 대략값(환율 자료가 있을 때만) */
