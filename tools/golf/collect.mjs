@@ -15,11 +15,13 @@ const DATA = path.join(ROOT, 'tools/golf/data');
 const OUT = path.join(ROOT, 'app/data/golf.json');
 fs.mkdirSync(DATA, { recursive: true });
 
-const DAYS = Number(process.env.GOLF_DAYS || 30); // 티스캐너·골팡·티업엔조이를 앞으로 30일치(오늘 포함) 모은다. 예전 7일이라 다음 주말부터 골프장이 확 줄었음(2026-12-06 운영자 "국내골프 왜이렇게 적어? 업데이트 해줘"). 티스캐너는 약 3주 뒤까지 판다
+// 오늘부터 한 달 뒤 같은 날까지(예: 12/6 → 1/6, 32일치) — 2026-12-06 운영자 "한달 후까지 수집해줘 골프몬도 있었잖아"
+const MONTH_DAYS = (() => { const n = new Date(Date.now() + 9 * 3600e3); const a = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()); return Math.round((Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate()) - a) / 864e5) + 1; })();
+const DAYS = Number(process.env.GOLF_DAYS || MONTH_DAYS); // 티스캐너·골팡·티업엔조이(예전 7일이라 다음 주말부터 골프장이 확 줄었음, 운영자 "국내골프 왜이렇게 적어?")
 const GP_MAX_PAGES = Number(process.env.GOLF_GP_PAGES || 8);
 const KAKAO = process.env.KAKAO_REST_KEY || '';
 const FIRECRAWL = process.env.FIRECRAWL_API_KEY || ''; // 골프몬(한국 밖 접속 차단)을 한국 위치로 열 때 쓴다
-const GOLFMON_DAYS = Number(process.env.GOLF_GM_DAYS || 30); // 골프몬 국내는 앞으로 30일치를
+const GOLFMON_DAYS = Number(process.env.GOLF_GM_DAYS || MONTH_DAYS); // 골프몬 국내도 한 달 뒤 같은 날까지(예전 30일)
 const GOLFMON_EVERY_DAYS = Number(process.env.GOLF_GM_EVERY || 0.5); // 매일 새로 받는다(반나절 넘으면 새로 받음)(서울 서버로 받아 Firecrawl 안 씀. 양도 글은 금방 사라져서 — 2026-12-04 운영자 "둘 다 고쳐". 예전: 14일, 2026-11-24)
 const GOLFMON_MAX_AGE_DAYS = Number(process.env.GOLF_GM_MAX_AGE || 2); // 받은 지 2일 넘은 골프몬 양도 글은 가격에 쓰지 않는다(이미 팔렸거나 내려간 글일 수 있음)
 const DRIVE_CAP = Number(process.env.GOLF_DRIVE_CAP || 3000); // 한 번에 부르는 길찾기 최대 건수(하루 무료 10,000건)
