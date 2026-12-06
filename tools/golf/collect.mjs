@@ -61,6 +61,30 @@ function kstDates(n) {
   return out;
 }
 
+// 몽키트래블 상품에 좌표가 없거나(괌·사이판 등) 방콕 기본값(13.7563, 100.5018)이 잘못 들어간 골프장은 오픈스트리트맵 위치로 채운다.
+// 좌표가 없으면 일정표 경로·지도가 안 그려졌음(2026-12-06 운영자 "경로 오류라고 떠"). 출처: OSM 골프장 목록(app/data/golf-directory.json)·Nominatim 검색
+export const MT_PLACE = {
+  1076788723: [13.464047, 144.842507], // 망길라오 골프 클럽(OSM Onward Mangilao Golf Club)
+  1076844664: [13.464047, 144.842507], // 망길라오 & 탈로포포 패키지 → 망길라오 위치
+  1076788722: [13.575903, 144.865594], // 파인이스트 괌 골프(구 스타츠, OSM Starts)
+  1076788721: [13.378902, 144.742531], // 윈드워드 힐스(OSM Windward Hills)
+  1076865871: [15.160682, 145.771941], // 라오라오베이 골프(사이판, Nominatim Lao Lao Bay Golf&Resort)
+  1076744623: [14.813607, 120.315344], // 수빅 인터내셔널(OSM Subic Golf Club, Binictican Drive)
+  11462835177: [15.190914, 120.52475], // 한 리저브(클락, Nominatim Hann Casino Resort — 골프장 바로 옆 리조트 위치)
+  2000001211: [15.196953, 120.504537], // F.A. 코리아(OSM FA Korea Country Club)
+  2000001200: [15.187383, 120.516558], // 미모사(OSM Mimosa Golf & Country Club)
+  2000001214: [14.887881, 120.497454], // 프라데라(Nominatim Pradera Verde Golf and Country Club)
+  2000001210: [15.43414, 120.620123], // 루이시타(OSM Luisita Golf & Country Club)
+};
+function mtPlace(p) {
+  let lat = Number(p.latitude) || null, lng = Number(p.longitude) || null;
+  const bkkDefault = lat === 13.7563 && lng === 100.5018 && !/태국/.test(p.region?.country || '');
+  const fix = MT_PLACE[p.product_id];
+  if (fix && (!lat || !lng || bkkDefault)) [lat, lng] = fix;
+  else if (bkkDefault) lat = lng = null; // 표에 없는 잘못된 방콕 좌표는 버린다(엉뚱한 곳에 그리지 않게)
+  return { lat, lng };
+}
+
 // ── 티스캐너 ───────────────────────────────────────────────
 const TS = 'https://foapi.teescanner.com/v1';
 const TS_HEAD = { Referer: 'https://www.teescanner.com/', Origin: 'https://www.teescanner.com', 'x-client-build': '1', 'x-client-version': '2.0.0', 'User-Agent': 'Mozilla/5.0' };
@@ -648,7 +672,7 @@ async function collectMonkey(stat) {
       const agency = /예약\s*대행/.test(rawName);
       out.push({
         id: `mt-${p.product_id}`, pid: p.product_id, name: rawName.replace(/\s*\[예약\s*대행\]\s*/g, ' ').trim(), agency, agencyFee: agency ? Number(p.lowPrice) || 0 : 0, country: p.region?.country || '', city: p.region?.city || '', town: p.region?.town || '',
-        lat: Number(p.latitude) || null, lng: Number(p.longitude) || null, grade: Number(p.grade) || null, rating: Number(p.reviewRatingAvg) || null, reviews: p.reviewCount || 0,
+        ...mtPlace(p), grade: Number(p.grade) || null, rating: Number(p.reviewRatingAvg) || null, reviews: p.reviewCount || 0,
         where: unescapeHtml(p.displayDistanceStringSimple || ''), photo: p.mainImg || '', price: agency ? 0 : Number(p.lowPrice) || 0, cur: p.lowPriceCurrency || 'KRW', url,
       });
     }

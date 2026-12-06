@@ -649,22 +649,29 @@ export function golfPicksSheet(state, data) {
   }
   const dayList = [...days.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   const mapDay = dayList.some(([d]) => d === P.mapDay) ? P.mapDay : dayList.find(([d]) => rounds.some((r) => r.date === d))?.[0] || dayList[0]?.[0];
-  // 그날 경로: 출국일 공항→숙소 / 라운딩 날 숙소→골프장→숙소(마지막 날은 →공항) / 귀국일 숙소→공항
-  const S = stay ? { lat: stay.h.lat, lng: stay.h.lng } : null;
+  // 그날 경로: 현지 도착일 공항→숙소 / 라운딩 날 숙소→골프장→숙소(마지막 날은 →공항) / 귀국일 숙소→공항
+  // 도착일은 출국일이 아니라 비행기가 현지에 내리는 날(저녁 출발·다음 날 새벽 도착이면 다음 날) — 2026-12-06 운영자 "도착도 안했는데 숙소로 이동 경로가 나왔고 … 경로 오류라고 떠"
+  const arrDay = fc ? arrDate(trip.dep, fc.outDep, fc.outArr) : trip.dep;
+  // 공항 가는 날: 새벽 출발이면 전날 밤(예: 02:00 출발 → 전날 23:00까지 공항)
+  const toAirDay = fc && toMin(fc.backDep) != null && toMin(fc.backDep) - AIRPORT_BEFORE < 0 ? nextDay(trip.ret, -1) : trip.ret;
+  const okPt = (p) => p && Number.isFinite(p.lat) && Number.isFinite(p.lng);
+  const S = stay && okPt(stay.h) ? { lat: stay.h.lat, lng: stay.h.lng } : null;
   const dayPts = [];
   const dRounds = rounds.filter((r) => r.date === mapDay);
-  if (mapDay === trip.dep && airPt && S) dayPts.push(airPt, S);
-  if (dRounds.length) { if (S) dayPts.push(S); for (const r of dRounds) dayPts.push({ lat: r.c.lat, lng: r.c.lng }); if (mapDay === trip.ret && airPt) dayPts.push(airPt); else if (S) dayPts.push(S); }
-  else if (mapDay === trip.ret && airPt && S && !dayPts.length) dayPts.push(S, airPt);
+  const dPlaced = dRounds.filter((r) => okPt(r.c)); // 위치를 모르는 상품(패키지 등)은 경로에서 뺀다
+  if (mapDay === arrDay && airPt && S) dayPts.push(airPt, S);
+  if (dPlaced.length) { if (S && dayPts.at(-1) !== S) dayPts.push(S); for (const r of dPlaced) dayPts.push({ lat: r.c.lat, lng: r.c.lng }); if (mapDay === toAirDay && airPt) dayPts.push(airPt); else if (S) dayPts.push(S); }
+  else if (mapDay === toAirDay && airPt && S) { if (dayPts.at(-1) !== S) dayPts.push(S); dayPts.push(airPt); }
+  const noPlace = dRounds.length - dPlaced.length;
   const dr = dayPts.length >= 2 ? routeOf(dayPts) : null;
   const dayMap = mapDiv('day-map', {
-    points: [...(airPt && dayPts.includes(airPt) ? [{ ...airPt, kind: 'air', label: airPt.label }] : []), ...dRounds.map((r) => ({ lat: r.c.lat, lng: r.c.lng, kind: 'course', short: letter(r.c), label: courseTitle(r.c) }))],
+    points: [...(airPt && dayPts.includes(airPt) ? [{ ...airPt, kind: 'air', label: airPt.label }] : []), ...dPlaced.map((r) => ({ lat: r.c.lat, lng: r.c.lng, kind: 'course', short: letter(r.c), label: courseTitle(r.c) }))],
     hotels: stay && dayPts.includes(S) ? [stay.h] : [],
     line: dr?.state === 'ok' ? dr.line : null,
   }, `${kd(mapDay || trip.dep)} 이동 경로 지도`);
   const itinBody = `
     <div class="chips chips-wrap pl-daychips" role="group" aria-label="지도에 볼 날짜">${dayList.map(([d]) => chip('plan-map-day', d, mdw(d), d === mapDay)).join('')}</div>
-    ${dayPts.length >= 2 ? `${dayMap}<p class="pl-note">${dr?.state === 'ok' ? `${kd(mapDay)} 이동 약 ${dr.km}km · ${formatMin(dr.min)}` : dr?.state === 'loading' ? '경로 계산 중…' : '경로 확인 필요'}</p>` : '<p class="pl-note">이날은 차로 이동할 일정이 없어요.</p>'}
+    ${dayPts.length >= 2 ? `${dayMap}<p class="pl-note">${dr?.state === 'ok' ? `${kd(mapDay)} 이동 약 ${dr.km}km · ${formatMin(dr.min)}` : dr?.state === 'loading' ? '경로 계산 중…' : '경로 확인 필요'}${noPlace ? ` · 위치를 모르는 골프장 ${noPlace}곳은 지도에서 뺐어요` : ''}</p>` : `<p class="pl-note">${noPlace ? '이날 골프장 위치를 몰라 경로를 그리지 못했어요.' : mapDay === trip.dep && arrDay !== trip.dep ? '이날은 출국만 해요(현지 도착은 다음 날).' : '이날은 차로 이동할 일정이 없어요.'}</p>`}
     <ol class="pl-itin">${dayList.map(([d, list]) => `<li class="${d === mapDay ? 'is-on' : ''}"><b>${kd(d)}</b><ul>${list.sort((a, b) => a.t - b.t).map((x) => `<li class="${x.book ? 'is-sure' : ''}"><span>${x.text}</span>${x.book === undefined ? '' : `<em class="pl-bk ${x.book ? 'is-done' : ''}">${x.book ? '예약완료' : '예약미완료'}</em>`}</li>`).join('')}</ul></li>`).join('')}</ol>
     <button type="button" class="btn-mini pl-share-btn" data-action="plan-share">${icon('share', 16)} 일정 공유하기</button>`;
   // 공유할 글(카톡 등): 날짜별 일정 + 항공·숙소·비용
