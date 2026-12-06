@@ -53,7 +53,7 @@ export function mtOffers(j) {
     const key = keyOf(/Caddy/i.test(inc), /Cart/i.test(inc));
     const by = new Map();
     for (const t of d.timeData || []) {
-      if (t.status !== 1 || !/^\d{2}:\d{2}$/.test(t.time || '')) continue;
+      if (!/^\d{2}:\d{2}$/.test(t.time || '')) continue; // 상태는 몽키트래블 화면처럼 모두(4·5 즉시 확정, 1·3 요청 뒤 확정)
       const b = BAND[t.golfTimeOfDay] || bandOf(t.time);
       if (!by.has(b)) by.set(b, []);
       by.get(b).push(t.time);

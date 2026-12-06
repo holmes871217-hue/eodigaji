@@ -232,10 +232,10 @@ export function computePlan(state, data, modeOverride, { lite = false } = {}) {
     r.live = !tp.tt && !lite ? mtTimesOf(r.c, r.date, P.pax) : null;
     if (r.live?.state === 'ok') {
       r.liveSlot = r.live.slots.find((x) => x.t === P.tt[r.key]) || null;
-      r.band = null;
-      r.unit = r.liveSlot?.pp || r.live.low;
-      r.unitSrc = 'live';
       if (r.liveSlot) r.tee = toMin(r.liveSlot.t);
+      // 몽키트래블 가격이 있으면 그 값(고른 시각 → 없으면 그날 최저). 대행료·0원 상품처럼 가격이 없으면 앞의 값(모아 둔 최저가 등)을 그대로 쓴다
+      const lp = r.liveSlot?.pp || r.live.low;
+      if (lp) { r.band = null; r.unit = lp; r.unitSrc = 'live'; }
     }
     if (r.tee != null) byDay.set(r.date, r);
   }
@@ -373,13 +373,15 @@ function teePicker(r, days, arr = null) { // arr: [{k:'out'|'back', d, t}]
     if (r.live.state === 'loading') return `${dayChips}<p class="pl-mini">${icon('clock', 14)} 몽키트래블에서 ${mdw(r.date)} 티업 시간을 불러오는 중…</p>`;
     if (r.live.state === 'none') return `${dayChips}<p class="pl-mini">${icon('clock', 14)} ${mdw(r.date)}은 몽키트래블에 열린 티업 시간이 없어요 <a href="${esc(mt)}" target="_blank" rel="noopener noreferrer">몽키트래블 ›</a></p>`;
     const ls = r.live.slots; const s = r.liveSlot;
-    const multi = new Set(ls.map((x) => x.pp)).size > 1;
-    const inc = [...new Set(ls.map((x) => x.inc))];
+    const multi = new Set(ls.filter((x) => x.pp).map((x) => x.pp)).size > 1;
+    const inc = [...new Set(ls.filter((x) => x.pp).map((x) => x.inc))];
+    const priced = ls.some((x) => x.pp);
+    const onsite = ls.some((x) => x.onsite);
     return `${dayChips}
     <div class="pl-swipe tee-scroll" role="group" aria-label="티타임(좌우로 밀어서 보기)">
-      ${ls.map((x) => `<button type="button" class="tee-slot ${s && s.t === x.t ? 'is-on' : ''}" data-action="plan-tee" data-id="${esc(r.key)}" data-v="${x.t}" aria-pressed="${Boolean(s && s.t === x.t)}"><b>${x.t}</b><small>${won(x.pp)}${multi && x.pp === r.live.low ? '↓' : ''}</small></button>`).join('')}
+      ${ls.map((x) => `<button type="button" class="tee-slot ${s && s.t === x.t ? 'is-on' : ''}" data-action="plan-tee" data-id="${esc(r.key)}" data-v="${x.t}" aria-pressed="${Boolean(s && s.t === x.t)}"><b>${x.t}</b><small>${x.pp ? `${won(x.pp)}${multi && x.pp === r.live.low ? '↓' : ''}` : x.onsite ? '현장 결제' : '견적 문의'}</small>${x.now ? '<i class="tee-now">즉시 확정</i>' : ''}</button>`).join('')}
     </div>
-    <p class="pl-mini">${icon('clock', 14)} ${s ? `${s.t} 티업으로 예약해요` : '시간을 고르지 않으면 가장 싼 시간 값으로 계산해요'} · 몽키트래블 실시간 1인 가격${inc.length === 1 && inc[0] ? `(포함: ${esc(inc[0])})` : ''} <a href="${esc(mt)}" target="_blank" rel="noopener noreferrer">몽키트래블 ›</a></p>`;
+    <p class="pl-mini">${icon('clock', 14)} ${s ? `${s.t} 티업으로 예약해요` : priced ? '시간을 고르지 않으면 가장 싼 시간 값으로 계산해요' : '시간을 골라 두면 일정에 들어가요'} · ${priced ? `몽키트래블 실시간 1인 가격${inc.length === 1 && inc[0] ? `(포함: ${esc(inc[0])})` : ''}` : `${onsite ? '몽키트래블은 예약 대행만 해요(그린피·캐디·카트는 현장 결제)' : '몽키트래블 가격은 견적 문의'} · ${r.unit ? `비용은 모아 둔 값 1인 ${won(r.unit)}으로 계산` : '비용에 넣을 가격이 없어요'}`}${r.live.minPax ? ` · <b>최소 ${r.live.minPax}명부터 예약</b>돼요(${r.live.minPax}명 기준 값)` : ''} <a href="${esc(mt)}" target="_blank" rel="noopener noreferrer">몽키트래블 ›</a></p>`;
   }
   if (!tt && r.best?.bands?.length) {
     // 공식 티타임이 없는 곳: 가장 싼 예약처의 시간대(오전·오후…)를 고른다. 정확한 시각은 그 예약 화면에서
