@@ -57,6 +57,12 @@ jobs:
       - name: 태국 판매처 Golfdigg 공개 요금표 (골프장마다 7일에 한 번 새로)
         run: node tools/golf/golfdigg.mjs || echo "Golfdigg 실패 — 저장본 유지"
 
+      - name: 동남아 판매처 Deemples 나라별 공개 가격표 (매일, 좌표는 7일에 한 번)
+        run: node tools/golf/deemples.mjs || echo "Deemples 실패 — 저장본 유지"
+
+      - name: 판매처 Golfscape 공개 시작가 (골프장마다 7일에 한 번 새로)
+        run: node tools/golf/golfscape.mjs || echo "Golfscape 실패 — 저장본 유지"
+
       - name: AGL OTA API 날짜별 티타임 (열쇠가 있을 때만, 읽기 전용)
         env:
           AGL_API_KEY: ${{ secrets.AGL_API_KEY }}

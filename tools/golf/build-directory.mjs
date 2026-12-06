@@ -25,11 +25,12 @@ const gora = rd('../../app/data/golf-gora.json', { courses: {} });
 const scan = rd('./data/booking-scan.json', { sites: {} });
 const sellers = rd('../../app/data/golf-sellers.json', { courses: {} });
 const KO2CC = Object.fromEntries(Object.entries(COUNTRIES).map(([k, v]) => [v, k]));
-const SYS_NAME = Object.fromEntries([...SYSTEMS.map((s) => [s.sys, s.name]), ['own', '자체 온라인 예약'], ['mt', '몽키트래블(예약 대행)']]);
+const SYS_NAME = Object.fromEntries([...SYSTEMS.map((s) => [s.sys, s.name]), ['own', '자체 온라인 예약'], ['mt', '몽키트래블(예약 대행)'], ['golfdigg', 'Golfdigg'], ['deemples', 'Deemples'], ['golfscape', 'Golfscape']]);
+const SELLER_SYS = { gd: 'golfdigg', dm: 'deemples', gs: 'golfscape' };
 
 // 몽키트래블 골프장만(판매처에서 더한 골프장 gd-… 은 따로)
 const mtById = new Map((golf.courses || []).filter((c) => /^mt-/.test(c.id)).map((c) => [c.id, c]));
-const gdOnly = (golf.courses || []).filter((c) => c.seller === 'gd' && Number.isFinite(c.lat));
+const gdOnly = (golf.courses || []).filter((c) => c.seller && Number.isFinite(c.lat));
 const usedGd = new Set();
 const km = (a, b) => { const R = 6371, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lng - a.lng) * r; const x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 const goraByMt = new Map(), goraByOsm = new Map();
@@ -55,9 +56,9 @@ function add(base) {
   if (mt && !mt.price && mt.url && grade !== 'C') { grade = 'C'; sys = 'mt'; book = mt.url; }
   if (mt?.price) { grade = 'B'; if (!sys) sys = 'mt'; price = mt.price; cur = 'KRW'; if (!book) book = mt.url; }
   if (gp && goraMin(gp[1])) { grade = 'B'; sys = 'gora'; book = gp[1].url || book; price = goraMin(gp[1]); cur = 'JPY'; note = `gora:${gp[0]}`; }
-  // 다른 판매처(Golfdigg 공개 요금표): 가격 + 예약 링크 → B. 몽키트래블만 있던 곳은 몽키트래블 없이도 예약할 길이 생긴다
-  const sl = (sellers.courses?.[base.mt] || [])[0];
-  if (sl && grade !== 'A' && (grade !== 'B' || sys === 'mt')) { grade = 'B'; sys = 'golfdigg'; book = sl.url; price = sl.wd || sl.we || null; cur = sl.cur || 'THB'; note = 'gd'; }
+  // 다른 판매처(Golfdigg·Deemples 공개 요금표, Golfscape 시작가): 가격 + 예약 링크 → B. 몽키트래블만 있던 곳은 몽키트래블 없이도 예약할 길이 생긴다
+  const sl = (sellers.courses?.[base.mt] || []).filter((x) => x.url && SELLER_SYS[x.s]).sort((a, b) => (a.wd ? 0 : 1) - (b.wd ? 0 : 1))[0];
+  if (sl && grade !== 'A' && (grade !== 'B' || sys === 'mt')) { grade = 'B'; sys = SELLER_SYS[sl.s]; book = sl.url; price = sl.wd || sl.we || sl.from || null; cur = sl.cur || 'THB'; note = sl.s; }
   if (tt && Object.keys(tt.days || {}).length && !tt.stale) { grade = 'A'; sys = tt.sys; book = tt.url; cur = tt.cur || cur; price = null; }
   rows.push([
     base.id, base.cc, base.name, base.local || '', base.lat, base.lng, grade, sys, book || '', base.web || '', base.phone || '',
