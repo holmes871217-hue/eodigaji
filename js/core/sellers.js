@@ -1,4 +1,4 @@
-// 해외 골프장별 다른 판매처 가격(지금은 Golfdigg 공개 요금표, tools/golf/sellers.mjs 가 만듦). 상세 창을 처음 열 때 한 번만 받는다.
+// 해외 골프장별 다른 판매처 가격(Golfdigg·Deemples 공개 요금표, Golfscape 공개 시작가, tools/golf/sellers.mjs 가 만듦). 상세 창을 처음 열 때 한 번만 받는다.
 // 2026-12-06 운영자 기획서 "해외골프 최저가 검색 확장" Phase 1: 한 골프장에 여러 판매처 가격을 붙여 비교
 let data = null;
 let loading = null;
@@ -27,9 +27,12 @@ export function sellersOf(id, round) {
       const v = x.days[d] || {};
       return { s: x.s, name: data.names?.[x.s] || x.s, url: x.url, cur: 'KRW', krw: v.pp || null, date: d, weekend: d ? isWe(d) : we, n: v.n || 0, now: Boolean(v.now), bands: v.bands || [], inc: x.inc, exc: x.exc, at: x.at, live: true };
     }
+    // 공개 시작가(Golfscape): 포함 항목을 몰라 합계·비교 없이 금액만
+    if (x.from && x.wd == null) return { s: x.s, name: data.names?.[x.s] || x.s, url: x.url, cur: x.cur, from: x.from, krwFrom: x.krwFrom || null, weekend: we, at: x.at, fromOnly: true };
     return {
     s: x.s, name: data.names?.[x.s] || x.s, url: x.url, cur: x.cur,
-    green: we ? x.we : x.wd, caddie: x.caddie, cart: x.cart, cartUnit: x.cartUnit,
+    green: we ? x.we : x.wd, time: (we ? x.weTime : x.wdTime) || '', inc: x.inc || '', minPax: x.minPax || '',
+    caddie: x.caddie, cart: x.cart, cartUnit: x.cartUnit,
     pp: we ? x.ppWe : x.ppWd, krw: we ? x.krwWe : x.krwWd, weekend: we, at: x.at,
   };
   });
