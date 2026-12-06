@@ -47,6 +47,7 @@ const SHELL = [
   'js/core/route.js',
   'js/ui/golfplan.js',
   'js/core/teeprices.js',
+  'js/core/mtlive.js',
   'js/core/taxi.js',
   'js/ui/morph.js',
   'js/ui/mypage.js',

@@ -10,6 +10,7 @@ import { formatMin } from '../core/geo.js';
 import { staysFor, airportPoint, stayLink } from '../core/stays.js';
 import { teeTimesOf, slotOf } from '../core/teetimes.js';
 import { teePriceOf } from '../core/teeprices.js';
+import { mtTimesOf } from '../core/mtlive.js';
 import { taxiEstimate } from '../core/taxi.js';
 import { routeOf, legMin, tableOf } from '../core/route.js';
 import { abroadTrip, pickPlan, mdw, flightSig, courseTitle, AIRLINES, nextDay, arrDate, flyLinks, LETTERS, addDays, tripBar } from './golf.js';
@@ -227,6 +228,15 @@ export function computePlan(state, data, modeOverride, { lite = false } = {}) {
     r.band = r.best ? r.best.bands.find((b) => b.band === P.tt[r.key]) || null : null;
     r.unit = tp.perKrw || r.band?.pp || r.best?.pp || r.c.price || 0;
     r.unitSrc = tp.perKrw ? 'official' : r.best ? 'best' : r.c.price ? 'monkey' : 'none';
+    // 공식 티타임이 없는 몽키트래블 상품: 고른 날짜의 실제 티업 시각·가격을 몽키트래블에서 바로 받아 쓴다
+    r.live = !tp.tt && !lite ? mtTimesOf(r.c, r.date, P.pax) : null;
+    if (r.live?.state === 'ok') {
+      r.liveSlot = r.live.slots.find((x) => x.t === P.tt[r.key]) || null;
+      r.band = null;
+      r.unit = r.liveSlot?.pp || r.live.low;
+      r.unitSrc = 'live';
+      if (r.liveSlot) r.tee = toMin(r.liveSlot.t);
+    }
     if (r.tee != null) byDay.set(r.date, r);
   }
   rounds.sort((a, b) => a.date.localeCompare(b.date) || (a.tee ?? 9999) - (b.tee ?? 9999));
@@ -357,6 +367,20 @@ function teePicker(r, days, arr = null) { // arr: [{k:'out'|'back', d, t}]
   const { tp } = r;
   const tt = tp.tt;
   const dayChips = `<div class="pl-swipe tee-days" role="group" aria-label="라운딩 날짜">${days.map((d) => `<button type="button" class="chip ${d === r.date ? 'is-on' : ''}" data-action="plan-when" data-id="${esc(r.key)}" data-v="${d}" aria-pressed="${d === r.date}">${(() => { const m = (arr || []).filter((x) => x.d === d); return m.length ? `<span class="tee-day-arr"><span>${mdw(d)}${m.map((x) => icon(x.k, 18)).join('')}</span>${m.map((x) => `<small>${esc(x.t)} ${x.k === 'out' ? '도착' : '출발'}</small>`).join('')}</span>` : mdw(d); })()}</button>`).join('')}</div>`;
+  if (!tt && r.live && r.live.state !== 'fail') {
+    // 몽키트래블 실시간 티업 시각(고른 날짜)
+    const mt = `${r.c.url}&checkInDate=${r.date}`;
+    if (r.live.state === 'loading') return `${dayChips}<p class="pl-mini">${icon('clock', 14)} 몽키트래블에서 ${mdw(r.date)} 티업 시간을 불러오는 중…</p>`;
+    if (r.live.state === 'none') return `${dayChips}<p class="pl-mini">${icon('clock', 14)} ${mdw(r.date)}은 몽키트래블에 열린 티업 시간이 없어요 <a href="${esc(mt)}" target="_blank" rel="noopener noreferrer">몽키트래블 ›</a></p>`;
+    const ls = r.live.slots; const s = r.liveSlot;
+    const multi = new Set(ls.map((x) => x.pp)).size > 1;
+    const inc = [...new Set(ls.map((x) => x.inc))];
+    return `${dayChips}
+    <div class="pl-swipe tee-scroll" role="group" aria-label="티타임(좌우로 밀어서 보기)">
+      ${ls.map((x) => `<button type="button" class="tee-slot ${s && s.t === x.t ? 'is-on' : ''}" data-action="plan-tee" data-id="${esc(r.key)}" data-v="${x.t}" aria-pressed="${Boolean(s && s.t === x.t)}"><b>${x.t}</b><small>${won(x.pp)}${multi && x.pp === r.live.low ? '↓' : ''}</small></button>`).join('')}
+    </div>
+    <p class="pl-mini">${icon('clock', 14)} ${s ? `${s.t} 티업으로 예약해요` : '시간을 고르지 않으면 가장 싼 시간 값으로 계산해요'} · 몽키트래블 실시간 1인 가격${inc.length === 1 && inc[0] ? `(포함: ${esc(inc[0])})` : ''} <a href="${esc(mt)}" target="_blank" rel="noopener noreferrer">몽키트래블 ›</a></p>`;
+  }
   if (!tt && r.best?.bands?.length) {
     // 공식 티타임이 없는 곳: 가장 싼 예약처의 시간대(오전·오후…)를 고른다. 정확한 시각은 그 예약 화면에서
     const b = r.best;
@@ -457,7 +481,7 @@ export function golfPicksSheet(state, data) {
   const roundBody = rounds.length ? `<ul class="pl-cards">${rounds.map((r) => `<li class="pl-card">
       <div class="pl-card-row">${photo(r.c.photo)}
         <span class="pl-card-body"><b class="pl-card-name"><span class="golf-pick-letter">${letter(r.c)}</span>${esc(courseTitle(r.c))}</b>
-          <span class="pl-card-meta">${icon('cal', 14)}<b>${mdw(r.date)}</b> ${icon('clock', 14)}<b>${r.tp.slot ? r.tp.slot.t : '미정'}</b> ${icon('users', 14)}${P.pax}</span>
+          <span class="pl-card-meta">${icon('cal', 14)}<b>${mdw(r.date)}</b> ${icon('clock', 14)}<b>${r.tp.slot ? r.tp.slot.t : r.liveSlot ? r.liveSlot.t : '미정'}</b> ${icon('users', 14)}${P.pax}</span>
           <span class="pl-card-price">${r.unit ? `1인 ${won(r.unit)}` : '가격 ?'}</span></span>
       </div>
       <div class="pl-pick">${teePicker(r, sch.days, fArr)}</div>
@@ -555,8 +579,8 @@ export function golfPicksSheet(state, data) {
   const items = [
     ...rounds.map((r) => {
       const tt = r.tp.tt;
-      const url = r.unitSrc === 'official' && tt ? (tt.dateParam ? `${tt.url}?${tt.dateParam}=${r.date}&hour=all` : tt.url) : r.best ? (r.best.src === 'mt' ? `${r.best.url}&checkInDate=${r.date}` : r.best.url) : `${r.c.url}&checkInDate=${r.date}`;
-      return { key: `r:${r.key}`, title: courseTitle(r.c), sub: `${kd(r.date)}${r.tp.slot ? ` ${r.tp.slot.t}` : r.band ? ` ${r.band.band}` : ''} · ${P.pax}명`, price: r.unit ? `1인 ${won(r.unit)}` : '가격 확인 필요', who: r.unitSrc === 'official' ? '골프장 공식 예약' : r.best ? r.best.name : '몽키트래블', pay: r.unitSrc === 'official' ? `${tt.cur} 결제 · 캐디·카트 현장 결제` : r.best && r.best.cur !== 'KRW' ? `${r.best.cur} 결제${r.best.inc ? ` · 포함: ${r.best.inc}` : ''}` : `원화 결제${r.best?.inc ? ` · 포함: ${r.best.inc}` : ''}`, cancel: r.unitSrc === 'official' ? tt.cancel || '확인 필요' : '상품 취소 규정 확인', url };
+      const url = r.unitSrc === 'official' && tt ? (tt.dateParam ? `${tt.url}?${tt.dateParam}=${r.date}&hour=all` : tt.url) : r.unitSrc === 'live' ? `${r.c.url}&checkInDate=${r.date}` : r.best ? (r.best.src === 'mt' ? `${r.best.url}&checkInDate=${r.date}` : r.best.url) : `${r.c.url}&checkInDate=${r.date}`;
+      return { key: `r:${r.key}`, title: courseTitle(r.c), sub: `${kd(r.date)}${r.tp.slot ? ` ${r.tp.slot.t}` : r.liveSlot ? ` ${r.liveSlot.t}` : r.band ? ` ${r.band.band}` : ''} · ${P.pax}명`, price: r.unit ? `1인 ${won(r.unit)}` : '가격 확인 필요', who: r.unitSrc === 'official' ? '골프장 공식 예약' : r.unitSrc === 'live' ? '몽키트래블' : r.best ? r.best.name : '몽키트래블', pay: r.unitSrc === 'official' ? `${tt.cur} 결제 · 캐디·카트 현장 결제` : r.unitSrc === 'live' ? `원화 결제${(r.liveSlot || r.live.slots[0])?.inc ? ` · 포함: ${(r.liveSlot || r.live.slots[0]).inc}` : ''}` : r.best && r.best.cur !== 'KRW' ? `${r.best.cur} 결제${r.best.inc ? ` · 포함: ${r.best.inc}` : ''}` : `원화 결제${r.best?.inc ? ` · 포함: ${r.best.inc}` : ''}`, cancel: r.unitSrc === 'official' ? tt.cancel || '확인 필요' : '상품 취소 규정 확인', url };
     }),
     stay ? { key: 'stay', title: stay.h.n, sub: `${kd(trip.dep)}~${kd(trip.out)} · ${pl.nightsN}박 ${pl.rooms}실${stay.h.p ? ` · 1박 ${won(stay.h.p)}` : ''}`, price: pl.stayAll ? `약 ${won(pl.stayAll)}` : '가격 확인 필요', who: stay.h.live ? `트리바고 가격 비교(${stay.h.live.deals[0].v} 최저)` : stay.h.src === 'g' ? '숙소 직접 예약(구글 지도)' : '부킹닷컴', pay: '결제 방식·무료 취소는 예약 화면에서', cancel: '객실마다 다름', url: stayUrl(stay.h, trip, P.pax, pl.rooms) } : null,
     iata ? { key: 'flight', title: '왕복 항공권', sub: `${kd(trip.dep)} 출국 · ${kd(trip.ret)} 귀국`, price: `1인 ${won(pl.fare)}`, who: '네이버 항공권(판매처별)', pay: '판매처 화면에서', cancel: '운임 규정 확인', url: flyLinks({ iata }, trip)[0][1] } : null,
