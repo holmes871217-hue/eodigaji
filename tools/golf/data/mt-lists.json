@@ -118,7 +118,7 @@
    "longitude": "100.7319104",
    "grade": 4.5,
    "reviewRatingAvg": "4.6",
-   "reviewCount": 2603,
+   "reviewCount": 2604,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 30km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992654388/da5217dcec57cfc3dc5b12e6e363e27f.jpg_2.jpg",
    "lowPrice": "114128",
@@ -240,10 +240,10 @@
    "longitude": "100.5384421",
    "grade": 4.5,
    "reviewRatingAvg": "4.8",
-   "reviewCount": 1208,
+   "reviewCount": 1209,
    "displayDistanceStringSimple": "스쿰빗(나나-플런칫) 에서 50km  (60분)",
    "mainImg": "https://product.monkeytravel.com/1076764980/0ae3626c42e978777bf6421dcfdedc6b.jpg_2.jpg",
-   "lowPrice": "0",
+   "lowPrice": "148774",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -336,7 +336,7 @@
    "reviewCount": 2217,
    "displayDistanceStringSimple": "파타야 중부 에서 35km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992653204/b17704a0cad8abfd6868d25fc1704fd5.jpg_2.jpg",
-   "lowPrice": "112090",
+   "lowPrice": "134508",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -796,7 +796,7 @@
    "longitude": "101.0476542",
    "grade": 3.5,
    "reviewRatingAvg": "4.3",
-   "reviewCount": 1440,
+   "reviewCount": 1441,
    "displayDistanceStringSimple": "기타 에서 25km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992654354/8060c859ed391a961a8a0ebf6e90d9b7.jpg_2.jpg",
    "lowPrice": "81520",
@@ -1003,7 +1003,7 @@
    "longitude": "101.0396659",
    "grade": 3.5,
    "reviewRatingAvg": "4.3",
-   "reviewCount": 943,
+   "reviewCount": 944,
    "displayDistanceStringSimple": "파타야 중부 에서 50km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992653203/1/20261127/4b2bd1b8b53458d1510cc455ac45f352.jpg_2.jpg",
    "lowPrice": "71330",
@@ -1219,7 +1219,7 @@
    "longitude": "100.9506120",
    "grade": 3,
    "reviewRatingAvg": "4",
-   "reviewCount": 667,
+   "reviewCount": 669,
    "displayDistanceStringSimple": "파타야비치 에서 45km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992654541/6c5780853522d490497042beca95408d.jpg_2.jpg",
    "lowPrice": "73368",
@@ -1369,7 +1369,7 @@
    "longitude": "101.0127486",
    "grade": 3.5,
    "reviewRatingAvg": "4",
-   "reviewCount": 447,
+   "reviewCount": 449,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654658/01aa347125c13b0a01a735b798c14526.jpg_2.jpg",
    "lowPrice": "65216",
@@ -1555,7 +1555,7 @@
    "longitude": "101.2271000",
    "grade": 3.5,
    "reviewRatingAvg": "4.2",
-   "reviewCount": 452,
+   "reviewCount": 453,
    "displayDistanceStringSimple": "파타야 중부 에서 60km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992654433/761d5a7db9951931316d88a710c9026a.jpg_2.jpg",
    "lowPrice": "0",
@@ -1704,7 +1704,7 @@
    "longitude": "101.0587250",
    "grade": 4,
    "reviewRatingAvg": "4.6",
-   "reviewCount": 603,
+   "reviewCount": 605,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 60km  (80분)",
    "mainImg": "https://product.monkeytravel.com/992654575/a74e9c89c8a3b92c52b9fe454cc966c5.jpg_2.jpg",
    "lowPrice": "42798",
@@ -1765,7 +1765,7 @@
    "longitude": "98.3373448",
    "grade": 4.5,
    "reviewRatingAvg": "4.6",
-   "reviewCount": 226,
+   "reviewCount": 227,
    "displayDistanceStringSimple": "빠통비치 에서 10km  (20분)",
    "mainImg": "https://product.monkeytravel.com/992654610/3b7d77b13797fcba0cf096ff283dfcd4.jpg_2.jpg",
    "lowPrice": "179344",
@@ -1795,7 +1795,7 @@
    "longitude": "100.1651860",
    "grade": 5,
    "reviewRatingAvg": "4.7",
-   "reviewCount": 1711,
+   "reviewCount": 1713,
    "displayDistanceStringSimple": "짜오프라야강변 에서 60km  (70분)",
    "mainImg": "https://product.monkeytravel.com/992654642/63445238afe96d4fe90316ecf9bbd9f1.jpg_2.jpg",
    "lowPrice": "167116",
@@ -1825,10 +1825,10 @@
    "longitude": "100.5039429",
    "grade": 4,
    "reviewRatingAvg": "4.5",
-   "reviewCount": 1010,
+   "reviewCount": 1011,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 40km  (60분)",
    "mainImg": "https://product.monkeytravel.com/1076786441/f0a9064dfc6ce10df41b5822b8bc2253.jpg_2.jpg",
-   "lowPrice": "126356",
+   "lowPrice": "134508",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1858,7 +1858,7 @@
    "reviewCount": 983,
    "displayDistanceStringSimple": "짜오프라야강변 에서 30km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992653132/bfebe78df99296c528d11aef2112219d.jpg_2.jpg",
-   "lowPrice": "93748",
+   "lowPrice": "158964",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1886,7 +1886,7 @@
    "longitude": "98.3375202",
    "grade": 4,
    "reviewRatingAvg": "4.5",
-   "reviewCount": 217,
+   "reviewCount": 219,
    "displayDistanceStringSimple": "빠통비치 에서 10km  (20분)",
    "mainImg": "https://product.monkeytravel.com/992654357/be67db4105c14709f3a0101a596167fc.jpg_2.jpg",
    "lowPrice": "158964",
@@ -1946,7 +1946,7 @@
    "reviewCount": 139,
    "displayDistanceStringSimple": "치앙마이 에서 65km  (55분)",
    "mainImg": "https://product.monkeytravel.com/992654651/367f89b749c1d055237ee9a00d2cc773.jpeg_2.jpg",
-   "lowPrice": "0",
+   "lowPrice": "69292",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2003,7 +2003,7 @@
    "longitude": "100.8536993",
    "grade": 4,
    "reviewRatingAvg": "4.5",
-   "reviewCount": 984,
+   "reviewCount": 985,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992653101/b927add97b8369480883d28e205066ed.jpg_2.jpg",
    "lowPrice": "93748",
@@ -2827,7 +2827,7 @@
    "longitude": "101.3435542",
    "grade": 3.5,
    "reviewRatingAvg": "4.3",
-   "reviewCount": 41,
+   "reviewCount": 42,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076865450/4c389d4f880e834856de747f8f5a3fab.jpg_2.jpg",
    "lowPrice": "40760",
@@ -3057,7 +3057,7 @@
    "longitude": "100.6842491",
    "grade": 4,
    "reviewRatingAvg": "4.2",
-   "reviewCount": 51,
+   "reviewCount": 52,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076845517/49fdf4935b7e6b86fc69acd40044cd1b.jpg_2.jpg",
    "lowPrice": "52988",
@@ -3993,7 +3993,7 @@
    "longitude": "101.0419991",
    "grade": 3,
    "reviewRatingAvg": "4.3",
-   "reviewCount": 371,
+   "reviewCount": 372,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076747038/25bb6b254fb6459059971260f5adc3b4.jpg_2.jpg",
    "lowPrice": "118204",
@@ -4160,7 +4160,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462841075/1/20260724/6313e1067c01a030c5cd58c5814b8a5a.png_2.jpg",
-   "lowPrice": "89672",
+   "lowPrice": "130432",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4960,7 +4960,7 @@
    "reviewCount": 55,
    "displayDistanceStringSimple": "화이트비치 스테이션 1 에서 85km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076735442/d578388598fa0f8f164ab51917475796.jpg_2.jpg",
-   "lowPrice": "113450",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -5764,7 +5764,7 @@
    "reviewCount": 1,
    "displayDistanceStringSimple": "앙헬레스 클락 국제 공항 에서 34.9km  (60분)",
    "mainImg": "https://product.monkeytravel.com/2000001198/1/20250702/a8318c262acb52bccc2a9e6da4a41d10.webp_2.jpg",
-   "lowPrice": "74877",
+   "lowPrice": "56725",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6519,7 +6519,7 @@
    "reviewCount": 157,
    "displayDistanceStringSimple": "하노이 시내 에서 60km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076864262/6ed6b05c844abc9d05429f0b4e9b4c60.jpg_2.jpg",
-   "lowPrice": "145929",
+   "lowPrice": "205882",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6594,7 +6594,7 @@
    "longitude": "106.6681843",
    "grade": 5,
    "reviewRatingAvg": "4.7",
-   "reviewCount": 307,
+   "reviewCount": 308,
    "displayDistanceStringSimple": "1군 에서 30km  (60분)",
    "mainImg": "https://product.monkeytravel.com/1076765103/73fcf7519fbec4c9c3cfd7eb0f38dcc9.jpg_2.jpg",
    "lowPrice": "189411",
@@ -7245,7 +7245,7 @@
    "reviewCount": 15,
    "displayDistanceStringSimple": "하노이 시내 에서 64km  (115분)",
    "mainImg": "https://product.monkeytravel.com/1076867265/4cf97183c656fc97bd8d7888ec1982a5.jpg_2.jpg",
-   "lowPrice": "150980",
+   "lowPrice": "140000",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7349,7 +7349,7 @@
    "reviewCount": 16,
    "displayDistanceStringSimple": "1군 에서 45km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076867270/1/20260121/ff2c9b5bbf86b80c5ba308cfbc16877a.png_2.jpg",
-   "lowPrice": "133960",
+   "lowPrice": "143294",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7909,7 +7909,7 @@
    "reviewCount": 16,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076788722/5c498bdde625a092ce5ca1747037dd3c.jpg_2.jpg",
-   "lowPrice": "161049",
+   "lowPrice": "187891",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -9758,7 +9758,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835853/1/20260321/41f52ffac4e901c7c72140d4a37f65f3.jpg_2.jpg",
-   "lowPrice": "200484",
+   "lowPrice": "169576",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -10189,7 +10189,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835832/1/20260320/bc557231ed85af5816a791b7f7043e1b.jpg_2.jpg",
-   "lowPrice": "114442",
+   "lowPrice": "172917",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -10419,7 +10419,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835822/1/20260320/3c33f1537c06a32fec98c4217b11267c.jpg_2.jpg",
-   "lowPrice": "271488",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -11213,7 +11213,7 @@
   },
   {
    "product_id": 11462835601,
-   "productName": "모치즈키리솔 골프클럽",
+   "productName": "[겨울휴장]모치즈키리솔 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -11239,7 +11239,7 @@
   },
   {
    "product_id": 11462835599,
-   "productName": "가루이자와 프린스호텔 골프코스",
+   "productName": "[겨울휴장]가루이자와 프린스호텔 골프코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -11265,7 +11265,7 @@
   },
   {
    "product_id": 11462835598,
-   "productName": "가루이자와 72 골프 남코스",
+   "productName": "[겨울휴장]가루이자와 72 골프 남코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -11291,7 +11291,7 @@
   },
   {
    "product_id": 11462835596,
-   "productName": "가루이자와 72 골프 동코스",
+   "productName": "[겨울휴장]가루이자와 72 골프 동코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -11317,7 +11317,7 @@
   },
   {
    "product_id": 11462835595,
-   "productName": "가루이자와 72 골프 서코스",
+   "productName": "[겨울휴장]가루이자와 72 골프 서코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -11368,7 +11368,7 @@
   },
   {
    "product_id": 11462835593,
-   "productName": "가루이자와 72 골프 북코스",
+   "productName": "[겨울휴장] 가루이자와 72 골프 북코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -15745,7 +15745,7 @@
   },
   {
    "product_id": 11462835362,
-   "productName": "세이잔 골프코스",
+   "productName": "[겨울휴장]세이잔 골프코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -15797,7 +15797,7 @@
   },
   {
    "product_id": 11462835360,
-   "productName": "가루이자와 아사마 골프코스",
+   "productName": "[겨울휴장]가루이자와 아사마 골프코스",
    "menuJson": [
     {
      "m1": "golf",
