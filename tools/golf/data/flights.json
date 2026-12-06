@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-06T06:41:06.495Z",
+ "observedAt": "2026-12-06T07:57:13.680Z",
  "searchDate": "2026-12-24",
  "airports": {
   "KMI": {
@@ -17,7 +17,7 @@
     "direct": null,
     "dep": "2026-12-31",
     "ret": "2027-01-04",
-    "at": 1796538050726,
+    "at": 1796542627443,
     "url": "https://flight.naver.com/flights/international/ICN-KMI-20261231/KMI-ICN-20270104?adult=1&fareType=Y",
     "samples": [
      {
@@ -51,7 +51,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538033950,
+    "at": 1796542613984,
     "url": "https://flight.naver.com/flights/international/ICN-FUK-20261224/FUK-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -117,7 +117,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538062311,
+    "at": 1796542648946,
     "url": "https://flight.naver.com/flights/international/ICN-KKJ-20261224/KKJ-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -153,7 +153,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538081034,
+    "at": 1796542669374,
     "url": "https://flight.naver.com/flights/international/ICN-KMJ-20261224/KMJ-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -192,7 +192,7 @@
     "direct": null,
     "dep": "2026-12-31",
     "ret": "2027-01-04",
-    "at": 1796538113682,
+    "at": 1796542696087,
     "url": "https://flight.naver.com/flights/international/ICN-NGS-20261231/NGS-ICN-20270104?adult=1&fareType=Y",
     "samples": [
      {
@@ -221,11 +221,11 @@
    },
    "fare": {
     "src": "naver",
-    "min": 349188,
+    "min": 348772,
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538087670,
+    "at": 1796542694690,
     "url": "https://flight.naver.com/flights/international/ICN-KIX-20261224/KIX-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -236,11 +236,11 @@
      {
       "dep": "2026-12-31",
       "ret": "2027-01-04",
-      "min": 349188
+      "min": 348772
      }
     ],
-    "rec": 401800,
-    "lo": 349188,
+    "rec": 401600,
+    "lo": 348772,
     "hi": 454400
    }
   },
@@ -263,7 +263,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538115766,
+    "at": 1796542718651,
     "url": "https://flight.naver.com/flights/international/ICN-NRT-20261224/NRT-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -302,7 +302,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538127188,
+    "at": 1796542715783,
     "url": "https://flight.naver.com/flights/international/ICN-HIJ-20261224/HIJ-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -377,7 +377,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538148553,
+    "at": 1796542740640,
     "url": "https://flight.naver.com/flights/international/ICN-CAN-20261224/CAN-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -414,11 +414,11 @@
    },
    "fare": {
     "src": "naver",
-    "min": 234000,
+    "min": 228308,
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538169924,
+    "at": 1796542760414,
     "url": "https://flight.naver.com/flights/international/ICN-YNT-20261224/YNT-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -429,11 +429,11 @@
      {
       "dep": "2026-12-31",
       "ret": "2027-01-04",
-      "min": 234000
+      "min": 228308
      }
     ],
-    "rec": 257000,
-    "lo": 234000,
+    "rec": 254200,
+    "lo": 228308,
     "hi": 280000
    }
   },
@@ -458,7 +458,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538190016,
+    "at": 1796542783991,
     "url": "https://flight.naver.com/flights/international/ICN-XMN-20261224/XMN-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -495,7 +495,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538184546,
+    "at": 1796542776484,
     "url": "https://flight.naver.com/flights/international/ICN-GUM-20261224/GUM-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -524,26 +524,21 @@
    },
    "fare": {
     "src": "naver",
-    "min": 869000,
+    "min": 984800,
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538209823,
+    "at": 1796542892480,
     "url": "https://flight.naver.com/flights/international/ICN-SPN-20261224/SPN-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2026-12-24",
       "ret": "2026-12-28",
       "min": 984800
-     },
-     {
-      "dep": "2026-12-31",
-      "ret": "2027-01-04",
-      "min": 869000
      }
     ],
-    "rec": 926900,
-    "lo": 869000,
+    "rec": 984800,
+    "lo": 984800,
     "hi": 984800
    },
    "direct": {
@@ -604,22 +599,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 594119,
+    "min": 596200,
     "direct": null,
     "dep": "2026-12-31",
     "ret": "2027-01-04",
-    "at": 1796524688963,
+    "at": 1796543004512,
     "url": "https://flight.naver.com/flights/international/ICN-MNL-20261231/MNL-ICN-20270104?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2026-12-31",
       "ret": "2027-01-04",
-      "min": 594119
+      "min": 596200
      }
     ],
-    "rec": 594119,
-    "lo": 594119,
-    "hi": 594119
+    "rec": 596200,
+    "lo": 596200,
+    "hi": 596200
    }
   },
   "KUL": {
@@ -640,21 +635,26 @@
    },
    "fare": {
     "src": "naver",
-    "min": 609500,
+    "min": 575600,
     "direct": null,
-    "dep": "2026-12-31",
-    "ret": "2027-01-04",
-    "at": 1796538422143,
-    "url": "https://flight.naver.com/flights/international/ICN-KUL-20261231/KUL-ICN-20270104?adult=1&fareType=Y",
+    "dep": "2026-12-24",
+    "ret": "2026-12-28",
+    "at": 1796543007409,
+    "url": "https://flight.naver.com/flights/international/ICN-KUL-20261224/KUL-ICN-20261228?adult=1&fareType=Y",
     "samples": [
+     {
+      "dep": "2026-12-24",
+      "ret": "2026-12-28",
+      "min": 575600
+     },
      {
       "dep": "2026-12-31",
       "ret": "2027-01-04",
       "min": 609500
      }
     ],
-    "rec": 609500,
-    "lo": 609500,
+    "rec": 592600,
+    "lo": 575600,
     "hi": 609500
    }
   },
@@ -678,7 +678,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538436676,
+    "at": 1796543028042,
     "url": "https://flight.naver.com/flights/international/ICN-VTE-20261224/VTE-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -729,13 +729,13 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538449652,
+    "at": 1796543050740,
     "url": "https://flight.naver.com/flights/international/ICN-DAD-20261224/DAD-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2026-12-24",
       "ret": "2026-12-28",
-      "min": 543300
+      "min": 537454
      },
      {
       "dep": "2026-12-31",
@@ -743,9 +743,9 @@
       "min": 519351
      }
     ],
-    "rec": 531300,
+    "rec": 528400,
     "lo": 519351,
-    "hi": 543300
+    "hi": 537454
    }
   },
   "CNX": {
@@ -771,7 +771,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538502627,
+    "at": 1796543107930,
     "url": "https://flight.naver.com/flights/international/ICN-CNX-20261224/CNX-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -802,27 +802,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 449406,
+    "min": 490100,
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538484997,
+    "at": 1796543075727,
     "url": "https://flight.naver.com/flights/international/ICN-CXR-20261224/CXR-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2026-12-24",
       "ret": "2026-12-28",
-      "min": 449406
+      "min": 547155
      },
      {
       "dep": "2026-12-31",
       "ret": "2027-01-04",
-      "min": 466500
+      "min": 490100
      }
     ],
-    "rec": 458000,
-    "lo": 449406,
-    "hi": 466500
+    "rec": 518600,
+    "lo": 490100,
+    "hi": 547155
    }
   },
   "HAN": {
@@ -842,27 +842,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 504165,
+    "min": 501761,
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538509133,
+    "at": 1796543096489,
     "url": "https://flight.naver.com/flights/international/ICN-HAN-20261224/HAN-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2026-12-24",
       "ret": "2026-12-28",
-      "min": 562463
+      "min": 559658
      },
      {
       "dep": "2026-12-31",
       "ret": "2027-01-04",
-      "min": 504165
+      "min": 501761
      }
     ],
-    "rec": 533300,
-    "lo": 504165,
-    "hi": 562463
+    "rec": 530700,
+    "lo": 501761,
+    "hi": 559658
    }
   },
   "KOJ": {
@@ -887,7 +887,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538512702,
+    "at": 1796543109221,
     "url": "https://flight.naver.com/flights/international/ICN-KOJ-20261224/KOJ-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -927,7 +927,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538624302,
+    "at": 1796543232281,
     "url": "https://flight.naver.com/flights/international/ICN-BKI-20261224/BKI-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -958,21 +958,26 @@
    },
    "fare": {
     "src": "naver",
-    "min": 920400,
+    "min": 790900,
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538627406,
+    "at": 1796543131677,
     "url": "https://flight.naver.com/flights/international/ICN-CEB-20261224/CEB-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2026-12-24",
       "ret": "2026-12-28",
       "min": 920400
+     },
+     {
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 790900
      }
     ],
-    "rec": 920400,
-    "lo": 920400,
+    "rec": 855700,
+    "lo": 790900,
     "hi": 920400
    }
   },
@@ -982,22 +987,22 @@
    "at": 1795433350635,
    "fare": {
     "src": "naver",
-    "min": 620842,
+    "min": 631400,
     "direct": null,
     "dep": "2026-12-31",
     "ret": "2027-01-04",
-    "at": 1796538738889,
+    "at": 1796543335180,
     "url": "https://flight.naver.com/flights/international/ICN-BKK-20261231/BKK-ICN-20270104?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2026-12-31",
       "ret": "2027-01-04",
-      "min": 620842
+      "min": 631400
      }
     ],
-    "rec": 620842,
-    "lo": 620842,
-    "hi": 620842
+    "rec": 631400,
+    "lo": 631400,
+    "hi": 631400
    },
    "direct": {
     "min": 370,
@@ -1029,22 +1034,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 441285,
+    "min": 445951,
     "direct": null,
-    "dep": "2026-12-31",
-    "ret": "2027-01-04",
-    "at": 1796538739956,
-    "url": "https://flight.naver.com/flights/international/ICN-SGN-20261231/SGN-ICN-20270104?adult=1&fareType=Y",
+    "dep": "2026-12-24",
+    "ret": "2026-12-28",
+    "at": 1796543322528,
+    "url": "https://flight.naver.com/flights/international/ICN-SGN-20261224/SGN-ICN-20261228?adult=1&fareType=Y",
     "samples": [
+     {
+      "dep": "2026-12-24",
+      "ret": "2026-12-28",
+      "min": 445951
+     },
      {
       "dep": "2026-12-31",
       "ret": "2027-01-04",
-      "min": 441285
+      "min": 453162
      }
     ],
-    "rec": 441285,
-    "lo": 441285,
-    "hi": 441285
+    "rec": 449600,
+    "lo": 445951,
+    "hi": 453162
    }
   },
   "CRK": {
@@ -1067,7 +1077,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538757170,
+    "at": 1796543341281,
     "url": "https://flight.naver.com/flights/international/ICN-CRK-20261224/CRK-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -1138,7 +1148,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538778882,
+    "at": 1796543362500,
     "url": "https://flight.naver.com/flights/international/ICN-NKG-20261224/NKG-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -1177,7 +1187,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538800066,
+    "at": 1796543384604,
     "url": "https://flight.naver.com/flights/international/ICN-OKA-20261224/OKA-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -1221,27 +1231,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 552587,
+    "min": 574600,
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796538821506,
+    "at": 1796543407860,
     "url": "https://flight.naver.com/flights/international/ICN-HPH-20261224/HPH-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2026-12-24",
       "ret": "2026-12-28",
-      "min": 596500
+      "min": 607900
      },
      {
       "dep": "2026-12-31",
       "ret": "2027-01-04",
-      "min": 552587
+      "min": 574600
      }
     ],
-    "rec": 574500,
-    "lo": 552587,
-    "hi": 596500
+    "rec": 591300,
+    "lo": 574600,
+    "hi": 607900
    }
   },
   "BTH": {
@@ -1316,11 +1326,11 @@
    },
    "fare": {
     "src": "naver",
-    "min": 433080,
+    "min": 426800,
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796539073740,
+    "at": 1796543689715,
     "url": "https://flight.naver.com/flights/international/ICN-FOC-20261224/FOC-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -1331,11 +1341,11 @@
      {
       "dep": "2026-12-31",
       "ret": "2027-01-04",
-      "min": 433080
+      "min": 426800
      }
     ],
-    "rec": 483700,
-    "lo": 433080,
+    "rec": 480600,
+    "lo": 426800,
     "hi": 534400
    }
   },
@@ -1359,7 +1369,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796539097017,
+    "at": 1796543705998,
     "url": "https://flight.naver.com/flights/international/ICN-CGK-20261224/CGK-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -1399,7 +1409,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796539120296,
+    "at": 1796543712038,
     "url": "https://flight.naver.com/flights/international/ICN-TNA-20261224/TNA-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -1466,7 +1476,7 @@
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796539138954,
+    "at": 1796543724290,
     "url": "https://flight.naver.com/flights/international/ICN-TAK-20261224/TAK-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
@@ -1497,22 +1507,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 521500,
+    "min": 377500,
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796539266493,
+    "at": 1796543756025,
     "url": "https://flight.naver.com/flights/international/ICN-FSZ-20261224/FSZ-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2026-12-24",
       "ret": "2026-12-28",
-      "min": 521500
+      "min": 517150
+     },
+     {
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 377500
      }
     ],
-    "rec": 521500,
-    "lo": 521500,
-    "hi": 521500
+    "rec": 447300,
+    "lo": 377500,
+    "hi": 517150
    }
   },
   "OIT": {
@@ -1531,21 +1546,26 @@
    },
    "fare": {
     "src": "naver",
-    "min": 533500,
+    "min": 374500,
     "direct": null,
     "dep": "2026-12-24",
     "ret": "2026-12-28",
-    "at": 1796539256435,
+    "at": 1796543833679,
     "url": "https://flight.naver.com/flights/international/ICN-OIT-20261224/OIT-ICN-20261228?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2026-12-24",
       "ret": "2026-12-28",
       "min": 533500
+     },
+     {
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 374500
      }
     ],
-    "rec": 533500,
-    "lo": 533500,
+    "rec": 374500,
+    "lo": 374500,
     "hi": 533500
    }
   },
