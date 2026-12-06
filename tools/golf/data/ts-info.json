@@ -1466,7 +1466,7 @@
   "meter": 9830
  },
  "133": {
-  "at": 1795984854547,
+  "at": 1796590472350,
   "addr": "제주특별자치도 제주시 조천읍 대흘리 1221-1",
   "tel": "064-802-8041",
   "holes": 27,
@@ -2256,6 +2256,24 @@
    "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20260407/aec20ec09390eb3f_202604071738515071.png"
   ],
   "meter": 6517
+ },
+ "193": {
+  "at": 1796568989727,
+  "addr": "경기도 파주시 광탄면 발랑리 48-1번지",
+  "tel": "031-940-9400",
+  "holes": 18,
+  "cart": 110000,
+  "caddie": 150000,
+  "week": 210000,
+  "weekend": 270000,
+  "type": "멤버쉽",
+  "photos": [
+   "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20231215/e24bbfcbbf6bb68f_202312151636012811.jpg",
+   "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20231215/842c1136feae523b_202312151636017651.jpg",
+   "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20231215/63718ec0ec983d19_202312151636019891.jpg",
+   "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20231215/ca8b86b06b701698_202312151636023181.jpg"
+  ],
+  "meter": 6140
  },
  "195": {
   "at": 1796071294660,
