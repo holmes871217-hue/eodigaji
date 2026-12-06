@@ -758,6 +758,7 @@ root.addEventListener('click', (ev) => {
       break;
     case 'golf-picks':
       if (state.ui.golf.lastSaved) { state.ui.golf.lastSaved = ''; if (state.ui.golf.plan?.open) delete state.ui.golf.plan.open.saved; }
+      if (state.ui.golf.plan?.open) delete state.ui.golf.plan.open.cost; // 비용·예약은 열 때마다 접힌 채로(2026-12-06 운영자 "접혀있는게 기본으로 바꿔")
       openSheet({ type: 'golf-picks' });
       break;
     case 'golf-pick-n': {
