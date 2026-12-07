@@ -697,6 +697,9 @@ root.addEventListener('click', (ev) => {
     case 'plan-f-open':
       update(() => { const P = planOf(state); P.fOpen = !P.fOpen; }, { persist: false });
       break;
+    case 'plan-keep-stay': // 새벽 비행기 비박처리 ↔ 그래도 숙소 잡기
+      update(() => { const P = planOf(state); P.keepStay = !P.keepStay; });
+      break;
     case 'plan-s-open':
       update(() => { const P = planOf(state); P.sOpen = !P.sOpen; }, { persist: false });
       break;
