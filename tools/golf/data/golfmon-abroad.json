@@ -1,15 +1,15 @@
 {
  "source": "골프몬 해외투어 목록(https://www.golfmon.net/overseas/tour), 서울 서버(플레이라이트)",
- "collectedAt": "2026-12-07T05:30:07.129Z",
+ "collectedAt": "2026-12-07T07:30:57.675Z",
  "items": [
   {
-   "city": "가고시마",
-   "title": "[가고시마] 12월 선발권기준 124만원부터",
-   "price": 1240000,
+   "city": "괌",
+   "title": "[괌] 파인이스트 골프리조트 #대한항공 #9홀서비스포함",
+   "price": 1369000,
    "from": null,
    "to": null,
    "air": null,
-   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/banner/20260731_b24675c935024ddb87435bba2d72e84c.jpg"
+   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/banner/20260729_b0a9f6f8018d4a72ae0114e0f6152a9c.png"
   },
   {
    "city": "가고시마",
@@ -76,7 +76,7 @@
   },
   {
    "city": "심천/광저우",
-   "title": "[심천/광저우] #1인조인 #2인조인 #월례회 / 3색코스 라운딩과 메리어트호텔",
+   "title": "[심천/광저우] #1인조인 #2인조인 #월례회 - 3색코스 라운딩과 메리어트호텔",
    "price": 1199000,
    "from": "01.12",
    "to": "01.16",
