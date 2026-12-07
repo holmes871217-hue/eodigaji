@@ -20,7 +20,7 @@ import { attachSortable } from './ui/sortable.js';
 import { renderHome } from './ui/home.js';
 import { renderEvents } from './ui/events.js';
 import { renderDeals } from './ui/deals.js';
-import { renderGolf, abroadFareNeeds, pickPlan, stayMapPoints, abroadTrip } from './ui/golf.js';
+import { renderGolf, abroadFareNeeds, pickPlan, stayMapPoints, abroadTrip, domesticGolfResults, domesticRoundDate, canForecastRound } from './ui/golf.js';
 import { onTeeTimesChange } from './core/teetimes.js';
 import { onDirChange } from './core/golfdir.js';
 import { onTeePricesChange } from './core/teeprices.js';
@@ -57,6 +57,8 @@ state.ui.course = { start: '09:00', end: '18:00', mode: 'car', result: null }; /
 const tasteScorer = () => makeTasteScorer(taste, PLACES, state.favs.filter((f) => f.type === 'place').map((f) => f.id), state.profile.members);
 let EVENTS = getEvents();
 let liveUpdatedAt = null; // 실제 데이터를 모은 시각 (없으면 연습용 데이터)
+const wxPending = new Set();
+let wxLoading = false;
 const wxAsked = new Set(); // 이미 예보를 요청한 칸
 let wxData = null; // 일기예보(Open-Meteo): 비·눈 오는 날 실내 장소를 위로 올리는 데 쓴다. 못 받으면 날씨는 점수에 영향이 없다.
 let golfData; // 골프 자료(undefined: 아직 안 받음, null: 실패)
@@ -121,7 +123,6 @@ onRouteChange(() => update(() => {}, { persist: false })); // 일정표 길찾�
 let lastCompute = null;
 let fareRenderTimer = 0;
 function render() {
-  ensureWeather();
   ensureGolf();
   ensureShops();
   ensureGooglePhotos();
@@ -130,13 +131,21 @@ function render() {
   const c = needHome ? (lastCompute = compute()) : { ...(lastCompute || { tripEvents: [], upcoming: [], eventsAll: [], ranked: [], rankedAll: [] }) };
   c.golf = golfData; // 골픽 상세 창이 쓴다
   const tab = state.ui.tab;
-  // 행사 탭: 가는 날 열리는 행사 자리의 예보도 받는다(이미 받은 칸은 건너뜀)
-  if (tab === 'events' && wxData) ensureWeather([...(c.tripEvents || []), ...(c.upcoming || [])].filter((e) => Number.isFinite(e.lat) && Number.isFinite(e.lng)));
+  const reports = tab === 'events' ? [...c.tripEvents, ...c.upcoming] : [];
+  const rounds = tab === 'golf' && state.ui.golf.mode === 'dom' && golfData ? domesticGolfResults(state, golfData) : null;
+  if (golfData && (rounds || sheets.some((s) => s.type === 'golf')) && canForecastRound(rounds?.day || domesticRoundDate(state))) {
+    reports.push(...(rounds?.shown || []).map((r) => r.c));
+    const openIds = new Set(sheets.filter((s) => s.type === 'golf').map((s) => s.id));
+    if (openIds.size) reports.push(...(golfData.domestic || []).filter((course) => openIds.has(course.id)));
+  }
+  ensureWeather(reports);
+  c.golfRounds = rounds;
+  c.golfWeather = { cells: wxData?.cells || {}, pending: (key) => wxPending.has(key) || !wxAsked.has(key) };
   const view =
     tab === 'events' ? renderEvents(state, c)
     : tab === 'favs' ? renderFavs(state, c)
     : tab === 'deals' ? renderDeals()
-    : tab === 'golf' ? renderGolf(state, golfData)
+    : tab === 'golf' ? renderGolf(state, golfData, c.golfWeather, rounds)
     : tab === 'my' ? renderMy(state)
     : renderHome(state, c);
 
@@ -1178,15 +1187,25 @@ render();
 
 // 일기예보는 따로 받아 오고, 도착하면 추천 순위를 다시 계산한다(받지 못해도 앱은 그대로 동작).
 function ensureWeather(extra = []) { // 검색 위치와 (나중에 불러온 동네 장소 포함) 모든 장소의 칸 예보를 받는다. 이미 받은 칸은 건너뛴다.
+  if (wxLoading) return; // 직렬로 받아 추천·행사·골프의 캐시를 서로 덮지 않는다.
   const o = state.profile.origin;
-  const pts = [...PLACES, ...(o ? [o] : []), ...extra];
-  const keys = new Set(pts.map((q) => cellKey(q.lat, q.lng)));
-  const missing = [...keys].filter((k) => !(wxData && wxData.cells[k]) && !wxAsked.has(k));
-  if (!missing.length) return;
-  missing.forEach((k) => wxAsked.add(k));
-  loadWeather(pts, fetch, wxData || null)
-    .then((w) => { if (w) { wxData = w; update(() => {}, { persist: false }); } else if (!wxData) wxData = false; })
-    .catch(() => { if (!wxData) wxData = false; });
+  const missing = new Map();
+  for (const p of [...(o ? [o] : []), ...extra, ...PLACES]) {
+    if (!Number.isFinite(p.lat) || !Number.isFinite(p.lng)) continue;
+    const key = cellKey(p.lat, p.lng);
+    if (!wxData?.cells?.[key] && !wxAsked.has(key)) missing.set(key, p);
+  }
+  if (!missing.size) return;
+  wxLoading = true;
+  for (const key of missing.keys()) { wxAsked.add(key); wxPending.add(key); }
+  loadWeather([...missing.values()], fetch, wxData || null)
+    .then((w) => { if (w) wxData = w; else if (wxData === null) wxData = false; })
+    .catch(() => { if (wxData === null) wxData = false; })
+    .finally(() => {
+      for (const key of missing.keys()) wxPending.delete(key);
+      wxLoading = false;
+      update(() => {}, { persist: false });
+    });
 }
 ensureWeather();
 
