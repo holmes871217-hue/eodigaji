@@ -1467,3 +1467,6 @@ svg { flex: none; }
 .pl-bivy { font-style: normal; font-weight: 700; color: #dc2626; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pl-bivy { color: #f87171; } }
 :root[data-theme="dark"] .pl-bivy { color: #f87171; }
+.pl-bivy-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; white-space: nowrap; }
+.pl-bivy-row em { font-style: normal; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.pl-bivy-row .btn-mini { flex: none; }
