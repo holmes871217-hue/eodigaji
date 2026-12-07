@@ -228,9 +228,6 @@ export function stayDates(trip, x) {
   }
   return { inD, outD, nights: Math.max(0, dayDiff(outD, inD)), notes, full: Math.max(1, dayDiff(trip.out, trip.dep)) };
 }
-/** 비박 안내 글 */
-const bivyText = (b) => b.notes.map((n) => (n.k === 'in' ? `${kd(n.d)} 밤: 밤 비행기 → ${n.t} 새벽 도착이라 숙소 없이 이동(비박)` : `${kd(n.d)} 밤: ${n.t} 새벽 출발이라 숙소 없이 공항으로(비박)`));
-
 export function computePlan(state, data, modeOverride, { lite = false } = {}) {
   const P = planOf(state);
   const mode = modeOverride || P.mode;
@@ -601,7 +598,7 @@ export function golfPicksSheet(state, data) {
         <ul class="pl-stays">${sorted.map((s) => stayCard(s, true)).join('')}</ul>
       </div>` : ''}
       <details class="pl-more"><summary>ⓘ 고른 기준</summary><p>골프장까지 실제 차 시간이 짧은 숙소(라운딩 횟수만큼 가중).${pl.sr.live ? ` 가격은 트리바고에서 부킹닷컴·아고다·Trip.com 등 여러 사이트 값을 서로 비교한 최저가예요(하루 3번 갱신, ${esc(mdw(pl.sr.live.checkin))}~${esc(mdw(pl.sr.live.checkout))} ${pl.sr.live.nights}박·어른 2명·방 1개 기준 1박 값 × ${pl.nightsN}박). 다른 사이트보다 절반 넘게 싼 값은 잘못된 값일 수 있어 뺐어요. 숙소를 누르면 고른 날짜·인원으로 사이트별 가격이 다시 열려요.` : ` 가격은 ${esc(pl.sr.checkin ? mdw(pl.sr.checkin) : '')} 1박 조회값이에요.`} ${P.pax}명 ${pl.rooms}실 · 빈방은 예약 화면에서 확인.</p></details>`;
-  const bivyNote = pl.bivy.notes.length ? `<p class="pl-note pl-bivy">🌙 비박 ${pl.bivy.notes.length}밤은 숙박에서 뺐어요 · 숙소 ${kd(pl.bivy.inD)} 체크인 ~ ${kd(pl.bivy.outD)} 체크아웃 ${pl.nightsN}박<br>${bivyText(pl.bivy).map(esc).join('<br>')}</p>` : '';
+  const bivyNote = pl.bivy.notes.length ? `<p class="pl-note"><em class="pl-bivy">항공일정으로 비박처리</em> ${kd(pl.bivy.inD)}~${kd(pl.bivy.outD)} ${pl.nightsN}박</p>` : '';
   const stayBody = bivyNote + stayBody0;
   const stayStatus = stay ? `${esc(stay.h.n)}` : pl.sr.state === 'loading' ? '계산 중' : '-';
 
@@ -612,7 +609,7 @@ export function golfPicksSheet(state, data) {
       const url = r.unitSrc === 'official' && tt ? (tt.dateParam ? `${tt.url}?${tt.dateParam}=${r.date}&hour=all` : tt.url) : r.unitSrc === 'live' ? `${r.c.url}&checkInDate=${r.date}` : r.best ? (r.best.src === 'mt' ? `${r.best.url}&checkInDate=${r.date}` : r.best.url) : datedUrl(r.c, r.date);
       return { key: `r:${r.key}`, title: courseTitle(r.c), sub: `${kd(r.date)}${r.tp.slot ? ` ${r.tp.slot.t}` : r.liveSlot ? ` ${r.liveSlot.t}` : r.band ? ` ${r.band.band}` : ''} · ${P.pax}명`, price: r.unit ? `1인 ${won(r.unit)}` : '가격 확인 필요', who: r.unitSrc === 'official' ? '골프장 공식 예약' : r.unitSrc === 'live' ? '몽키트래블' : r.best ? r.best.name : '몽키트래블', pay: r.unitSrc === 'official' ? `${tt.cur} 결제 · 캐디·카트 현장 결제` : r.unitSrc === 'live' ? `원화 결제${(r.liveSlot || r.live.slots[0])?.inc ? ` · 포함: ${(r.liveSlot || r.live.slots[0]).inc}` : ''}` : r.best && r.best.cur !== 'KRW' ? `${r.best.cur} 결제${r.best.inc ? ` · 포함: ${r.best.inc}` : ''}` : `원화 결제${r.best?.inc ? ` · 포함: ${r.best.inc}` : ''}`, cancel: r.unitSrc === 'official' ? tt.cancel || '확인 필요' : '상품 취소 규정 확인', url };
     }),
-    stay && pl.nightsN ? { key: 'stay', title: stay.h.n, sub: `${kd(pl.bivy.inD)}~${kd(pl.bivy.outD)} · ${pl.nightsN}박 ${pl.rooms}실${pl.bivy.notes.length ? ` (비박 ${pl.bivy.notes.length}밤 뺌)` : ''}${stay.h.p ? ` · 1박 ${won(stay.h.p)}` : ''}`, price: pl.stayAll ? `약 ${won(pl.stayAll)}` : '가격 확인 필요', who: stay.h.live ? `트리바고 가격 비교(${stay.h.live.deals[0].v} 최저)` : stay.h.src === 'g' ? '숙소 직접 예약(구글 지도)' : '부킹닷컴', pay: '결제 방식·무료 취소는 예약 화면에서', cancel: '객실마다 다름', url: stayUrl(stay.h, pl.bivy, P.pax, pl.rooms) } : null,
+    stay && pl.nightsN ? { key: 'stay', title: stay.h.n, sub: `${kd(pl.bivy.inD)}~${kd(pl.bivy.outD)} · ${pl.nightsN}박 ${pl.rooms}실${pl.bivy.notes.length ? ' · 항공일정으로 비박처리' : ''}${stay.h.p ? ` · 1박 ${won(stay.h.p)}` : ''}`, price: pl.stayAll ? `약 ${won(pl.stayAll)}` : '가격 확인 필요', who: stay.h.live ? `트리바고 가격 비교(${stay.h.live.deals[0].v} 최저)` : stay.h.src === 'g' ? '숙소 직접 예약(구글 지도)' : '부킹닷컴', pay: '결제 방식·무료 취소는 예약 화면에서', cancel: '객실마다 다름', url: stayUrl(stay.h, pl.bivy, P.pax, pl.rooms) } : null,
     iata ? { key: 'flight', title: '왕복 항공권', sub: `${kd(trip.dep)} 출국 · ${kd(trip.ret)} 귀국`, price: `1인 ${won(pl.fare)}`, who: '네이버 항공권(판매처별)', pay: '판매처 화면에서', cancel: '운임 규정 확인', url: flyLinks({ iata }, trip)[0][1] } : null,
   ].filter(Boolean);
   const done = items.filter((it) => P.book[it.key]?.done).length;
@@ -622,7 +619,7 @@ export function golfPicksSheet(state, data) {
       <p class="pl-cost-cap"><small>1인 기준</small></p>
       <p><span>골프 ${rounds.length}회</span>${rounds.some((r) => !r.unit) ? `<b class="pl-unk">${pl.golf ? `${won(pl.golf)} + 일부 모름` : '모름'}</b>` : `<b>${won(pl.golf)}</b>`}</p>
       <p><span>왕복 항공권</span>${pl.fare ? `<b>${ch ? '' : '약 '}${won(pl.fare)}</b>` : '<b class="pl-unk">조회 중</b>'}</p>
-      <p><span>숙박 ${pl.nightsN}박${pl.bivy.notes.length ? ` <small>(비박 ${pl.bivy.notes.length}밤 뺌)</small>` : ''}${stay && pl.rooms ? ` <small>(${stay.h.p ? `1박 ${won(stay.h.p)} × ${pl.nightsN}박 × ` : ''}방 ${pl.rooms}개 ÷ ${P.pax}명)</small>` : ''}</span>${stay && pl.stayPer ? `<b>약 ${won(pl.stayPer)}</b>` : `<b class="pl-unk">${stay ? '가격 확인 필요' : '미정'}</b>`}</p>
+      <p><span>숙박 ${pl.nightsN}박${pl.bivy.notes.length ? ` <em class="pl-bivy">항공일정으로 비박처리</em>` : ''}${stay && pl.rooms ? ` <small>(${stay.h.p ? `1박 ${won(stay.h.p)} × ${pl.nightsN}박 × ` : ''}방 ${pl.rooms}개 ÷ ${P.pax}명)</small>` : ''}</span>${stay && pl.stayPer ? `<b>약 ${won(pl.stayPer)}</b>` : `<b class="pl-unk">${stay ? '가격 확인 필요' : '미정'}</b>`}</p>
       <p class="pl-local-row"><span>현지 이동비 <small>(${pl.localSrc === 'taxi' ? `택시 ${pl.taxi.taxis}대 추정` : '일행 전체'} ÷ ${P.pax}명)</small></span><label class="pl-local"><input type="number" inputmode="numeric" min="0" step="1000" placeholder="${pl.taxi ? `택시 약 ${Number(pl.taxi.all).toLocaleString('ko-KR')}` : '✎ 예상 금액'}" data-field="plan-local" value="${pl.localSrc === 'user' ? pl.localAll : ''}" aria-label="현지 이동비(일행 전체, 원). 비워 두면 택시 요금 추정값">${pl.localAll ? `<small>1인 ${pl.localSrc === 'taxi' ? '약 ' : ''}${won(pl.localPer)}</small>` : ''}</label></p>
       ${taxiBox(pl)}
       ${extraBox(P)}
@@ -659,7 +656,7 @@ export function golfPicksSheet(state, data) {
     add(trip.dep, toMin(fc.outDep), `${fc.outDep} 인천 출발 ${esc(fc.out)}`, fDone);
     const ad = arrDate(trip.dep, fc.outDep, fc.outArr);
     add(ad, toMin(fc.outArr), `${fc.outArr} ${city} 도착`);
-    add(ad, toMin(fc.outArr) + ARRIVAL_MIN, `→ ${stayName} ${pl.bivy.notes.some((n) => n.k === 'in') ? '짐 맡기기 · 새벽 도착이라 비박(정식 체크인은 이날 오후)' : '체크인'}${drive(legMin(route, pl.at.air0, pl.at.stay0))}`, stay ? Boolean(P.book.stay?.done) : undefined);
+    add(ad, toMin(fc.outArr) + ARRIVAL_MIN, `→ ${stayName} ${pl.bivy.notes.some((n) => n.k === 'in') ? '짐 맡기기 · <em class="pl-bivy">항공일정으로 비박처리</em>' : '체크인'}${drive(legMin(route, pl.at.air0, pl.at.stay0))}`, stay ? Boolean(P.book.stay?.done) : undefined);
   } else add(trip.dep, 0, '출국 · 항공편 미정');
   for (const r of rounds) {
     const ok = Boolean(P.book[`r:${r.key}`]?.done);
@@ -669,7 +666,7 @@ export function golfPicksSheet(state, data) {
     } else add(r.date, 480, `${esc(courseTitle(r.c))} 라운딩 · 시간 미정`, ok);
   }
   if (fc) {
-    if (pl.bivy.notes.some((n) => n.k === 'out')) add(pl.bivy.outD, 720, `${stayName} 체크아웃 · 새벽 비행기라 이 밤은 숙소 없이 공항으로(비박)`, stay ? Boolean(P.book.stay?.done) : undefined);
+    if (pl.bivy.notes.some((n) => n.k === 'out')) add(pl.bivy.outD, 720, `${stayName} 체크아웃 · <em class="pl-bivy">항공일정으로 비박처리</em>`, stay ? Boolean(P.book.stay?.done) : undefined);
     add(trip.ret, toMin(fc.backDep) - AIRPORT_BEFORE, `${hmOf(toMin(fc.backDep) - AIRPORT_BEFORE)}까지 공항${pl.ctx.lastToAir != null && rounds.at(-1)?.date === trip.ret ? drive(pl.ctx.lastToAir) : ''}`);
     add(trip.ret, toMin(fc.backDep), `${fc.backDep} ${city} 출발 ${esc(fc.back)}`, fDone);
     add(arrDate(trip.ret, fc.backDep, fc.backArr), toMin(fc.backArr), `${fc.backArr} 인천 도착`);
@@ -708,8 +705,7 @@ export function golfPicksSheet(state, data) {
     ...dayList.map(([d, list]) => `\n[${kd(d)}]\n${list.sort((a, b) => a.t - b.t).map((x) => `· ${plain(x.text)}${x.book === undefined ? '' : x.book ? ' [예약완료]' : ' [예약미완료]'}`).join('\n')}`),
     '',
     ch ? `✈ 항공 ${ch.x.out}/${ch.x.back} 1인 ${won(ch.x.price)}` : '',
-    stay ? `🏨 숙소 ${stay.h.n} ${mdw(pl.bivy.inD)}~${mdw(pl.bivy.outD)} ${pl.nightsN}박${pl.stayAll ? ` 약 ${won(pl.stayAll)}` : ''}` : '',
-    ...bivyText(pl.bivy).map((t) => `🌙 ${t}`),
+    stay ? `🏨 숙소 ${stay.h.n} ${mdw(pl.bivy.inD)}~${mdw(pl.bivy.outD)} ${pl.nightsN}박${pl.stayAll ? ` 약 ${won(pl.stayAll)}` : ''}${pl.bivy.notes.length ? ' (항공일정으로 비박처리)' : ''}` : '',
     `💰 1인 예상 ${won(pl.per)} (${P.pax}명 ${won(pl.per * P.pax)})`,
     '',
     '놀픽 골픽에서 만든 일정',
