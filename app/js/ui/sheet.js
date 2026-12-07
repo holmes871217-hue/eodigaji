@@ -13,7 +13,7 @@ import { esc, icon, rangeText, heartBtn, naverQuery, googleMapUrl, kakaoPinUrl, 
 import { favSet, favKey } from '../core/favs.js';
 import { codeInfo, forecastDays, badness, placeEnv, ENV_LABEL, FORECAST_DAYS } from '../core/weather.js';
 import { fmtDate } from '../core/dates.js';
-import { golfSheet, golfTourSheet, golfCourseSheet, golfStaysSheet, golfLocSheet, golfTeeSheet } from './golf.js';
+import { golfSheet, golfTourSheet, golfCourseSheet, golfStaysSheet, golfLocSheet, golfTeeSheet, domesticRoundDate } from './golf.js';
 import { golfPicksSheet } from './golfplan.js';
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
@@ -309,23 +309,23 @@ function eventSheet(e) {
 }
 
 /** 비 예보 칩을 누르면 열리는 "그 지역 일기예보" 창 */
-function weatherSheet(place, c, start, end, origin = false) {
+function weatherSheet(place, c, start, end, origin = false, isGolf = false) {
   const days = forecastDays(c.weather?.cells, place);
   const env = placeEnv(place);
-  const note = origin ? '비·눈 예보가 있으면 실내 장소를 위로, 야외 장소를 아래로 옮겨 추천해요.' : env === 'in' ? '실내 장소라 비·눈이 오면 순위를 올렸어요.' : env === 'out' ? '야외 장소라 비·눈이 오면 순위를 낮췄어요.' : '실내·야외를 함께 즐기는 곳이라 비·눈이 오면 순위를 조금 낮췄어요.';
+  const note = isGolf ? '선택한 라운딩 날짜의 출발지 일일 예보입니다. 골프장 현지 또는 티업 시각의 예보는 아니에요.' : origin ? '비·눈 예보가 있으면 실내 장소를 위로, 야외 장소를 아래로 옮겨 추천해요.' : env === 'in' ? '실내 장소라 비·눈이 오면 순위를 올렸어요.' : env === 'out' ? '야외 장소라 비·눈이 오면 순위를 낮췄어요.' : '실내·야외를 함께 즐기는 곳이라 비·눈이 오면 순위를 조금 낮췄어요.';
   const rows = days.length
     ? days.map((d) => {
         const ci = codeInfo(d.code);
         const trip = d.date >= start && d.date <= end;
         const wet = badness(d) >= 0.35;
-        return `<li class="wx-row${trip ? ' is-trip' : ''}${wet ? ' is-wet' : ''}"><span class="wx-date">${esc(fmtDate(d.date))}${trip ? '<i>가는 날</i>' : ''}</span><span class="wx-ico" aria-hidden="true">${ci.icon}</span><span class="wx-txt">${esc(ci.text)}</span><span class="wx-pop">☔ ${Math.round(d.pop ?? 0)}%${d.mm >= 0.5 ? ` · ${d.mm.toFixed(1)}mm` : ''}</span><span class="wx-t">${Math.round(d.tmin)}° / ${Math.round(d.tmax)}°</span></li>`;
+        return `<li class="wx-row${trip ? ' is-trip' : ''}${wet ? ' is-wet' : ''}"><span class="wx-date">${esc(fmtDate(d.date))}${trip ? (isGolf ? '<i>라운딩</i>' : '<i>가는 날</i>') : ''}</span><span class="wx-ico" aria-hidden="true">${ci.icon}</span><span class="wx-txt">${esc(ci.text)}</span><span class="wx-pop">☔ ${Math.round(d.pop ?? 0)}%${d.mm >= 0.5 ? ` · ${d.mm.toFixed(1)}mm` : ''}</span><span class="wx-t">${Math.round(d.tmin)}° / ${Math.round(d.tmax)}°</span></li>`;
       }).join('')
     : '<li class="wx-empty">이 지역 예보를 아직 받지 못했어요.</li>';
   return `
     <div class="sheet-head">
       <div>
         <h2 class="sheet-title" id="sheet-title">${esc(place.name)} 일기예보</h2>
-        <p class="muted">${origin ? '검색 위치 · 가는 날은 파란 테두리' : `${esc(place.region || '')} · ${esc(ENV_LABEL[env])} 장소`}</p>
+        <p class="muted">${isGolf ? '출발지 · 라운딩 날짜는 파란 테두리' : origin ? '검색 위치 · 가는 날은 파란 테두리' : `${esc(place.region || '')} · ${esc(ENV_LABEL[env])} 장소`}</p>
       </div>
     </div>
     <p class="wx-note">${esc(note)}</p>
@@ -343,6 +343,9 @@ export function renderSheet(state, c) {
   } else if (s.type === 'event') {
     const ev = (c.eventsAll || [...c.tripEvents, ...c.upcoming]).find((e) => e.id === s.id);
     if (ev) inner = eventSheet(ev);
+  } else if (s.type === 'weather' && s.id === '@golf-origin') {
+    const day = domesticRoundDate(state);
+    inner = weatherSheet(state.profile.origin, c, day, day, true, true);
   } else if (s.type === 'weather' && s.id === '@origin') {
     const o = state.profile.origin;
     inner = weatherSheet({ ...o, name: o.name }, c, c.wxStart, c.wxEnd, true);
@@ -354,7 +357,7 @@ export function renderSheet(state, c) {
   } else if (s.type === 'course') {
     inner = courseSheet(state);
   } else if (s.type === 'golf') {
-    inner = golfSheet(state, c.golf, s.id);
+    inner = golfSheet(state, c.golf, s.id, c.golfWeather, c.golfRounds);
   } else if (s.type === 'golf-course') {
     inner = golfCourseSheet(state, c.golf, s.id);
   } else if (s.type === 'golf-stays') {

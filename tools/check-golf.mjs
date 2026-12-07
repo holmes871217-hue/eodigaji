@@ -4,6 +4,10 @@ import assert from 'node:assert/strict';
 import { nameKey, isHiddenName, parseGolfpangRows, golfpangTotal, perPersonCost, nextSaturday0600, cityOf, flightIncluded, coordsFromGoogleUrl, unescapeHtml, is18Tee, isPar3, cartIncludedText, median, parseGolfmonDomestic } from './golf/lib.mjs';
 import { golfDomestic, golfDrive, golfAbroad, golfCountries, golfDays, localPrice } from '../app/js/core/golf.js';
 
+import { renderGolf, golfSheet, domesticGolfResults } from '../app/js/ui/golf.js';
+import { addDays, todayISO } from '../app/js/core/dates.js';
+import { cellKey, FORECAST_DAYS } from '../app/js/core/weather.js';
+
 let n = 0;
 const t = (name, fn) => { fn(); n++; };
 
@@ -108,6 +112,48 @@ t('해외 목록', () => {
   assert.equal(golfCountries(data)[0].name, '태국');
   assert.equal(localPrice({ perUnit: { THB: 40 } }, 4000, 'THB'), '100');
   assert.equal(localPrice(null, 4000, 'THB'), null);
+});
+
+t('국내 일정: 선택 날짜의 출발지 예보와 티업 필터', () => {
+  const today = todayISO(), round = addDays(today, 1);
+  const origin = { type: 'city', name: '안산', lat: 37.3, lng: 126.84 };
+  const state = { profile: { origin, date: today }, ui: { golf: { mode: 'dom', day: round, maxMin: 120, tee: [7] } } };
+  const data = { dates: [today, round], domestic: [] };
+  const key = cellKey(origin.lat, origin.lng);
+  const wx = { cells: { [key]: { [today]: { code: 0, tmax: 17 }, [round]: { code: 61, pop: 80, mm: 8 } } } };
+  const html = renderGolf(state, data, wx);
+  assert.match(html, /golf-round-bar.*?ctx-date.*?<svg.*?data-action="golf-tee".*?<svg.*?ctx-wx/s);
+  assert.doesNotMatch(html, /<small>(라운딩 날짜|티업시간|날씨)<\/small>/);
+  assert.ok(html.includes(`id="golf-date" data-field="golf-date" value="${round}"`));
+  assert.ok(html.includes('오전 7~8시') && html.includes('비 80%'));
+  assert.match(html, /data-id="@golf-origin"/);
+  assert.doesNotMatch(html, /맑음 17°/);
+  assert.match(renderGolf(state, data, null), /불러오는 중/);
+  assert.match(renderGolf(state, data, false), /예보 없음/);
+  assert.doesNotMatch(renderGolf(state, data, { cells: { [key]: { [round]: { code: null } } } }), /맑음/);
+  state.ui.golf.day = addDays(today, FORECAST_DAYS + 2);
+  assert.match(renderGolf(state, data, wx), /예보 전/);
+  state.ui.golf.day = addDays(today, -1);
+  assert.match(renderGolf(state, data, wx), /맑음 17°/);
+});
+
+t('국내 골프 카드와 상세는 출발지가 아닌 골프장 위치의 예보를 쓴다', () => {
+  const today = todayISO(), day = addDays(today, 1);
+  const origin = { name: '서울', lat: 37.55, lng: 126.98 };
+  const cost = { total: 65000, green: 65000, complete: true, missing: [], offers: [], src: 'ts' };
+  const course = { id: 'test', name: '연습CC', area: '경기', grade: 4.4, lat: 37.1, lng: 127.4, days: { [day]: cost } };
+  const data = { domestic: [course], dates: [day] };
+  const state = { profile: { origin, date: day }, ui: { golf: { mode: 'dom', maxMin: 180, domFuel: false } } };
+  const weather = { cells: { [cellKey(origin.lat, origin.lng)]: { [day]: { code: 0, tmax: 16 } }, [cellKey(course.lat, course.lng)]: { [day]: { code: 61, pop: 80, mm: 7 } } } };
+  const rounds = domesticGolfResults(state, data);
+  const html = renderGolf(state, data, weather, rounds);
+  assert.match(html, /golf-dom-panel.*golf-round-bar.*pick-time/s);
+  assert.match(html, /맑음 16°/);
+  assert.match(html, /golf-local-wx is-wet[^>]*><i[^>]*>🌧️<.i> 비 80%/);
+  const detail = golfSheet(state, data, course.id, weather, rounds);
+  assert.match(detail, />금액<.*65,000원.*>가는시간<.*>평점<.*4.4.*>날씨<.*80%<.*>비</s);
+  assert.doesNotMatch(detail, /맑음 16°/);
+  assert.match(golfSheet(state, data, course.id, false, rounds), /예보 없음/);
 });
 
 // 실제 자료 파일이 있으면 모양을 점검한다.

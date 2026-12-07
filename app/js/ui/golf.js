@@ -5,6 +5,7 @@ import { sellersOf, sellersAt } from '../core/sellers.js';
 import { formatMin } from '../core/geo.js';
 import { staysFor, STAY_SRC, stayLink } from '../core/stays.js';
 import { todayISO } from '../core/dates.js';
+import { badness, cellKey, codeInfo, FORECAST_DAYS } from '../core/weather.js';
 import { CITIES } from '../core/geo.js';
 import { teePriceOf, teePricesAt } from '../core/teeprices.js';
 import { golfDir, GRADE_TEXT, inquiryTexts, mapUrl } from '../core/golfdir.js';
@@ -48,8 +49,6 @@ export function golfLocSheet(state) {
     </div>`;
 }
 
-const CLOCK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-
 export const teeList = (g) => (Array.isArray(g.tee) ? g.tee.filter((h) => Number.isInteger(h) && h >= 0 && h < 24) : []);
 
 /** 티업 시간대 고르기: 무관 또는 1시간 단위 시간대를 여러 개 골라 "설정" */
@@ -73,7 +72,49 @@ export function golfTeeSheet(state) {
     <button type="button" class="btn-secondary wide golf-tee-reset" data-action="golf-tee-h" data-v="">초기화</button>`;
 }
 
-export function renderGolf(state, data) {
+export function domesticRoundDate(state) {
+  const day = state.ui.golf.day;
+  return day && day >= todayISO() ? day : state.profile.date;
+}
+
+export const canForecastRound = (day) => day >= todayISO() && day <= addDays(todayISO(), FORECAST_DAYS - 1);
+
+function roundWeather(day, place, weather) {
+  const key = Number.isFinite(place?.lat) && Number.isFinite(place?.lng) ? cellKey(place.lat, place.lng) : '';
+  const d = key && weather?.cells?.[key]?.[day];
+  const info = Number.isFinite(d?.code) ? codeInfo(d.code) : null;
+  if (!info || info.text === '—') return {
+    text: day > addDays(todayISO(), FORECAST_DAYS - 1) ? '예보 전'
+      : key && (weather === null || weather?.pending?.(key)) ? '불러오는 중' : '예보 없음',
+  };
+  const wet = badness(d) >= 0.35;
+  const value = wet && Number.isFinite(d.pop) ? `${Math.round(d.pop)}%`
+    : Number.isFinite(d.tmax) ? `${Math.round(d.tmax)}°` : '';
+  return { icon: info.icon, condition: info.text, value, text: [info.text, value].filter(Boolean).join(' '), wet };
+}
+
+const wxText = (wx) => `${wx.icon ? `<i aria-hidden="true">${wx.icon}</i> ` : ''}${esc(wx.text)}`;
+
+function roundBar(day, tee, origin, weather) {
+  const teeText = teeLabel(tee);
+  const wx = roundWeather(day, origin, weather);
+  const weatherLabel = `출발지 ${origin.name || '선택 위치'} 날씨: ${wx.text}`;
+  const weatherContents = `${wx.icon ? `<i aria-hidden="true">${wx.icon}</i>` : ''}<span>${esc(wx.value || wx.condition || wx.text)}</span>`;
+  return `
+    <div class="ctx golf-round-bar" role="group" aria-label="라운딩 날짜, 티업시간, 출발지 날씨">
+      <label class="ctx-chip ctx-date">
+        ${icon('cal')}<span>${esc(dayLabel(day))}</span>
+        <input type="date" class="ctx-date-in" id="golf-date" data-field="golf-date" value="${esc(day)}" min="${todayISO()}" aria-label="라운딩 날짜 고르기">
+      </label>
+      <button type="button" class="ctx-chip" data-action="golf-tee" aria-label="티업시간 고르기, 지금 ${esc(teeText)}" title="${esc(teeText)}">
+        ${icon('clock')}<span>${esc(teeText)}</span>
+      </button>
+      ${wx.icon ? `<button type="button" class="ctx-chip ctx-wx ${wx.wet ? 'is-wet' : ''}" data-action="open-weather" data-id="@golf-origin" aria-label="${esc(weatherLabel)} 일기예보 보기" title="${esc(weatherLabel)}">${weatherContents}</button>`
+        : `<div class="ctx-chip ctx-wx" title="${esc(weatherLabel)}">${weatherContents}</div>`}
+    </div>`;
+}
+
+export function renderGolf(state, data, weather = null, rounds = null) {
   const g = state.ui.golf;
   const head = `
     <div class="toggle wide golf-toggle" role="group" aria-label="국내·해외">
@@ -82,15 +123,14 @@ export function renderGolf(state, data) {
     </div>`;
   if (data === undefined) return `${head}<div class="empty mt"><b>골프 자료를 불러오는 중…</b></div>`;
   if (!data) return `${head}<div class="empty mt"><b>골프 자료를 불러오지 못했어요.</b><span>인터넷 연결을 확인하고 다시 열어 주세요.</span></div>`;
-  return head + (g.mode === 'abroad' ? abroad(state, data) : domestic(state, data));
+  return head + (g.mode === 'abroad' ? abroad(state, data) : domestic(state, weather, rounds || domesticGolfResults(state, data)));
 }
 
-function domestic(state, data) {
+export function domesticGolfResults(state, data) {
   const g = state.ui.golf;
   const days = golfDays(data, todayISO());
-  if (!days.length) return '<div class="empty mt"><b>지금 볼 수 있는 날짜 자료가 없어요.</b><span>자료는 매일 새로 모아요.</span></div>';
   // 날짜는 마이 탭 "가는 날짜"처럼 달력에서 고른다. 처음에는 마이 탭에서 정한 가는 날짜를 쓴다.
-  const day = g.day && g.day >= todayISO() ? g.day : state.profile.date;
+  const day = domesticRoundDate(state);
   const inRange = days.includes(day);
   const origin = state.profile.origin;
   const tee = teeList(g);
@@ -98,19 +138,16 @@ function domestic(state, data) {
   const withFuel = g.domFuel !== false; // "🚗 교통비 포함"(기본 켜짐). 끄면 교통비 없이 골프 비용만
   const rows = inRange && !waiting ? golfDomestic(data, { origin, day, maxMin: g.maxMin, car: withFuel ? state.profile.car : null, tee }) : [];
   const shown = rows.slice(0, g.max || 20);
+  return { days, day, inRange, origin, tee, waiting, withFuel, rows, shown };
+}
+
+function domestic(state, weather, { days, day, inRange, origin, tee, waiting, withFuel, rows, shown }) {
+  const g = state.ui.golf;
+  if (!days.length) return '<div class="empty mt"><b>지금 볼 수 있는 날짜 자료가 없어요.</b><span>자료는 매일 새로 모아요.</span></div>';
   return `
-    <div class="pick-panel golf-panel">
-    <div class="golf-when">
-      <div class="field">
-        <span class="field-label">라운딩 일정</span>
-        ${datePill(day, { min: todayISO(), field: 'golf-date', id: 'golf-date', label: '라운딩 일정 고르기' })}
-      </div>
-      <div class="field">
-        <span class="field-label">티업 시간</span>
-        <button type="button" class="input golf-loc-btn golf-tee-btn" data-action="golf-tee" aria-label="티업 시간 고르기, 지금 ${esc(teeLabel(tee))}">${CLOCK}<span>${esc(teeLabel(tee))}</span></button>
-      </div>
-    </div>
-    <div class="pick-row pick-time"><div class="chips golf-times" role="group" aria-label="차로 몇 시간까지">
+    <div class="pick-panel golf-panel golf-dom-panel" role="group" aria-label="국내 골프 검색 조건">
+    ${roundBar(day, tee, origin, weather)}
+    <div class="pick-row pick-time"><div class="chips golf-times" role="group" aria-label="가는 시간, 차로 몇 시간까지">
       ${GOLF_TIMES.map((m) => `<button type="button" class="chip ${m === g.maxMin ? 'is-on' : ''}" data-action="golf-time" data-v="${m}" aria-pressed="${m === g.maxMin}">${hm(m)}</button>`).join('')}
     </div></div>
     </div>
@@ -121,7 +158,7 @@ function domestic(state, data) {
         <button type="button" class="golf-loc-mini" data-action="golf-loc" aria-label="출발 지역 바꾸기, 지금 ${esc(origin.name || '내 위치')}">${PIN}<span>${esc(origin.name || '내 위치')}</span></button>
       </div>
     </div>
-    ${waiting ? '<div class="empty"><b>티업 시간별 가격을 불러오는 중…</b></div>' : rows.length ? `<ol class="list golf-list">${shown.map((r, i) => domCard(r, day, i + 1)).join('')}</ol>
+    ${waiting ? '<div class="empty"><b>티업 시간별 가격을 불러오는 중…</b></div>' : rows.length ? `<ol class="list golf-list">${shown.map((r, i) => domCard(r, day, i + 1, weather)).join('')}</ol>
       ${rows.length > shown.length ? `<button type="button" class="btn-secondary more-btn" data-action="golf-more">더 보기 · 다음 ${Math.min(20, rows.length - shown.length)}곳 (남은 ${rows.length - shown.length}곳)</button>` : ''}`
       : inRange ? `<div class="empty"><b>${hm(g.maxMin)} 안에 이 날${tee.length ? ` ${esc(teeLabel(tee))}` : ''} 가격이 올라온 골프장이 없어요.</b><span>${tee.length ? '티업 시간을 바꾸거나 "무관"으로 보세요.' : '시간을 늘리거나 다른 날짜를 골라 보세요.'}</span></div>`
       : `<div class="empty"><b>이 날짜는 아직 가격 자료가 없어요.</b><span>가격은 앞으로 ${days.length}일(${dayLabel(days[0])} ~ ${dayLabel(days[days.length - 1])})치를 매일 모아요.</span></div>`}`;
@@ -174,15 +211,17 @@ function costBreakShort(cost, fuel) {
   return parts.join('+');
 }
 
-function domCard({ c, cost, drive, fuel, sum }, day, rank) {
+function domCard({ c, cost, drive, fuel, sum }, day, rank, weather) {
+  const wx = roundWeather(day, c, weather);
   return `
     <li class="golf-item">
-      <button type="button" class="card golf-card" data-action="golf-open" data-id="${esc(c.id)}" aria-label="${rank}위 ${esc(c.name)} 상세 보기">
+      <button type="button" class="card golf-card" data-action="golf-open" data-id="${esc(c.id)}" aria-label="${rank}위 ${esc(c.name)} 상세 보기, 골프장 날씨 ${esc(wx.text)}">
         <span class="pcard-rank golf-no ${rank === 1 ? 'is-top' : ''}" aria-hidden="true">${rank}</span>
         <span class="card-body">
           <span class="card-title">${esc(c.name)}${cost.deal ? ` <span class="golf-deal">${esc(dealText(cost.deal))}</span>` : ''}</span>
           <span class="card-meta">${esc(c.area.replace('>', '·'))}${c.holes ? ` · ${c.holes}홀` : ''}</span>
           <span class="card-meta golf-drive ${drive.kind}" data-fit>${esc(driveText(drive))} ${drive.kind === 'kakao' ? '' : '<em>추정</em>'}</span>
+          <span class="card-meta golf-local-wx${wx.wet ? ' is-wet' : ''}">${wxText(wx)}</span>
           <span class="golf-price" data-fit><b>${won(sum ?? cost.total)}</b> <small>1인 총비용</small>${cost.time ? ` <span class="golf-time">${esc(cost.time)} 티오프</span>` : ''}</span>
         </span>
         ${thumb(c.photo)}
@@ -262,15 +301,20 @@ function courseInfoBox(c) {
 }
 
 /** 국내 골프장 상세 창 */
-export function golfSheet(state, data, id) {
+export function golfSheet(state, data, id, weather = null, rounds = null) {
   const c = (data?.domestic || []).find((x) => x.id === id);
   if (!c) return '';
   const g = state.ui.golf;
-  const day = g.day && g.day >= todayISO() ? g.day : state.profile.date;
+  const day = domesticRoundDate(state);
   const tee = teeList(g);
-  const cost = (tee.length && hourCost(c, day, tee)) || c.days?.[day];
-  const drive = golfDrive(c, state.profile.origin);
-  const fuel = g.domFuel !== false ? transportCost(drive, state.profile.car, data.fuel, day) : null;
+  const row = rounds?.rows.find((r) => r.c.id === id);
+  const cost = row?.cost || (tee.length && hourCost(c, day, tee)) || c.days?.[day];
+  const drive = row?.drive || golfDrive(c, state.profile.origin);
+  const fuel = row ? row.fuel : g.domFuel !== false ? transportCost(drive, state.profile.car, data.fuel, day) : null;
+  const wx = roundWeather(day, c, weather);
+  const priceNote = cost ? (fuel ? '1인·교통 포함'
+    : cost.missing?.length ? '1인·일부 제외' : cost.estimated?.length ? '1인 예상가' : '1인 총비용') : '';
+  const forecastLabel = `${dayLabel(day)} 골프장 부근 날씨: ${wx.text}`;
   const offers = cost ? [...cost.offers].sort((a, b) => (a[3] ?? a[1]) - (b[3] ?? b[1])) : [];
   const q = encodeURIComponent(c.name);
   const gmAt = (data.sources || []).find((x) => x.id === 'gm')?.cachedFrom;
@@ -282,10 +326,11 @@ export function golfSheet(state, data, id) {
       </div>
     </div>
     ${photoSlides(c)}
-    <div class="stats">
-      <div class="stat"><b>${cost ? won(cost.total + (fuel?.perPerson || 0)) : '-'}</b><span>1인 ${cost ? (fuel ? '총비용(교통비 포함)' : esc(costLabel(cost))) : '가격 없음'}</span></div>
-      <div class="stat"><b>${esc(formatMin(drive.min))}</b><span>${drive.kind === 'kakao' ? '차로(카카오 길찾기)' : '차로(직선거리 추정)'}</span></div>
-      <div class="stat"><b>${c.grade ? c.grade : '-'}</b><span>평점(티스캐너)</span></div>
+    <div class="stats golf-dom-stats" role="group" aria-label="금액, 가는시간, 평점, 날씨">
+      <div class="stat"><span>금액</span><b>${cost ? won(row?.sum ?? (cost.total + (fuel?.perPerson || 0))) : '정보 없음'}</b><span>${priceNote}</span></div>
+      <div class="stat"><span>가는시간</span><b>${esc(formatMin(drive.min))}</b><span>${drive.kind === 'kakao' ? '차로 · 카카오' : '차로 · 추정'}</span></div>
+      <div class="stat"><span>평점</span><b>${c.grade ? esc(c.grade) : '정보 없음'}</b><span>${c.grade ? '티스캐너' : ''}</span></div>
+      <div class="stat" title="${esc(forecastLabel)}"><span>날씨</span><b class="golf-local-wx${wx.wet ? ' is-wet' : ''}">${wxText({ ...wx, text: wx.value || wx.text })}</b><span>${wx.value ? esc(wx.condition) : ''}</span></div>
     </div>
     ${cost ? `<p class="desc"><b>${esc(dayLabel(day))} 1인 비용${cost.time ? ` · ${esc(cost.time)} 티오프` : ''}</b>${cost.deal ? ` <span class="golf-deal">${esc(dealText(cost.deal))}</span>` : ''}<span class="golf-break-d" data-fit>${esc(costBreak(cost))}${fuel ? `+교통비 ${esc(won(fuel.perPerson))}` : ''}${SRC[cost.src] ? `(${SRC[cost.src]})` : ''}</span></p>
     ${fuel ? `<p class="muted golf-fuel">교통비 ${won(fuel.total)} = ${state.profile.car.fuel === 'ev' ? '충전비' : '주유비'} ${won(fuel.fuel)}(왕복 ${fuel.roundKm}km ÷ 연비 ${state.profile.car.eff}km/${fuel.unit} × ${FUEL_LABEL[state.profile.car.fuel]} ${won(fuel.price)}/${fuel.unit}) + ${fuel.tollKnown ? `통행료 ${won(fuel.toll)}(왕복, 카카오 길찾기${fuel.evRate ? ` · 전기차 ${Math.round(fuel.evRate * 100)}% 감면, 원래 ${won(fuel.tollFull)}` : ''})` : `통행료 ${drive.kind === 'kakao' ? '정보 준비 중' : '모름(지도·현재 위치 출발은 거점 도시 길찾기만 통행료를 알려 줘요)'}`}${state.profile.car.fuel === 'ev' ? ' (전기 요금: 기후에너지환경부 공공 완속 충전요금 기준 고정값, 집·민간 충전기는 다를 수 있어요)' : data.fuel?.date ? ` (가격 ${esc(data.fuel.date)} ${esc(data.fuel.src || '')})` : ''}</p>` : `<p class="muted golf-fuel">마이 탭 "내 차 연비"에 연료와 연비를 적으면 왕복 교통비(주유비+통행료)도 더해져요.</p>`}` : `<p class="desc">${esc(dayLabel(day))}에는 올라온 가격이 없어요.</p>`}

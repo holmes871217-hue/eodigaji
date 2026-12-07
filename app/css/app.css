@@ -1032,6 +1032,17 @@ svg { flex: none; }
 /* 골픽: 날짜·티업 + 이동시간을 흰 판에 */
 .golf-panel { margin-top: 12px; padding: 10px 10px 6px; }
 .golf-panel .golf-when { margin: 0; }
+.golf-round-bar { display: grid; grid-template-columns: 0.92fr 1.16fr 1fr; }
+.golf-round-bar .ctx-chip { gap: 4px; min-height: 42px; padding: 0 5px; color: var(--ink); }
+.golf-round-bar .ctx-chip svg, .golf-round-bar .ctx-chip i { flex: none; }
+.golf-round-bar .ctx-chip span { min-width: 0; }
+.golf-round-bar .ctx-chip i { font-style: normal; font-size: 15px; }
+.golf-round-bar .ctx-chip.is-wet { color: #0b4f7a; }
+.golf-dom-panel { padding: 5px 5px 4px; }
+.golf-dom-panel .golf-round-bar { margin: 0; box-shadow: none; background: #f1f5fd; border-radius: 22px; }
+.golf-dom-panel .pick-row.pick-time { margin-top: 5px; padding: 5px 2px 2px; }
+.golf-dom-panel .golf-times { display: grid; grid-template-columns: 1fr 1.2fr 1fr 1.2fr 1fr; gap: 2px; }
+.view .golf-dom-panel .golf-times .chip { min-width: 0; justify-content: center; font-size: clamp(11px, 3.7vw, 13px); }
 .golf-panel .golf-nights { padding: 8px 0 0; margin: 0; }
 .golf-panel .golf-trip { margin: 6px 4px 4px; font-size: 12px; }
 .golf-panel .pick-time { margin-top: 10px; }
@@ -1470,3 +1481,30 @@ svg { flex: none; }
 .pl-bivy-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; white-space: nowrap; }
 .pl-bivy-row em { font-style: normal; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
 .pl-bivy-row .btn-mini { flex: none; }
+
+/* 국내 골프: 카드·상세의 선택 날짜 골프장 지역 예보 */
+.golf-local-wx { color: var(--ink-2); }
+.golf-local-wx.is-wet { color: #0b4f7a; }
+.golf-local-wx i { font-style: normal; }
+.golf-dom-stats {
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, 1.1fr) minmax(0, .73fr) minmax(0, 1.04fr);
+  gap: 0;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+}
+.golf-dom-stats .stat {
+  min-width: 0;
+  padding: 8px 2px;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  border-radius: 0;
+  background: transparent;
+}
+.golf-dom-stats .stat + .stat { border-left: 1px solid var(--line); }
+.golf-dom-stats .stat b {
+  line-height: 1.2;
+  font-size: clamp(11px, 3.8vw, 16px);
+  white-space: nowrap;
+  letter-spacing: -.035em;
+}
+.golf-dom-stats .stat span { font-size: clamp(10px, 2.7vw, 12px); white-space: nowrap; }
