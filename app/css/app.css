@@ -1463,3 +1463,7 @@ svg { flex: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sl-tag.sl-live { color: #4ade80; } :root:not([data-theme="light"]) .sl-tag.sl-rack { color: #93c5fd; } }
 :root[data-theme="dark"] .sl-tag.sl-live { color: #4ade80; }
 :root[data-theme="dark"] .sl-tag.sl-rack { color: #93c5fd; }
+/* 항공일정으로 비박처리 (빨간 글씨) */
+.pl-bivy { font-style: normal; font-weight: 700; color: #dc2626; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pl-bivy { color: #f87171; } }
+:root[data-theme="dark"] .pl-bivy { color: #f87171; }
