@@ -1,6 +1,6 @@
 {
  "source": "골프몬 해외투어 목록(https://www.golfmon.net/overseas/tour), 서울 서버(플레이라이트)",
- "collectedAt": "2026-12-07T07:30:57.675Z",
+ "collectedAt": "2026-12-07T09:50:00.377Z",
  "items": [
   {
    "city": "괌",
@@ -2989,33 +2989,6 @@
    "to": "03.31",
    "air": "대한항공",
    "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261201_c5cadb80b4c24ec0bfa0139443cc0ba9.png"
-  },
-  {
-   "city": "하이난",
-   "title": "[하이난] #인천출발 #청주출발 - 해남도 명문코스 삼공리 (5성급 풀만호텔-야외온천 포함)",
-   "price": 1499000,
-   "from": "10.23",
-   "to": "10.31",
-   "air": "트리니티항공(구 티웨이)",
-   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261201_329c9135476a4866913ef8544fd31af3.png"
-  },
-  {
-   "city": "해남도",
-   "title": "[해남도] #모두포함 #영실장추천 - 하이난 최고갓심비 미란/고염전 2색골프",
-   "price": 1449000,
-   "from": "11.01",
-   "to": "02.28",
-   "air": "중국해남항공",
-   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261201_cf14aab9c16445a2aa2cef17551a76d1.png"
-  },
-  {
-   "city": "미야자키",
-   "title": "[미야자키] 평일엔 27홀이 기본? 일본 겨울 골프 가성비 끝판왕 모치오CC 2박3일~7박8일 귀국일 18홀",
-   "price": 870000,
-   "from": "11.11",
-   "to": "04.01",
-   "air": "이스타항공",
-   "img": ""
   }
  ]
 }
