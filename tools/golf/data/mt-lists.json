@@ -243,7 +243,7 @@
    "reviewCount": 1210,
    "displayDistanceStringSimple": "스쿰빗(나나-플런칫) 에서 50km  (60분)",
    "mainImg": "https://product.monkeytravel.com/1076764980/0ae3626c42e978777bf6421dcfdedc6b.jpg_2.jpg",
-   "lowPrice": "152587",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2360,7 +2360,7 @@
    "reviewCount": 70,
    "displayDistanceStringSimple": "치앙라이 시내 에서 14km  (20분)",
    "mainImg": "https://product.monkeytravel.com/992654496/3cf2c06624acc560525efe46ae2ad676.jpg_2.jpg",
-   "lowPrice": "44759",
+   "lowPrice": "81380",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4160,7 +4160,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462841075/1/20260724/6313e1067c01a030c5cd58c5814b8a5a.png_2.jpg",
-   "lowPrice": "81380",
+   "lowPrice": "103759",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4523,7 +4523,7 @@
    "reviewCount": 2,
    "displayDistanceStringSimple": "메인스테이션 에서 60km  (62분)",
    "mainImg": "https://product.monkeytravel.com/1076764271/19ca5598e103452cf76530e8b57684ef.jpg_2.jpg",
-   "lowPrice": "135030",
+   "lowPrice": "141781",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -5272,7 +5272,7 @@
    "reviewCount": 38,
    "displayDistanceStringSimple": "니노이아퀴노(마닐라) 에서 74.4km  (110분)",
    "mainImg": "https://product.monkeytravel.com/1076735458/139764a6e5f49df021ec59d50a1a61d5.jpg_2.jpg",
-   "lowPrice": "0",
+   "lowPrice": "56325",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -5894,7 +5894,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "니노이아퀴노(마닐라) 에서 64.7km  (90분)",
    "mainImg": "https://product.monkeytravel.com/2000001132/1/20250805/d45714900cbbf4c4356bf4ec7cbb2ec8.jpg_2.jpg",
-   "lowPrice": "0",
+   "lowPrice": "180240",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -5920,7 +5920,7 @@
    "reviewCount": 4,
    "displayDistanceStringSimple": "니노이아퀴노(마닐라) 에서 36.3km  (100분)",
    "mainImg": "https://product.monkeytravel.com/2000001128/1/20250805/636af2e84c1db8cf533ab35b9a65e058.jpg_2.jpg",
-   "lowPrice": "0",
+   "lowPrice": "51819",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -5972,7 +5972,7 @@
    "reviewCount": 1,
    "displayDistanceStringSimple": "클락 국제공항 에서 76.8km  (65분)",
    "mainImg": "https://product.monkeytravel.com/1076744623/1076991c1852adc45253fbabba0f03b2.jpg_2.jpg",
-   "lowPrice": "207276",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6285,7 +6285,7 @@
    "reviewCount": 286,
    "displayDistanceStringSimple": "하노이 시내 에서 47km  (80분)",
    "mainImg": "https://product.monkeytravel.com/1076765220/ae14d3bc666ec5b42fdf92beed40d2d4.jpg_2.jpg",
-   "lowPrice": "139505",
+   "lowPrice": "153182",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6415,7 +6415,7 @@
    "reviewCount": 143,
    "displayDistanceStringSimple": "하노이 시내 에서 45km  (75분)",
    "mainImg": "https://product.monkeytravel.com/1076765244/9da7a1f6949beb37c70761a2a424b13d.jpg_2.jpg",
-   "lowPrice": "149352",
+   "lowPrice": "109416",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6649,7 +6649,7 @@
    "reviewCount": 93,
    "displayDistanceStringSimple": "하노이 시내 에서 40km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076775327/97feb5171a5a61c17ec125c8b4dfc699.jpg_2.jpg",
-   "lowPrice": "94644",
+   "lowPrice": "139505",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6753,7 +6753,7 @@
    "reviewCount": 155,
    "displayDistanceStringSimple": "하노이 시내 에서 41km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076765236/a1c122d13ac534785cf83a6fa4f9da7a.jpg_2.jpg",
-   "lowPrice": "87532",
+   "lowPrice": "89721",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6883,7 +6883,7 @@
    "reviewCount": 30,
    "displayDistanceStringSimple": "하노이 시내 에서 85km  (150분)",
    "mainImg": "https://product.monkeytravel.com/1076765239/bc135ea36cd5e11597f4a4b755d7d039.jpg_2.jpg",
-   "lowPrice": "103945",
+   "lowPrice": "114886",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6986,7 +6986,7 @@
    "reviewCount": 106,
    "displayDistanceStringSimple": "하노이 시내 에서 49km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076765237/0f86057edda2c2cbbb8c3fc7817b7af8.jpg_2.jpg",
-   "lowPrice": "95739",
+   "lowPrice": "112151",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7012,7 +7012,7 @@
    "reviewCount": 30,
    "displayDistanceStringSimple": "하노이 시내 에서 60km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076765243/81f5297fd46cf0e385aef653073e0b50.jpg_2.jpg",
-   "lowPrice": "114886",
+   "lowPrice": "93003",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7219,7 +7219,7 @@
    "reviewCount": 22,
    "displayDistanceStringSimple": "1군 에서 50km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076869339/cfd2db8866ce2de586ec38f24e647e88.jpg_2.jpg",
-   "lowPrice": "90268",
+   "lowPrice": "62914",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7401,7 +7401,7 @@
    "reviewCount": 4,
    "displayDistanceStringSimple": "하노이 시내 에서 60km  (150분)",
    "mainImg": "https://product.monkeytravel.com/1076869346/b8a7e7f648deca87f7b72f8264771baa.jpg_2.jpg",
-   "lowPrice": "93003",
+   "lowPrice": "120357",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -8410,7 +8410,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462848656/1/20261112/4718c98086ada7e6aaab166914f264da.png_2.jpg",
-   "lowPrice": "0",
+   "lowPrice": "102215",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -9758,7 +9758,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835853/1/20260321/41f52ffac4e901c7c72140d4a37f65f3.jpg_2.jpg",
-   "lowPrice": "123291",
+   "lowPrice": "127456",
    "lowPriceCurrency": "KRW"
   },
   {
