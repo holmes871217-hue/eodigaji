@@ -88,9 +88,10 @@ function roundWeather(day, place, weather) {
       : key && (weather === null || weather?.pending?.(key)) ? '불러오는 중' : '예보 없음',
   };
   const wet = badness(d) >= 0.35;
-  const value = wet && Number.isFinite(d.pop) ? `${Math.round(d.pop)}%`
-    : Number.isFinite(d.tmax) ? `${Math.round(d.tmax)}°` : '';
-  return { icon: info.icon, condition: info.text, value, text: [info.text, value].filter(Boolean).join(' '), wet };
+  const tmax = Number.isFinite(d.tmax) ? Math.round(d.tmax) : null;
+  const pop = Number.isFinite(d.pop) ? Math.round(d.pop) : null;
+  const value = wet && pop !== null ? `${pop}%` : tmax !== null ? `${tmax}°` : '';
+  return { icon: info.icon, condition: info.text, tmax, pop, value, text: [info.text, value].filter(Boolean).join(' '), wet };
 }
 
 const wxText = (wx) => `${wx.icon ? `<i aria-hidden="true">${wx.icon}</i> ` : ''}${esc(wx.text)}`;
@@ -213,15 +214,20 @@ function costBreakShort(cost, fuel) {
 
 function domCard({ c, cost, drive, fuel, sum }, day, rank, weather) {
   const wx = roundWeather(day, c, weather);
+  const temp = wx.tmax != null ? `${wx.tmax}°` : '–';
+  const rain = wx.pop != null ? `${wx.pop}%` : '–';
+  const wxLabel = wx.icon ? `${wx.condition}, 최고기온 ${wx.tmax != null ? `${wx.tmax}도` : '정보 없음'}, 강수확률 ${wx.pop != null ? rain : '정보 없음'}` : wx.text;
   return `
     <li class="golf-item">
-      <button type="button" class="card golf-card" data-action="golf-open" data-id="${esc(c.id)}" aria-label="${rank}위 ${esc(c.name)} 상세 보기, 골프장 날씨 ${esc(wx.text)}">
+      <button type="button" class="card golf-card" data-action="golf-open" data-id="${esc(c.id)}" aria-label="${rank}위 ${esc(c.name)} 상세 보기, 골프장 날씨 ${esc(wxLabel)}">
         <span class="pcard-rank golf-no ${rank === 1 ? 'is-top' : ''}" aria-hidden="true">${rank}</span>
+        <span class="golf-wx-badge${wx.wet ? ' is-wet' : ''}" aria-hidden="true" title="${esc(wxLabel)}">
+          ${wx.icon ? `<span class="golf-wx-icon">${wx.icon}</span><span class="golf-wx-values">${temp} · ${rain}</span>` : `<span class="golf-wx-values">${esc(wx.text)}</span>`}
+        </span>
         <span class="card-body">
           <span class="card-title">${esc(c.name)}${cost.deal ? ` <span class="golf-deal">${esc(dealText(cost.deal))}</span>` : ''}</span>
           <span class="card-meta">${esc(c.area.replace('>', '·'))}${c.holes ? ` · ${c.holes}홀` : ''}</span>
           <span class="card-meta golf-drive ${drive.kind}" data-fit>${esc(driveText(drive))} ${drive.kind === 'kakao' ? '' : '<em>추정</em>'}</span>
-          <span class="card-meta golf-local-wx${wx.wet ? ' is-wet' : ''}">${wxText(wx)}</span>
           <span class="golf-price" data-fit><b>${won(sum ?? cost.total)}</b> <small>1인 총비용</small>${cost.time ? ` <span class="golf-time">${esc(cost.time)} 티오프</span>` : ''}</span>
         </span>
         ${thumb(c.photo)}
