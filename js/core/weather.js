@@ -7,7 +7,7 @@ import { addDays, todayISO } from './dates.js';
 
 export const FORECAST_DAYS = 16;
 const TTL_MS = 3 * 3600e3;
-const KEY = 'eodigaji.weather.v1';
+const KEY = 'eodigaji.weather.v2';
 
 /** 실내(in) / 둘 다(mix) / 야외(out).
  *  순서: ① 장소가 직접 정한 env → ② 이름 말 → ③ 카카오 세부분류(sub) → ④ 소개글(overview)의 실내·야외 단어 → ⑤ 분류(cat) 기본값. */
@@ -109,7 +109,7 @@ export async function loadWeather(points, fetchFn = fetch, have = null) {
     arr.forEach((o, n) => {
       const t = o?.daily?.time || [];
       const day = {};
-      t.forEach((date, k) => { day[date] = { pop: o.daily.precipitation_probability_max?.[k] ?? 0, mm: o.daily.precipitation_sum?.[k] ?? 0, code: o.daily.weather_code?.[k], tmax: o.daily.temperature_2m_max?.[k], tmin: o.daily.temperature_2m_min?.[k] }; });
+      t.forEach((date, k) => { day[date] = { pop: o.daily.precipitation_probability_max?.[k] ?? null, mm: o.daily.precipitation_sum?.[k] ?? 0, code: o.daily.weather_code?.[k], tmax: o.daily.temperature_2m_max?.[k], tmin: o.daily.temperature_2m_min?.[k] }; });
       cells[part[n]] = day;
     });
   }

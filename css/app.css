@@ -1508,3 +1508,24 @@ svg { flex: none; }
   letter-spacing: -.035em;
 }
 .golf-dom-stats .stat span { font-size: clamp(10px, 2.7vw, 12px); white-space: nowrap; }
+
+
+/* 국내 골프 카드의 우상단 날씨: 순위 배지 반대쪽에서 사진 모서리에 겹친다. */
+.golf-wx-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  min-width: 58px;
+  padding: 4px 6px 5px;
+  border: 2px solid var(--surface);
+  border-radius: 13px;
+  background: var(--bg);
+  color: var(--ink-2);
+  line-height: 1.1;
+}
+.golf-wx-badge.is-wet { color: var(--ink); }
+.golf-wx-icon { font-size: 19px; line-height: 1; }
+.golf-wx-values { font-size: 11px; font-weight: 700; white-space: nowrap; }
