@@ -3549,7 +3549,7 @@
   "meter": 6344
  },
  "316": {
-  "at": 1796248382094,
+  "at": 1796857903879,
   "addr": "경상남도 김해시 삼방동 산1",
   "tel": "055-337-0091",
   "holes": 45,
@@ -3559,12 +3559,14 @@
   "weekend": 250000,
   "type": "멤버쉽",
   "photos": [
-   "https://media.golfzoncounty.com/teescaner/data/base/golf/etc/20180205/201803663709612_1.PNG"
+   "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20261207/58958aacc3f53957_202612071538386471.jpg",
+   "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20261207/8e5456f3a4109adb_202612071538391651.jpg",
+   "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20261207/5216059217ce14e0_202612071538393881.jpg"
   ],
   "meter": 12977
  },
  "317": {
-  "at": 1796248382094,
+  "at": 1796857903879,
   "addr": "경상남도 김해시 삼방동 산1",
   "tel": "055-337-0091",
   "holes": 9,
@@ -3574,11 +3576,9 @@
   "weekend": 100000,
   "type": "퍼블릭",
   "photos": [
-   "https://media.golfzoncounty.com/teescaner/data/ccphoto/398_00001_13da27b4_38dc_42ef_b5d4_c9628df9e3a6.jpg",
-   "https://media.golfzoncounty.com/teescaner/data/ccphoto/398_00001_1842c59c_121d_4f45_b19b_844572fa2153.jpg",
-   "https://media.golfzoncounty.com/teescaner/data/ccphoto/398_00001_1fc36b93_ae9d_448d_a809_31d48889ed6a.jpg",
-   "https://media.golfzoncounty.com/teescaner/data/ccphoto/398_00001_25fd77e2_9636_4748_a7bc_fcfb664505b4.jpg",
-   "https://media.golfzoncounty.com/teescaner/data/ccphoto/398_00001_277074e0_e95a_437c_96c6_afa01091a9e8.jpg"
+   "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20261207/fe05224623189653_202612071541360081.jpg",
+   "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20261207/d474e67f8654c7f9_202612071541361861.jpg",
+   "https://media.golfzoncounty.com/teescaner/v2/T_GOLFCLUB/20261207/4a0099aaea0d8042_202612071541363491.jpg"
   ],
   "meter": 12977
  },
