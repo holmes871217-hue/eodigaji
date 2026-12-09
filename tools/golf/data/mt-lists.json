@@ -2326,7 +2326,7 @@
    "longitude": "99.9734677",
    "grade": 3,
    "reviewRatingAvg": "4.1",
-   "reviewCount": 176,
+   "reviewCount": 177,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654659/3bda49177c2c4e7f7f70f5a73dd4f399.jpg_2.jpg",
    "lowPrice": "57330",
@@ -6334,7 +6334,7 @@
    "longitude": "106.8950130",
    "grade": 4.5,
    "reviewRatingAvg": "4.7",
-   "reviewCount": 505,
+   "reviewCount": 506,
    "displayDistanceStringSimple": "1군 에서 45km  (100분)",
    "mainImg": "https://product.monkeytravel.com/1076765091/23df12fc1e3ebe6731fe0098c45cc594.jpg_2.jpg",
    "lowPrice": "131359",
@@ -6906,7 +6906,7 @@
    "longitude": "106.9983945",
    "grade": 4,
    "reviewRatingAvg": "4.2",
-   "reviewCount": 64,
+   "reviewCount": 65,
    "displayDistanceStringSimple": "1군 에서 46km  (100분)",
    "mainImg": "https://product.monkeytravel.com/1076765102/70e48000af42af439760cc9a3712cd49.jpg_2.jpg",
    "lowPrice": "101003",
@@ -7216,7 +7216,7 @@
    "longitude": "106.3419125",
    "grade": 4.5,
    "reviewRatingAvg": "4.6",
-   "reviewCount": 22,
+   "reviewCount": 23,
    "displayDistanceStringSimple": "1군 에서 50km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076869339/cfd2db8866ce2de586ec38f24e647e88.jpg_2.jpg",
    "lowPrice": "63471",
@@ -8185,6 +8185,32 @@
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835274/1/20260126/d4149dc8f8669168dfe6934348854753.jpg_2.jpg",
    "lowPrice": "94406",
+   "lowPriceCurrency": "KRW"
+  },
+  {
+   "product_id": 11462849479,
+   "productName": "치바 버디 클럽",
+   "menuJson": [
+    {
+     "m1": "golf",
+     "m2": "narita-haneda",
+     "m3": "chiba"
+    }
+   ],
+   "region": {
+    "country": "일본",
+    "city": "간토 지역(도쿄 근교)",
+    "city_id": "615",
+    "town": "지바"
+   },
+   "latitude": "35.6187486",
+   "longitude": "140.2744407",
+   "grade": 4,
+   "reviewRatingAvg": "0",
+   "reviewCount": 0,
+   "displayDistanceStringSimple": "",
+   "mainImg": "https://product.monkeytravel.com/11462849479/1/20261209/6776194ee115b36c204e45347e158c96.jpg_2.jpg",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
