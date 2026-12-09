@@ -1,15 +1,24 @@
 {
  "source": "골프몬 해외투어 목록(https://www.golfmon.net/overseas/tour), 서울 서버(플레이라이트)",
- "collectedAt": "2026-12-08T23:09:43.731Z",
+ "collectedAt": "2026-12-09T01:08:29.534Z",
  "items": [
   {
-   "city": "하이난",
-   "title": "[하이난] #미션힐스 남(南)코스 골프패키지 - 180홀 10개코스 보유한 미션힐스왕국",
-   "price": 1390000,
+   "city": "비엔티안",
+   "title": "[비엔티안] 힐링까지 한 번에 즐기는 3박 5일",
+   "price": 950000,
    "from": null,
    "to": null,
    "air": null,
    "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/banner/20260731_b24675c935024ddb87435bba2d72e84c.jpg"
+  },
+  {
+   "city": "하이난",
+   "title": "[하이난] 아름다운 해변과 현지 야시장의 힐링타임",
+   "price": 1190000,
+   "from": "12.09",
+   "to": "03.31",
+   "air": "중국해남항공",
+   "img": ""
   },
   {
    "city": "나리타",
@@ -3007,15 +3016,6 @@
    "to": "03.31",
    "air": "진에어",
    "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261202_337f9cfaaed1441a80e569ab34deebe5.png"
-  },
-  {
-   "city": "큐슈",
-   "title": "[큐슈] 시모노세키 시내호텔 1인실 - 명문 2색코스 (주중체류일 9홀서비스 포함)",
-   "price": 779000,
-   "from": "10.05",
-   "to": "12.31",
-   "air": "진에어",
-   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261202_08ccbc01098048839509b405246f7495.png"
   }
  ]
 }
