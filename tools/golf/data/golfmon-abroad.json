@@ -1,15 +1,24 @@
 {
  "source": "골프몬 해외투어 목록(https://www.golfmon.net/overseas/tour), 서울 서버(플레이라이트)",
- "collectedAt": "2026-12-10T06:00:29.967Z",
+ "collectedAt": "2026-12-10T07:58:52.942Z",
  "items": [
   {
-   "city": "큐슈",
-   "title": "[큐슈] 시모노세키 시내호텔 1인실 - 명문 2색코스 (주중체류일 9홀서비스 포함)",
-   "price": 1099000,
+   "city": "가고시마",
+   "title": "[가고시마] 12월 선발권기준 남국의 가고시마",
+   "price": 1240000,
    "from": null,
    "to": null,
    "air": null,
    "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/banner/20260729_b0a9f6f8018d4a72ae0114e0f6152a9c.png"
+  },
+  {
+   "city": "가고시마",
+   "title": "[가고시마] 주중27홀 #1인1실무료 #수하물20KG제공",
+   "price": 1200000,
+   "from": "10.25",
+   "to": "04.30",
+   "air": "이스타항공",
+   "img": ""
   },
   {
    "city": "하노이",
@@ -3016,15 +3025,6 @@
    "to": "02.28",
    "air": "이스타항공",
    "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261204_6072c624c24749acad618d7c87bd860d.png"
-  },
-  {
-   "city": "큐슈",
-   "title": "[큐슈] 시모노세키 시내호텔 1인실 - 명문 2색코스 (주중체류일 9홀서비스 포함)",
-   "price": 779000,
-   "from": "10.05",
-   "to": "12.31",
-   "air": "진에어",
-   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261204_5547b972f9af4d97b3001d4357db8995.png"
   }
  ]
 }
