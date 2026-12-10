@@ -121,7 +121,7 @@
    "reviewCount": 2631,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 30km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992654388/da5217dcec57cfc3dc5b12e6e363e27f.jpg_2.jpg",
-   "lowPrice": "85848",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -395,7 +395,7 @@
    "longitude": "98.9581597",
    "grade": 4.5,
    "reviewRatingAvg": "4.4",
-   "reviewCount": 1439,
+   "reviewCount": 1440,
    "displayDistanceStringSimple": "님만해민 에서 25km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076747486/c2ccb7599b99451a5da11c984f4ac20e.jpg_2.jpg",
    "lowPrice": "40880",
@@ -675,7 +675,7 @@
    "reviewCount": 62,
    "displayDistanceStringSimple": "수완나품 공항주변 에서 40km  (50분)",
    "mainImg": "https://product.monkeytravel.com/1076746706/e3f8c9a10d884b33780181c29ca37aab.jpg_2.jpg",
-   "lowPrice": "44968",
+   "lowPrice": "69496",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1129,7 +1129,7 @@
    "reviewCount": "111",
    "displayDistanceStringSimple": "기타 에서 50km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992654463/10c87d849e3bee5a30deb0c9afedeb31.jpg_2.jpg",
-   "lowPrice": "92797",
+   "lowPrice": "109149",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1283,7 +1283,7 @@
    "reviewCount": 43,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654392/b1f88ec15f97a31a895e600e5fc9b7bd.jpg_2.jpg",
-   "lowPrice": "24528",
+   "lowPrice": "30660",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1828,7 +1828,7 @@
    "reviewCount": "1025",
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 40km  (60분)",
    "mainImg": "https://product.monkeytravel.com/1076786441/f0a9064dfc6ce10df41b5822b8bc2253.jpg_2.jpg",
-   "lowPrice": "0",
+   "lowPrice": "118552",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1976,7 +1976,7 @@
    "reviewCount": "1222",
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 61km  (75분)",
    "mainImg": "https://product.monkeytravel.com/992654502/edc5ed9022b6ec9ec77c24314a36ff6e.jpg_2.jpg",
-   "lowPrice": "0",
+   "lowPrice": "118552",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2360,7 +2360,7 @@
    "reviewCount": 70,
    "displayDistanceStringSimple": "치앙라이 시내 에서 14km  (20분)",
    "mainImg": "https://product.monkeytravel.com/992654496/3cf2c06624acc560525efe46ae2ad676.jpg_2.jpg",
-   "lowPrice": "81760",
+   "lowPrice": "102200",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2391,7 +2391,7 @@
    "reviewCount": "136",
    "displayDistanceStringSimple": "파타야 중부 에서 40km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992653382/9620aaef9385d0b035c3397fd7e9c1bd.jpg_2.jpg",
-   "lowPrice": "59276",
+   "lowPrice": "79716",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2452,7 +2452,7 @@
    "reviewCount": "81",
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076864253/73024ddecf17966ea774082e56d60aea.jpg_2.jpg",
-   "lowPrice": "171696",
+   "lowPrice": "212576",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2800,7 +2800,7 @@
    "reviewCount": 88,
    "displayDistanceStringSimple": "파타야 중부 에서 55km  (70분)",
    "mainImg": "https://product.monkeytravel.com/992654533/9943898ec0d9e19c13a801884ec098a8.jpg_2.jpg",
-   "lowPrice": "63364",
+   "lowPrice": "79716",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3483,7 +3483,7 @@
    "reviewCount": "49",
    "displayDistanceStringSimple": "카오야이 에서 27km  (35분)",
    "mainImg": "https://product.monkeytravel.com/992654672/49202da2130cffa4950262c9fe66fed1.jpg_2.jpg",
-   "lowPrice": "77672",
+   "lowPrice": "102200",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4160,7 +4160,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462841075/1/20260724/6313e1067c01a030c5cd58c5814b8a5a.png_2.jpg",
-   "lowPrice": "106288",
+   "lowPrice": "104244",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4289,7 +4289,7 @@
    "reviewCount": 7,
    "displayDistanceStringSimple": "가오슝 에서 29km  (34분)",
    "mainImg": "https://product.monkeytravel.com/1076744542/60a724b9d15e30402e732b178bc47a61.jpg_2.jpg",
-   "lowPrice": "152573",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4315,7 +4315,7 @@
    "reviewCount": 9,
    "displayDistanceStringSimple": "시먼딩 에서 50.8km  (60분)",
    "mainImg": "https://product.monkeytravel.com/1076743374/9b87f85308263152074ff3d57c315625.jpg_2.jpg",
-   "lowPrice": "282125",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4341,7 +4341,7 @@
    "reviewCount": 4,
    "displayDistanceStringSimple": "메인스테이션 에서 52km  (60분)",
    "mainImg": "https://product.monkeytravel.com/1076743382/58e9a25906731c49577c475a2c15efb6.jpg_2.jpg",
-   "lowPrice": "137677",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4367,7 +4367,7 @@
    "reviewCount": 6,
    "displayDistanceStringSimple": "메인스테이션 에서 41.1km  (51분)",
    "mainImg": "https://product.monkeytravel.com/1076743688/1f20440561247b277b20ade9f3971696.jpeg_2.jpg",
-   "lowPrice": "225700",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4393,7 +4393,7 @@
    "reviewCount": 3,
    "displayDistanceStringSimple": "가오슝 에서 45km  (45분)",
    "mainImg": "https://product.monkeytravel.com/1076867946/df77d5658c8c50b5b61bf4d059053f87.jpeg_2.jpg",
-   "lowPrice": "146930",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4419,7 +4419,7 @@
    "reviewCount": 2,
    "displayDistanceStringSimple": "메인스테이션 에서 46km  (40분)",
    "mainImg": "https://product.monkeytravel.com/1076747032/b5bb33c725436660b115464cd40f9637.jpg_2.jpg",
-   "lowPrice": "228182",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4471,7 +4471,7 @@
    "reviewCount": 2,
    "displayDistanceStringSimple": "메인스테이션 에서 56km  (48분)",
    "mainImg": "https://product.monkeytravel.com/1076743401/dccc4ee8852cb017d2cf0955fe027b6e.jpg_2.jpg",
-   "lowPrice": "167018",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4497,7 +4497,7 @@
    "reviewCount": 3,
    "displayDistanceStringSimple": "메인스테이션 에서 60km  (48분)",
    "mainImg": "https://product.monkeytravel.com/1076743373/1/20250624/815febfeb795b92fd5f63f87e2c3df73.jpeg_2.jpg",
-   "lowPrice": "176452",
+   "lowPrice": "212564",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4523,7 +4523,7 @@
    "reviewCount": 2,
    "displayDistanceStringSimple": "메인스테이션 에서 60km  (62분)",
    "mainImg": "https://product.monkeytravel.com/1076764271/19ca5598e103452cf76530e8b57684ef.jpg_2.jpg",
-   "lowPrice": "142191",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4549,7 +4549,7 @@
    "reviewCount": 4,
    "displayDistanceStringSimple": "메인스테이션 에서 34km  (40분)",
    "mainImg": "https://product.monkeytravel.com/1076764299/7101f113b9f6199e179581778512204f.jpg_2.jpg",
-   "lowPrice": "192522",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4574,7 +4574,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "가오슝 에서 83.4km  (67분)",
    "mainImg": "https://product.monkeytravel.com/1076869767/b899846a636300716aa9e9c717b7b9e3.jpeg_2.jpg",
-   "lowPrice": "182591",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4599,7 +4599,7 @@
    "reviewCount": 1,
    "displayDistanceStringSimple": "타이중 에서 11km  (23분)",
    "mainImg": "https://product.monkeytravel.com/1076787537/a27240b4a28fefd95724eb0332a5475a.jpg_2.jpg",
-   "lowPrice": "154830",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4625,7 +4625,7 @@
    "reviewCount": 2,
    "displayDistanceStringSimple": "메인스테이션 에서 21km  (36분)",
    "mainImg": "https://product.monkeytravel.com/1076764277/35a500e7f5e13c7cff335fb7a19a989d.jpg_2.jpg",
-   "lowPrice": "189588",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4651,7 +4651,7 @@
    "reviewCount": 1,
    "displayDistanceStringSimple": "메인스테이션 에서 28km  (45분)",
    "mainImg": "https://product.monkeytravel.com/1076747078/f97a0b3d619767e92b6b0a4fa8dda0f5.jpg_2.jpg",
-   "lowPrice": "151670",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4703,7 +4703,7 @@
    "reviewCount": 3,
    "displayDistanceStringSimple": "메인스테이션 에서 23km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076747084/9ff2c46eec7b3d1efbddab72726b6cd6.jpg_2.jpg",
-   "lowPrice": "186202",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4728,7 +4728,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "타이중 에서 25km  (31분)",
    "mainImg": "https://product.monkeytravel.com/1076743680/14ada3e4ac112de2c11cfbc82cbfdb5f.gif_2.jpg",
-   "lowPrice": "119169",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4753,7 +4753,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "가오슝 에서 25km  (35분)",
    "mainImg": "https://product.monkeytravel.com/1076869689/41dbbd612bc4c286618da1b9f5cb5231.jpeg_2.jpg",
-   "lowPrice": "121878",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4805,7 +4805,7 @@
    "reviewCount": 3,
    "displayDistanceStringSimple": "메인스테이션 에서 52km  (42분)",
    "mainImg": "https://product.monkeytravel.com/1076764319/b20cb461b786ee408c92fd08aa454a4d.jpg_2.jpg",
-   "lowPrice": "154378",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4830,7 +4830,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "타이중 에서 56km  (50분)",
    "mainImg": "https://product.monkeytravel.com/1076743433/38b8e8b428e2476b4fed072ca37b5857.jpeg_2.jpg",
-   "lowPrice": "130003",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4855,7 +4855,7 @@
    "reviewCount": 4,
    "displayDistanceStringSimple": "가오슝 에서 58km  (51분)",
    "mainImg": "https://product.monkeytravel.com/1076744541/92d66226d9f4029489567e794a141192.png_2.jpg",
-   "lowPrice": "138940",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4881,7 +4881,7 @@
    "reviewCount": 6,
    "displayDistanceStringSimple": "메인스테이션 에서 36km  (45분)",
    "mainImg": "https://product.monkeytravel.com/1076747077/1c15b0651cb0af31e068672317628285.jpg_2.jpg",
-   "lowPrice": "137677",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4907,7 +4907,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "메인스테이션 에서 22km  (36분)",
    "mainImg": "https://product.monkeytravel.com/1076764278/e1b8320b9d6fb9eea8a90183fc6c1b3c.jpg_2.jpg",
-   "lowPrice": "138805",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4932,7 +4932,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "타이중 에서 37km  (47분)",
    "mainImg": "https://product.monkeytravel.com/1076869837/2889181cb2af3d38d6731d7b2821ff15.jpg_2.jpg",
-   "lowPrice": "145260",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   }
  ],
@@ -5038,7 +5038,7 @@
    "reviewCount": 20,
    "displayDistanceStringSimple": "앙헬레스 클락 국제 공항 에서 11km  (20분)",
    "mainImg": "https://product.monkeytravel.com/2000001200/1/20250701/71a985f250dad7a44eab4722387e3a2d.jpg_2.jpg",
-   "lowPrice": "104144",
+   "lowPrice": "117728",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -5116,7 +5116,7 @@
    "reviewCount": "79",
    "displayDistanceStringSimple": "막탄-세부  에서 4.8km  (15분)",
    "mainImg": "https://product.monkeytravel.com/1076866242/7b9767bef396fcd0848cf8971c3ab1db.jpg_2.jpg",
-   "lowPrice": "83768",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -5272,7 +5272,7 @@
    "reviewCount": "38",
    "displayDistanceStringSimple": "니노이아퀴노(마닐라) 에서 74.4km  (110분)",
    "mainImg": "https://product.monkeytravel.com/1076735458/139764a6e5f49df021ec59d50a1a61d5.jpg_2.jpg",
-   "lowPrice": "86032",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -5376,7 +5376,7 @@
    "reviewCount": 1,
    "displayDistanceStringSimple": "까띠끌란(보라카이) 에서 7km ",
    "mainImg": "https://product.monkeytravel.com/1076866624/a3a25a653b006354905bcf73c3d150c0.jpg_2.jpg",
-   "lowPrice": "163008",
+   "lowPrice": "174328",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -5764,7 +5764,7 @@
    "reviewCount": 1,
    "displayDistanceStringSimple": "앙헬레스 클락 국제 공항 에서 34.9km  (60분)",
    "mainImg": "https://product.monkeytravel.com/2000001198/1/20250702/a8318c262acb52bccc2a9e6da4a41d10.webp_2.jpg",
-   "lowPrice": "74712",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -5816,7 +5816,7 @@
    "reviewCount": "3",
    "displayDistanceStringSimple": "니노이아퀴노(마닐라) 에서 55.3km  (70분)",
    "mainImg": "https://product.monkeytravel.com/2000001138/1/20250805/9659a30a289b200b7fc043a765559908.webp_2.jpg",
-   "lowPrice": "196968",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -5842,7 +5842,7 @@
    "reviewCount": 12,
    "displayDistanceStringSimple": "니노이아퀴노(마닐라) 에서 32.4km  (60분)",
    "mainImg": "https://product.monkeytravel.com/2000001137/1/20250805/a052b2f999e13bd756cab7fe1ffb06c1.jpg_2.jpg",
-   "lowPrice": "99616",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6259,7 +6259,7 @@
    "reviewCount": "108",
    "displayDistanceStringSimple": "달랏 시내 에서 3km  (10분)",
    "mainImg": "https://product.monkeytravel.com/1076771010/3611f6442f68e070c38dfbc32c9cd516.jpg_2.jpg",
-   "lowPrice": "85549",
+   "lowPrice": "107626",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6415,7 +6415,7 @@
    "reviewCount": "147",
    "displayDistanceStringSimple": "하노이 시내 에서 45km  (75분)",
    "mainImg": "https://product.monkeytravel.com/1076765244/9da7a1f6949beb37c70761a2a424b13d.jpg_2.jpg",
-   "lowPrice": "150676",
+   "lowPrice": "110386",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6441,7 +6441,7 @@
    "reviewCount": 1025,
    "displayDistanceStringSimple": "다낭시내 에서 17km  (35분)",
    "mainImg": "https://product.monkeytravel.com/1076765212/89585913f0d815a425b7884b50fa7cca.jpg_2.jpg",
-   "lowPrice": "201454",
+   "lowPrice": "225187",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6519,7 +6519,7 @@
    "reviewCount": "161",
    "displayDistanceStringSimple": "하노이 시내 에서 60km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076864262/6ed6b05c844abc9d05429f0b4e9b4c60.jpg_2.jpg",
-   "lowPrice": "146702",
+   "lowPrice": "117561",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6545,7 +6545,7 @@
    "reviewCount": "25",
    "displayDistanceStringSimple": "하이퐁 시내 에서 22km  (40분)",
    "mainImg": "https://product.monkeytravel.com/1076785590/ab24dfd07ee1a93dc7e325a3d5ca4d7d.jpg_2.jpg",
-   "lowPrice": "89964",
+   "lowPrice": "115905",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6675,7 +6675,7 @@
    "reviewCount": 28,
    "displayDistanceStringSimple": "하이퐁 시내 에서 16km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076765242/5e850eff2e668fb37ae2a946d8942791.jpg_2.jpg",
-   "lowPrice": "149021",
+   "lowPrice": "182136",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6753,7 +6753,7 @@
    "reviewCount": "157",
    "displayDistanceStringSimple": "하노이 시내 에서 41km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076765236/a1c122d13ac534785cf83a6fa4f9da7a.jpg_2.jpg",
-   "lowPrice": "90516",
+   "lowPrice": "88308",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6883,7 +6883,7 @@
    "reviewCount": "32",
    "displayDistanceStringSimple": "하노이 시내 에서 85km  (150분)",
    "mainImg": "https://product.monkeytravel.com/1076765239/bc135ea36cd5e11597f4a4b755d7d039.jpg_2.jpg",
-   "lowPrice": "104866",
+   "lowPrice": "88308",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7219,7 +7219,7 @@
    "reviewCount": 23,
    "displayDistanceStringSimple": "1군 에서 50km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076869339/cfd2db8866ce2de586ec38f24e647e88.jpg_2.jpg",
-   "lowPrice": "91068",
+   "lowPrice": "63471",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7479,7 +7479,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "하노이 시내 에서 100km  (130분)",
    "mainImg": "https://product.monkeytravel.com/1076871010/0d9340f273ddfc756ecd4649db4c1028.jpg_2.jpg",
-   "lowPrice": "80305",
+   "lowPrice": "91068",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7583,7 +7583,7 @@
    "reviewCount": 14,
    "displayDistanceStringSimple": "하노이 시내 에서 113km  (120분)",
    "mainImg": "https://product.monkeytravel.com/1076865060/96774ac10be3a3a8ba773d4aa9f9e260.jpg_2.jpg",
-   "lowPrice": "190415",
+   "lowPrice": "83893",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7712,7 +7712,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "하노이 시내 에서 150km  (140분)",
    "mainImg": "https://product.monkeytravel.com/2000001861/1/20251224/8b4a8af9077a8468fc22a68289dde80e.png_2.jpg",
-   "lowPrice": "85549",
+   "lowPrice": "68991",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -10827,7 +10827,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835779/1/20260316/a31cf5348e9ce0e6a28a073f83158bdb.jpg_2.jpg",
-   "lowPrice": "127363",
+   "lowPrice": "77416",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -17235,7 +17235,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835294/1/20260126/28c4b918874b59a47d00de4e249c3292.png_2.jpg",
-   "lowPrice": "0",
+   "lowPrice": "84908",
    "lowPriceCurrency": "KRW"
   },
   {
