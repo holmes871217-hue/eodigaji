@@ -8214,6 +8214,31 @@
    "lowPriceCurrency": "KRW"
   },
   {
+   "product_id": 11462849469,
+   "productName": "기이레 컨트리클럽",
+   "menuJson": [
+    {
+     "m1": "golf",
+     "m2": "kagoshima"
+    }
+   ],
+   "region": {
+    "country": "일본",
+    "city": "큐슈 지역",
+    "city_id": "622",
+    "town": "가고시마"
+   },
+   "latitude": "31.3610914",
+   "longitude": "130.5035382",
+   "grade": 4,
+   "reviewRatingAvg": "0",
+   "reviewCount": 0,
+   "displayDistanceStringSimple": "",
+   "mainImg": "https://product.monkeytravel.com/11462849469/1/20261205/bc959f782a0dc4f10a85e51dbec8965b.jpg_2.jpg",
+   "lowPrice": "86291",
+   "lowPriceCurrency": "KRW"
+  },
+  {
    "product_id": 11462848994,
    "productName": "Peninsula Owner's Golf Club  ペニンシュラオーナーズゴルフクラブ",
    "menuJson": [
@@ -12913,7 +12938,7 @@
   },
   {
    "product_id": 11462835523,
-   "productName": "이와테 누마쿠나이 컨트리클럽",
+   "productName": "[겨울휴장]이와테 누마쿠나이 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16135,7 +16160,7 @@
   },
   {
    "product_id": 11462835346,
-   "productName": "시즈쿠이시 골프장",
+   "productName": "[겨울휴장]시즈쿠이시 골프장",
    "menuJson": [
     {
      "m1": "golf",
