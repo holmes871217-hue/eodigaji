@@ -5,6 +5,7 @@ import { EVENT_TYPES } from '../data/events.js';
 import { KIND_LABEL, crowdLabel, trendPct, nearbyEvents, hotOf } from '../core/scoring.js';
 import { HOT_WEIGHTS, HOT_LABELS, HOT_Q_LABEL } from '../core/hot.js';
 import { HOT_META } from '../data/live.js';
+import { concertSheetExtra, artistSheet } from './concert.js';
 import { trustBox } from './trust.js';
 import { trendSheet } from './trendmap.js';
 import { courseSheet } from './course.js';
@@ -276,10 +277,11 @@ function eventSheet(e) {
     <div class="stats">
       <div class="stat"><b>${e.geo === 'region' ? '대략 ' : '약 '}${formatMin(e.min)}</b><span>검색 위치에서</span></div>
       <div class="stat"><b>${e.geo === 'region' ? '지역 기준' : `${Math.round(e.km)}km`}</b><span>직선거리</span></div>
-      ${e.type === 'run' ? (() => { const ds = String(e.distText || '').split(/\s*,\s*/).filter(Boolean); return `<div class="stat"><b>${ds.length || '-'}${ds.length ? '종목' : ''}</b><span data-fit="shrink">${ds.length ? `(${esc(ds.join('·'))})` : '종목'}</span></div>`; })() : `<div class="stat"><b>${e.kid ? '좋음' : '보통'}</b><span>아이 동반</span></div>`}
+      ${e.type === 'run' ? (() => { const ds = String(e.distText || '').split(/\s*,\s*/).filter(Boolean); return `<div class="stat"><b>${ds.length || '-'}${ds.length ? '종목' : ''}</b><span data-fit="shrink">${ds.length ? `(${esc(ds.join('·'))})` : '종목'}</span></div>`; })() : e.type === 'concert' ? `<div class="stat"><b data-fit="shrink">${esc(e.st || '-')}</b><span>공연 상태</span></div>` : `<div class="stat"><b>${e.kid ? '좋음' : '보통'}</b><span>아이 동반</span></div>`}
     </div>
     ${e.fee ? `<p class="desc"><b>요금</b> ${esc(e.fee)} <span class="muted">(공식 자료 기준, 바뀔 수 있어요)</span></p>` : ''}
     ${e.type === 'run' ? runExtra(e) : ''}
+    ${e.type === 'concert' ? concertSheetExtra(e) : ''}
     ${e.type === 'run' ? `<ul class="golf-info run-info">
       ${e.time ? `<li><b>출발</b> <span>${esc(e.time)}</span></li>` : ''}
       ${e.apply ? `<li><b>접수</b> <span>${esc(e.apply)}</span></li>` : ''}
@@ -289,14 +291,16 @@ function eventSheet(e) {
       ${e.tel ? `<li><b>전화</b> <a class="golf-tel" href="tel:${esc(e.tel.replace(/[^\d+]/g, ''))}">${esc(e.tel)} <small>전화 걸기</small></a></li>` : ''}
       ${e.home ? `<li><b>홈페이지</b> <a href="${esc(e.home)}" target="_blank" rel="noopener noreferrer">대회 홈페이지 열기</a></li>` : ''}
     </ul>` : ''}
-    ${e.type === 'run' ? (e.intro ? `<p class="desc">${esc(e.intro)}</p>` : '') : `<p class="desc">${esc(e.desc)}</p>`}
-    ${e.photo && e.type !== 'run' ? `<div class="sheet-photo event-photo ${e.source === 'kopis' || e.source === 'seoul' ? 'is-poster' : ''}"><img src="${esc(e.photo)}" alt="${esc(e.type === 'run' && e.photoName ? `${e.photoName} 사진` : `${e.title} ${e.source === 'kopis' || e.source === 'seoul' ? '포스터' : '사진'}`)}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>${e.type === 'run' && e.photoName ? `<p class="muted run-photo-note">사진: 대회 장소 근처 명소 "${esc(e.photoName)}"</p>` : ''}` : ''}
+    ${e.type === 'run' ? (e.intro ? `<p class="desc">${esc(e.intro)}</p>` : '') : e.type === 'concert' ? '' : `<p class="desc">${esc(e.desc)}</p>`}
+    ${e.photo && e.type !== 'run' ? `<div class="sheet-photo event-photo ${e.source === 'kopis' || e.source === 'kopis-pop' || e.source === 'seoul' ? 'is-poster' : ''}"><img src="${esc(e.photo)}" alt="${esc(e.type === 'run' && e.photoName ? `${e.photoName} 사진` : `${e.title} ${e.source === 'kopis' || e.source === 'kopis-pop' || e.source === 'seoul' ? '포스터' : '사진'}`)}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>${e.type === 'run' && e.photoName ? `<p class="muted run-photo-note">사진: 대회 장소 근처 명소 "${esc(e.photoName)}"</p>` : ''}` : ''}
     <p class="sample-note">${e.sample
       ? '연습용 일정이에요. 실제 날짜와 다를 수 있으니 가기 전에 꼭 확인해 주세요.'
       : e.source === 'roadrun'
         ? `마라톤 일정: 로드런·마라톤Go·마이레이스42 대회일정을 모아 정리했어요. 접수 기간·마감·코스는 대회 공식 홈페이지에서 꼭 확인해 주세요.${e.geo === 'region' ? ' 정확한 장소를 못 찾아 지역 가운데 기준으로 거리를 계산했어요.' : ''}`
       : e.source === 'kopis'
         ? '공연 정보: KOPIS(공연예술통합전산망). 회차와 예매는 공연 정보 페이지에서 확인해 주세요.'
+      : e.source === 'kopis-pop'
+        ? `공연 정보: KOPIS(공연예술통합전산망) 대중음악${e.first ? `, ${e.first} 처음 확인` : ''}. 회차·가격·예매 가능 여부는 예매처에서 꼭 확인해 주세요. 포스터는 KOPIS 가 공개한 이미지예요.`
         : e.source === 'manual'
         ? '공공 자료에 아직 올라오지 않아 직접 확인해 넣은 행사예요. 일정·시간·요금이 바뀔 수 있으니 가기 전에 꼭 확인해 주세요.'
         : e.source === 'std'
@@ -370,6 +374,8 @@ export function renderSheet(state, c) {
   } else if (s.type === 'event') {
     const ev = (c.eventsAll || [...c.tripEvents, ...c.upcoming]).find((e) => e.id === s.id);
     if (ev) inner = eventSheet(ev);
+  } else if (s.type === 'artist') {
+    inner = artistSheet(state, c, s.id);
   } else if (s.type === 'weather' && s.id === '@golf-origin') {
     const day = domesticRoundDate(state);
     inner = weatherSheet(state.profile.origin, c, day, day, true, true);
