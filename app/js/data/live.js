@@ -8,7 +8,7 @@ import { makeDupIndex, normName } from './dedupe.js';
 import { haversineKm } from '../core/geo.js';
 
 /** 핫플 신호 파일의 갱신 시각·기준(상세 창 안내용) */
-export const HOT_META = { at: null, basis: null, popAt: null };
+export const HOT_META = { at: null, basis: null, popAt: null, newsOff: false };
 
 async function getJson(path) {
   const res = await fetch(path, { cache: 'no-cache' });
@@ -111,7 +111,7 @@ export async function loadLive({ skipHot = false } = {}) {
         const pp = pop[id];
         if (pp) p.pop = { ...pp, at: popRes.at };
       }
-      HOT_META.at = hot.at; HOT_META.basis = hot.basis || null; HOT_META.popAt = popRes?.at || null;
+      HOT_META.at = hot.at; HOT_META.basis = hot.basis || null; HOT_META.popAt = popRes?.at || null; HOT_META.newsOff = !!hot.newsOff;
     } catch {
       // 파일이 없으면 핫플 신호 없이 예전 점수로 동작한다.
     }

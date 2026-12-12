@@ -203,7 +203,7 @@ for (const t of list) {
   const p = byId.get(t.id) || seedPlaceOf[t.seed] || areaPlaces.find((a) => a.id === t.id);
   const ss = searchSignals(series[t.id]);
   const b = buzz[t.id];
-  const sig = { s7: ss.s7, g7: ss.g7, t30: ss.t30, buzz: b ? b.b + b.n : undefined, ev: p ? evCount(p) : undefined, y1: yearlyOf(t.id) ?? undefined };
+  const sig = { s7: ss.s7, g7: ss.g7, t30: ss.t30, buzz: b ? b.b + (b.n || 0) : undefined, ev: p ? evCount(p) : undefined, y1: yearlyOf(t.id) ?? undefined };
   raws[t.id] = { ss, b, sig };
   rows.push({ id: t.id, sig, popApplies: false, s7Floor: !!ss.s7Floor });
 }
@@ -219,7 +219,7 @@ for (const t of list) {
   const reasons = reasonsOf(r.sig, r.ss.raw, P[t.id], null);
   s[t.id] = { p: P[t.id], ...(r.ss.s7Floor ? { f: 1 } : {}), ...(t.area ? { a: t.area } : {}), ...(pop ? { poi: pop } : {}),
     ...(typeof r.sig.g7 === 'number' ? { g: Math.round((r.sig.g7 - 1) * 1000) / 10 } : {}),
-    ...(r.b ? { b: r.b.b, n: r.b.n } : {}), ...(r.sig.ev ? { e: r.sig.ev } : {}), ...(reasons.length ? { r: reasons } : {}) };
+    ...(r.b ? { b: r.b.b, ...(r.b.noNews ? {} : { n: r.b.n }) } : {}), ...(r.sig.ev ? { e: r.sig.ev } : {}), ...(reasons.length ? { r: reasons } : {}) };
 }
 for (const o of others) if (Object.keys(PO[o.id]).length) s[o.id] = { p: PO[o.id], o: 1 };
 
