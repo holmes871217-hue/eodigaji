@@ -1,0 +1,33 @@
+# 네이버 뉴스 검색 키 시험(작업 브랜치에 올릴 때만). 결과는 tools/hot/data/probe-news.json 으로 같은 브랜치에 저장한다.
+name: 네이버 뉴스 검색 시험
+on:
+  push:
+    branches: ['ccr-c3b867fc-1eymmm']
+    paths: ['tools/hot/probe-news.mjs', '.github/workflows/probe-news.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 뉴스 검색 호출
+        env:
+          NAVER_API_KEY_ID: ${{ secrets.NAVER_API_KEY_ID }}
+          NAVER_API_KEY: ${{ secrets.NAVER_API_KEY }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+        run: node tools/hot/probe-news.mjs
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/hot/data/probe-news.json
+          git diff --cached --quiet && exit 0
+          git commit -m "네이버 뉴스 시험 결과 $(TZ=Asia/Seoul date '+%F %H:%M')"
+          git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }}
