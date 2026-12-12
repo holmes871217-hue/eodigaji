@@ -136,3 +136,43 @@ export function makeTasteScorer(t, places, favIds = [], members = []) {
     active: anyPref || Object.keys(aff).length > 0 || Object.values(t.places).some((r) => r.h || r.d),
   };
 }
+
+// ── 가수(콘서트) 취향 ───────────────────────────────────────
+// 2026-12-12 공연 지시서: 같은 키(eodigaji.taste.v1) 안에 가수 기록을 둔다. 폰에만 저장되고 GitHub 자료 파일에는 절대 들어가지 않는다.
+//   ar[가수] = { l: 관심 가수(좋아요), r: 평가 1~5, x: 관심 없음, n: 알림 받기, t: 마지막으로 바꾼 시각 }
+//   rq = 최근 검색어(편의 기능일 뿐, 추천 순위에는 쓰지 않는다)
+//   nt = 이미 알린 소식 id(같은 알림을 두 번 보내지 않게), cs = 새 소식을 마지막으로 확인한 날
+const arRec = (t, name) => ((t.ar ||= {})[name] ||= {});
+const arTidy = (t, name) => { const r = t.ar?.[name]; if (r && !r.l && !r.r && !r.x && !r.n) delete t.ar[name]; else if (r) r.t = Date.now(); };
+/** 관심 가수(좋아요) 켜기/끄기. 끄면 우선순위 보정이 바로 사라진다. 알림 동의는 건드리지 않는다. */
+export function setArtistLike(t, name, on) { const r = arRec(t, name); if (on) { r.l = 1; delete r.x; } else delete r.l; arTidy(t, name); }
+/** 평가 1~5(0이면 지움) */
+export function setArtistRating(t, name, n) { const r = arRec(t, name); if (n >= 1 && n <= 5) { r.r = Math.round(n); if (r.r >= 3) delete r.x; } else delete r.r; arTidy(t, name); }
+/** 관심 없음: 추천에서 뺀다. 켜면 좋아요·알림은 꺼진다 */
+export function setArtistHidden(t, name, on) { const r = arRec(t, name); if (on) { r.x = 1; delete r.l; delete r.n; } else delete r.x; arTidy(t, name); }
+/** 알림 받기(좋아요와 따로) */
+export function setArtistAlert(t, name, on) { const r = arRec(t, name); if (on) { r.n = 1; delete r.x; } else delete r.n; arTidy(t, name); }
+export const artistOf = (t, name) => t.ar?.[name] || {};
+export const likedArtists = (t) => Object.entries(t.ar || {}).filter(([, r]) => r.l).map(([n]) => n);
+export const ratedArtists = (t) => Object.entries(t.ar || {}).filter(([, r]) => r.r).map(([n, r]) => [n, r.r]);
+export const hiddenArtists = (t) => Object.entries(t.ar || {}).filter(([, r]) => r.x).map(([n]) => n);
+export const alertArtists = (t) => Object.entries(t.ar || {}).filter(([, r]) => r.n).map(([n]) => n);
+export function addRecentSearch(t, q) { q = String(q || '').trim().slice(0, 30); if (!q) return; t.rq = [q, ...(t.rq || []).filter((x) => x !== q)].slice(0, 10); }
+export function removeRecentSearch(t, q) { t.rq = (t.rq || []).filter((x) => x !== q); }
+export function clearRecentSearch(t) { t.rq = []; }
+/**
+ * 가수 취향으로 공연 하나의 보정 점수를 낸다. 검색·조회 횟수는 쓰지 않는다.
+ * @param match (name, show) => 'title'|'cast'|null
+ * @returns {{hide:boolean, boost:number, who:string[]}} hide: 관심 없음 가수의 공연, boost: 관심(100) + 평가(4점 60, 5점 90, 3점 20)
+ */
+export function artistBoost(t, show, match) {
+  let boost = 0, hide = false; const who = [];
+  for (const [name, r] of Object.entries(t.ar || {})) {
+    if (!(r.l || r.r || r.x)) continue;
+    if (!match(name, show)) continue;
+    if (r.x) { hide = true; continue; }
+    const b = (r.l ? 100 : 0) + (r.r === 5 ? 90 : r.r === 4 ? 60 : r.r === 3 ? 20 : 0);
+    if (b > 0) { boost = Math.max(boost, b); who.push(name); }
+  }
+  return { hide: hide && !who.length, boost, who };
+}

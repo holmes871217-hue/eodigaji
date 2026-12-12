@@ -144,5 +144,28 @@ export async function loadLive({ skipHot = false } = {}) {
       desc: [r.distText && `종목 ${r.distText}`, r.place && `장소 ${r.place}`, r.org && `주최 ${r.org}`].filter(Boolean).join(' · '),
     }));
   } catch (e) { /* 파일이 없으면 마라톤만 빠진다 */ }
+  // 대중음악 공연(tools/concert/collect-concerts.mjs, 출처 KOPIS): 행사 탭 "콘서트"에서만 보여 준다.
+  // source 를 'kopis-pop' 으로 따로 둔다('kopis' 는 아동 공연이라 아이 없는 가족에게 숨기는 규칙이 걸려 있다).
+  try {
+    const cj = await getJson('data/concerts.json');
+    CONCERT_META.at = cj.at || null;
+    runs = runs.concat((cj.shows || []).map((s) => {
+      const c = Number.isFinite(s.lat) ? null : AREA_CENTER[s.area];
+      return {
+        id: `cc-${s.id}`, kopisId: s.id, type: 'concert', source: 'kopis-pop', sample: false, kid: false,
+        title: s.t, start: s.from, end: s.to || s.from, region: [s.area, s.v].filter(Boolean).join(' '), venue: s.v || '', area: s.area || '',
+        lat: c ? c[0] : s.lat, lng: c ? c[1] : s.lng, geo: c ? 'region' : 'venue', addr: s.addr || '',
+        photo: s.poster || '', cast: s.cast || '', time: s.time || '', fee: s.price || '', links: s.links || [], st: s.st || '', genre: s.g || '',
+        first: s.first || '', chg: s.chg || null, gone: !!s.gone,
+        link: `https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=${encodeURIComponent(s.id)}`,
+        desc: [s.cast && `출연 ${s.cast}`, s.time && `시간 ${s.time}`].filter(Boolean).join(' · '),
+      };
+    }).filter((e) => e.start && Number.isFinite(e.lat)));
+  } catch (e) { /* 파일이 없으면 콘서트만 빠진다 */ }
   return { updatedAt, events, runs };
 }
+
+/** 콘서트 자료를 모은 시각 */
+export const CONCERT_META = { at: null };
+// 공연장 좌표를 못 찾았을 때 쓰는 시·도청 근처 좌표(대략, 화면에 "지역 기준"으로 표시)
+const AREA_CENTER = { 서울: [37.5665, 126.978], 부산: [35.1796, 129.0756], 대구: [35.8714, 128.6014], 인천: [37.4563, 126.7052], 광주: [35.1595, 126.8526], 대전: [36.3504, 127.3845], 울산: [35.5384, 129.3114], 세종: [36.48, 127.289], 경기: [37.2752, 127.0095], 강원: [37.8813, 127.7298], 충북: [36.6357, 127.4917], 충남: [36.6588, 126.6728], 전북: [35.8242, 127.148], 전남: [34.8161, 126.4629], 경북: [36.576, 128.5056], 경남: [35.2383, 128.6924], 제주: [33.4996, 126.5312] };
