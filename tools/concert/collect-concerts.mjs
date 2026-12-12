@@ -14,7 +14,12 @@ const env = { ...process.env };
 try { for (const l of readFileSync(`${ROOT}.env`, 'utf8').split('\n')) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/); if (m && !env[m[1]]) env[m[1]] = m[2].replace(/^["']|["']$/g, ''); } } catch { /* .env 없음 */ }
 if (!env.KOPIS_KEY) { console.log('KOPIS_KEY 가 없어요'); process.exit(1); }
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? Number(process.argv[i + 1]) : d; };
-const DETAIL_MAX = arg('--detail-max', 2500);
+const DETAIL_MAX = arg('--detail-max', 600);
+// 전체 시간 예산(분): 넘으면 상세·지난 공연 받기를 멈추고 지금까지 받은 것을 저장한다(다음 날 이어서 채움)
+const BUDGET_MS = arg('--budget-min', 40) * 60e3;
+const T0 = Date.now();
+const overBudget = () => Date.now() - T0 > BUDGET_MS;
+const mins = () => `${Math.round((Date.now() - T0) / 6e4)}분`;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = (p, d) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return d; } };
@@ -28,14 +33,15 @@ const calls = { kopisList: 0, kopisDetail: 0, kakao: 0, fail: 0 };
 
 async function kopis(path, params, kind = 'kopisList') {
   const q = new URLSearchParams({ service: env.KOPIS_KEY, ...params });
-  for (let i = 1; i <= 3; i++) {
+  const tries = kind === 'kopisDetail' ? 2 : 3, wait = kind === 'kopisDetail' ? 15000 : 30000;
+  for (let i = 1; i <= tries; i++) {
     calls[kind]++;
     try {
-      const r = await fetch(`https://kopis.or.kr/openApi/restful/${path}?${q}`, { signal: AbortSignal.timeout(30000) });
+      const r = await fetch(`https://kopis.or.kr/openApi/restful/${path}?${q}`, { signal: AbortSignal.timeout(wait) });
       const t = await r.text();
       if (r.ok && /<dbs/.test(t)) return t.match(/<db>[\s\S]*?<\/db>/g) || [];
     } catch { /* 다시 시도 */ }
-    await sleep(2000 * i);
+    await sleep(kind === 'kopisDetail' ? 1000 : 2000 * i);
   }
   calls.fail++;
   throw new Error(`KOPIS ${path} 실패`);
@@ -74,15 +80,23 @@ async function detail(id) {
   const links = (b.match(/<relate>[\s\S]*?<\/relate>/g) || []).map((x) => ({ n: field(x, 'relatenm'), u: field(x, 'relateurl').replace(/^http:\/\//, 'https://') })).filter((x) => /^https:\/\//.test(x.u));
   return { cast: field(b, 'prfcast'), price: field(b, 'pcseguidance'), time: field(b, 'dtguidance'), links, ent: field(b, 'entrpsnm'), age: field(b, 'prfage'), at: today };
 }
-let detailUsed = 0;
-// 예정 공연: 처음 보는 공연, 또는 7일 넘게 지난 상세는 다시 받는다(예매처·가격이 늦게 붙는 경우가 많다)
-for (const s of shows) {
-  const c = cache[s.id];
-  const stale = !c || (Date.parse(today) - Date.parse(c.at || '2000-01-01')) / 864e5 >= 7;
-  if (!stale || detailUsed >= DETAIL_MAX) continue;
-  try { cache[s.id] = await detail(s.id); detailUsed++; } catch (e) { console.log(`  상세 실패 ${s.id}`); }
+let detailUsed = 0, failRow = 0, detailStop = '';
+async function detailSafe(id) {
+  try { const d = await detail(id); detailUsed++; failRow = 0; if (detailUsed % 50 === 0) console.log(`  상세 ${detailUsed}건 (${mins()})`); return d; }
+  catch (e) { if (++failRow >= 8) detailStop = 'KOPIS 상세가 8번 연속 실패'; return null; }
+}
+// 예정 공연: 처음 보는 공연(먼저), 또는 7일 넘게 지난 상세는 다시 받는다(예매처·가격이 늦게 붙는 경우가 많다)
+const needUp = shows.filter((s) => { const c = cache[s.id]; return !c || (Date.parse(today) - Date.parse(c.at || '2000-01-01')) / 864e5 >= 7; })
+  .sort((a, b) => (cache[a.id] ? 1 : 0) - (cache[b.id] ? 1 : 0) || (a.from < b.from ? -1 : 1));
+console.log(`· 예정 공연 상세 받을 것 ${needUp.length}건(하루 한도 ${DETAIL_MAX})`);
+for (const s of needUp) {
+  if (detailUsed >= DETAIL_MAX || detailStop || overBudget()) break;
+  const d = await detailSafe(s.id);
+  if (d) cache[s.id] = d;
   await sleep(100);
 }
+if (detailStop) console.log(`  상세 멈춤: ${detailStop}`);
+console.log(`  예정 공연 상세 ${detailUsed}건 받음 (${mins()})`);
 
 // 공연장 좌표(카카오). 못 찾으면 좌표 없이 둔다(이동시간은 "알 수 없음")
 const AREA2 = (a) => ({ 충청북도: '충북', 충청남도: '충남', 경상북도: '경북', 경상남도: '경남', 전라북도: '전북', 전라남도: '전남', 전북특별자치도: '전북', 강원특별자치도: '강원', 제주특별자치도: '제주' }[a] || String(a || '').slice(0, 2));
@@ -93,7 +107,7 @@ async function geo(area, venue) {
   calls.kakao++;
   try {
     const name = venue.replace(/\s*[\[(].*?[\])]\s*/g, ' ').replace(/\s+/g, ' ').trim();
-    const r = await fetch(`https://dapi.kakao.com/v2/local/search/keyword.json?query=${encodeURIComponent(name)}&size=5`, { headers: { Authorization: `KakaoAK ${env.KAKAO_REST_KEY}` } });
+    const r = await fetch(`https://dapi.kakao.com/v2/local/search/keyword.json?query=${encodeURIComponent(name)}&size=5`, { headers: { Authorization: `KakaoAK ${env.KAKAO_REST_KEY}` }, signal: AbortSignal.timeout(10000) });
     const j = await r.json();
     const pre = AREA2(area) === '광주' ? '전남광주' : AREA2(area);
     const hit = (j.documents || []).find((d) => !pre || (d.address_name || '').startsWith(pre)) || null;
@@ -103,6 +117,7 @@ async function geo(area, venue) {
   return venueCache[key];
 }
 
+console.log(`· 공연장 좌표 찾기 (${mins()})`);
 const out = [];
 for (const s of shows) {
   const c = cache[s.id] || {};
@@ -134,8 +149,10 @@ const months = [];
 for (let d = new Date(`${PAST_FROM}-01T00:00:00Z`); ymd(d) < today; d.setUTCMonth(d.getUTCMonth() + 1)) months.push(ymd(d).slice(0, 7));
 const thisMonth = today.slice(0, 7);
 const lastMonth = months[months.length - 2];
+console.log(`· 지난 공연 달별 목록 (${mins()})`);
 let monthCalls = 0;
 for (const m of months) {
+  if (overBudget()) { console.log('  시간 예산을 넘어 나머지 달은 다음에'); break; }
   if (pastState.months[m] && m !== thisMonth && m !== lastMonth) continue; // 끝난 달은 한 번만
   const first = `${m}-01`;
   const end = new Date(`${first}T00:00:00Z`); end.setUTCMonth(end.getUTCMonth() + 1); end.setUTCDate(0);
@@ -156,9 +173,11 @@ for (const m of months) {
 // 지난 공연 출연진 채우기(최근 것부터, 남은 상세 한도만큼)
 const needCast = [...past.values()].filter((r) => !cache[r[0]]).sort((a, b) => (a[2] < b[2] ? 1 : -1));
 let pastDetail = 0;
+console.log(`· 지난 공연 출연진 채우기: 남은 것 ${needCast.length}건 (${mins()})`);
 for (const r of needCast) {
-  if (detailUsed >= DETAIL_MAX) break;
-  try { cache[r[0]] = await detail(r[0]); detailUsed++; pastDetail++; r[6] = cache[r[0]].cast || ''; } catch { /* 다음에 */ }
+  if (detailUsed >= DETAIL_MAX || detailStop || overBudget()) break;
+  const d = await detailSafe(r[0]);
+  if (d) { cache[r[0]] = d; pastDetail++; r[6] = d.cast || ''; }
   await sleep(100);
 }
 for (const r of past.values()) if (!r[6] && cache[r[0]]?.cast) r[6] = cache[r[0]].cast;
@@ -174,4 +193,4 @@ writeFileSync(`${DATA}venues.json`, JSON.stringify(venueCache));
 const withCast = pastRows.filter((r) => r[6]).length;
 console.log(`· 예정 공연 ${out.length}건(새로 ${newToday}건, 좌표 ${out.filter((s) => s.lat).length}건, 출연진 ${out.filter((s) => s.cast).length}건, 예매처 ${out.filter((s) => s.links).length}건, 목록에서 빠짐 ${out.filter((s) => s.gone).length}건)`);
 console.log(`· 지난 공연 ${pastRows.length}건(${pastRows[0]?.[2] || '-'} ~), 출연진 확보 ${withCast}건, 이번에 받은 달 ${monthCalls}개, 지난 공연 상세 ${pastDetail}건`);
-console.log(`· 호출: KOPIS 목록 ${calls.kopisList} · 상세 ${calls.kopisDetail} · 카카오 ${calls.kakao} · 실패 ${calls.fail}`);
+console.log(`· 호출: KOPIS 목록 ${calls.kopisList} · 상세 ${calls.kopisDetail} · 카카오 ${calls.kakao} · 실패 ${calls.fail} · 걸린 시간 ${mins()}`);
