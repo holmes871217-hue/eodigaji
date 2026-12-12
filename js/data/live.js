@@ -4,7 +4,8 @@
 import { PLACES, LOCAL_BASE, spotToPlace } from './places.js';
 import { setRegions } from './regions.js';
 import { setLivePhotos, addLivePhotos, setLivePhotoLists, addLivePhotoLists, addLiveSources } from './photos.js';
-import { makeDupIndex } from './dedupe.js';
+import { makeDupIndex, normName } from './dedupe.js';
+import { haversineKm } from '../core/geo.js';
 
 /** 핫플 신호 파일의 갱신 시각·기준(상세 창 안내용) */
 export const HOT_META = { at: null, basis: null, popAt: null };
@@ -89,14 +90,13 @@ export async function loadLive({ skipHot = false } = {}) {
   if (!skipHot) {
     try {
       const [hot, popRes] = await Promise.all([getJson('data/hot.json'), getJson('data/hot-pop.json').catch(() => null)]);
-      const dup = makeDupIndex(PLACES);
       const photos = {}, sources = {};
       for (const a of hot.areas || []) {
-        if (PLACES.some((p) => p.id === a.id) || dup.find(a)) continue;
+        // 동네·상권은 그 안의 공원·시설(예: 여의도 ↔ 여의도한강공원)과 다른 대상이므로, 이름이 똑같은 곳이 이미 있을 때만 뺀다
+        if (PLACES.some((p) => p.id === a.id || (normName(p.name) === normName(a.name) && haversineKm(p, a) < 3))) continue;
         const place = spotToPlace({ id: a.id, name: a.name, region: a.region, cat: 'area', lat: a.lat, lng: a.lng, base: LOCAL_BASE, sub: '동네·상권' });
         place.area = true; place.spot = false; place.addr = a.addr || '';
         PLACES.push(place);
-        dup.add(place);
         if (a.photo?.src) { photos[a.id] = a.photo.src; sources[a.id] = { page: a.photo.cid ? `https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=${a.photo.cid}` : 'https://api.visitkorea.or.kr', label: a.photo.label || '한국관광공사' }; }
       }
       addLivePhotos(photos);
