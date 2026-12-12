@@ -24,7 +24,7 @@ export const SEED = [
   { id: 'yeouido-area', name: '여의도', region: '서울 영등포', kw: [...hood('여의도'), '여의도 데이트'], blog: ['여의도 카페', '여의도 맛집'], alias: [], seoul: '여의도', geo: '여의도공원' },
   // 전국
   { id: 'haenggung', name: '수원 행리단길', region: '경기 수원', kw: ['행리단길', ...hood('행궁동')], blog: ['행리단길', '행궁동 카페'], alias: ['행궁동'], attach: 'haenggung' },
-  { id: 'gaehang-ro', name: '인천 개항로', region: '인천 중구', kw: ['개항로', '인천 개항로', ...hood('개항로'), '개항장 카페'], blog: ['인천 개항로', '개항로 카페'], alias: ['개항장'], geo: '개항로 인천 동구' },
+  { id: 'gaehang-ro', name: '인천 개항로', region: '인천 동구', kw: ['개항로', '인천 개항로', ...hood('개항로'), '개항장 카페'], blog: ['인천 개항로', '개항로 카페'], alias: ['개항장'], geo: ['인천 개항로', '개항로', '개항로 카페'] },
   { id: 'sojedong', name: '대전 소제동', region: '대전 동구', kw: ['소제동', ...hood('소제동')], blog: ['소제동 카페', '대전 소제동'], alias: ['소제동 카페거리'], geo: '대전 소제동 카페거리' },
   { id: 'dongseongno', name: '대구 동성로', region: '대구 중구', kw: ['동성로', ...hood('동성로')], blog: ['동성로 카페', '동성로 맛집'], alias: [], geo: '대구 동성로' },
   { id: 'jeonpo-cafe', name: '부산 전포카페거리', region: '부산 부산진구', kw: ['전포카페거리', ...hood('전포동', '전포')], blog: ['전포카페거리', '전포 카페'], alias: ['전포동 카페거리'], attach: 'std-s-1nk0hbh' },

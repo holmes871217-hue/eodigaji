@@ -22,6 +22,8 @@ const pairs = [];
 for (let i = 0; i < items.length; i++) {
   for (let j = i + 1; j < items.length; j++) {
     if (Math.abs(items[i].p.lat - items[j].p.lat) > 0.03) continue;
+    // 동네·상권(area)과 그 안의 공원·시설은 다른 대상(이름이 똑같을 때만 겹침)
+    if (items[i].p.area !== items[j].p.area && items[i].p.name !== items[j].p.name) continue;
     if (sameVenue(items[i].p, items[j].p, items[i].keys, items[j].keys)) pairs.push([items[i].p, items[j].p]);
   }
 }

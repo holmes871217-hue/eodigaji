@@ -65,13 +65,20 @@ const prev = readJson(`${APP}data/hot.json`, { areas: [], s: {} });
 const prevAreas = new Map((prev.areas || []).map((a) => [a.id, a]));
 
 // ── 2) 새 상권 좌표·사진 확인 ─────────────────────────────────────
+const CITY = /^(서울|부산|대구|인천|대전|광주|울산|전주|제주|수원|경주)$/;
 async function kakaoGeo(a) {
   if (!env.KAKAO_REST_KEY) return null;
-  calls.kakao++;
-  const j = await getJson(`https://dapi.kakao.com/v2/local/search/keyword.json?query=${encodeURIComponent(a.geo)}&size=5`, { headers: { Authorization: `KakaoAK ${env.KAKAO_REST_KEY}` } }, 'kakao');
-  const tokens = a.name.replace(/[()·]/g, ' ').split(/\s+/).filter((w) => w.length >= 2 && !/^(서울|부산|대구|인천|대전|전주|제주|수원|경주)$/.test(w));
-  const hit = (j.documents || []).find((d) => tokens.some((t) => d.place_name.includes(t.replace(/동$/, '')) || d.address_name.includes(t)));
-  return hit ? { lat: +hit.y, lng: +hit.x, via: hit.place_name, addr: hit.address_name } : null;
+  const tokens = a.name.replace(/[()·]/g, ' ').split(/\s+/).filter((w) => w.length >= 2 && !CITY.test(w));
+  const city = (a.region || '').split(' ')[0];
+  for (const q of [].concat(a.geo)) {
+    calls.kakao++;
+    const j = await getJson(`https://dapi.kakao.com/v2/local/search/keyword.json?query=${encodeURIComponent(q)}&size=15`, { headers: { Authorization: `KakaoAK ${env.KAKAO_REST_KEY}` } }, 'kakao');
+    // 이름 조각이 장소 이름·지번·도로명 주소에 들어 있고, 지역(시·도 첫 글자)이 맞는 곳만
+    const hit = (j.documents || []).find((d) => (!city || d.address_name.startsWith(city.slice(0, 2))) &&
+      tokens.some((t) => d.place_name.includes(t.replace(/동$/, '')) || d.address_name.includes(t) || (d.road_address_name || '').includes(t)));
+    if (hit) return { lat: +hit.y, lng: +hit.x, via: hit.place_name, addr: hit.address_name };
+  }
+  return null;
 }
 async function tourPhoto(a) {
   if (!env.DATA_GO_KR_KEY) return null;
@@ -82,8 +89,10 @@ async function tourPhoto(a) {
     let items = j?.response?.body?.items?.item || [];
     if (!Array.isArray(items)) items = [items];
     const tokens = [a.name, ...(a.alias || [])].flatMap((n) => n.replace(/[()·]/g, ' ').split(/\s+/)).filter((w) => w.length >= 2 && !/^(서울|부산|대구|인천|대전|전주|제주|수원|경주|카페|맛집)$/.test(w));
-    const ok = items.find((it) => it.firstimage && tokens.some((t) => it.title.includes(t)) && km(a, { lat: +it.mapy, lng: +it.mapx }) <= 1.5);
-    return ok ? { src: ok.firstimage.replace(/^http:/, 'https:'), label: '한국관광공사', title: ok.title, cid: ok.contentid } : null;
+    // 음식점(39)·숙박(32) 등 가게 사진은 동네 사진이 아니므로 관광지(12)·문화시설(14)·쇼핑(38) 중 지점 이름(…점)이 아닌 것만
+    const ok = items.find((it) => it.firstimage && ['12', '14', '38'].includes(String(it.contenttypeid)) && !/점$/.test(it.title.trim()) &&
+      tokens.some((t) => it.title.includes(t)) && km(a, { lat: +it.mapy, lng: +it.mapx }) <= 1.5);
+    return ok ? { src: ok.firstimage.replace(/^http:/, 'https:'), label: '한국관광공사', title: ok.title, cid: ok.contentid, v: 2 } : null;
   } catch (e) { console.log(`  사진 실패 ${a.name}: ${e.message.slice(0, 80)}`); return null; }
 }
 
@@ -100,8 +109,8 @@ for (const a of SEED) {
   let geo = old ? { lat: old.lat, lng: old.lng, via: old.via, addr: old.addr } : null;
   if (!geo) { try { geo = await kakaoGeo(a); } catch (e) { console.log(`  위치 확인 실패 ${a.name}: ${e.message.slice(0, 80)}`); } }
   if (!geo) { console.log(`  ⚠ 위치를 확인하지 못해 넣지 않아요: ${a.name}`); continue; }
-  const place = { id: a.id, name: a.name, region: a.region, lat: geo.lat, lng: geo.lng, via: geo.via, addr: geo.addr, alias: a.alias, photo: old?.photo || null };
-  if (!place.photo) place.photo = await tourPhoto(place);
+  const place = { id: a.id, name: a.name, region: a.region, lat: geo.lat, lng: geo.lng, via: geo.via, addr: geo.addr, alias: a.alias, photo: old?.photo?.v === 2 ? old.photo : null };
+  if (!place.photo) place.photo = await tourPhoto({ ...place, region: a.region });
   areaPlaces.push(place);
   seedPlaceOf[a.id] = place;
 }
@@ -160,16 +169,23 @@ async function recentCount(kind, q, seen) {
   return n;
 }
 const buzz = {};
-let k = 0;
+let k = 0, newsOff = '';
 async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const x = items[i++]; await fn(x); } })); }
 await pool(list, 5, async (t) => {
   const seen = new Set();
-  let b = 0, nw = 0, ok = true;
+  let b = 0, nw = 0, bOk = true, nOk = !newsOff;
   for (const q of t.blog.slice(0, 3)) {
-    try { b += await recentCount('blog', q, seen); nw += await recentCount('news', q, seen); } catch (e) { ok = false; console.log(`  블로그·뉴스 실패 ${t.name}: ${e.message.slice(0, 80)}`); break; }
+    try { b += await recentCount('blog', q, seen); } catch (e) { bOk = false; console.log(`  블로그 실패 ${t.name}: ${e.message.slice(0, 80)}`); break; }
+    if (nOk && !newsOff) {
+      try { nw += await recentCount('news', q, seen); } catch (e) {
+        nOk = false;
+        // 이 키에서 뉴스 검색이 켜져 있지 않으면(401·403) 남은 장소도 뉴스는 건너뛴다(블로그 수는 그대로 쓴다)
+        if (/\b(401|403)\b|활성화/.test(e.message) && !newsOff) { newsOff = e.message.slice(0, 120); console.log(`  ⚠ 뉴스 검색을 쓸 수 없어 건너뜀: ${newsOff}`); }
+      }
+    }
     await sleep(40);
   }
-  if (ok) buzz[t.id] = { b, n: nw };
+  if (bOk) buzz[t.id] = { b, n: nOk && !newsOff ? nw : 0, ...(nOk && !newsOff ? {} : { noNews: 1 }) };
   if (++k % 50 === 0) console.log(`  블로그·뉴스 ${k}/${list.length}`);
 });
 
@@ -209,7 +225,7 @@ for (const o of others) if (Object.keys(PO[o.id]).length) s[o.id] = { p: PO[o.id
 
 // ── 8) 기록·저장 ────────────────────────────────────────────────
 const out = { at: new Date().toISOString(), basis: { from: ymd(START), to: ymd(yesterday), anchor: ANCHOR, recent7: `${ymd(cut)}~${ymd(yesterday)}` },
-  areas: areaPlaces, merged, calls, s };
+  areas: areaPlaces, merged, calls, ...(newsOff ? { newsOff } : {}), s };
 writeFileSync(`${APP}data/hot.json`, JSON.stringify(out));
 mkdirSync(`${ROOT}tools/hot/data`, { recursive: true });
 const HIST = `${ROOT}tools/hot/data/hot-history.json`;
