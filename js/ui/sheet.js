@@ -350,7 +350,7 @@ function hotBox(p) {
     const none = k === 'pop' && !pp ? '해당 없음' : '자료 없음';
     return `<li><span class="bar-name">${esc(HOT_LABELS[k])} <em>${Math.round(HOT_WEIGHTS[k] * 100)}%</em></span>${typeof v === 'number' ? `<span class="bar"><i style="width:${Math.round(v)}%"></i></span><span class="bar-num">${Math.round(v)}</span>` : `<span class="bar-none">${none}</span>`}</li>`;
   }).join('');
-  const extra = [typeof p.hg === 'number' ? `최근 7일 검색 ${p.hg >= 0 ? '+' : ''}${p.hg}%(직전 7일 대비)` : '', typeof p.hb === 'number' ? `최근 7일 블로그 ${fmt(p.hb)}건 · 뉴스 ${fmt(p.hn || 0)}건` : '', p.he ? `14일 안 근처 행사·팝업 ${p.he}곳` : ''].filter(Boolean).join(' · ');
+  const extra = [typeof p.hg === 'number' ? `최근 7일 검색 ${p.hg >= 0 ? '+' : ''}${p.hg}%(직전 7일 대비)` : '', typeof p.hb === 'number' ? `최근 7일 블로그 ${fmt(p.hb)}건${typeof p.hn === 'number' && !HOT_META.newsOff ? ` · 뉴스 ${fmt(p.hn)}건` : ' · 뉴스는 아직 못 모아요'}` : '', p.he ? `14일 안 근처 행사·팝업 ${p.he}곳` : ''].filter(Boolean).join(' · ');
   const at = HOT_META.at ? new Date(HOT_META.at) : null;
   return `
     <h3 class="h3">핫플 점수 <span class="count">${hot.h == null ? '-' : Math.round(hot.h)}</span> <small class="muted">${esc(HOT_Q_LABEL[hot.q])} · 자료 확보 ${Math.round(hot.cov * 100)}%</small></h3>
