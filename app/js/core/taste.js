@@ -163,7 +163,8 @@ export function clearRecentSearch(t) { t.rq = []; }
 /**
  * 가수 취향으로 공연 하나의 보정 점수를 낸다. 검색·조회 횟수는 쓰지 않는다.
  * @param match (name, show) => 'title'|'cast'|null
- * @returns {{hide:boolean, boost:number, who:string[]}} hide: 관심 없음 가수의 공연, boost: 관심(100) + 평가(4점 60, 5점 90, 3점 20)
+ * @returns {{hide:boolean, boost:number, who:string[]}} hide: 관심 없음 가수의 공연, boost: 관심(120) + 평가(5점 80, 4점 50, 3점 15)
+ *   일반 추천 점수는 최대 55라, 관심 가수는 거리·날짜와 상관없이 항상 평가만 한 가수보다 위에 온다
  */
 export function artistBoost(t, show, match) {
   let boost = 0, hide = false; const who = [];
@@ -171,7 +172,7 @@ export function artistBoost(t, show, match) {
     if (!(r.l || r.r || r.x)) continue;
     if (!match(name, show)) continue;
     if (r.x) { hide = true; continue; }
-    const b = (r.l ? 100 : 0) + (r.r === 5 ? 90 : r.r === 4 ? 60 : r.r === 3 ? 20 : 0);
+    const b = (r.l ? 120 : 0) + (r.r === 5 ? 80 : r.r === 4 ? 50 : r.r === 3 ? 15 : 0);
     if (b > 0) { boost = Math.max(boost, b); who.push(name); }
   }
   return { hide: hide && !who.length, boost, who };
