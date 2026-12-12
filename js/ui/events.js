@@ -5,6 +5,7 @@ import { formatMin } from '../core/geo.js';
 import { diffDays, todayISO, parseISO } from '../core/dates.js';
 import { esc, icon, summaryBar, timeChips, rangeText, heartBtn } from './util.js';
 import { favSet, favKey } from '../core/favs.js';
+import { renderConcerts, concertCardExtra } from './concert.js';
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -36,7 +37,7 @@ function eventCard(e, favs, w = null) {
             <b>${d.getDate()}</b>
             <small>${DOW[d.getDay()]}요일</small>
           </span>
-          ${e.photo ? `<img src="${esc(e.photo)}" alt="${esc(e.type === 'run' && e.photoName ? `${e.photoName}(대회 장소 근처) 사진` : `${e.title} ${e.source === 'kopis' || e.source === 'seoul' ? '포스터' : '사진'}`)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+          ${e.photo ? `<img src="${esc(e.photo)}" alt="${esc(e.type === 'run' && e.photoName ? `${e.photoName}(대회 장소 근처) 사진` : `${e.title} ${e.source === 'kopis' || e.source === 'kopis-pop' || e.source === 'seoul' ? '포스터' : '사진'}`)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
         </span>
         <span class="card-body">
           <span class="card-tags">
@@ -47,7 +48,8 @@ function eventCard(e, favs, w = null) {
           <span class="card-meta">${esc(rangeText(e.start, e.end))} · ${esc(e.region)}</span>
           ${wxLine(w)}
           ${e.type === 'run' && e.distText ? `<span class="card-meta run-dist">${esc(e.distText)}</span>` : ''}
-          <span class="card-meta">${icon('clock', 14)} 약 ${formatMin(e.min)}${e.type === 'run' && e.geo === 'region' ? ' <em class="run-approx">지역 기준</em>' : ''}${e.fee ? `<span class="card-fee ${/^무료/.test(e.fee) ? 'is-free' : ''}">· ${esc(e.fee)}</span>` : ''}</span>
+          ${e.type === 'concert' ? concertCardExtra(e) : ''}
+          <span class="card-meta">${icon('clock', 14)} 약 ${formatMin(e.min)}${(e.type === 'run' || e.type === 'concert') && e.geo === 'region' ? ' <em class="run-approx">지역 기준</em>' : ''}${e.fee ? `<span class="card-fee ${/^무료/.test(e.fee) ? 'is-free' : ''}">· ${esc(e.fee)}</span>` : ''}</span>
         </span>
       </button>
       ${heartBtn('event', e.id, favs.has(favKey('event', e.id)), 'on-card')}
@@ -57,7 +59,7 @@ function eventCard(e, favs, w = null) {
 export function renderEvents(state, c) {
   const { ui, profile } = state;
   // 마라톤은 "마라톤" 칩에서만 보여 준다(축제 목록에 섞이면 너무 많아서)
-  const byType = (e) => (ui.evType === 'all' ? e.type !== 'run' : e.type === ui.evType);
+  const byType = (e) => (ui.evType === 'all' ? e.type !== 'run' && e.type !== 'concert' : e.type === ui.evType);
   const within = (e) => e.min <= ui.maxMin;
 
   const during = c.tripEvents.filter(byType).filter(within);
@@ -80,6 +82,21 @@ export function renderEvents(state, c) {
         .map(([k, label]) => `<button type="button" class="chip ${ui.evType === k ? 'is-on' : ''}" data-action="evtype" data-v="${k}" aria-pressed="${ui.evType === k}">${label}</button>`)
         .join('')}
     </div>`;
+
+  // 콘서트: 가수 검색·관심 가수·추천 공연(가는 날과 상관없이 앞으로 열리는 공연)
+  if (ui.evType === 'concert') {
+    const cwx = (e) => { // 공연 첫날 예보(16일 안일 때만)
+      if (!c.weather || !Number.isFinite(e.lat)) return null;
+      const a = e.start < todayISO() ? todayISO() : e.start;
+      return tripBad(c.weather.cells, e, a, a);
+    };
+    const head = `${summaryBar(state, wx)}
+    <div class="pick-panel">
+    ${typeChips}
+    <div class="pick-row pick-time">${timeChips(ui.maxMin)}</div>
+    </div>`;
+    return renderConcerts(state, c, { card: (e) => eventCard(e, favs, cwx(e)), head });
+  }
 
   // 마라톤: 가는 날과 상관없이 오늘부터 1년 안 대회를 날짜순으로, 종목(풀·하프·10km·5km)으로 거른다
   if (ui.evType === 'run') {

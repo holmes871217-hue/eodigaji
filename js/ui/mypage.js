@@ -5,6 +5,7 @@ import { todayISO } from '../core/dates.js';
 import { kidStage, KID_STAGE_LABEL, bandOf, memberLabel } from '../core/segments.js';
 import { esc, icon, datePill } from './util.js';
 import { TASTES, hiddenCount, prefsOf } from '../core/taste.js';
+import { artistManage } from './concert.js';
 
 function memberCard(m, index, total, taste, open) {
   const stage = kidStage(m.age);
@@ -108,6 +109,13 @@ export function renderMy(state) {
     ${state.ui.taste && hiddenCount(state.ui.taste) ? `<p class="muted">관심 없음으로 숨긴 곳 ${hiddenCount(state.ui.taste)}곳 <button type="button" class="link-btn" data-action="taste-unhide-all">모두 다시 보기</button></p>` : ''}
     <button type="button" class="btn-add" data-action="add-member">+ 동행 추가</button>
 
+    </section>
+
+    <section class="my-card">
+    <h2 class="h2">🎤 내 가수</h2>
+    <p class="muted">관심 가수·평가·관심 없음·알림을 여기서 모아 보고, 누르면 가수 화면에서 바꿀 수 있어요. 이 폰에만 저장돼요.</p>
+    ${artistManage(state.ui.taste || {})}
+    ${state.ui.taste?.rq?.length ? `<p class="muted">최근 검색 ${state.ui.taste.rq.length}개 <button type="button" class="link-btn" data-action="rq-clear">검색 기록 지우기</button></p>` : ''}
     </section>
 
     <section class="my-card">

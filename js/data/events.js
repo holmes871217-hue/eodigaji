@@ -6,6 +6,7 @@ import { addDays, todayISO } from '../core/dates.js';
 
 export const EVENT_TYPES = {
   run: '마라톤', // 전체 바로 다음에 보이게 맨 앞
+  concert: '콘서트', // 대중음악 공연(가수별 검색·관심 가수). 이 칸에서만 보여 준다
   festival: '축제',
   event: '행사',
   show: '전시·볼거리',

@@ -75,7 +75,7 @@ export function renderConcerts(state, c, { card, head }) {
     <h2 class="h2 mt">최근 검색</h2>
     ${rq.length
       ? `<div class="chips chips-wrap cc-recent">${rq.map((q) => `<span class="cc-rq">${artistChip(q)}<button type="button" class="cc-rq-x" data-action="rq-del" data-v="${esc(q)}" aria-label="${esc(q)} 검색 기록 지우기">×</button></span>`).join('')}</div>
-         <button type="button" class="btn-link" data-action="rq-clear">검색 기록 모두 지우기</button>`
+         <button type="button" class="link-btn" data-action="rq-clear">검색 기록 모두 지우기</button>`
       : '<p class="muted">최근 검색한 가수가 없어요. 검색 기록은 이 폰에만 저장되고 추천 순위에는 쓰지 않아요.</p>'}
     <p class="sample-note">공연 정보: KOPIS(공연예술통합전산망) 대중음악 공연${c.concertAt ? `, ${esc(c.concertAt.slice(5, 10).replace('-', '/'))} 갱신` : ''}. 회차·가격·예매는 예매처에서 꼭 확인해 주세요. 관심·평가·검색 기록은 이 폰에만 저장돼요.</p>`;
 }
@@ -174,5 +174,5 @@ export function artistSheet(state, c, rawName) {
 export function artistManage(t) {
   const rows = Object.entries(t.ar || {}).sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
   if (!rows.length) return '<p class="muted">아직 등록한 가수가 없어요. 행사 탭 → 콘서트에서 가수를 검색해 보세요.</p>';
-  return `<ul class="cc-manage">${rows.map(([n, r]) => `<li><button type="button" class="btn-link" data-action="open-artist" data-v="${esc(n)}">${esc(n)}</button> <small>${[r.l && '♥ 관심', r.r && `${r.r}점`, r.n && '🔔 알림', r.x && '관심 없음'].filter(Boolean).join(' · ')}</small></li>`).join('')}</ul>`;
+  return `<ul class="cc-manage">${rows.map(([n, r]) => `<li><button type="button" class="link-btn" data-action="open-artist" data-v="${esc(n)}">${esc(n)}</button> <small>${[r.l && '♥ 관심', r.r && `${r.r}점`, r.n && '🔔 알림', r.x && '관심 없음'].filter(Boolean).join(' · ')}</small></li>`).join('')}</ul>`;
 }
