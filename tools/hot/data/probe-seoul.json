@@ -1,0 +1,1361 @@
+{
+ "at": "2026-12-12T06:29:17.170Z",
+ "results": {
+  "성수카페거리": {
+   "ok": true,
+   "ms": 659,
+   "AREA_NM": "성수카페거리",
+   "AREA_CD": "POI068",
+   "LVL": "여유",
+   "MIN": "28000",
+   "MAX": "30000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "26000",
+     "FCST_PPLTN_MAX": "28000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "26000",
+     "FCST_PPLTN_MAX": "28000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "26000",
+     "FCST_PPLTN_MAX": "28000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "해방촌·경리단길": {
+   "ok": true,
+   "ms": 339,
+   "AREA_NM": "해방촌·경리단길",
+   "AREA_CD": "POI082",
+   "LVL": "여유",
+   "MIN": "4000",
+   "MAX": "4500",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "4000",
+     "FCST_PPLTN_MAX": "4500"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "4500",
+     "FCST_PPLTN_MAX": "5000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "4500",
+     "FCST_PPLTN_MAX": "5000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "익선동": {
+   "ok": true,
+   "ms": 200,
+   "AREA_NM": "익선동",
+   "AREA_CD": "POI116",
+   "LVL": "약간 붐빔",
+   "MIN": "12000",
+   "MAX": "14000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "12000",
+     "FCST_PPLTN_MAX": "14000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "12000",
+     "FCST_PPLTN_MAX": "14000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "12000",
+     "FCST_PPLTN_MAX": "14000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "연남동": {
+   "ok": true,
+   "ms": 194,
+   "AREA_NM": "연남동",
+   "AREA_CD": "POI073",
+   "LVL": "약간 붐빔",
+   "MIN": "12000",
+   "MAX": "14000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "12000",
+     "FCST_PPLTN_MAX": "14000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "12000",
+     "FCST_PPLTN_MAX": "14000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "12000",
+     "FCST_PPLTN_MAX": "14000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "가로수길": {
+   "ok": true,
+   "ms": 199,
+   "AREA_NM": "가로수길",
+   "AREA_CD": "POI059",
+   "LVL": "보통",
+   "MIN": "28000",
+   "MAX": "30000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "26000",
+     "FCST_PPLTN_MAX": "28000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "26000",
+     "FCST_PPLTN_MAX": "28000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "26000",
+     "FCST_PPLTN_MAX": "28000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "압구정로데오거리": {
+   "ok": true,
+   "ms": 189,
+   "AREA_NM": "압구정로데오거리",
+   "AREA_CD": "POI071",
+   "LVL": "보통",
+   "MIN": "30000",
+   "MAX": "32000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "28000",
+     "FCST_PPLTN_MAX": "30000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "28000",
+     "FCST_PPLTN_MAX": "30000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "26000",
+     "FCST_PPLTN_MAX": "28000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "여의도": {
+   "ok": true,
+   "ms": 193,
+   "AREA_NM": "여의도",
+   "AREA_CD": "POI072",
+   "LVL": "보통",
+   "MIN": "86000",
+   "MAX": "88000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "여유",
+     "FCST_PPLTN_MIN": "82000",
+     "FCST_PPLTN_MAX": "84000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "여유",
+     "FCST_PPLTN_MIN": "84000",
+     "FCST_PPLTN_MAX": "86000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "여유",
+     "FCST_PPLTN_MIN": "80000",
+     "FCST_PPLTN_MAX": "82000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "광화문·덕수궁": {
+   "ok": true,
+   "ms": 194,
+   "AREA_NM": "광화문·덕수궁",
+   "AREA_CD": "POI009",
+   "LVL": "약간 붐빔",
+   "MIN": "30000",
+   "MAX": "32000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "28000",
+     "FCST_PPLTN_MAX": "30000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "26000",
+     "FCST_PPLTN_MAX": "28000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "여유",
+     "FCST_PPLTN_MIN": "22000",
+     "FCST_PPLTN_MAX": "24000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "종로·청계 관광특구": {
+   "ok": true,
+   "ms": 194,
+   "AREA_NM": "종로·청계 관광특구",
+   "AREA_CD": "POI006",
+   "LVL": "약간 붐빔",
+   "MIN": "38000",
+   "MAX": "40000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "36000",
+     "FCST_PPLTN_MAX": "38000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "34000",
+     "FCST_PPLTN_MAX": "36000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "32000",
+     "FCST_PPLTN_MAX": "34000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "이태원 앤틱가구거리": {
+   "ok": true,
+   "ms": 201,
+   "AREA_NM": "이태원 앤틱가구거리",
+   "AREA_CD": "POI077",
+   "LVL": "약간 붐빔",
+   "MIN": "5500",
+   "MAX": "6000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "5500",
+     "FCST_PPLTN_MAX": "6000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "5500",
+     "FCST_PPLTN_MAX": "6000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "5500",
+     "FCST_PPLTN_MAX": "6000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "한남동": {
+   "ok": false,
+   "ms": 190,
+   "status": 200,
+   "body": "{\"RESULT.CODE\":\"ERROR-500\",\"RESULT.MESSAGE\":\"서버 오류입니다. 지속적으로 발생 시 열린데이터 광장으로 문의(Q&A) 바랍니다.\"}"
+  },
+  "이태원 관광특구": {
+   "ok": true,
+   "ms": 193,
+   "AREA_NM": "이태원 관광특구",
+   "AREA_CD": "POI004",
+   "LVL": "여유",
+   "MIN": "10000",
+   "MAX": "12000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "9500",
+     "FCST_PPLTN_MAX": "10000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "10000",
+     "FCST_PPLTN_MAX": "12000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "10000",
+     "FCST_PPLTN_MAX": "12000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "이태원역": {
+   "ok": true,
+   "ms": 195,
+   "AREA_NM": "이태원역",
+   "AREA_CD": "POI047",
+   "LVL": "여유",
+   "MIN": "4500",
+   "MAX": "5000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "4000",
+     "FCST_PPLTN_MAX": "4500"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "4500",
+     "FCST_PPLTN_MAX": "5000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "5000",
+     "FCST_PPLTN_MAX": "5500"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "을지로3가역": {
+   "ok": false,
+   "ms": 196,
+   "status": 200,
+   "body": "{\"RESULT.CODE\":\"ERROR-500\",\"RESULT.MESSAGE\":\"서버 오류입니다. 지속적으로 발생 시 열린데이터 광장으로 문의(Q&A) 바랍니다.\"}"
+  },
+  "을지로입구역": {
+   "ok": false,
+   "ms": 194,
+   "status": 200,
+   "body": "{\"RESULT.CODE\":\"ERROR-500\",\"RESULT.MESSAGE\":\"서버 오류입니다. 지속적으로 발생 시 열린데이터 광장으로 문의(Q&A) 바랍니다.\"}"
+  },
+  "을지로": {
+   "ok": false,
+   "ms": 190,
+   "status": 200,
+   "body": "{\"RESULT.CODE\":\"ERROR-500\",\"RESULT.MESSAGE\":\"서버 오류입니다. 지속적으로 발생 시 열린데이터 광장으로 문의(Q&A) 바랍니다.\"}"
+  },
+  "문래동": {
+   "ok": false,
+   "ms": 193,
+   "status": 200,
+   "body": "{\"RESULT.CODE\":\"ERROR-500\",\"RESULT.MESSAGE\":\"서버 오류입니다. 지속적으로 발생 시 열린데이터 광장으로 문의(Q&A) 바랍니다.\"}"
+  },
+  "영등포 타임스퀘어": {
+   "ok": true,
+   "ms": 204,
+   "AREA_NM": "영등포 타임스퀘어",
+   "AREA_CD": "POI074",
+   "LVL": "붐빔",
+   "MIN": "34000",
+   "MAX": "36000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "32000",
+     "FCST_PPLTN_MAX": "34000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "34000",
+     "FCST_PPLTN_MAX": "36000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "34000",
+     "FCST_PPLTN_MAX": "36000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "망원한강공원": {
+   "ok": true,
+   "ms": 204,
+   "AREA_NM": "망원한강공원",
+   "AREA_CD": "POI094",
+   "LVL": "여유",
+   "MIN": "1000",
+   "MAX": "1500",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "1000",
+     "FCST_PPLTN_MAX": "1500"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "1500",
+     "FCST_PPLTN_MAX": "2000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "1500",
+     "FCST_PPLTN_MAX": "2000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "망원동": {
+   "ok": false,
+   "ms": 193,
+   "status": 200,
+   "body": "{\"RESULT.CODE\":\"ERROR-500\",\"RESULT.MESSAGE\":\"서버 오류입니다. 지속적으로 발생 시 열린데이터 광장으로 문의(Q&A) 바랍니다.\"}"
+  },
+  "북촌한옥마을": {
+   "ok": true,
+   "ms": 191,
+   "AREA_NM": "북촌한옥마을",
+   "AREA_CD": "POI066",
+   "LVL": "약간 붐빔",
+   "MIN": "14000",
+   "MAX": "16000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "14000",
+     "FCST_PPLTN_MAX": "16000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "14000",
+     "FCST_PPLTN_MAX": "16000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "12000",
+     "FCST_PPLTN_MAX": "14000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "서울숲공원": {
+   "ok": true,
+   "ms": 192,
+   "AREA_NM": "서울숲공원",
+   "AREA_CD": "POI101",
+   "LVL": "보통",
+   "MIN": "3500",
+   "MAX": "4000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "3500",
+     "FCST_PPLTN_MAX": "4000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "4000",
+     "FCST_PPLTN_MAX": "4500"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "3500",
+     "FCST_PPLTN_MAX": "4000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "서울대공원": {
+   "ok": true,
+   "ms": 193,
+   "AREA_NM": "서울대공원",
+   "AREA_CD": "POI100",
+   "LVL": "약간 붐빔",
+   "MIN": "4500",
+   "MAX": "5000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "4500",
+     "FCST_PPLTN_MAX": "5000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "3500",
+     "FCST_PPLTN_MAX": "4000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "2000",
+     "FCST_PPLTN_MAX": "2500"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "남대문시장": {
+   "ok": true,
+   "ms": 191,
+   "AREA_NM": "남대문시장",
+   "AREA_CD": "POI115",
+   "LVL": "붐빔",
+   "MIN": "18000",
+   "MAX": "20000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "16000",
+     "FCST_PPLTN_MAX": "18000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "16000",
+     "FCST_PPLTN_MAX": "18000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "12000",
+     "FCST_PPLTN_MAX": "14000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "광장(전통)시장": {
+   "ok": true,
+   "ms": 216,
+   "AREA_NM": "광장(전통)시장",
+   "AREA_CD": "POI060",
+   "LVL": "약간 붐빔",
+   "MIN": "5000",
+   "MAX": "5500",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "5000",
+     "FCST_PPLTN_MAX": "5500"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "4500",
+     "FCST_PPLTN_MAX": "5000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "4000",
+     "FCST_PPLTN_MAX": "4500"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "인사동": {
+   "ok": true,
+   "ms": 192,
+   "AREA_NM": "인사동",
+   "AREA_CD": "POI078",
+   "LVL": "보통",
+   "MIN": "18000",
+   "MAX": "20000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "18000",
+     "FCST_PPLTN_MAX": "20000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "약간 붐빔",
+     "FCST_PPLTN_MIN": "18000",
+     "FCST_PPLTN_MAX": "20000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "16000",
+     "FCST_PPLTN_MAX": "18000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "홍대 관광특구": {
+   "ok": true,
+   "ms": 196,
+   "AREA_NM": "홍대 관광특구",
+   "AREA_CD": "POI007",
+   "LVL": "약간 붐빔",
+   "MIN": "90000",
+   "MAX": "92000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "88000",
+     "FCST_PPLTN_MAX": "90000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "94000",
+     "FCST_PPLTN_MAX": "96000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "붐빔",
+     "FCST_PPLTN_MIN": "96000",
+     "FCST_PPLTN_MAX": "98000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "명동 관광특구": {
+   "ok": true,
+   "ms": 191,
+   "AREA_NM": "명동 관광특구",
+   "AREA_CD": "POI003",
+   "LVL": "붐빔",
+   "MIN": "74000",
+   "MAX": "76000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "72000",
+     "FCST_PPLTN_MAX": "74000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "68000",
+     "FCST_PPLTN_MAX": "70000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "60000",
+     "FCST_PPLTN_MAX": "62000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "강남역": {
+   "ok": true,
+   "ms": 194,
+   "AREA_NM": "강남역",
+   "AREA_CD": "POI014",
+   "LVL": "보통",
+   "MIN": "64000",
+   "MAX": "66000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "58000",
+     "FCST_PPLTN_MAX": "60000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "58000",
+     "FCST_PPLTN_MAX": "60000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "58000",
+     "FCST_PPLTN_MAX": "60000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  },
+  "POI068": {
+   "ok": true,
+   "ms": 195,
+   "AREA_NM": "성수카페거리",
+   "AREA_CD": "POI068",
+   "LVL": "여유",
+   "MIN": "28000",
+   "MAX": "30000",
+   "TIME": "2026-12-12 15:00",
+   "FCST_YN": "Y",
+   "FCST": [
+    {
+     "FCST_TIME": "2026-12-12 16:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "26000",
+     "FCST_PPLTN_MAX": "28000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 17:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "26000",
+     "FCST_PPLTN_MAX": "28000"
+    },
+    {
+     "FCST_TIME": "2026-12-12 18:00",
+     "FCST_CONGEST_LVL": "보통",
+     "FCST_PPLTN_MIN": "26000",
+     "FCST_PPLTN_MAX": "28000"
+    }
+   ],
+   "keys": [
+    "AREA_NM",
+    "AREA_CD",
+    "AREA_CONGEST_LVL",
+    "AREA_CONGEST_MSG",
+    "AREA_PPLTN_MIN",
+    "AREA_PPLTN_MAX",
+    "MALE_PPLTN_RATE",
+    "FEMALE_PPLTN_RATE",
+    "PPLTN_RATE_0",
+    "PPLTN_RATE_10",
+    "PPLTN_RATE_20",
+    "PPLTN_RATE_30",
+    "PPLTN_RATE_40",
+    "PPLTN_RATE_50",
+    "PPLTN_RATE_60",
+    "PPLTN_RATE_70",
+    "RESNT_PPLTN_RATE",
+    "NON_RESNT_PPLTN_RATE",
+    "REPLACE_YN",
+    "PPLTN_TIME",
+    "FCST_YN",
+    "FCST_PPLTN"
+   ]
+  }
+ }
+}
