@@ -80,6 +80,7 @@ const KEYWORD = {
   'science-museum': '국립중앙과학관',
   'folk-village': '한국민속촌',
   'haebangchon-street': '해방촌',
+  'euljiro-alley': '을지로 골목',
   'huam-alley': '후암동',
   bluesquare: '블루스퀘어',
   'antique-street': '이태원 앤티크가구거리',
@@ -93,6 +94,25 @@ const KEYWORD = {
   haenggung: '행리단길',
   baedari: '배다리 헌책방골목',
 };
+// 동네 골목 핫플은 검색량을 "같은 방식의 검색어 묶음"으로 센다(데이터랩이 묶음 안 검색어를 합산).
+// 2026-12-12 운영자: "해방촌이 왜 항상 먼저 나오지? 성수·을지로·문래는 안 떠, 기준 다시 검토해"
+//  - 예전에는 해방촌은 동네 이름 "해방촌" 전체, 성수는 "성수동 카페거리"라는 좁은 문구 하나만 세서
+//    실제로 훨씬 많이 찾는 성수가 해방촌의 약 1/12로 잡혔다(tools/data/probe-keywords.json, 2025-12-12~2026-12-11 네이버 데이터랩).
+//  - 동네 이름만 세면 역·회사·집 검색까지 섞이므로, 모든 동네를 "동네 + 카페/맛집/핫플"(이름이 두 가지면 둘 다)로 같게 센다.
+const hood = (...names) => names.flatMap((n) => [`${n} 카페`, `${n} 맛집`, `${n} 핫플`]);
+const TREND_KW = {
+  seongsu: hood('성수', '성수동'),
+  'haebangchon-street': hood('해방촌'),
+  mullae: hood('문래', '문래동'),
+  'euljiro-alley': [...hood('을지로'), '힙지로'],
+  ikseon: hood('익선동'),
+  gyeongnidan: hood('경리단길'),
+};
+const trendKwOf = (p) => TREND_KW[p.id] || keywordOf(p);
+// "데이트·친구랑" 대 "아이랑" 검색 비율(아이 없는 또래 인기)은 사람들이 실제로 붙여 쓰는 동네 이름으로 잰다.
+// 예전 "성수동 카페거리 데이트"는 검색량이 거의 없어 성수·문래는 값이 비어(보정 없음) 해방촌만 크게 올라갔다.
+const INTENT_KW = { seongsu: '성수동', 'haebangchon-street': '해방촌', mullae: '문래', 'euljiro-alley': '을지로', ikseon: '익선동', gyeongnidan: '경리단길' };
+const intentKwOf = (p) => INTENT_KW[p.id] || keywordOf(p);
 const CORE = PLACES.filter((p) => !p.local);
 const keywordOf = (p) => KEYWORD[p.id] || p.kw || p.name.replace(/\s*\(.*?\)\s*/g, '').split('·')[0].trim();
 
@@ -363,7 +383,7 @@ async function trend(body) {
 const chunks = (arr, n) => Array.from({ length: Math.ceil(arr.length / n) }, (_, i) => arr.slice(i * n, i * n + n));
 
 /** 장소들을 기준 검색어 대비 배수로 계산: { id: { sum: 기간 합/기준 합, series: [...] } } */
-async function relative(list, extra, startDate, timeUnit, kwOf = keywordOf) {
+async function relative(list, extra, startDate, timeUnit, kwOf = trendKwOf) {
   const result = {};
   for (const group of chunks(list, 4)) {
     const body = {
@@ -482,8 +502,9 @@ async function collectKidFree(prevPlaces, { calls: budget = PHOTOS_ONLY ? 0 : 90
   for (const p of CORE) {
     if (only && !only.includes(p.id)) continue;
     const prev = prevPlaces[p.id];
-    if (prev?.kidShare && prev.kfVer === KF_VER) out[p.id] = { shares: prev.kidShare, at: prev.kfAt }; // 오래된 값도 새로 재기 전까지는 쓴다
-    if (prev?.kidShare && prev.kfVer === KF_VER && Date.parse(prev.kfAt) > fresh) continue;
+    const sameKw = (prev?.kfKw || keywordOf(p)) === intentKwOf(p); // 검색어를 바꾼 곳은 바로 다시 잰다
+    if (prev?.kidShare && prev.kfVer === KF_VER && sameKw) out[p.id] = { shares: prev.kidShare, at: prev.kfAt }; // 오래된 값도 새로 재기 전까지는 쓴다
+    if (prev?.kidShare && prev.kfVer === KF_VER && sameKw && Date.parse(prev.kfAt) > fresh) continue;
     todo.push(p);
   }
   const start = new Date(today); start.setMonth(start.getMonth() - 3);
@@ -496,8 +517,8 @@ async function collectKidFree(prevPlaces, { calls: budget = PHOTOS_ONLY ? 0 : 90
         if (used >= budget) { okAll = false; break; }
         used++;
         const keywordGroups = pair.flatMap((p) => [
-          { groupName: `${p.id}|D`, keywords: ADULT_INTENT.map((w) => `${keywordOf(p)} ${w}`) },
-          { groupName: `${p.id}|K`, keywords: KID_INTENT.map((w) => `${keywordOf(p)} ${w}`) },
+          { groupName: `${p.id}|D`, keywords: ADULT_INTENT.map((w) => `${intentKwOf(p)} ${w}`) },
+          { groupName: `${p.id}|K`, keywords: KID_INTENT.map((w) => `${intentKwOf(p)} ${w}`) },
         ]);
         try {
           const j = await trend({ startDate: ymd(start), endDate: ymd(yesterday), timeUnit: 'month', gender: g, ages: band.ages, keywordGroups });
@@ -525,7 +546,7 @@ async function collectKidFree(prevPlaces, { calls: budget = PHOTOS_ONLY ? 0 : 90
 /** 어른 몫(kidShare)으로 interestFree(아이 없는 또래의 인기)와 분류별 배율(freeFactor)을 계산한다. places: { id: row } */
 function finishKidFree(places, kf) {
   const ids = Object.keys(kf);
-  for (const id of ids) { if (places[id]) { places[id].kidShare = kf[id].shares; places[id].kfAt = kf[id].at; places[id].kfVer = KF_VER; } }
+  for (const id of ids) { if (places[id]) { places[id].kidShare = kf[id].shares; places[id].kfAt = kf[id].at; places[id].kfVer = KF_VER; places[id].kfKw = intentKwOf(PLACES.find((q) => q.id === id) || { id }); } }
   const byCat = {};
   for (const id of ids) {
     const row = places[id];

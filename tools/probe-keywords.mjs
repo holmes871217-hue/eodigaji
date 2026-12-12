@@ -63,6 +63,37 @@ for (let i = 0; i < entries.length; i += 4) {
   }
   await sleep(300);
 }
+// 2차: 수집기(tools/collect.mjs TREND_KW·INTENT_KW)에 넣은 검색어 묶음 그대로 + 데이트/아이랑 비율
+const hood = (...ns) => ns.flatMap((n) => [`${n} 카페`, `${n} 맛집`, `${n} 핫플`]);
+const SETS = { seongsu: hood('성수', '성수동'), 'haebangchon-street': hood('해방촌'), mullae: hood('문래', '문래동'), 'euljiro-alley': [...hood('을지로'), '힙지로'], ikseon: hood('익선동'), gyeongnidan: hood('경리단길') };
+const INTENT = { seongsu: '성수동', 'haebangchon-street': '해방촌', mullae: '문래', 'euljiro-alley': '을지로', ikseon: '익선동', gyeongnidan: '경리단길' };
+const ADULT = ['데이트', '커플', '친구랑', '혼자', '연인'], KID = ['아이랑', '아이와', '아기랑', '키즈', '어린이', '유아'];
+out.sets = {};
+const se = Object.entries(SETS);
+for (let i = 0; i < se.length; i += 4) {
+  const j = await trend(se.slice(i, i + 4));
+  const a = j.results.find((r) => r.title === '__a');
+  const sum = (r, n) => (r?.data || []).slice(-n).reduce((s, d) => s + d.ratio, 0);
+  for (const r of j.results) if (r.title !== '__a') {
+    const d = r.data || [], s = d.slice(0, -1), avg = s.reduce((x, y) => x + y.ratio, 0) / (s.length || 1), rec = s.slice(-4).reduce((x, y) => x + y.ratio, 0) / 4;
+    out.sets[r.title] = { year: +(sum(r, 60) / (sum(a, 60) || 1e-6)).toFixed(3), trend: avg > 0 ? +(rec / avg).toFixed(2) : 1 };
+  }
+  await sleep(300);
+}
+const st = new Date(y1); st.setMonth(st.getMonth() - 3);
+for (const [g, ages, name] of [['m', ['3', '4'], '남20대'], ['f', ['3', '4'], '여20대'], ['m', ['5', '6'], '남30대'], ['f', ['5', '6'], '여30대']]) {
+  const ids = Object.keys(INTENT);
+  for (let i = 0; i < ids.length; i += 2) {
+    const pair = ids.slice(i, i + 2);
+    const res = await fetch(`${NAVER}/search-trend/v1/search`, { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ startDate: ymd(st), endDate: ymd(y1), timeUnit: 'month', gender: g, ages, keywordGroups: pair.flatMap((id) => [
+        { groupName: `${id}|D`, keywords: ADULT.map((w) => `${INTENT[id]} ${w}`) }, { groupName: `${id}|K`, keywords: KID.map((w) => `${INTENT[id]} ${w}`) }]) }) });
+    const j = await res.json();
+    const sm = (t) => ((j.results || []).find((r) => r.title === t)?.data || []).reduce((x, y) => x + y.ratio, 0);
+    for (const id of pair) { const D = sm(`${id}|D`), K = sm(`${id}|K`); (out.sets[id].share ||= {})[name] = D + K >= 1 ? Math.round(((D + 1.5) / (D + K + 3)) * 100) / 100 : null; }
+    await sleep(300);
+  }
+}
 for (const [n, k] of entries) {
   try {
     const res = await fetch(`${NAVER}/search/v1/blog?query=${encodeURIComponent(k[0])}&display=1`, { headers: H });
@@ -74,4 +105,5 @@ for (const [n, k] of entries) {
 mkdirSync(`${ROOT}tools/data`, { recursive: true });
 writeFileSync(`${ROOT}tools/data/probe-keywords.json`, JSON.stringify(out, null, 1));
 const rows = Object.entries(out.groups).sort((x, y) => y[1].year - x[1].year);
+console.log(JSON.stringify(out.sets, null, 1));
 for (const [n, g] of rows) console.log(`${n}\t1년 ${g.year}배\t최근4주 ${g.recent4w}배\t추세 ${g.trend}\t블로그 ${g.blog}`);
