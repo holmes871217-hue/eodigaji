@@ -1,0 +1,33 @@
+# 공연 자료 공급원 시험(작업 브랜치에 올릴 때만). 결과는 tools/concert/data/probe.json 으로 같은 브랜치에 저장한다.
+name: 공연 자료 시험
+on:
+  push:
+    branches: ['ccr-c3b867fc-1eymmm']
+    paths: ['tools/concert/probe.mjs', '.github/workflows/probe-concert.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 공급원 호출
+        env:
+          KOPIS_KEY: ${{ secrets.KOPIS_KEY }}
+          NAVER_API_KEY_ID: ${{ secrets.NAVER_API_KEY_ID }}
+          NAVER_API_KEY: ${{ secrets.NAVER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node tools/concert/probe.mjs
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/concert/data/probe.json
+          git diff --cached --quiet && exit 0
+          git commit -m "공연 자료 시험 결과 $(TZ=Asia/Seoul date '+%F %H:%M')"
+          git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }}
