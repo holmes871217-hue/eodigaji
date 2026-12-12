@@ -9,7 +9,7 @@ import { formatMin } from '../core/geo.js';
 
 const matchE = (name, e) => matchShow(name, { t: e.title, cast: e.cast });
 
-/** 일반 추천 점수(0~55): 가까움·곧 열림·예매처 정보. 유명도 자료는 쓰지 않으며, 관심 가수 보정(100)보다 항상 작다 */
+/** 일반 추천 점수(0~55): 가까움·곧 열림·예매처 정보. 유명도 자료는 쓰지 않으며, 관심 가수 보정(120)보다 항상 작다 */
 function baseScore(e, today) {
   const near = 30 * (1 - Math.min(1, (e.min || 0) / 240));
   const d = diffDays(today, e.start);
