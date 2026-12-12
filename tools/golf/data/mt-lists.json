@@ -395,7 +395,7 @@
    "longitude": "98.9581597",
    "grade": 4.5,
    "reviewRatingAvg": "4.4",
-   "reviewCount": 1441,
+   "reviewCount": 1442,
    "displayDistanceStringSimple": "님만해민 에서 25km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076747486/c2ccb7599b99451a5da11c984f4ac20e.jpg_2.jpg",
    "lowPrice": "41010",
@@ -1157,7 +1157,7 @@
    "longitude": "100.9682871",
    "grade": 4,
    "reviewRatingAvg": "4.2",
-   "reviewCount": "704",
+   "reviewCount": 705,
    "displayDistanceStringSimple": "파타야 중부 에서 50km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992654424/015560ca17b75aade9abc411770fc517.jpg_2.jpg",
    "lowPrice": "100474",
@@ -1912,7 +1912,7 @@
    "longitude": "99.9451433",
    "grade": 4.5,
    "reviewRatingAvg": "4.7",
-   "reviewCount": "436",
+   "reviewCount": 438,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654606/f840468e7391ecc69ed506d21f2df9a6.jpg_2.jpg",
    "lowPrice": "157888",
@@ -2179,7 +2179,7 @@
    "longitude": "99.8662024",
    "grade": 4,
    "reviewRatingAvg": "4.4",
-   "reviewCount": 314,
+   "reviewCount": 315,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992653279/bdf357b8e5357a68076285cf12138e69.jpg_2.jpg",
    "lowPrice": "49212",
@@ -8188,6 +8188,31 @@
    "lowPriceCurrency": "KRW"
   },
   {
+   "product_id": 11462849469,
+   "productName": "기이레 컨트리클럽",
+   "menuJson": [
+    {
+     "m1": "golf",
+     "m2": "kagoshima"
+    }
+   ],
+   "region": {
+    "country": "일본",
+    "city": "큐슈 지역",
+    "city_id": "622",
+    "town": "가고시마"
+   },
+   "latitude": "31.3610914",
+   "longitude": "130.5035382",
+   "grade": 4,
+   "reviewRatingAvg": "0",
+   "reviewCount": 0,
+   "displayDistanceStringSimple": "",
+   "mainImg": "https://product.monkeytravel.com/11462849469/1/20261205/bc959f782a0dc4f10a85e51dbec8965b.jpg_2.jpg",
+   "lowPrice": "123831",
+   "lowPriceCurrency": "KRW"
+  },
+  {
    "product_id": 11462849479,
    "productName": "치바 버디 클럽",
    "menuJson": [
@@ -8211,31 +8236,6 @@
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462849479/1/20261209/6776194ee115b36c204e45347e158c96.jpg_2.jpg",
    "lowPrice": "312632",
-   "lowPriceCurrency": "KRW"
-  },
-  {
-   "product_id": 11462849469,
-   "productName": "기이레 컨트리클럽",
-   "menuJson": [
-    {
-     "m1": "golf",
-     "m2": "kagoshima"
-    }
-   ],
-   "region": {
-    "country": "일본",
-    "city": "큐슈 지역",
-    "city_id": "622",
-    "town": "가고시마"
-   },
-   "latitude": "31.3610914",
-   "longitude": "130.5035382",
-   "grade": 4,
-   "reviewRatingAvg": "0",
-   "reviewCount": 0,
-   "displayDistanceStringSimple": "",
-   "mainImg": "https://product.monkeytravel.com/11462849469/1/20261205/bc959f782a0dc4f10a85e51dbec8965b.jpg_2.jpg",
-   "lowPrice": "123831",
    "lowPriceCurrency": "KRW"
   },
   {
