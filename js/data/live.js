@@ -6,6 +6,9 @@ import { setRegions } from './regions.js';
 import { setLivePhotos, addLivePhotos, setLivePhotoLists, addLivePhotoLists, addLiveSources } from './photos.js';
 import { makeDupIndex } from './dedupe.js';
 
+/** 핫플 신호 파일의 갱신 시각·기준(상세 창 안내용) */
+export const HOT_META = { at: null, basis: null, popAt: null };
+
 async function getJson(path) {
   const res = await fetch(path, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`${path} ${res.status}`);
@@ -13,7 +16,7 @@ async function getJson(path) {
 }
 
 /** @returns {Promise<{updatedAt: string|null, events: Array|null}>} */
-export async function loadLive() {
+export async function loadLive({ skipHot = false } = {}) {
   const [placesRes, eventsRes] = await Promise.allSettled([getJson('data/places.json'), getJson('data/events.json')]);
   let updatedAt = null;
   let freeFactor = {}; // 분류별 "아이 없는 또래" 배율(직접 재지 않은 장소에 쓴다)
@@ -79,6 +82,39 @@ export async function loadLive() {
     addLivePhotoLists(lists);
   } catch {
     // 파일이 없으면 기존 장소만 쓴다.
+  }
+
+  // 핫플 신호(tools/hot/collect-hot.mjs 가 매일, 서울시 실시간 인구는 tools/hot/pop.mjs 가 1시간마다 만든다).
+  // 새로 발굴한 동네·상권은 장소로 넣고, 모든 대상 장소에 신호 백분위(hp)·이유(hr)·실시간 인구(pop)를 붙인다. 없으면 예전 방식 그대로.
+  if (!skipHot) {
+    try {
+      const [hot, popRes] = await Promise.all([getJson('data/hot.json'), getJson('data/hot-pop.json').catch(() => null)]);
+      const dup = makeDupIndex(PLACES);
+      const photos = {}, sources = {};
+      for (const a of hot.areas || []) {
+        if (PLACES.some((p) => p.id === a.id) || dup.find(a)) continue;
+        const place = spotToPlace({ id: a.id, name: a.name, region: a.region, cat: 'area', lat: a.lat, lng: a.lng, base: LOCAL_BASE, sub: '동네·상권' });
+        place.area = true; place.spot = false; place.addr = a.addr || '';
+        PLACES.push(place);
+        dup.add(place);
+        if (a.photo?.src) { photos[a.id] = a.photo.src; sources[a.id] = { page: a.photo.cid ? `https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=${a.photo.cid}` : 'https://api.visitkorea.or.kr', label: a.photo.label || '한국관광공사' }; }
+      }
+      addLivePhotos(photos);
+      addLiveSources(sources);
+      const pop = popRes?.poi || {};
+      const byId = new Map(PLACES.map((p) => [p.id, p]));
+      for (const [id, v] of Object.entries(hot.s || {})) {
+        const p = byId.get(id);
+        if (!p) continue;
+        p.hp = v.p; p.hf = !!v.f; p.hr = v.r || []; p.hg = v.g; p.hb = v.b; p.hn = v.n; p.he = v.e; p.hArea = v.a || (p.area ? 'seed' : '');
+        p.hOther = !!v.o;
+        const pp = pop[id];
+        if (pp) p.pop = { ...pp, at: popRes.at };
+      }
+      HOT_META.at = hot.at; HOT_META.basis = hot.basis || null; HOT_META.popAt = popRes?.at || null;
+    } catch {
+      // 파일이 없으면 핫플 신호 없이 예전 점수로 동작한다.
+    }
   }
 
   // 전국 지역 트렌드(없으면 트렌드 창만 빈 안내)

@@ -13,8 +13,21 @@ import { segKey, kidStage, memberLabel } from './segments.js';
 import { haversineKm, driveEstimate } from './geo.js';
 import { addDays } from './dates.js';
 import { placeEnv, tripBad, weatherFactor } from './weather.js';
+import { combineHot } from './hot.js';
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+/**
+ * 핫플 점수(0~100, app/js/core/hot.js). 수집기가 붙인 신호 백분위(place.hp)와 서울시 실시간 인구 백분위(place.pop.pct)를 합친다.
+ * 신호가 없는 곳은 null(예전 방식으로 계산).
+ */
+export function hotOf(place) {
+  if (!place.hp) return null;
+  const p = { ...place.hp };
+  const popOk = typeof place.pop?.pct === 'number' && !place.pop.stale;
+  if (popOk) p.pop = place.pop.pct;
+  return combineHot(p, { popApplies: popOk, s7Floor: place.hf });
+}
 
 /** 가족 한 명이 이 장소에 갖는 관심도 0~100 */
 export function memberScore(place, m) {
@@ -102,7 +115,7 @@ export function upcomingEvents(events, tripEnd, origin, days = 30) {
 
 function reasonsFor(row, mode) {
   const out = [];
-  const { place, parts, eventNear } = row;
+  const { place, parts } = row;
 
   // 1) 가중치가 가장 큰 사람 기준 설명
   const lead = [...parts].sort((a, b) => b.weight - a.weight || b.score - a.score)[0];
@@ -117,22 +130,33 @@ function reasonsFor(row, mode) {
     }
   }
 
+  // 2) 핫플 모드: 수집한 "최근 인기 상승 이유"(실제 값)를 먼저 보여 준다
+  if (mode !== 'calm' && row.hot?.h != null) {
+    const why = [...(place.hr || [])];
+    const pp = place.pop;
+    if (pp && !pp.stale && typeof pp.inc === 'number' && pp.inc >= 1.15 && (pp.pct ?? 0) > 50) why.unshift(`평소보다 사람 ${Math.round((pp.inc - 1) * 100)}% 많음`);
+    if (why.length) { out.push({ kind: 'up', text: why[0] }); return out.concat(tail(row)); }
+  }
+
   // 2) 추세
   const pct = trendPct(place.trend);
   if (pct >= 10) out.push({ kind: 'up', text: pct >= 100 ? '검색 +100% 이상' : `검색 +${pct}%` });
   else if (pct <= -8) out.push({ kind: 'down', text: `검색 ${pct}% · ${crowdLabel(place.crowd)}` });
   else if (mode === 'calm') out.push({ kind: 'down', text: `혼잡 ${crowdLabel(place.crowd)}` });
 
+  return out.concat(tail(row));
+}
+/** 이유 뒷부분: 날씨·근처 행사 */
+function tail(row) {
+  const out = [];
   // 날씨: 비·눈이 올 때만(맑은 날은 아무 말도 하지 않는다). 야외·실내일 때만 한 줄.
-  const { env, wx } = row;
+  const { env, wx, eventNear } = row;
   if (wx && wx.bad >= 0.35 && env !== 'mix') {
     const what = wx.snow ? '눈' : '비';
     out.push(env === 'in' ? { kind: 'rain-in', text: `${what} 예보 · 실내라 좋아요` } : { kind: 'rain-out', text: `${what} 예보 · 야외라 아쉬워요` });
   }
-
   // 3) 근처 행사
   if (eventNear) out.push({ kind: 'event', text: `근처 ${eventNear.title}` });
-
   return out;
 }
 
@@ -232,9 +256,14 @@ export function rankPlaces(places, profile, tripEvents, maxMin, scope = 'all', {
     //  - 여유 모드: 요즘 뜸해진 곳(추세 ↓)·덜 붐비는 곳이 같은 검색량이면 위로
     // (2026-11-16 사용자 지시: "실제 총 검색량을 기준으로 하고, 증감이 핫플인지 여유로운 곳인지를 정한다")
     const volume = clamp((place.yearly || 0) / 100, 0, 1);
+    // 핫플 모드의 뼈대(2026-12-12 운영자 지시서): 1년 누적 인기 대신 핫플 점수(최근 7일 검색 인기 30% · 증가율 30% · 30일 추세 10% ·
+    // 블로그·뉴스 10% · 실시간 인구 10% · 행사 5% · 1년 인기 5%, app/js/core/hot.js)를 쓴다. 신호가 없는 곳만 예전 식.
+    const hot = mode === 'calm' ? null : hotOf(place);
     let raw;
     if (mode === 'calm') {
       raw = fam.value * (0.3 + 1.4 * volume) * (1 - 0.25 * tu) * (1 - place.crowd / 250);
+    } else if (hot && hot.h != null) {
+      raw = fam.value * (0.3 + 1.4 * hot.h / 100);
     } else {
       raw = fam.value * (0.3 + 1.4 * volume) * (1 + 0.25 * tu);
     }
@@ -276,7 +305,7 @@ export function rankPlaces(places, profile, tripEvents, maxMin, scope = 'all', {
     const wx = weather ? tripBad(weather.cells, place, weather.start, weather.end) : null;
     if (wx) raw *= weatherFactor(env, wx.bad);
 
-    rows.push({ place, km, min, fam: fam.value, parts: fam.parts, kind: classify(place), raw, eventNear, env, wx });
+    rows.push({ place, km, min, fam: fam.value, parts: fam.parts, kind: classify(place), raw, eventNear, env, wx, hot });
   }
 
   rows.sort((a, b) => b.raw - a.raw);

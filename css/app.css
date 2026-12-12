@@ -1529,3 +1529,29 @@ svg { flex: none; }
 .golf-wx-badge.is-wet { color: var(--ink); }
 .golf-wx-icon { font-size: 19px; line-height: 1; }
 .golf-wx-values { font-size: 11px; font-weight: 700; white-space: nowrap; }
+
+/* 핫플 점수·실시간 혼잡도(2026-12-12 핫플 고도화) */
+.why-hotscore { background: #fff1c2; color: #7a4a00; }
+.why-pop { background: #e3f6ec; color: #11633a; }
+.why-pop.lvl-mid { background: #eef1f6; color: #34405a; }
+.why-pop.lvl-busy { background: #fff0dc; color: #8a4b00; }
+.why-pop.lvl-full { background: #ffe1e1; color: #9b1c1c; }
+.hot-pop { margin: 4px 0 8px; line-height: 1.5; }
+.pop-lvl { display: inline-block; padding: 2px 8px; border-radius: 999px; margin-right: 4px; background: #eef1f6; color: #34405a; }
+.pop-lvl.lvl-calm { background: #e3f6ec; color: #11633a; }
+.pop-lvl.lvl-busy { background: #fff0dc; color: #8a4b00; }
+.pop-lvl.lvl-full { background: #ffe1e1; color: #9b1c1c; }
+.hot-bars li { grid-template-columns: 1fr auto; }
+.hot-bars .bar-none { grid-area: num; font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .why-hotscore { background: #4a3a10; color: #ffe08a; }
+  :root:not([data-theme="light"]) .why-pop, :root:not([data-theme="light"]) .pop-lvl.lvl-calm { background: #0f3a26; color: #a7f3c9; }
+  :root:not([data-theme="light"]) .why-pop.lvl-mid, :root:not([data-theme="light"]) .pop-lvl { background: #2a3142; color: #d6deee; }
+  :root:not([data-theme="light"]) .why-pop.lvl-busy, :root:not([data-theme="light"]) .pop-lvl.lvl-busy { background: #4a2e08; color: #ffd29a; }
+  :root:not([data-theme="light"]) .why-pop.lvl-full, :root:not([data-theme="light"]) .pop-lvl.lvl-full { background: #4a1414; color: #ffb4b4; }
+}
+:root[data-theme="dark"] .why-hotscore { background: #4a3a10; color: #ffe08a; }
+:root[data-theme="dark"] .why-pop, :root[data-theme="dark"] .pop-lvl.lvl-calm { background: #0f3a26; color: #a7f3c9; }
+:root[data-theme="dark"] .why-pop.lvl-mid, :root[data-theme="dark"] .pop-lvl { background: #2a3142; color: #d6deee; }
+:root[data-theme="dark"] .why-pop.lvl-busy, :root[data-theme="dark"] .pop-lvl.lvl-busy { background: #4a2e08; color: #ffd29a; }
+:root[data-theme="dark"] .why-pop.lvl-full, :root[data-theme="dark"] .pop-lvl.lvl-full { background: #4a1414; color: #ffb4b4; }

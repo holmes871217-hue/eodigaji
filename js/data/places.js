@@ -31,6 +31,7 @@ export const CATEGORIES = {
   trend: { label: '트렌드·팝업', icon: '✨' },
   resort: { label: '리조트·휴양', icon: '🏨' },
   expo: { label: '전시장·컨벤션', icon: '🏛️' },
+  area: { label: '동네·상권', icon: '🏘️' }, // 핫플 상권(tools/hot/areas.mjs)
 };
 
 // [id, 이름, 지역, 분류, 위도, 경도, base, peak, spread, fBias, kid[3], trend, yearly, crowd, buzz]
@@ -208,6 +209,7 @@ const CAT_DEFAULT = {
   trend: [32, 10, 1.25, [0.3, 0.55, 0.65]],
   resort: [38, 12, 1.2, [0.7, 0.8, 0.7]],
   expo: [34, 12, 1.1, [0.25, 0.45, 0.5]],
+  area: [30, 9, 1.2, [0.3, 0.4, 0.5]],
 };
 
 /** 카카오로 모은 동네 장소(data/spots.json 한 줄)를 앱 장소 모양으로 바꾼다. */
