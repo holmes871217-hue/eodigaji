@@ -98,7 +98,8 @@ const KEYWORD = {
 // 2026-12-12 운영자: "해방촌이 왜 항상 먼저 나오지? 성수·을지로·문래는 안 떠, 기준 다시 검토해"
 //  - 예전에는 해방촌은 동네 이름 "해방촌" 전체, 성수는 "성수동 카페거리"라는 좁은 문구 하나만 세서
 //    실제로 훨씬 많이 찾는 성수가 해방촌의 약 1/12로 잡혔다(tools/data/probe-keywords.json, 2025-12-12~2026-12-11 네이버 데이터랩).
-//  - 동네 이름만 세면 역·회사·집 검색까지 섞이므로, 모든 동네를 "동네 + 카페/맛집/핫플"(이름이 두 가지면 둘 다)로 같게 센다.
+//  - 동네 이름만 세면 역·회사·집 검색까지 섞이므로, 동네 골목은 모두 "동네 + 카페/맛집/핫플"(이름이 두 가지면 둘 다)로 같게 센다.
+//  - 경리단길·황리단길처럼 "~길" 이름은 그 자체가 골목이라 이름 그대로 센다(묶음으로 세면 오히려 1/4로 줄어듦, 같은 파일).
 const hood = (...names) => names.flatMap((n) => [`${n} 카페`, `${n} 맛집`, `${n} 핫플`]);
 const TREND_KW = {
   seongsu: hood('성수', '성수동'),
@@ -106,12 +107,11 @@ const TREND_KW = {
   mullae: hood('문래', '문래동'),
   'euljiro-alley': [...hood('을지로'), '힙지로'],
   ikseon: hood('익선동'),
-  gyeongnidan: hood('경리단길'),
 };
 const trendKwOf = (p) => TREND_KW[p.id] || keywordOf(p);
 // "데이트·친구랑" 대 "아이랑" 검색 비율(아이 없는 또래 인기)은 사람들이 실제로 붙여 쓰는 동네 이름으로 잰다.
 // 예전 "성수동 카페거리 데이트"는 검색량이 거의 없어 성수·문래는 값이 비어(보정 없음) 해방촌만 크게 올라갔다.
-const INTENT_KW = { seongsu: '성수동', 'haebangchon-street': '해방촌', mullae: '문래', 'euljiro-alley': '을지로', ikseon: '익선동', gyeongnidan: '경리단길' };
+const INTENT_KW = { seongsu: '성수동', 'haebangchon-street': '해방촌', mullae: '문래', 'euljiro-alley': '을지로', ikseon: '익선동' };
 const intentKwOf = (p) => INTENT_KW[p.id] || keywordOf(p);
 const CORE = PLACES.filter((p) => !p.local);
 const keywordOf = (p) => KEYWORD[p.id] || p.kw || p.name.replace(/\s*\(.*?\)\s*/g, '').split('·')[0].trim();
