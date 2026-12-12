@@ -354,5 +354,52 @@ app.get('/fare', async (req, res) => {
   } finally { fareRunning--; }
 });
 
+// GET /artist?q=가수이름 → 앱의 공연 자료(매일 수집)에 없는 가수도 바로 찾는다(2026-12-12 공연 지시서).
+//  ① KOPIS 공연 제목 검색(모든 장르, 2023년부터 1년 뒤까지) ② 네이버 뉴스 최신순(링크·제목만 보여 주고 오래 저장하지 않음).
+//  앱(github.io)에서만 부를 수 있게 CORS 를 좁히고, 같은 이름은 6시간 저장, 하루 호출 수를 제한한다.
+const ARTIST_DAILY_CAP = Number(process.env.ARTIST_DAILY_CAP || 400);
+const artistCache = new Map();
+const artistDay = { d: '', n: 0 };
+const xmlF = (b, t) => (b.match(new RegExp(`<${t}>([\\s\\S]*?)</${t}>`))?.[1] || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+const stripTags = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'");
+async function kopisTitle(q, from, to) {
+  const out = [];
+  for (let p = 1; p <= 3; p++) {
+    const u = `https://kopis.or.kr/openApi/restful/pblprfr?${new URLSearchParams({ service: process.env.KOPIS_KEY, stdate: from, eddate: to, cpage: String(p), rows: '100', shprfnm: q })}`;
+    let t = '';
+    for (let i = 0; i < 3 && !/<dbs/.test(t); i++) { try { t = await (await fetch(u, { signal: AbortSignal.timeout(20000) })).text(); } catch { /* 다시 */ } }
+    if (!/<dbs/.test(t)) throw new Error('KOPIS 응답 없음');
+    const rows = t.match(/<db>[\s\S]*?<\/db>/g) || [];
+    out.push(...rows.map((b) => ({ id: xmlF(b, 'mt20id'), t: xmlF(b, 'prfnm'), from: xmlF(b, 'prfpdfrom').replace(/\./g, '-'), to: xmlF(b, 'prfpdto').replace(/\./g, '-'), v: xmlF(b, 'fcltynm'), area: xmlF(b, 'area'), g: xmlF(b, 'genrenm'), st: xmlF(b, 'prfstate'), poster: xmlF(b, 'poster').replace(/^http:\/\//, 'https://') })));
+    if (rows.length < 100) break;
+  }
+  return out;
+}
+async function naverNews(q) {
+  const r = await fetch(`https://naverapihub.apigw.ntruss.com/search/v1/news?query=${encodeURIComponent(q)}&display=30&sort=date`, { headers: { 'X-NCP-APIGW-API-KEY-ID': process.env.NAVER_API_KEY_ID, 'X-NCP-APIGW-API-KEY': process.env.NAVER_API_KEY }, signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error(`뉴스 ${r.status}`);
+  const j = await r.json();
+  return (j.items || []).map((it) => ({ t: stripTags(it.title), d: stripTags(it.description).slice(0, 160), u: it.originallink || it.link, at: it.pubDate ? new Date(it.pubDate).toISOString().slice(0, 10) : '' }));
+}
+app.get('/artist', async (req, res) => {
+  fareCors(req, res);
+  const q = String(req.query.q || '').replace(/[<>"'`]/g, '').trim().slice(0, 30);
+  if (q.length < 1) return res.status(400).json({ error: 'q 필요' });
+  if (!process.env.KOPIS_KEY) return res.status(503).json({ error: 'KOPIS 키가 서버에 없어요' });
+  const key = q.toLowerCase();
+  const hit = artistCache.get(key);
+  if (hit && Date.now() - hit.at < 6 * 3600e3) return res.json({ ...hit.data, cached: true });
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  if (artistDay.d !== today) { artistDay.d = today; artistDay.n = 0; }
+  if (artistDay.n >= ARTIST_DAILY_CAP) return res.status(429).json({ error: '오늘 검색이 많아요. 내일 다시' });
+  artistDay.n++;
+  const y1 = String(Number(today.slice(0, 4)) + 1) + today.slice(5, 7) + today.slice(8, 10);
+  const [shows, news] = await Promise.allSettled([kopisTitle(q, '20230101', y1), process.env.NAVER_API_KEY ? naverNews(`${q} 콘서트`) : Promise.reject(new Error('뉴스 키 없음'))]);
+  const data = { q, at: new Date().toISOString(), src: { kopis: shows.status === 'fulfilled' ? 'ok' : String(shows.reason?.message || shows.reason), news: news.status === 'fulfilled' ? 'ok' : String(news.reason?.message || news.reason) }, shows: shows.value || [], news: news.value || [] };
+  if (shows.status === 'fulfilled') artistCache.set(key, { at: Date.now(), data });
+  if (artistCache.size > 2000) artistCache.delete(artistCache.keys().next().value);
+  res.json(data);
+});
+
 const port = Number(process.env.PORT || 8080);
 app.listen(port, () => console.log(`golfmon-collector :${port}`));
