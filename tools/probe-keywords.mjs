@@ -1,7 +1,7 @@
 // 핫플 검색어 비교 시험(2026-12-12 운영자: "해방촌이 왜 항상 먼저 나오지? 기준이 정확한지 다시 검토해")
 // 네이버 데이터랩 검색어 트렌드로 동네 검색어들의 1년·최근 4주 검색량을 남이섬(앱 기준 검색어) 대비 배수로 비교하고,
 // 네이버 블로그 글 수도 함께 적는다. 결과: tools/data/probe-keywords.json
-import { writeFileSync, readFileSync } from 'node:fs';
+import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const env = { ...process.env };
@@ -71,6 +71,7 @@ for (const [n, k] of entries) {
   } catch { out.groups[n].blog = null; }
   await sleep(150);
 }
+mkdirSync(`${ROOT}tools/data`, { recursive: true });
 writeFileSync(`${ROOT}tools/data/probe-keywords.json`, JSON.stringify(out, null, 1));
 const rows = Object.entries(out.groups).sort((x, y) => y[1].year - x[1].year);
 for (const [n, g] of rows) console.log(`${n}\t1년 ${g.year}배\t최근4주 ${g.recent4w}배\t추세 ${g.trend}\t블로그 ${g.blog}`);
