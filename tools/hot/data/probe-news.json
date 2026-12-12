@@ -1,17 +1,17 @@
 {
- "at": "2026-12-12T08:10:39.976Z",
+ "at": "2026-12-12T08:26:56.448Z",
  "hasClientId": false,
  "results": [
   {
    "name": "클라우드 허브 · 뉴스",
-   "status": 401,
-   "total": null,
-   "msg": "{\"error\":{\"errorCode\":401,\"message\":\"요청한 API는 이 Application에서 활성화되어 있지 않습니다.\"}}"
+   "status": 200,
+   "total": 340515,
+   "msg": ""
   },
   {
    "name": "클라우드 허브 · 블로그",
    "status": 200,
-   "total": 3174415,
+   "total": 3174440,
    "msg": ""
   },
   {
