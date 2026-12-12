@@ -1,0 +1,24 @@
+{
+ "at": "2026-12-12T08:10:39.976Z",
+ "hasClientId": false,
+ "results": [
+  {
+   "name": "클라우드 허브 · 뉴스",
+   "status": 401,
+   "total": null,
+   "msg": "{\"error\":{\"errorCode\":401,\"message\":\"요청한 API는 이 Application에서 활성화되어 있지 않습니다.\"}}"
+  },
+  {
+   "name": "클라우드 허브 · 블로그",
+   "status": 200,
+   "total": 3174415,
+   "msg": ""
+  },
+  {
+   "name": "개발자센터 주소 · 같은 키",
+   "status": 401,
+   "total": null,
+   "msg": "{\"errorMessage\":\"NID AUTH Result Invalid (1000) : Authentication failed. (인증에 실패했습니다.)\",\"errorCode\":\"024\"}"
+  }
+ ]
+}
