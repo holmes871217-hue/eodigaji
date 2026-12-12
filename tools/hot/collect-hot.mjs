@@ -154,7 +154,11 @@ async function recentCount(kind, q, seen) {
   let n = 0;
   for (let start = 1; start <= 201; start += 100) {
     calls[kind]++;
-    const j = await getJson(`${NAVER}/search/v1/${kind}?query=${encodeURIComponent(q)}&display=100&start=${start}&sort=date`, { headers: NH }, kind);
+    // 뉴스는 클라우드 허브 키에서 막혀 있어, 네이버 개발자센터 키(NAVER_CLIENT_ID/SECRET)가 있으면 그쪽 주소로 부른다
+    const dev = kind === 'news' && env.NAVER_CLIENT_ID && env.NAVER_CLIENT_SECRET;
+    const j = dev
+      ? await getJson(`https://openapi.naver.com/v1/search/news.json?query=${encodeURIComponent(q)}&display=100&start=${start}&sort=date`, { headers: { 'X-Naver-Client-Id': env.NAVER_CLIENT_ID, 'X-Naver-Client-Secret': env.NAVER_CLIENT_SECRET } }, kind)
+      : await getJson(`${NAVER}/search/v1/${kind}?query=${encodeURIComponent(q)}&display=100&start=${start}&sort=date`, { headers: NH }, kind);
     const items = j.items || [];
     let older = false;
     for (const it of items) {
