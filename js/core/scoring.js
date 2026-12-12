@@ -228,6 +228,8 @@ export function rankPlaces(places, profile, tripEvents, maxMin, scope = 'all', {
   const { members, mode, origin } = profile;
   const rows = [];
   const dropKids = hideKids && !hasChild(members); // 아이가 없는 가족에게는 아이 전용 장소를 추천하지 않는다
+  // 핫플 신호 파일이 들어와 있으면 핫플 모드의 뼈대는 핫플 점수다(신호가 없는 곳도 같은 기준: 또래 인기 덧점·옛 분류 덧점 없이)
+  const hotOn = mode !== 'calm' && places.some((p) => p.hp);
 
   for (const place of places) {
     if (dropKids && isKidsPlace(place)) continue;
@@ -263,7 +265,8 @@ export function rankPlaces(places, profile, tripEvents, maxMin, scope = 'all', {
     if (mode === 'calm') {
       raw = fam.value * (0.3 + 1.4 * volume) * (1 - 0.25 * tu) * (1 - place.crowd / 250);
     } else if (hot && hot.h != null) {
-      raw = fam.value * (0.3 + 1.4 * hot.h / 100);
+      // 핫플 점수 차이가 순위를 가르도록 제곱으로 벌린다(52점 0.63배 · 84점 1.33배). 또래 인기는 아래 peerBonus 를 거치지 않고 한 번만 곱한다.
+      raw = fam.value * (0.2 + 1.6 * (hot.h / 100) ** 2);
     } else {
       raw = fam.value * (0.3 + 1.4 * volume) * (1 + 0.25 * tu);
     }
@@ -275,7 +278,9 @@ export function rankPlaces(places, profile, tripEvents, maxMin, scope = 'all', {
     const boost = 1 + (SMALL_BOOST - 1) * nearWeight(reach);
     raw *= small ? boost * nearFactor(min, reach, 0.7) : nearFactor(min, reach, 0.25);
     // 이동시간을 길게 고를수록 또래 인기가 높은 곳에 큰 덧점(peerBonus 참고)
-    raw *= peerBonus(fam.value, reach);
+    // 단, 새 핫플 점수가 있는 핫플 모드에서는 또래 인기를 여러 번 제곱하면 핫플 점수보다 커져(예: 97 vs 74 → 2.4배) 뼈대가 바뀌므로 쓰지 않는다.
+    const hotBackbone = hotOn;
+    if (!hotBackbone) raw *= peerBonus(fam.value, reach);
 
     // 이동시간을 길게 골랐다면 "한도의 절반 가까이 쓰는" 먼 곳의 인기 장소에 덧점(전체·큰 나들이 탭): 1·2·3시간의 결과가 눈에 띄게 달라지게 한다.
     // 한도에 대한 이동시간 비율 x 가 0.4를 넘으면 늘어나 0.8에서 최대(+35%), 가까움의 힘(nearWeight)이 큰 짧은 한도에서는 덜 준다.
@@ -289,7 +294,7 @@ export function rankPlaces(places, profile, tripEvents, maxMin, scope = 'all', {
     if (place.spot) raw *= place.naver ? 0.9 : place.kto ? 0.75 : 0.5;
     // 핫플 분류 보정(A 항목, 작게): 검색량이 낮아 순위 아래에 묻히는 숨은 명소·신규 발견을 조금 끌어올리고, 모드에 맞는 분류에 소폭 가산한다.
     // 근거가 부족한 분류(hotQ=0)는 반영하지 않는다. 총 검색량 뼈대는 그대로 두고 최대 +20%만 건드린다.
-    if (place.hot && place.hotQ !== 0) {
+    if (!hotBackbone && place.hot && place.hotQ !== 0) { // 새 핫플 점수에 이미 증가율이 들어 있어 겹쳐 세지 않는다
       raw *= place.hot === 'h' ? 1.2 : place.hot === 'n' ? 1.1 : place.hot === 'r' && mode !== 'calm' ? 1.08 : place.hot === 'f' && mode === 'calm' ? 1.08 : 1;
     }
 
