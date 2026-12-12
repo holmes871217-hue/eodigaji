@@ -1,0 +1,62 @@
+# 서울시 실시간 인구(서울 실시간 도시데이터) 1시간마다 → app/data/hot-pop.json
+# API 값은 한 시간에 한 번 바뀐다(정각 기준). 서울시 도시데이터 장소 중 앱 장소와 같은 곳만(약 15곳) 부른다.
+# "평소 대비" 계산용 기록은 저장소에 넣지 않고 캐시에 보관한다(매시간 커밋이 커지지 않게).
+name: 서울 실시간 인구 갱신
+
+on:
+  schedule:
+    - cron: '25 * * * *' # 매시 25분(서울시 값이 정각 기준으로 바뀐 뒤)
+  workflow_dispatch:
+  push: # 작업 브랜치에서 시험할 때(결과는 그 브랜치에만 저장, 게시 안 함)
+    branches: ['ccr-c3b867fc-1eymmm']
+    paths: ['tools/hot/pop.mjs', '.github/workflows/hot-pop.yml']
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: hot-pop
+  cancel-in-progress: false
+
+jobs:
+  pop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 평소 기록 불러오기
+        uses: actions/cache/restore@v4
+        with:
+          path: tools/hot/data/pop-history.json
+          key: pop-history-${{ github.run_id }}
+          restore-keys: pop-history-
+      - name: 서울시 실시간 인구 수집
+        env:
+          SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
+        run: node tools/hot/pop.mjs
+      - name: 평소 기록 저장
+        uses: actions/cache/save@v4
+        with:
+          path: tools/hot/data/pop-history.json
+          key: pop-history-${{ github.run_id }}
+      - name: 저장하고 앱에 게시
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/data/hot-pop.json
+          git diff --cached --quiet && { echo "바뀐 데이터 없음"; exit 0; }
+          git commit -m "서울 실시간 인구 $(TZ=Asia/Seoul date '+%F %H시')"
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then
+            for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done; exit 1
+          fi
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+          git push origin "$(git subtree split --prefix app HEAD)":refs/heads/gh-pages --force
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true

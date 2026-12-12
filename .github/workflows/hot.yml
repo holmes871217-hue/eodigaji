@@ -1,0 +1,60 @@
+# 핫플 신호 매일 갱신(2026-12-12 운영자 "핫플 추천 시스템 고도화 개발 지시서").
+# 최근 7일 검색 인기·증가율·30일 추세(네이버 데이터랩), 최근 7일 블로그·뉴스, 근처 행사·팝업, 새 상권 위치·사진을 모아 app/data/hot.json 을 만든다.
+# 골프·숙소·매일 데이터 갱신과 따로 돈다(같은 줄에 세우면 대기 중인 다른 작업이 취소될 수 있어 그룹을 나눔). 키는 저장소 Secrets 에만 있다.
+name: 핫플 신호 매일 갱신
+
+on:
+  schedule:
+    - cron: '40 21 * * *' # 매일 한국 시간 아침 6시 40분 (매일 데이터 갱신 5시 뒤)
+  workflow_dispatch:
+  push: # 작업 브랜치에서 시험할 때(결과는 그 브랜치에만 저장, 게시 안 함)
+    branches: ['ccr-c3b867fc-1eymmm']
+    paths: ['tools/hot/collect-hot.mjs', 'tools/hot/areas.mjs', '.github/workflows/hot.yml']
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: hot
+  cancel-in-progress: false
+
+jobs:
+  hot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 핫플 신호 수집
+        env:
+          NAVER_API_KEY_ID: ${{ secrets.NAVER_API_KEY_ID }}
+          NAVER_API_KEY: ${{ secrets.NAVER_API_KEY }}
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: node tools/hot/collect-hot.mjs
+      - name: 점검 (사이트·중복·점수·핫플)
+        run: |
+          node tools/check-site.mjs
+          node tools/check-dupes.mjs
+          node tools/check-scoring.mjs
+          node tools/check-hot.mjs
+      - name: 저장하고 앱에 게시
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/data/hot.json tools/hot/data/hot-history.json
+          git diff --cached --quiet && { echo "바뀐 데이터 없음"; exit 0; }
+          git commit -m "핫플 신호 갱신 $(TZ=Asia/Seoul date +%F)"
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then
+            for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done; exit 1
+          fi
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+          git push origin "$(git subtree split --prefix app HEAD)":refs/heads/gh-pages --force
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true

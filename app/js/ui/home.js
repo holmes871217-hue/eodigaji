@@ -17,6 +17,9 @@ import { heartBtn } from './util.js';
 import { favSet, favKey } from '../core/favs.js';
 
 /** 핫플 분류 중 카드에 보여 줄 것만(신규 발견·급상승·숨은 명소). 인기 유지·관심 감소는 화면을 어지럽히지 않게 표시하지 않는다. */
+/** 서울시 실시간 혼잡도 단계 → 색 이름 */
+export const popLvl = (l) => ({ '여유': 'calm', '보통': 'mid', '약간 붐빔': 'busy', '붐빔': 'full' }[l] || 'mid');
+
 const HOT_CHIP = { n: '🆕 신규 발견', r: '📈 급상승', h: '💎 숨은 명소' };
 
 /** 옆에 사진이 붙는 추천 카드 */
@@ -37,6 +40,7 @@ function placeCard(r, i, favs) {
           <span class="pcard-title">${esc(p.name)}</span>
           <span class="pcard-meta"><span class="badge badge-${r.kind}">${KIND_LABEL[r.kind]}</span>${p.scale === 'small' ? `${esc(cat.label)} · ` : ''}${esc(p.region)} · ${tripLabel(r.km, r.min)}</span>
           <span class="pcard-chips">
+            ${r.hot?.h != null ? `<span class="why why-hotscore" title="핫플 점수(0~100)">핫플 ${Math.round(r.hot.h)}${r.hot.q === 'l' ? ' · 자료 적음' : ''}</span>` : ''}${p.pop && !p.pop.stale ? `<span class="why why-pop lvl-${esc(popLvl(p.pop.lvl))}">지금 ${esc(p.pop.lvl)}</span>` : ''}
             ${r.reasons.slice(0, 2).map((x) => (x.kind === 'rain-in' || x.kind === 'rain-out' ? `<span class="why why-${x.kind} why-tap" role="button" tabindex="0" data-action="open-weather" data-id="${esc(p.id)}">${esc(x.text)} ›</span>` : `<span class="why why-${x.kind}">${esc(x.text)}</span>`)).join('')}
             ${HOT_CHIP[p.hot] ? `<span class="why why-hot is-${p.hot}">${HOT_CHIP[p.hot]}${p.hotQ === 0 ? ' · 자료 적음' : ''}</span>` : ''}
             ${park.short ? `<span class="why why-park ${park.state === 'no' ? 'is-no' : ''}"><i aria-hidden="true">P</i>${esc(park.short)}</span>` : ''}
