@@ -1,0 +1,56 @@
+# 가수별 공연 정보 매일 갱신(2026-12-12 운영자 "가수별 공연 정보 통합 및 개인화 추천" 지시서).
+# KOPIS 대중음악 예정 공연(180일)·상세(출연진·예매처)·지난 공연(2023년부터)을 모아 app/data/concerts.json, concerts-past.json 을 만든다.
+# 기존 매일 데이터 갱신(아동 공연)·핫플·골프와 따로 돈다. 키는 저장소 Secrets 에만 있다.
+name: 공연 정보 매일 갱신
+
+on:
+  schedule:
+    - cron: '17 22 * * *' # 매일 한국 시간 아침 7시 17분
+  workflow_dispatch:
+  push: # 작업 브랜치에서 시험할 때(결과는 그 브랜치에만 저장, 게시 안 함)
+    branches: ['ccr-c3b867fc-1eymmm']
+    paths: ['tools/concert/collect-concerts.mjs', '.github/workflows/concert.yml']
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: concert
+  cancel-in-progress: false
+
+jobs:
+  concert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 공연 수집
+        env:
+          KOPIS_KEY: ${{ secrets.KOPIS_KEY }}
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+        run: node tools/concert/collect-concerts.mjs
+      - name: 점검
+        run: |
+          node tools/check-site.mjs
+          node tools/check-concert.mjs
+      - name: 저장하고 앱에 게시
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/data/concerts.json app/data/concerts-past.json tools/concert/data/details.json tools/concert/data/past-state.json tools/concert/data/venues.json
+          git diff --cached --quiet && { echo "바뀐 데이터 없음"; exit 0; }
+          git commit -m "공연 정보 갱신 $(TZ=Asia/Seoul date +%F)"
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then
+            for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done; exit 1
+          fi
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+          git push origin "$(git subtree split --prefix app HEAD)":refs/heads/gh-pages --force
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true
