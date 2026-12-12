@@ -161,7 +161,8 @@ async function recentCount(kind, q, seen) {
 }
 const buzz = {};
 let k = 0;
-for (const t of list) {
+async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const x = items[i++]; await fn(x); } })); }
+await pool(list, 5, async (t) => {
   const seen = new Set();
   let b = 0, nw = 0, ok = true;
   for (const q of t.blog.slice(0, 3)) {
@@ -170,7 +171,7 @@ for (const t of list) {
   }
   if (ok) buzz[t.id] = { b, n: nw };
   if (++k % 50 === 0) console.log(`  블로그·뉴스 ${k}/${list.length}`);
-}
+});
 
 // ── 6) 행사·팝업 ─────────────────────────────────────────────────
 const events = readJson(`${APP}data/events.json`, { events: [] }).events || [];
