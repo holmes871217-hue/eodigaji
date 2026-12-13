@@ -1,18 +1,16 @@
 // 앱의 시작점: 상태를 읽고 → 계산하고 → 화면을 그리고 → 누르는 동작을 처리한다.
 import { PLACES, CATEGORIES } from './data/places.js';
 import { getEvents } from './data/events.js';
-import { loadLive, CONCERT_META } from './data/live.js';
-import { canonName } from './core/concert.js';
-import { onConcertChange, artistNews, sendAlerts, syncAlertPrefs, readSwSent } from './core/concertdata.js';
+import { loadLive } from './data/live.js';
 import { loadState, saveState, defaultMaxMin, newId } from './core/store.js';
 import { loadWeather, tripBad, cellKey, FORECAST_DAYS } from './core/weather.js';
 import { rankPlaces, eventsForTrip, upcomingEvents, hasChild, isKidsEvent } from './core/scoring.js';
-import { CITIES, driveEstimate } from './core/geo.js';
+import { CITIES } from './core/geo.js';
 import { nearestLabel } from './core/locate.js';
 import { searchLocation } from './core/search.js';
 import { findShops, SHOP_KINDS } from './core/nearby.js';
 import { findGooglePhotos } from './core/gphotos.js';
-import { loadTaste, saveTaste, togglePref, migratePrefs, recordView, setHidden, setVisited, setRating, clearHidden, makeTasteScorer, setArtistLike, setArtistRating, setArtistHidden, setArtistAlert, artistOf, alertArtists, addRecentSearch, removeRecentSearch, clearRecentSearch } from './core/taste.js';
+import { loadTaste, saveTaste, togglePref, migratePrefs, recordView, setHidden, setVisited, setRating, clearHidden, makeTasteScorer } from './core/taste.js';
 import { photosOf } from './data/photos.js';
 import { isValidISO, todayISO, addDays } from './core/dates.js';
 import { tripRange, rangeText } from './ui/util.js';
@@ -51,11 +49,6 @@ try {
   const t = sessionStorage.getItem(TAB_KEY);
   if (['home', 'favs', 'events', 'deals', 'golf', 'my'].includes(t)) state.ui.tab = t;
 } catch (e) { /* 저장소를 못 쓰면 추천부터 */ }
-// 콘서트 알림을 눌러 들어오면(?tab=events&ev=concert) 행사 탭의 콘서트 칸을 연다
-try {
-  const qs = new URLSearchParams(location.search);
-  if (qs.get('tab') === 'events') { state.ui.tab = 'events'; if (qs.get('ev') === 'concert') state.ui.evType = 'concert'; }
-} catch (e) { /* 주소를 못 읽으면 그대로 */ }
 // 개인 취향·행동 데이터(C 항목): 새 키 eodigaji.taste.v1 에 따로 저장한다. 화면이 읽을 수 있게 state.ui 에 걸어 둔다(state.ui 는 폰에 저장되지 않는다).
 const taste = loadTaste();
 state.ui.taste = taste;
@@ -94,13 +87,11 @@ function compute() {
   const { start, end } = tripRange(p);
   // 동행인에 아이가 없으면 아이 전용 행사(아동 공연 등)는 목록과 "근처 축제" 표시에서 뺀다.
   const hideKids = !hasChild(p.members);
-  // 콘서트(대중음악)는 행사 탭 "콘서트"에서만 다룬다: 추천 탭 순위·"근처 축제" 표시에는 넣지 않는다(기존 동작 그대로)
-  const BASE = EVENTS.filter((e) => e.type !== 'concert');
-  const shownEvents = hideKids ? BASE.filter((e) => !isKidsEvent(e)) : BASE;
+  const shownEvents = hideKids ? EVENTS.filter((e) => !isKidsEvent(e)) : EVENTS;
   const tripEvents = eventsForTrip(shownEvents, start, end, p.origin);
   const upcoming = upcomingEvents(shownEvents, end, p.origin);
   // 상세 창·찜 목록이 행사를 찾을 때는 뺀 행사도 포함한다(예전에 찜했거나 직접 열 수 있게)
-  const eventsAll = hideKids ? [...eventsForTrip(BASE, start, end, p.origin), ...upcomingEvents(BASE, end, p.origin)] : [...tripEvents, ...upcoming];
+  const eventsAll = hideKids ? [...eventsForTrip(EVENTS, start, end, p.origin), ...upcomingEvents(EVENTS, end, p.origin)] : [...tripEvents, ...upcoming];
   const scorer = tasteScorer();
   const weather = wxData ? { cells: wxData.cells, start, end } : null;
   const ranked = rankPlaces(PLACES, p, tripEvents, state.ui.maxMin, state.ui.scope, { taste: scorer, weather });
@@ -110,10 +101,8 @@ function compute() {
   const rankedAll = !scorer.active && hasChild(p.members) && state.ui.maxMin >= 9999 && state.ui.scope === 'all' ? ranked : rankPlaces(PLACES, p, tripEvents, 9999, 'all', { hideKids: false, taste: scorer, hideHidden: false, weather });
   // 마라톤은 접수가 몇 달 전에 끝나서, 오늘부터 1년 안 대회를 모두 보여 준다(가는 날과 상관없이)
   const runsAll = upcomingEvents(EVENTS.filter((e) => e.type === 'run'), addDays(todayISO(), -1), p.origin, 366);
-  // 콘서트: 오늘부터 열리는(진행 중 포함) 공연 전부. 가는 날과 상관없이 날짜순
-  const concertsAll = EVENTS.filter((e) => e.type === 'concert' && e.end >= todayISO()).map((e) => ({ ...e, ...driveEstimate(p.origin, e) }));
   const wxHere = weather ? tripBad(weather.cells, p.origin, start, end) : null; // 검색 위치의 가는 날 예보(상단 안내용)
-  return { weather: wxData || null, wxStart: start, wxEnd: end, wxHere, wxStatus: !weather ? (wxData === false ? 'fail' : 'wait') : wxHere ? 'ok' : (start > addDays(todayISO(), FORECAST_DAYS - 1) ? 'far' : 'none'), tripEvents, upcoming, eventsAll: [...eventsAll, ...runsAll.filter((r) => !eventsAll.some((x) => x.id === r.id)), ...concertsAll], ranked, rankedAll, runsAll, concertsAll, concertAt: CONCERT_META.at };
+  return { weather: wxData || null, wxStart: start, wxEnd: end, wxHere, wxStatus: !weather ? (wxData === false ? 'fail' : 'wait') : wxHere ? 'ok' : (start > addDays(todayISO(), FORECAST_DAYS - 1) ? 'far' : 'none'), tripEvents, upcoming, eventsAll: [...eventsAll, ...runsAll.filter((r) => !eventsAll.some((x) => x.id === r.id))], ranked, rankedAll, runsAll };
 }
 
 function ensureGolf() {
@@ -966,43 +955,6 @@ root.addEventListener('click', (ev) => {
       setRating(taste, id, Number(v)); saveTaste(taste);
       update(() => {}, { persist: false });
       break;
-    // ── 콘서트(가수) ──
-    case 'open-artist':
-      openSheet({ type: 'artist', id: canonName(v) });
-      break;
-    case 'ar-like':
-      setArtistLike(taste, v, !artistOf(taste, v).l); saveTaste(taste);
-      update(() => {}, { persist: false });
-      break;
-    case 'ar-rate':
-      setArtistRating(taste, v, Number(el.dataset.n)); saveTaste(taste);
-      update(() => {}, { persist: false });
-      break;
-    case 'ar-hide':
-      setArtistHidden(taste, v, !artistOf(taste, v).x); saveTaste(taste);
-      syncAlertPrefs(alertArtists(taste), taste.nt || []);
-      update(() => {}, { persist: false });
-      break;
-    case 'ar-alert': {
-      const on = !artistOf(taste, v).n;
-      setArtistAlert(taste, v, on); saveTaste(taste);
-      // 알림을 켤 때만(사용자가 누른 순간) 폰 알림 권한을 묻는다. 거절해도 앱 안 "관심 가수 새 소식"에는 보인다
-      if (on && typeof Notification !== 'undefined' && Notification.permission === 'default') Notification.requestPermission().catch(() => {}).finally(() => syncAlertPrefs(alertArtists(taste), taste.nt || []));
-      else syncAlertPrefs(alertArtists(taste), taste.nt || []);
-      update(() => {}, { persist: false });
-      break;
-    }
-    case 'rq-del':
-      removeRecentSearch(taste, v); saveTaste(taste);
-      update(() => {}, { persist: false });
-      break;
-    case 'rq-clear':
-      clearRecentSearch(taste); saveTaste(taste);
-      update(() => {}, { persist: false });
-      break;
-    case 'cc-more':
-      update(() => { state.ui.ccMax = (state.ui.ccMax || 20) + 20; }, { persist: false });
-      break;
     case 'taste-unhide-all':
       clearHidden(taste); saveTaste(taste);
       update(() => {}, { persist: false });
@@ -1195,32 +1147,6 @@ root.addEventListener('submit', async (ev) => {
   }, { persist: false });
 });
 
-// ── 콘서트: 가수 이름으로 찾기(검색 기록은 이 폰에만, 추천 순위에는 쓰지 않는다) ──
-root.addEventListener('submit', (ev) => {
-  const form = ev.target.closest('[data-form="cc-search"]');
-  if (!form) return;
-  ev.preventDefault();
-  const q = String(new FormData(form).get('q') || '').trim().slice(0, 30);
-  if (!q) return;
-  addRecentSearch(taste, q); saveTaste(taste);
-  openSheet({ type: 'artist', id: canonName(q) });
-});
-onConcertChange(() => { if (sheets.some((x) => x.type === 'artist')) update(() => {}, { persist: false }); });
-
-/** 앱을 열 때 알림 켠 가수의 새 소식을 확인해 폰 알림으로 보낸다(권한이 있을 때만, 같은 소식은 한 번만) */
-async function checkConcertAlerts() {
-  const names = alertArtists(taste);
-  const swSent = await readSwSent();
-  taste.nt = [...new Set([...(taste.nt || []), ...swSent])].slice(-300);
-  if (names.length) {
-    const items = artistNews(names, compute().concertsAll || [], todayISO());
-    const sent = await sendAlerts(items, taste.nt);
-    if (sent.length) taste.nt = [...taste.nt, ...sent].slice(-300);
-  }
-  saveTaste(taste);
-  syncAlertPrefs(names, taste.nt);
-}
-
 // 상세 창이 열려 있을 때 Esc 키로 닫기
 document.addEventListener('keydown', (ev) => {
   if (ev.key === 'Escape' && state.ui.sheet) closeSheet();
@@ -1290,7 +1216,6 @@ loadLive()
     if (runs && runs.length) EVENTS = [...EVENTS, ...runs];
     liveUpdatedAt = updatedAt;
     ensureWeather(); // 새로 들어온 동네 장소의 칸 예보도 받는다
-    checkConcertAlerts().catch(() => {});
     if (updatedAt) update(() => {}, { persist: false });
   })
   .catch(() => {});
