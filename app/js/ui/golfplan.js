@@ -217,14 +217,13 @@ const DAWN = 360; // 06:00 전 도착·출발은 새벽으로 본다
  *  - 귀국편이 새벽(06시 전) 출발이면: 전날 밤은 공항으로 이동 → 체크아웃은 귀국 전날 */
 export function stayDates(trip, x, rest = {}) {
   // rest: 비박하는 밤에 "그래도 숙소에서 쉬기"를 고른 것 { in: 새벽 도착 전날 밤, out: 새벽 출발 전날 밤 }
-  // 새벽 도착은 보통 숙박이 필요해서 기본으로 넣는다(2026-12-14 운영자: "새벽도착은 보통 숙박이 필요해"). 새벽 출발 전날 밤은 기본 비박
   // 옛 저장값(true = 전부 숙소 잡기)도 받는다
   if (rest === true) rest = { in: true, out: true };
   let inD = trip.dep, outD = trip.out;
   const notes = [];
   if (x && toMin(x.outArr) != null) {
     const ad = arrDate(trip.dep, x.outDep, x.outArr);
-    if (ad > trip.dep) { const r = rest?.in ?? true; notes.push({ k: 'in', d: trip.dep, t: x.outArr, rest: r }); if (!r) inD = ad; }
+    if (ad > trip.dep) { const r = Boolean(rest?.in); notes.push({ k: 'in', d: trip.dep, t: x.outArr, rest: r }); if (!r) inD = ad; }
   }
   if (x && toMin(x.backDep) != null && toMin(x.backDep) < DAWN) {
     const d = nextDay(trip.out, -1);
@@ -308,7 +307,12 @@ export function computePlan(state, data, modeOverride, { lite = false } = {}) {
   const fare = fl.chosen ? fl.chosen.x.price : airC?.air?.fare || 0;
   // 숙박: 새벽 도착·새벽 출발이면 그 밤은 숙소에서 자지 않고 이동(비박)하므로 숙박에서 뺀다
   // 2026-12-07 운영자: "출국이나 귀국 일정이 새벽에 이루어지는 경우 … 숙소에서 자지 않고 이동하는 비박을 하게 돼. 그럴 경우도 계산해서 적용"
-  const bivy = stayDates(trip, fl.chosen?.x, P.keepStay === true ? true : P.rest || {});
+  // 숙박 +1박: 항공일정 자동 계산(비박)에서 한 박씩 더한다. 새벽 도착하는 밤을 먼저, 그다음 새벽 출발 전날 밤
+  // 2026-12-14 운영자: "1박 추가 하면 자동 도착 새벽을 우선 하게 해줘"
+  const addN = P.keepStay === true ? 2 : Math.max(0, Number(P.addN) || 0);
+  const x0 = fl.chosen?.x;
+  const hasIn = Boolean(x0 && toMin(x0.outArr) != null && arrDate(trip.dep, x0.outDep, x0.outArr) > trip.dep);
+  const bivy = stayDates(trip, x0, { in: hasIn && addN >= 1, out: addN >= (hasIn ? 2 : 1) });
   const nightsN = bivy.nights;
   const stayAll = stay ? stay.h.p * nightsN * rooms : 0;
   const stayPer = stay ? Math.round(stayAll / P.pax) : 0;
@@ -606,16 +610,17 @@ export function golfPicksSheet(state, data) {
   // 숙박 계산 상자: 기본은 항공 시간으로 비박할 밤을 자동으로 빼고, 밤마다 "숙소에서 쉬기"를 눌러 바로 더할 수 있게
   // 2026-12-14 운영자: "숙박에 기본은 항공일정을 자동 계산하되 쉬고 싶을때 추가도 편하게 가능하도록 숙박을 조정"
   const nightPer = stay?.h.p ? Math.round((stay.h.p * pl.rooms) / P.pax) : 0;
-  const restRow = (n) => {
-    const what = n.k === 'in' ? `${mdw(n.d)} 밤 · 다음 날 새벽 ${esc(n.t)} 도착` : `${mdw(n.d)} 밤 · 새벽 ${esc(n.t)} 출발 전`;
-    const plus = nightPer ? ` 1인 ${n.rest ? '−' : '+'}${won(nightPer)}` : '';
-    return `<li class="pl-rest ${n.rest ? 'is-on' : ''}"><span>${what}<small>${n.k === 'in' ? (n.rest ? '도착하자마자 쉬도록 전날 밤부터 예약(기본)' : '숙소 없이 바로 이동(비박)') : (n.rest ? '출발 전까지 숙소에서 쉬기(숙박에 더함)' : '항공일정으로 비박(기본)')}</small></span>
-      <button type="button" class="btn-mini ${n.rest ? '' : 'pl-rest-add'}" data-action="plan-rest" data-v="${n.k}" aria-pressed="${n.rest}">${n.rest ? `빼기${plus}` : `+ ${n.k === 'in' ? '숙박 넣기' : '숙소에서 쉬기'}${plus}`}</button></li>`;
-  };
+  const addable = pl.bivy.notes.filter((n) => !n.rest);
+  const added = pl.bivy.notes.filter((n) => n.rest);
+  const nextAdd = addable.find((n) => n.k === 'in') || addable[0];
   const bivyNote = `<div class="pl-nights">
-      <p class="pl-nights-h"><b>숙박 ${pl.nightsN}박</b><span>${mdw(pl.bivy.inD)} 체크인 → ${mdw(pl.bivy.outD)} 체크아웃</span></p>
-      ${stay?.h.p && pl.nightsN ? `<p class="pl-nights-f">1박 ${won(stay.h.p)} × ${pl.nightsN}박 × 방 ${pl.rooms}개 = <b>${won(pl.stayAll)}</b> · ${P.pax}명이면 1인 <b>${won(pl.stayPer)}</b></p>` : pl.nightsN ? '' : '<p class="pl-nights-f">숙박 없음(모두 비박)</p>'}
-      ${pl.bivy.notes.length ? `<ul class="pl-rests">${pl.bivy.notes.map(restRow).join('')}</ul>` : ''}
+      <div class="pl-nights-h"><span><b>숙박 ${pl.nightsN}박</b><small>${mdw(pl.bivy.inD)} 체크인 → ${mdw(pl.bivy.outD)} 체크아웃</small></span>
+        <span class="pl-step" role="group" aria-label="숙박 박 수">
+          <button type="button" class="pl-step-b" data-action="plan-add-night" data-v="-1" ${added.length ? '' : 'disabled'} aria-label="1박 빼기">−</button>
+          <button type="button" class="pl-step-b" data-action="plan-add-night" data-v="1" ${nextAdd ? '' : 'disabled'} aria-label="1박 더하기">+</button>
+        </span></div>
+      ${stay?.h.p && pl.nightsN ? `<p class="pl-nights-f">1박 ${won(stay.h.p)} × ${pl.nightsN}박 × 방 ${pl.rooms}개 = <b>${won(pl.stayAll)}</b> · 1인 <b>${won(pl.stayPer)}</b></p>` : pl.nightsN ? '' : '<p class="pl-nights-f">숙박 없음</p>'}
+      ${pl.bivy.notes.length ? `<p class="pl-nights-n">${addable.length ? `항공일정으로 ${addable.map((n) => n.k === 'in' ? `새벽 도착(${esc(n.t)})` : `새벽 출발(${esc(n.t)})`).join('·')} 밤은 비박으로 뺐어요.${nextAdd && nightPer ? ` +1박 하면 ${nextAdd.k === 'in' ? '새벽 도착' : '새벽 출발 전'} 밤이 들어가요(1인 +${won(nightPer)}).` : ''}` : '새벽 도착·출발 밤까지 모두 숙박에 넣었어요.'}</p>` : ''}
     </div>`;
   const stayBody = bivyNote + stayBody0;
   const stayStatus = stay ? `${esc(stay.h.n)}` : pl.sr.state === 'loading' ? '계산 중' : '-';

@@ -714,8 +714,8 @@ root.addEventListener('click', (ev) => {
     case 'plan-keep-stay': // 새벽 비행기 비박처리 ↔ 그래도 숙소 잡기
       update(() => { const P = planOf(state); P.keepStay = !P.keepStay; });
       break;
-    case 'plan-rest': // 비박하는 밤 하나를 "숙소에서 쉬기"로 더하거나 빼기
-      update(() => { const P = planOf(state); if (P.keepStay === true) P.rest = { in: true, out: true }; P.keepStay = false; const cur = v === 'in' ? (P.rest?.in ?? true) : Boolean(P.rest?.out); P.rest = { ...(P.rest || {}), [v]: !cur }; });
+    case 'plan-add-night': // 숙박 +1박/−1박(새벽 도착 밤 먼저)
+      update(() => { const P = planOf(state); const n = P.keepStay === true ? 2 : Number(P.addN) || 0; P.keepStay = false; P.addN = Math.max(0, Math.min(2, n + Number(v))); });
       break;
     case 'plan-s-open':
       update(() => { const P = planOf(state); P.sOpen = !P.sOpen; }, { persist: false });
