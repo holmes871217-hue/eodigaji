@@ -217,13 +217,14 @@ const DAWN = 360; // 06:00 전 도착·출발은 새벽으로 본다
  *  - 귀국편이 새벽(06시 전) 출발이면: 전날 밤은 공항으로 이동 → 체크아웃은 귀국 전날 */
 export function stayDates(trip, x, rest = {}) {
   // rest: 비박하는 밤에 "그래도 숙소에서 쉬기"를 고른 것 { in: 새벽 도착 전날 밤, out: 새벽 출발 전날 밤 }
+  // 새벽 도착은 보통 숙박이 필요해서 기본으로 넣는다(2026-12-14 운영자: "새벽도착은 보통 숙박이 필요해"). 새벽 출발 전날 밤은 기본 비박
   // 옛 저장값(true = 전부 숙소 잡기)도 받는다
   if (rest === true) rest = { in: true, out: true };
   let inD = trip.dep, outD = trip.out;
   const notes = [];
   if (x && toMin(x.outArr) != null) {
     const ad = arrDate(trip.dep, x.outDep, x.outArr);
-    if (ad > trip.dep) { notes.push({ k: 'in', d: trip.dep, t: x.outArr, rest: Boolean(rest?.in) }); if (!rest?.in) inD = ad; }
+    if (ad > trip.dep) { const r = rest?.in ?? true; notes.push({ k: 'in', d: trip.dep, t: x.outArr, rest: r }); if (!r) inD = ad; }
   }
   if (x && toMin(x.backDep) != null && toMin(x.backDep) < DAWN) {
     const d = nextDay(trip.out, -1);
@@ -608,8 +609,8 @@ export function golfPicksSheet(state, data) {
   const restRow = (n) => {
     const what = n.k === 'in' ? `${mdw(n.d)} 밤 · 다음 날 새벽 ${esc(n.t)} 도착` : `${mdw(n.d)} 밤 · 새벽 ${esc(n.t)} 출발 전`;
     const plus = nightPer ? ` 1인 ${n.rest ? '−' : '+'}${won(nightPer)}` : '';
-    return `<li class="pl-rest ${n.rest ? 'is-on' : ''}"><span>${what}<small>${n.rest ? '숙소에서 쉬기로 했어요(숙박에 더함)' : '항공일정으로 비박(숙박에서 뺌)'}</small></span>
-      <button type="button" class="btn-mini ${n.rest ? '' : 'pl-rest-add'}" data-action="plan-rest" data-v="${n.k}" aria-pressed="${n.rest}">${n.rest ? `빼기${plus}` : `+ 숙소에서 쉬기${plus}`}</button></li>`;
+    return `<li class="pl-rest ${n.rest ? 'is-on' : ''}"><span>${what}<small>${n.k === 'in' ? (n.rest ? '도착하자마자 쉬도록 전날 밤부터 예약(기본)' : '숙소 없이 바로 이동(비박)') : (n.rest ? '출발 전까지 숙소에서 쉬기(숙박에 더함)' : '항공일정으로 비박(기본)')}</small></span>
+      <button type="button" class="btn-mini ${n.rest ? '' : 'pl-rest-add'}" data-action="plan-rest" data-v="${n.k}" aria-pressed="${n.rest}">${n.rest ? `빼기${plus}` : `+ ${n.k === 'in' ? '숙박 넣기' : '숙소에서 쉬기'}${plus}`}</button></li>`;
   };
   const bivyNote = `<div class="pl-nights">
       <p class="pl-nights-h"><b>숙박 ${pl.nightsN}박</b><span>${mdw(pl.bivy.inD)} 체크인 → ${mdw(pl.bivy.outD)} 체크아웃</span></p>
