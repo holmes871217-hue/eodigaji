@@ -88,7 +88,7 @@ export function loadState() {
         if ([0, 1, 2, 3].includes(saved.golf.abNights)) state.ui.golf.abNights = saved.golf.abNights;
         if (typeof saved.golf.abDep === 'string' && saved.golf.abDep > todayISO()) state.ui.golf.abDep = saved.golf.abDep;
         if (typeof saved.golf.abRet === 'string' && saved.golf.abRet > (state.ui.golf.abDep || todayISO())) state.ui.golf.abRet = saved.golf.abRet;
-        if (obj(saved.golf.plan)) state.ui.golf.plan = { ...saved.golf.plan, open: {}, cmpDates: false, fAll: false, teeAll: {}, edit: '', fOpen: false, sOpen: false };
+        if (obj(saved.golf.plan)) state.ui.golf.plan = { ...saved.golf.plan, open: {}, cmpDates: false, fAll: false, teeAll: {}, edit: '', fOpen: false, sOpen: false, fDet: '' };
         if (Array.isArray(saved.golf.plans)) state.ui.golf.plans = saved.golf.plans.filter((x) => obj(x) && typeof x.id === 'string' && typeof x.name === 'string' && Array.isArray(x.picks) && obj(x.plan)).slice(0, 10);
       }
       if (saved.hint === false) state.ui.hint = false;

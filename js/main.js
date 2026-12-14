@@ -661,7 +661,12 @@ root.addEventListener('click', (ev) => {
       update(() => { const P = planOf(state); P.fAir = v || ''; P.fSel = ''; });
       break;
     case 'golf-f-sel':
-      update(() => { const P = planOf(state); P.fSel = P.fSel === v ? '' : v; });
+      // 처음 누르면 그 편을 고르고, 이미 고른 편을 다시 누르면 상세를 펼치거나 접는다
+      update(() => {
+        const P = planOf(state);
+        if (el.getAttribute('aria-pressed') === 'true') { P.fSel = v; P.fDet = P.fDet === v ? '' : v; }
+        else { P.fSel = v; P.fDet = ''; }
+      });
       break;
     case 'plan-sec':
       update(() => { const P = planOf(state); P.open[v] = !(P.open[v] ?? el.dataset.def === '1'); }, { persist: false });
