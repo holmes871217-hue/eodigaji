@@ -20,6 +20,14 @@ export function sellersOf(id, round) {
   const we = round ? [0, 6].includes(new Date(`${round}T00:00:00Z`).getUTCDay()) : false;
   const isWe = (d) => [0, 6].includes(new Date(`${d}T00:00:00Z`).getUTCDay());
   return (data.courses[id] || []).map((x) => {
+    // 중국: 날짜별 게시가(골프예약망, 예약 확인 B등급 — 빈자리는 모름). 라운딩 날 값, 없으면 같은 요일 종류(평일/주말)의 가장 가까운 날
+    if (x.kind === 'date') {
+      const ds = Object.keys(x.days || {}).sort();
+      const d = (round && x.days[round] != null ? round : '') || ds.find((k) => k >= (round || '') && isWe(k) === we) || ds.find((k) => isWe(k) === we) || ds[0];
+      return { s: x.s, name: data.names?.[x.s] || x.s, url: x.url, cur: x.cur, dated: true, date: d || '', exact: d === round, local: d ? x.days[d] : null, krw: d && x.krwDays ? x.krwDays[d] || null : null, full: x.full, inc: x.inc || '', incDate: x.incDate || '', terms: x.terms || '', grade: x.grade, weekend: d ? isWe(d) : we, at: x.at };
+    }
+    // 링크만(타이거부킹: 가격은 받지 않음, 예약 확인 D등급)
+    if (x.kind === 'link') return { s: x.s, name: data.names?.[x.s] || x.s, url: x.url, linkOnly: true, grade: x.grade };
     if (x.days) {
       // 날짜별 티타임(AGL): 라운딩 날이 주말이면 토요일 기준일, 평일이면 수요일 기준일 값
       const ds = Object.keys(x.days).sort();
@@ -34,6 +42,7 @@ export function sellersOf(id, round) {
     green: we ? x.we : x.wd, time: (we ? x.weTime : x.wdTime) || '', inc: x.inc || '', minPax: x.minPax || '',
     caddie: x.caddie, cart: x.cart, cartUnit: x.cartUnit,
     pp: we ? x.ppWe : x.ppWd, krw: we ? x.krwWe : x.krwWd, weekend: we, at: x.at,
+    ...(x.kind === 'rack' ? { cn: true, local: we ? x.we : x.wd, full: x.full, grade: x.grade, pname: we ? x.weName : x.wdName, until: x.until || '', pay: x.pay || '', notice: x.notice || '' } : {}),
   };
   });
 }

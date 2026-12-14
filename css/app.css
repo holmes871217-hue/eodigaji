@@ -1467,6 +1467,11 @@ svg { flex: none; }
 .sl-tag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(127,127,127,.15); }
 .sl-tag.sl-live { background: rgba(22,163,74,.15); color: #15803d; }
 .sl-tag.sl-rack { background: rgba(37,99,235,.13); color: #1d4ed8; }
+.sl-tag.sl-date { background: rgba(217,119,6,.14); color: #b45309; }
+.sl-tag.sl-link { background: rgba(127,127,127,.12); color: var(--ink-2); }
+.cn-grade { display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: .78em; font-weight: 700; background: rgba(217,119,6,.14); color: #b45309; }
+.cn-grade.g-A { background: rgba(22,163,74,.14); color: #15803d; }
+.cn-zh { color: var(--ink-2); font-size: .85em; font-weight: 400; }
 .sl-tag.sl-from, .sl-tag.sl-prod { background: rgba(127,127,127,.15); color: var(--ink-2); }
 .sl-legend { font-size: 11px; color: var(--ink-2); margin: 4px 0 0; line-height: 1.9; }
 .sl-legend .sl-tag { margin-left: 4px; }
@@ -1474,6 +1479,8 @@ svg { flex: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sl-tag.sl-live { color: #4ade80; } :root:not([data-theme="light"]) .sl-tag.sl-rack { color: #93c5fd; } }
 :root[data-theme="dark"] .sl-tag.sl-live { color: #4ade80; }
 :root[data-theme="dark"] .sl-tag.sl-rack { color: #93c5fd; }
+:root[data-theme="dark"] .sl-tag.sl-date, :root[data-theme="dark"] .cn-grade { color: #fbbf24; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sl-tag.sl-date, :root:not([data-theme="light"]) .cn-grade { color: #fbbf24; } }
 /* 항공일정으로 비박처리 (빨간 글씨) */
 .pl-bivy { font-style: normal; font-weight: 700; color: #dc2626; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pl-bivy { color: #f87171; } }
@@ -1555,3 +1562,4 @@ svg { flex: none; }
 :root[data-theme="dark"] .why-pop.lvl-mid, :root[data-theme="dark"] .pop-lvl { background: #2a3142; color: #d6deee; }
 :root[data-theme="dark"] .why-pop.lvl-busy, :root[data-theme="dark"] .pop-lvl.lvl-busy { background: #4a2e08; color: #ffd29a; }
 :root[data-theme="dark"] .why-pop.lvl-full, :root[data-theme="dark"] .pop-lvl.lvl-full { background: #4a1414; color: #ffb4b4; }
+.photo-src { position: absolute; right: 8px; bottom: 8px; z-index: 1; padding: 1px 6px; border-radius: 6px; background: rgba(0,0,0,.5); color: #fff; font-size: .7rem; }
