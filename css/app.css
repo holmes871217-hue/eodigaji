@@ -1565,17 +1565,15 @@ svg { flex: none; }
 :root[data-theme="dark"] .why-pop.lvl-full, :root[data-theme="dark"] .pop-lvl.lvl-full { background: #4a1414; color: #ffb4b4; }
 .photo-src { position: absolute; right: 8px; bottom: 8px; z-index: 1; padding: 1px 6px; border-radius: 6px; background: rgba(0,0,0,.5); color: #fff; font-size: .7rem; }
 
-/* 라운딩 플래너 숙박 계산 상자: 박 수·계산식·비박 밤마다 쉬기 추가 */
+/* 라운딩 플래너 숙박 상자: 박 수 [−][+]·계산식(+1박은 새벽 도착 밤 먼저) */
 .pl-nights { margin: 4px 0 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2, #f6f7fb); }
-.pl-nights-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pl-nights-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pl-nights-h > span:first-child { display: grid; gap: 2px; }
 .pl-nights-h b { font-size: 16px; }
-.pl-nights-h span { font-size: 13px; color: var(--ink-2); }
-.pl-nights-f { margin-top: 4px; font-size: 13px; color: var(--ink-2); }
+.pl-nights-h small { font-size: 13px; color: var(--ink-2); }
+.pl-step { display: inline-flex; gap: 6px; flex: none; }
+.pl-step-b { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-size: 20px; font-weight: 800; cursor: pointer; }
+.pl-step-b:disabled { opacity: .35; cursor: default; }
+.pl-nights-f { margin-top: 6px; font-size: 13px; color: var(--ink-2); }
 .pl-nights-f b { color: var(--ink); }
-.pl-rests { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
-.pl-rest { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
-.pl-rest > span { font-size: 13px; font-weight: 700; display: grid; gap: 2px; min-width: 0; }
-.pl-rest small { font-weight: 400; color: var(--ink-2); font-size: 12px; }
-.pl-rest.is-on small { color: var(--ink); }
-.pl-rest .btn-mini { flex: none; white-space: nowrap; }
-.pl-rest-add { background: var(--ink); color: var(--surface); border-color: transparent; }
+.pl-nights-n { margin-top: 4px; font-size: 12px; color: var(--ink-2); }
