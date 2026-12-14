@@ -740,7 +740,11 @@
   "23.2,113.7": "2026-12-14",
   "31.0,121.7": "2026-12-14",
   "35.0,119.6": "2026-12-14",
-  "31.9,118.9": "2026-12-14"
+  "31.9,118.9": "2026-12-14",
+  "39.0,121.8": "2026-12-14",
+  "38.9,121.5": "2026-12-14",
+  "39.3,121.4": "2026-12-14",
+  "31.6,121.2": "2026-12-14"
  },
  "hotels": {
   "ChIJIQNLA7m0AjERqH8sHvvqADc": {
@@ -35743,8 +35747,89 @@
    "c": 84,
    "u": "https://maps.google.com/?cid=243754013050180962&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "No.1688, Shuanglong Avenue, Nan Jing Shi"
+  },
+  "ChIJjerw2Yr6hTURQDbtOnJ-7D0": {
+   "n": "Inn Fine",
+   "lat": 39.049377199999995,
+   "lng": 121.76765440000001,
+   "r": 4.1,
+   "c": 128,
+   "u": "https://maps.google.com/?cid=4462080359897314880&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "135 Jin Ma Lu, Jin Zhou Qu, Da Lian Shi"
+  },
+  "ChIJdz7sZfP6hTURwg1cFe3NJxk": {
+   "n": "East Hotel Dalian",
+   "lat": 39.0504369,
+   "lng": 121.7713727,
+   "r": 4.4,
+   "c": 59,
+   "u": "https://maps.google.com/?cid=1812643793189211586&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "67 Liao He Xi Lu, Jin Zhou Qu, Da Lian Shi"
+  },
+  "ChIJCyUoiMxBsjUR4enjtix8wTI": {
+   "n": "쉐라톤 상하이 자딩 호텔",
+   "lat": 31.394059000000002,
+   "lng": 121.24632500000001,
+   "r": 4.5,
+   "c": 83,
+   "u": "https://maps.google.com/?cid=3657340903890348513&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "66 Jia Tang Gong Lu, Jia Ding Qu"
+  },
+  "ChIJcfSiAABqsjUR0eodQiMIs_Q": {
+   "n": "Hyatt Regency Shanghai Jiading",
+   "lat": 31.351278699999998,
+   "lng": 121.26267139999999,
+   "r": 4.7,
+   "c": 38,
+   "u": "https://maps.google.com/?cid=17632445913611758289&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1366 Yu Min Nan Lu, Jia Ding Qu"
+  },
+  "ChIJs6I0eJVpsjURxAp46t4fUeQ": {
+   "n": "Courtyard Shanghai Jiading",
+   "lat": 31.368268999999994,
+   "lng": 121.257916,
+   "r": 4.1,
+   "c": 69,
+   "u": "https://maps.google.com/?cid=16451965956038068932&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Courtyard By Marriott Shanghai, 3101 Hu Yi Gong Lu, Jia Ding Qu"
+  },
+  "ChIJjdry_2JHsjURGeuFEnGPrJA": {
+   "n": "Four Points Sheraton Taicang",
+   "lat": 31.464101799999998,
+   "lng": 121.1395,
+   "r": 4.4,
+   "c": 164,
+   "u": "https://maps.google.com/?cid=10424864953260698393&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "No 288 Shanghai East Road, Su Zhou Shi"
+  },
+  "ChIJMVCv4wBHsjUR5Z24TgiOxB8": {
+   "n": "Pullman Suzhou Taicang",
+   "lat": 31.431931,
+   "lng": 121.1278569,
+   "r": 4.8,
+   "c": 31,
+   "u": "https://maps.google.com/?cid=2289110676942659045&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Su Zhou Shi, 太仓市书院路188号"
+  },
+  "ChIJh1zLqB1PsjURRyb8W-h0czU": {
+   "n": "쿤산 진링 호텔",
+   "lat": 31.383944,
+   "lng": 121.03575499999998,
+   "r": 4.5,
+   "c": 36,
+   "u": "https://maps.google.com/?cid=3851550647656392263&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "389 Qian Jin Dong Lu, Kun Shan Shi, Su Zhou Shi"
+  },
+  "ChIJQSKbGcdHsjURN2DUSawf920": {
+   "n": "Holiday Inn Taicang City Centre",
+   "lat": 31.445769,
+   "lng": 121.106854,
+   "r": 4.2,
+   "c": 76,
+   "u": "https://maps.google.com/?cid=7923836894215168055&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "9 Xin Hua Xi Lu, Tai Cang Shi, Su Zhou Shi"
   }
  },
  "source": "구글 장소 검색(Places API New, Nearby Search: hotel·resort_hotel, 인기순 20곳, 평점 4.0↑·후기 30↑)",
- "collectedAt": "2026-12-14T06:34:50.590Z"
+ "collectedAt": "2026-12-14T07:34:40.669Z"
 }
