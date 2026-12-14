@@ -188,3 +188,10 @@ git push origin "$(git subtree split --prefix app origin/main)":refs/heads/gh-pa
 ## 유튜브 기반 맛집 검증 (구현 완료, 기본 꺼짐)
 - 운영법: docs/유튜브-맛집-검증-운영법.md, 설계: docs/유튜브-맛집-검증-설계.md. 코드 tools/food-verify/, 점검 tools/check-food-verify.mjs(자동 실행에 연결).
 - 스위치 2개(tools/food-verify/config.json): collect(수집), appEnabled(앱이 승인 식당만 노출). 둘 다 false 가 기본이며 이때 앱은 기존 동작.
+
+## 해외골프 중국 (2026-12-14 운영자 지시서 "해외골프 중국 확장")
+- 수집 `tools/golf/china.mjs` → `tools/golf/data/cn-golf.json`, 판매처 붙이기 `tools/golf/sellers.mjs`의 `addChina`. golf.yml 에서 매일 sellers.mjs 앞에 실행(최대 25분).
+- 공급처: HOLF GOLF 공개 API(h.holf.cn/v1/client, 요금표 C등급), 골프예약망 golfreservations.club(날짜별 게시가 B등급, 빈자리 미확인), 타이거부킹(링크·좌표만 D등급, 가격 API 는 /api/ 라 받지 않음). 실시간 티타임(A등급)은 없음.
+- BaiGolf 는 이용약관(about.php?op=clause)이 서면 동의 없는 상업적 데이터 이용을 금지해서 수집하지 않음. 미션힐스 공식 예약은 위챗·딩톡 로그인이 필요해 링크·전화만.
+- 그린피·캐디·카트 포함이 확인된 가격만 최저가 비교. "한국 신규 입국 손님 적용 안 됨" 상품, 홍콩·마카오는 뺌. 중국 골프장은 중국 본토 공항에서만 고르고, 항공권 차이 15% 안쪽이면 가까운 공항.
+- 한글 이름: 표준 도시 표기(CITY_KO) + 유니코드 Unihan 한자음(cn-hanja.json). 좌표는 오픈스트리트맵 골프장과 맞으면 WGS84, 아니면 '미확인'.
