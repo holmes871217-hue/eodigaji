@@ -533,7 +533,7 @@ function bandLine(tp) {
   const txt = same ? `${tp.bands.map((b) => b.band).join('·')} ${man(tp.bands[0].pp)}` : tp.bands.map((b) => `${b.band} ${man(b.pp)}`).join(' · ');
   return `<span class="card-meta golf-bands">${icon('clock', 13)} ${esc(txt)}</span>`;
 }
-const priceNote = (c, tp, fx, cn = null) => (cn ? `${cn.name} ${cn.grade === 'B' ? '날짜별 가격' : '요금표'} · ${mdd(cn.date)}${cn.exact ? '' : ' 기준'} · 예약확인 ${cn.grade}등급` : c.seller === 'cn' ? `가격 조건 미확인 · 예약확인 ${c.bookGrade || 'D'}등급` : tp ? `${tp.name} 최저가 · ${mdd(tp.date)} 4인 기준` : c.seller ? (c.price ? `${sellerName(c)} 공개 요금표 · 평일 4인 기준` : c.greenLocal ? `그린피 ${localWithKrw(fx, c.greenLocal, c.localCur)}부터 · 캐디·카트비 확인 필요` : c.fromLocal ? `${sellerName(c)} 시작가 ${localWithKrw(fx, c.fromLocal, c.localCur)}부터 · 포함 항목 확인 필요` : '가격 정보 없음') : c.price ? '몽키트래블 1인 가격' : c.agency ? '예약 대행(그린피 별도 안내)' : '가격 정보 없음');
+const priceNote = (c, tp, fx, cn = null) => (cn ? `${cn.name} ${cn.grade === 'B' ? '날짜별 가격' : '요금표'} · ${mdd(cn.date)}${cn.exact ? '' : ' 기준'} · 예약확인 ${cn.grade}등급` : c.seller === 'cn' ? (c.bookGrade === 'D' ? '가격 미게시 · 전화·판매처 문의 · 예약확인 D등급' : `가격 조건 미확인 · 예약확인 ${c.bookGrade}등급`) : tp ? `${tp.name} 최저가 · ${mdd(tp.date)} 4인 기준` : c.seller ? (c.price ? `${sellerName(c)} 공개 요금표 · 평일 4인 기준` : c.greenLocal ? `그린피 ${localWithKrw(fx, c.greenLocal, c.localCur)}부터 · 캐디·카트비 확인 필요` : c.fromLocal ? `${sellerName(c)} 시작가 ${localWithKrw(fx, c.fromLocal, c.localCur)}부터 · 포함 항목 확인 필요` : '가격 정보 없음') : c.price ? '몽키트래블 1인 가격' : c.agency ? '예약 대행(그린피 별도 안내)' : '가격 정보 없음');
 
 /** 1인 골프만 보기 카드: 큰 숫자 = 가장 싼 예약처의 1인 가격(1회), 아래 = 시간대별 가격과 예약처 */
 function courseCardGolf(c, cost, rank, picked, fx = null) {
@@ -738,7 +738,7 @@ export function golfCourseSheet(state, data, id) {
     </div>
     ${photoSlides(c)}
     <div class="stats">
-      <div class="stat"><b>${pp ? won(pp) : '-'}</b><span>${cn ? `1인 · ${esc(mdd(cn.date))} ${cn.grade === 'B' ? '게시가' : '요금표'}` : c.seller === 'cn' ? '1인 · 가격 조건 미확인' : c.seller && !tp ? '1인(요금표)' : '1인 최저'}</span></div>
+      <div class="stat"><b>${pp ? won(pp) : '-'}</b><span>${cn ? `1인 · ${esc(mdd(cn.date))} ${cn.grade === 'B' ? '게시가' : '요금표'}` : c.seller === 'cn' ? (c.bookGrade === 'D' ? '1인 · 가격 미게시' : '1인 · 가격 조건 미확인') : c.seller && !tp ? '1인(요금표)' : '1인 최저'}</span></div>
       <div class="stat"><b>${c.holes ? `${c.holes}홀` : '-'}</b><span>${c.par ? `파${c.par}` : '홀 수'}</span></div>
       <div class="stat"><b>${c.grade ? gradeText(c.grade) : c.bookGrade ? `${esc(c.bookGrade)}등급` : '-'}</b><span>${c.rating ? `★ ${c.rating} (${Number(c.reviews || 0).toLocaleString('ko-KR')})` : c.bookGrade ? '예약 확인' : '등급'}</span></div>
     </div>
