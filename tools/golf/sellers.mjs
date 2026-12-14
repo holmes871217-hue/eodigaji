@@ -72,7 +72,7 @@ export function chinaRows(c, src, krw, today) {
   const rows = [];
   const h = c.holfId ? src.holf?.[c.holfId] : null;
   if (h) {
-    const ps = (h.products || []).filter((p) => p.price > 0 && !odd(`${p.name} ${p.from}`) && !(p.from >= '15:00') && !KR_NA.test(p.notice || ''));
+    const ps = (h.products || []).filter((p) => (!c.holfPart || String(p.name).startsWith(c.holfPart)) && p.price > 0 && !odd(`${p.name} ${p.from}`) && !(p.from >= '15:00') && !KR_NA.test(p.notice || ''));
     const pick = (re) => ps.filter((p) => re.test(p.name)).sort((a, b) => a.price - b.price)[0];
     const anyMin = [...ps].sort((a, b) => a.price - b.price)[0];
     const wdP = pick(/平日|周一|工作日/) || (ps.some((p) => /假日|周末|节假/.test(p.name)) ? ps.filter((p) => !/假日|周末|节假/.test(p.name)).sort((a, b) => a.price - b.price)[0] : anyMin);

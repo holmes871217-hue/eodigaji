@@ -252,6 +252,14 @@ function cityOf(city, addr = '', name = '') {
   const m = /(?:省|自治区)?([\u4e00-\u9fff]{2,3}?)市/.exec(String(addr).replace(/^.*?(省|自治区)/, ''));
   return m ? m[1] : '';
 }
+/** HOLF 골프장 하나가 코스별 상품을 함께 파는 곳 → 코스마다 나눈다(상품 이름이 key 로 시작하는 것만 그 코스 가격)
+ *  2026-12-14 운영자 "샤먼 카이거도 코스 확인해서 합쳐줘": HOLF 상품 AB场/CD场, 골프예약망 AB场(East)·CD场(West) */
+const SPLIT_HOLF = {
+  319: [
+    { key: 'AB', zh: '厦门凯歌高尔夫球俱乐部-AB场', en: 'KaiKou Golf Club - East Course (A.B)' },
+    { key: 'CD', zh: '厦门凯歌高尔夫球俱乐部-CD场', en: 'KaiKou Golf Club - West Course (C.D)' },
+  ],
+};
 /** 골프예약망 CourtId → HOLF 골프장 id (같은 골프장인데 이름이 달라 자동으로 못 합친 것) */
 const SAME_GR = {
   434: 24, // 中山温泉 新场(积尼告斯场) = 积尼告斯场(Jenny Goss)
@@ -263,6 +271,8 @@ const SAME_GR = {
   502: 333, // 威海文登天福 = 中邦天福, 둘 다 文登 世纪大道168号
   166: 17, // 阳江保利银滩 = 保利海陵岛(Yangjiang Poly), 둘 다 海陵岛
   312: 328, // 威海石岛-石岛湾 = 石岛湾(StoneBay), 같은 주소
+  284: '319-ab', // 厦门凯歌 AB场(East) — HOLF AB场 상품
+  283: '319-cd', // 厦门凯歌 CD场(West) — HOLF CD场 상품
   386: 78, // 黄山松柏(영문 Rainbow Course) = 松柏-彩虹谷, 같은 주소 迎宾大道78号
 };
 export function zhKey(s, city = '') {
@@ -331,11 +341,15 @@ function build(src) {
   // 1) HOLF 를 바탕으로
   for (const h of Object.values(src.holf || {})) {
     if ((h.country && h.country !== '中国') || /澳门|澳門|香港|Macau|Hong Kong/i.test(`${h.name || ''} ${h.city || ''} ${h.addr || ''}`)) continue; // 마카오 등은 h.country 로 거른다(중국 본토·하이난만)
-    add({
-      id: `cn-h${h.id}`, nameZh: h.name, nameEn: h.nameEn, cityZh: cityOf(h.city, h.addr, h.name), province: h.province, addr: h.addr, tel: h.tel,
-      lat: h.lat, lng: h.lng, crsSrc: 'HOLF', holes: h.holes, par: h.par, subs: h.subs, photos: h.photos, photoSrc: h.photos?.length ? 'HOLF GOLF' : '',
-      holf: h, gr: null, tb: null,
-    });
+    // 한 HOLF 골프장이 코스별 상품("AB场平日18洞", "CD场…")을 같이 팔면 코스마다 따로 만든다(SPLIT_HOLF)
+    for (const part of SPLIT_HOLF[h.id] || [null]) {
+      add({
+        id: part ? `cn-h${h.id}-${part.key.toLowerCase()}` : `cn-h${h.id}`, nameZh: part ? part.zh : h.name, nameEn: part ? part.en : h.nameEn,
+        cityZh: cityOf(h.city, h.addr, h.name), province: h.province, addr: h.addr, tel: h.tel,
+        lat: h.lat, lng: h.lng, crsSrc: 'HOLF', holes: h.holes, par: h.par, subs: h.subs, photos: h.photos, photoSrc: h.photos?.length ? 'HOLF GOLF' : '',
+        holf: h, holfPart: part ? part.key : '', gr: null, tb: null,
+      });
+    }
   }
   // 2) 골프예약망: 같은 곳이면 붙이고, 없으면 새로
   let grMatched = 0, grAdded = 0;
@@ -408,7 +422,7 @@ async function main() {
     }
   }
   const { courses, stat } = build(src);
-  const out = { v: 1, at: nowIso(), sources, stat, src, courses: courses.map(({ holf, gr, tb, ...c }) => ({ ...c, holfId: holf?.id || null, grId: gr?.id || null, tb })) };
+  const out = { v: 1, at: nowIso(), sources, stat, src, courses: courses.map(({ holf, gr, tb, ...c }) => ({ ...c, holfId: holf?.id || null, holfPart: c.holfPart || '', grId: gr?.id || null, tb })) };
   fs.writeFileSync(OUT, JSON.stringify(out));
   log(`중국 골프장 ${courses.length}곳(HOLF ${courses.filter((c) => c.id.startsWith('cn-h')).length} · 골프예약망만 ${stat.grAdded} · 골프예약망 짝 ${stat.grMatched} · 타이거부킹 짝 ${stat.tbMatched}) → ${path.relative(ROOT, OUT)} (${Math.round(fs.statSync(OUT).size / 1024)}KB)`);
 }
