@@ -215,20 +215,22 @@ const DAWN = 360; // 06:00 전 도착·출발은 새벽으로 본다
 /** 숙소 체크인·체크아웃 날짜와 박 수(비박 반영)
  *  - 현지 도착이 출국일 다음 날(밤 비행기)이거나 새벽(06시 전)이면: 도착 전 밤은 기내·이동 → 체크인은 현지 도착일
  *  - 귀국편이 새벽(06시 전) 출발이면: 전날 밤은 공항으로 이동 → 체크아웃은 귀국 전날 */
-export function stayDates(trip, x, keep = false) {
+export function stayDates(trip, x, rest = {}) {
+  // rest: 비박하는 밤에 "그래도 숙소에서 쉬기"를 고른 것 { in: 새벽 도착 전날 밤, out: 새벽 출발 전날 밤 }
+  // 옛 저장값(true = 전부 숙소 잡기)도 받는다
+  if (rest === true) rest = { in: true, out: true };
   let inD = trip.dep, outD = trip.out;
   const notes = [];
   if (x && toMin(x.outArr) != null) {
     const ad = arrDate(trip.dep, x.outDep, x.outArr);
-    if (ad > trip.dep) { inD = ad; notes.push({ k: 'in', d: trip.dep, t: x.outArr }); }
+    if (ad > trip.dep) { notes.push({ k: 'in', d: trip.dep, t: x.outArr, rest: Boolean(rest?.in) }); if (!rest?.in) inD = ad; }
   }
   if (x && toMin(x.backDep) != null && toMin(x.backDep) < DAWN) {
     const d = nextDay(trip.out, -1);
-    if (d >= inD) { outD = d; notes.push({ k: 'out', d, t: x.backDep }); }
+    if (d >= inD) { notes.push({ k: 'out', d, t: x.backDep, rest: Boolean(rest?.out) }); if (!rest?.out) outD = d; }
   }
-  // keep: 운영자가 "그래도 숙소 잡기"를 누르면 비박 없이 원래 날짜로
-  if (keep) { inD = trip.dep; outD = trip.out; }
-  return { inD, outD, nights: Math.max(keep ? 1 : 0, dayDiff(outD, inD)), notes, on: notes.length > 0 && !keep };
+  const nights = Math.max(notes.some((n) => n.rest) ? 1 : 0, dayDiff(outD, inD));
+  return { inD, outD, nights, notes, on: notes.some((n) => !n.rest) };
 }
 export function computePlan(state, data, modeOverride, { lite = false } = {}) {
   const P = planOf(state);
@@ -305,7 +307,7 @@ export function computePlan(state, data, modeOverride, { lite = false } = {}) {
   const fare = fl.chosen ? fl.chosen.x.price : airC?.air?.fare || 0;
   // 숙박: 새벽 도착·새벽 출발이면 그 밤은 숙소에서 자지 않고 이동(비박)하므로 숙박에서 뺀다
   // 2026-12-07 운영자: "출국이나 귀국 일정이 새벽에 이루어지는 경우 … 숙소에서 자지 않고 이동하는 비박을 하게 돼. 그럴 경우도 계산해서 적용"
-  const bivy = stayDates(trip, fl.chosen?.x, Boolean(P.keepStay));
+  const bivy = stayDates(trip, fl.chosen?.x, P.keepStay === true ? true : P.rest || {});
   const nightsN = bivy.nights;
   const stayAll = stay ? stay.h.p * nightsN * rooms : 0;
   const stayPer = stay ? Math.round(stayAll / P.pax) : 0;
@@ -600,9 +602,20 @@ export function golfPicksSheet(state, data) {
         <ul class="pl-stays">${sorted.map((s) => stayCard(s, true)).join('')}</ul>
       </div>` : ''}
       <details class="pl-more"><summary>ⓘ 고른 기준</summary><p>골프장까지 실제 차 시간이 짧은 숙소(라운딩 횟수만큼 가중).${pl.sr.live ? ` 가격은 트리바고에서 부킹닷컴·아고다·Trip.com 등 여러 사이트 값을 서로 비교한 최저가예요(하루 3번 갱신, ${esc(mdw(pl.sr.live.checkin))}~${esc(mdw(pl.sr.live.checkout))} ${pl.sr.live.nights}박·어른 2명·방 1개 기준 1박 값 × ${pl.nightsN}박). 다른 사이트보다 절반 넘게 싼 값은 잘못된 값일 수 있어 뺐어요. 숙소를 누르면 고른 날짜·인원으로 사이트별 가격이 다시 열려요.` : ` 가격은 ${esc(pl.sr.checkin ? mdw(pl.sr.checkin) : '')} 1박 조회값이에요.`} ${P.pax}명 ${pl.rooms}실 · 빈방은 예약 화면에서 확인.</p></details>`;
-  const bivyNote = !pl.bivy.notes.length ? '' : pl.bivy.on
-    ? `<p class="pl-bivy-row"><em class="pl-bivy">항공일정으로 비박처리</em><button type="button" class="btn-mini" data-action="plan-keep-stay">숙소 잡기</button></p>`
-    : `<p class="pl-bivy-row"><em>숙소 잡음(비박 안 함)</em><button type="button" class="btn-mini" data-action="plan-keep-stay">비박처리</button></p>`;
+  // 숙박 계산 상자: 기본은 항공 시간으로 비박할 밤을 자동으로 빼고, 밤마다 "숙소에서 쉬기"를 눌러 바로 더할 수 있게
+  // 2026-12-14 운영자: "숙박에 기본은 항공일정을 자동 계산하되 쉬고 싶을때 추가도 편하게 가능하도록 숙박을 조정"
+  const nightPer = stay?.h.p ? Math.round((stay.h.p * pl.rooms) / P.pax) : 0;
+  const restRow = (n) => {
+    const what = n.k === 'in' ? `${mdw(n.d)} 밤 · 다음 날 새벽 ${esc(n.t)} 도착` : `${mdw(n.d)} 밤 · 새벽 ${esc(n.t)} 출발 전`;
+    const plus = nightPer ? ` 1인 ${n.rest ? '−' : '+'}${won(nightPer)}` : '';
+    return `<li class="pl-rest ${n.rest ? 'is-on' : ''}"><span>${what}<small>${n.rest ? '숙소에서 쉬기로 했어요(숙박에 더함)' : '항공일정으로 비박(숙박에서 뺌)'}</small></span>
+      <button type="button" class="btn-mini ${n.rest ? '' : 'pl-rest-add'}" data-action="plan-rest" data-v="${n.k}" aria-pressed="${n.rest}">${n.rest ? `빼기${plus}` : `+ 숙소에서 쉬기${plus}`}</button></li>`;
+  };
+  const bivyNote = `<div class="pl-nights">
+      <p class="pl-nights-h"><b>숙박 ${pl.nightsN}박</b><span>${mdw(pl.bivy.inD)} 체크인 → ${mdw(pl.bivy.outD)} 체크아웃</span></p>
+      ${stay?.h.p && pl.nightsN ? `<p class="pl-nights-f">1박 ${won(stay.h.p)} × ${pl.nightsN}박 × 방 ${pl.rooms}개 = <b>${won(pl.stayAll)}</b> · ${P.pax}명이면 1인 <b>${won(pl.stayPer)}</b></p>` : pl.nightsN ? '' : '<p class="pl-nights-f">숙박 없음(모두 비박)</p>'}
+      ${pl.bivy.notes.length ? `<ul class="pl-rests">${pl.bivy.notes.map(restRow).join('')}</ul>` : ''}
+    </div>`;
   const stayBody = bivyNote + stayBody0;
   const stayStatus = stay ? `${esc(stay.h.n)}` : pl.sr.state === 'loading' ? '계산 중' : '-';
 
@@ -660,7 +673,7 @@ export function golfPicksSheet(state, data) {
     add(trip.dep, toMin(fc.outDep), `${fc.outDep} 인천 출발 ${esc(fc.out)}`, fDone);
     const ad = arrDate(trip.dep, fc.outDep, fc.outArr);
     add(ad, toMin(fc.outArr), `${fc.outArr} ${city} 도착`);
-    add(ad, toMin(fc.outArr) + ARRIVAL_MIN, `→ ${stayName} ${pl.bivy.on && pl.bivy.notes.some((n) => n.k === 'in') ? '짐 맡기기 · <em class="pl-bivy">항공일정으로 비박처리</em>' : '체크인'}${drive(legMin(route, pl.at.air0, pl.at.stay0))}`, stay ? Boolean(P.book.stay?.done) : undefined);
+    add(ad, toMin(fc.outArr) + ARRIVAL_MIN, `→ ${stayName} ${pl.bivy.notes.some((n) => n.k === 'in' && !n.rest) ? '짐 맡기기 · <em class="pl-bivy">항공일정으로 비박처리</em>' : '체크인'}${drive(legMin(route, pl.at.air0, pl.at.stay0))}`, stay ? Boolean(P.book.stay?.done) : undefined);
   } else add(trip.dep, 0, '출국 · 항공편 미정');
   for (const r of rounds) {
     const ok = Boolean(P.book[`r:${r.key}`]?.done);
@@ -670,7 +683,7 @@ export function golfPicksSheet(state, data) {
     } else add(r.date, 480, `${esc(courseTitle(r.c))} 라운딩 · 시간 미정`, ok);
   }
   if (fc) {
-    if (pl.bivy.on && pl.bivy.notes.some((n) => n.k === 'out')) add(pl.bivy.outD, 720, `${stayName} 체크아웃 · <em class="pl-bivy">항공일정으로 비박처리</em>`, stay ? Boolean(P.book.stay?.done) : undefined);
+    if (pl.bivy.notes.some((n) => n.k === 'out' && !n.rest)) add(pl.bivy.outD, 720, `${stayName} 체크아웃 · <em class="pl-bivy">항공일정으로 비박처리</em>`, stay ? Boolean(P.book.stay?.done) : undefined);
     add(trip.ret, toMin(fc.backDep) - AIRPORT_BEFORE, `${hmOf(toMin(fc.backDep) - AIRPORT_BEFORE)}까지 공항${pl.ctx.lastToAir != null && rounds.at(-1)?.date === trip.ret ? drive(pl.ctx.lastToAir) : ''}`);
     add(trip.ret, toMin(fc.backDep), `${fc.backDep} ${city} 출발 ${esc(fc.back)}`, fDone);
     add(arrDate(trip.ret, fc.backDep, fc.backArr), toMin(fc.backArr), `${fc.backArr} 인천 도착`);
