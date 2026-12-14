@@ -507,7 +507,7 @@ export function golfPicksSheet(state, data) {
   ].filter(Boolean) : null;
   const roundBody = rounds.length ? `<ul class="pl-cards">${rounds.map((r) => `<li class="pl-card">
       <div class="pl-card-row">${photo(r.c.photo)}
-        <span class="pl-card-body"><b class="pl-card-name"><span class="golf-pick-letter">${letter(r.c)}</span>${esc(courseTitle(r.c))}</b>
+        <span class="pl-card-body"><button type="button" class="pl-card-name pl-name-btn" data-action="golf-course" data-id="${esc(r.c.id)}" aria-label="${esc(courseTitle(r.c))} 상세 보기"><span class="golf-pick-letter">${letter(r.c)}</span>${esc(courseTitle(r.c))}</button>
           <span class="pl-card-meta">${icon('cal', 14)}<b>${mdw(r.date)}</b> ${icon('clock', 14)}<b>${r.tp.slot ? r.tp.slot.t : r.liveSlot ? r.liveSlot.t : '미정'}</b> ${icon('users', 14)}${P.pax}</span>
           <span class="pl-card-price">${r.unit ? `1인 ${won(r.unit)}` : '가격 ?'}</span></span>
       </div>
