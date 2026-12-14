@@ -97,7 +97,7 @@ export function chinaRows(c, src, krw, today) {
     const inc = offers[0]?.inc || null;
     const days = Object.fromEntries(Object.entries(g.days).filter(([d]) => d >= today));
     rows.push({ s: 'gr', url: g.url, cur: 'CNY', grade: 'B', kind: 'date', days, krwDays: ok ? Object.fromEntries(Object.entries(days).map(([d, v]) => [d, krw(v, 'CNY')])) : null, inc: incText(inc), full: ok, incDate: g.offerDate || '', terms: [...new Set(offers.map((o) => o.terms).filter(Boolean))].join(' / '), at: g.at });
-  }
+  } else if (g?.url) rows.push({ s: 'gr', url: g.url, grade: 'D', kind: 'link', at: g.at || '' }); // 날짜별 가격이 없으면 골프장 화면 링크만
   if (c.tb?.url) rows.push({ s: 'tb', url: c.tb.url, grade: 'D', kind: 'link', at: '' });
   return rows;
 }

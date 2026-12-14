@@ -187,7 +187,7 @@ export function parseGr(html, id) {
 async function grAdapter(prev) {
   const st = { ok: false, ids: 0, detail: 0, errors: 0, priced: 0, at: nowIso() };
   const map = await get(`${GR}/sitemap.txt`);
-  const ids = [...new Set([...map.matchAll(/Booking\/Detail\?CourtId=(\d+)(&IsAbroad=true)?/g)].filter((m) => !m[2]).map((m) => m[1]))];
+  const ids = [...new Set([...[...map.matchAll(/Booking\/Detail\?CourtId=(\d+)(&IsAbroad=true)?/g)].filter((m) => !m[2]).map((m) => m[1]), ...GR_EXTRA.map(String)])];
   st.ids = ids.length;
   const out = {};
   await pool(ids.slice(0, LIMIT), 2, async (id) => {
@@ -261,6 +261,18 @@ const SPLIT_HOLF = {
   ],
 };
 /** 골프예약망 CourtId → HOLF 골프장 id (같은 골프장인데 이름이 달라 자동으로 못 합친 것) */
+// 사이트맵에는 없지만 공개 화면이 열리는 골프예약망 번호(2026-12-14 1~1000번 확인, robots.txt 는 전체 허용).
+// 다롄 금석 A·B 코스(201·295)와 날짜별 가격이 올라와 있던 중국 본토 골프장들.
+const GR_EXTRA = [201, 295, 26, 185, 191, 226, 229, 352, 498, 814];
+// 날짜별 가격이 아직 없어도 넣는 도시(2026-12-14 운영자 "다롄 골프장 더 찾아서 추가해줘").
+// 가격이 없으니 최저가 비교에는 안 들어가고, 골프예약망·타이거부킹 링크와 전화만 보여 준다(예약 확인 등급 D).
+const NOPRICE_CITY = ['大连'];
+// 공급처 이름이 들쭉날쭉해 한자음 변환이 어색한 곳의 한글 이름(중국어 원문은 그대로 둔다)
+const NAME_FIX = { 'cn-g201': '다롄 금석 골프클럽 A 코스(신귀장)', 'cn-g295': '다롄 금석 골프클럽 B 코스(금응장)' };
+// 골프예약망 화면에 홀 수가 없는 곳(금석 36홀 = A·B 각 18홀: 중국은행 골프 혜택 목록 "大连金石高尔夫俱乐部（B场） 18洞", shougolf.com "金石 36H")
+const HOLES_FIX = { 'cn-g201': 18, 'cn-g295': 18 };
+// 영어 이름이 달라 자동으로 못 붙인 타이거부킹 링크(주소·좌표로 확인)
+const SAME_TB = { TACN0137: 'cn-g297', TACN0140: 'cn-g298' };
 const SAME_GR = {
   434: 24, // 中山温泉 新场(积尼告斯场) = 积尼告斯场(Jenny Goss)
   258: 92, // 张家界天门 = 张家界高尔夫(Sky Door), 같은 永定区
@@ -274,6 +286,8 @@ const SAME_GR = {
   284: '319-ab', // 厦门凯歌 AB场(East) — HOLF AB场 상품
   283: '319-cd', // 厦门凯歌 CD场(West) — HOLF CD场 상품
   386: 78, // 黄山松柏(영문 Rainbow Course) = 松柏-彩虹谷, 같은 주소 迎宾大道78号
+  226: 447, // 北京金帝-金门场 = 北京金门(Golden Gate), 같은 좌표
+  229: 1936, // 北京鸿华国际 C场 = 鸿华国际 C场, 같은 좌표
 };
 export function zhKey(s, city = '') {
   // "嶺海(领海)"처럼 괄호 안이 바로 앞 글자의 간체·다른 표기면 그 표기로 바꾼 뒤 괄호를 지운다
@@ -366,7 +380,7 @@ function build(src) {
       if (!hit.gr || Object.keys(g.days || {}).length > Object.keys(hit.gr.days || {}).length) hit.gr = g;
       grMatched++; if (!hit.tel && g.tel) hit.tel = g.tel; continue;
     }
-    if (!g.lat || !Object.keys(g.days || {}).length) continue; // 위치·가격 없는 곳은 넣지 않는다
+    if (!g.lat || (!Object.keys(g.days || {}).length && !NOPRICE_CITY.some((k) => `${g.addr} ${g.name}`.includes(k)))) continue; // 위치·가격 없는 곳은 넣지 않는다(NOPRICE_CITY 는 가격 없어도 넣음)
     if (!/[\u3400-\u9fff]/.test(g.addr || '') || /香港|澳门|澳門|台湾|台灣/.test(g.addr)) continue; // 중국 본토만(홍콩·마카오·대만·해외 주소 제외)
     const cityZh = Object.keys(CITY_KO).find((k) => g.addr.includes(k) || g.name.includes(k)) || '';
     add({ id: `cn-g${g.id}`, nameZh: g.name, nameEn: g.nameEn, cityZh, province: Object.keys(PROV_KO).find((p) => g.addr.startsWith(p)) || '', addr: g.addr, tel: g.tel, lat: g.lat, lng: g.lng, crsSrc: '골프예약망', holes: g.holes, par: null, subs: [], photos: [], photoSrc: '', holf: null, gr: g, tb: null });
@@ -381,13 +395,15 @@ function build(src) {
     const hit = courses.filter((c) => c.lat && haversineKm(c, t) <= 8 && (enKey(c.nameEn) === k || (enKey(c.nameEn).length >= 4 && (enKey(c.nameEn).includes(k) || k.includes(enKey(c.nameEn))))));
     if (hit.length === 1) { hit[0].tb = { url: t.url, nameEn: t.nameEn }; tbMatched++; }
   }
+  for (const [tid, cid] of Object.entries(SAME_TB)) { const t = src.tb?.[tid], c = courses.find((x) => x.id === cid); if (t && c && !c.tb) { c.tb = { url: t.url, nameEn: t.nameEn }; tbMatched++; } }
   // 4) 좌표·이름·도시·리조트 묶음
   for (const c of courses) {
     const o = osmOf(c);
     if (o) { c.lat = o.lat; c.lng = o.lng; c.crs = 'WGS84'; c.osm = o.osm; c.osmGap = o.d; } else c.crs = '미확인';
     c.cityZh ||= Object.keys(CITY_KO).find((k) => c.addr?.includes(k)) || '';
     c.city = koCity(c.cityZh) || '기타';
-    c.name = koName(c.nameZh, c.cityZh);
+    c.name = NAME_FIX[c.id] || koName(c.nameZh, c.cityZh);
+    if (!c.holes && HOLES_FIX[c.id]) c.holes = HOLES_FIX[c.id];
     c.resortZh = c.nameZh.split(/[-－—]/)[0].trim();
   }
   // 5) 마지막 확인: 좌표를 맞춘 뒤 1.5km 안에 같은 이름(코스까지)의 HOLF 골프장이 있으면 골프예약망만 있던 것을 합친다
