@@ -850,7 +850,7 @@ svg { flex: none; }
 .golf-head { margin-bottom: 10px; }
 
 /* 해외 골프 숙소 추천: 지도 + 숙소마다 공항·골프장까지 차 시간 */
-.golf-stay-map { height: 240px; margin-top: 10px; border-radius: 16px; overflow: hidden; background: var(--surface); }
+.golf-stay-map { height: 240px; margin-top: 10px; border-radius: 16px; overflow: hidden; background: var(--surface); position: relative; z-index: 0; isolation: isolate; }
 .pin-air { background: #1f6feb; font-size: 14px; }
 .pin-course { background: #2e8b57; }
 .pin-stay { background: #f0326b; }
@@ -1270,7 +1270,7 @@ svg { flex: none; }
 .pl-save-box { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pl-daychips .chip { min-height: 40px; }
 .pl-itin > li.is-on > b { color: #1d4ed8; }
-.pl-bottom { position: sticky; bottom: calc(-20px - env(safe-area-inset-bottom, 0px)); margin: 12px -20px calc(-20px - env(safe-area-inset-bottom, 0px)); padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: baseline; gap: 8px; background: var(--surface, #fff); border-top: 1px solid var(--line, #e5e7eb); z-index: 2; }
+.pl-bottom { position: sticky; bottom: calc(-20px - env(safe-area-inset-bottom, 0px)); margin: 12px -20px calc(-20px - env(safe-area-inset-bottom, 0px)); padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: baseline; gap: 8px; background: var(--surface, #fff); border-top: 1px solid var(--line, #e5e7eb); z-index: 5; }
 .pl-bottom b { font-size: 20px; }
 .pl-bottom small { margin-left: auto; color: var(--muted, #6b7280); }
 .pl-alt p { justify-content: space-between; }
