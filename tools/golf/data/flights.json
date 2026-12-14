@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-14T06:23:45.335Z",
+ "observedAt": "2026-12-14T20:12:35.932Z",
  "searchDate": "2026-12-31",
  "airports": {
   "KMI": {
@@ -2019,27 +2019,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 483100,
+    "min": 388200,
     "direct": null,
-    "dep": "2026-12-17",
-    "ret": "2026-12-21",
-    "at": 1796161490392,
-    "url": "https://flight.naver.com/flights/international/ICN-PQC-20261217/PQC-ICN-20261221?adult=1&fareType=Y",
+    "dep": "2026-12-31",
+    "ret": "2027-01-04",
+    "at": 1797279021562,
+    "url": "https://flight.naver.com/flights/international/ICN-PQC-20261231/PQC-ICN-20270104?adult=1&fareType=Y",
     "samples": [
      {
-      "dep": "2026-12-17",
-      "ret": "2026-12-21",
-      "min": 510140
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 388200
      },
      {
-      "dep": "2026-12-24",
-      "ret": "2026-12-28",
-      "min": 483100
+      "dep": "2027-01-07",
+      "ret": "2027-01-11",
+      "min": 417360
      }
     ],
-    "rec": 496600,
-    "lo": 483100,
-    "hi": 510140
+    "rec": 402800,
+    "lo": 388200,
+    "hi": 417360
    }
   },
   "KIJ": {
@@ -2058,27 +2058,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 658000,
+    "min": 479700,
     "direct": null,
-    "dep": "2026-12-17",
-    "ret": "2026-12-21",
-    "at": 1796161504844,
-    "url": "https://flight.naver.com/flights/international/ICN-KIJ-20261217/KIJ-ICN-20261221?adult=1&fareType=Y",
+    "dep": "2026-12-31",
+    "ret": "2027-01-04",
+    "at": 1797279125652,
+    "url": "https://flight.naver.com/flights/international/ICN-KIJ-20261231/KIJ-ICN-20270104?adult=1&fareType=Y",
     "samples": [
      {
-      "dep": "2026-12-17",
-      "ret": "2026-12-21",
-      "min": 658000
-     },
-     {
-      "dep": "2026-12-24",
-      "ret": "2026-12-28",
-      "min": 702200
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 479700
      }
     ],
-    "rec": 680100,
-    "lo": 658000,
-    "hi": 702200
+    "rec": 479700,
+    "lo": 479700,
+    "hi": 479700
    }
   },
   "KMQ": {
@@ -2097,22 +2092,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 610800,
+    "min": 466200,
     "direct": null,
-    "dep": "2026-12-17",
-    "ret": "2026-12-21",
-    "at": 1796161547951,
-    "url": "https://flight.naver.com/flights/international/ICN-KMQ-20261217/KMQ-ICN-20261221?adult=1&fareType=Y",
+    "dep": "2027-01-07",
+    "ret": "2027-01-11",
+    "at": 1797279155932,
+    "url": "https://flight.naver.com/flights/international/ICN-KMQ-20270107/KMQ-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
-      "dep": "2026-12-17",
-      "ret": "2026-12-21",
-      "min": 610800
+      "dep": "2027-01-07",
+      "ret": "2027-01-11",
+      "min": 466200
      }
     ],
-    "rec": 610800,
-    "lo": 610800,
-    "hi": 610800
+    "rec": 466200,
+    "lo": 466200,
+    "hi": 466200
    }
   },
   "AOJ": {
@@ -2251,27 +2246,34 @@
    },
    "fare": {
     "src": "naver",
-    "min": 341100,
+    "min": 306200,
     "direct": null,
-    "dep": "2026-12-17",
-    "ret": "2026-12-21",
-    "at": 1796070881356,
-    "url": "https://flight.naver.com/flights/international/ICN-YGJ-20261217/YGJ-ICN-20261221?adult=1&fareType=Y",
+    "dep": "2026-12-31",
+    "ret": "2027-01-04",
+    "at": 1797278999194,
+    "url": "https://flight.naver.com/flights/international/ICN-YGJ-20261231/YGJ-ICN-20270104?adult=1&fareType=Y",
     "samples": [
      {
-      "dep": "2026-12-17",
-      "ret": "2026-12-21",
-      "min": 341100
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 306200
      },
      {
-      "dep": "2026-12-24",
-      "ret": "2026-12-28",
-      "min": 490900
+      "dep": "2027-01-07",
+      "ret": "2027-01-11",
+      "min": 400700
      }
     ],
-    "rec": 341100,
-    "lo": 341100,
-    "hi": 490900
+    "rec": 353500,
+    "lo": 306200,
+    "hi": 400700
+   },
+   "direct": {
+    "min": 90,
+    "airlines": [
+     "Air Seoul"
+    ],
+    "src": "naver"
    }
   },
   "DLI": {
