@@ -715,7 +715,7 @@ root.addEventListener('click', (ev) => {
       update(() => { const P = planOf(state); P.keepStay = !P.keepStay; });
       break;
     case 'plan-rest': // 비박하는 밤 하나를 "숙소에서 쉬기"로 더하거나 빼기
-      update(() => { const P = planOf(state); if (P.keepStay === true) P.rest = { in: true, out: true }; P.keepStay = false; P.rest = { ...(P.rest || {}), [v]: !P.rest?.[v] }; });
+      update(() => { const P = planOf(state); if (P.keepStay === true) P.rest = { in: true, out: true }; P.keepStay = false; const cur = v === 'in' ? (P.rest?.in ?? true) : Boolean(P.rest?.out); P.rest = { ...(P.rest || {}), [v]: !cur }; });
       break;
     case 'plan-s-open':
       update(() => { const P = planOf(state); P.sOpen = !P.sOpen; }, { persist: false });
