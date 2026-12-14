@@ -69,6 +69,11 @@ jobs:
           AGL_CLIENT_ID: ${{ secrets.AGL_CLIENT_ID }}
         run: node tools/golf/agl.mjs || echo "AGL 실패 — 저장본 유지"
 
+      - name: 중국 골프장 HOLF GOLF 공개 API·골프예약망 날짜별 가격·타이거부킹 링크 (최대 25분)
+        env:
+          CN_MINUTES: '25'
+        run: node tools/golf/china.mjs || echo "중국 수집 실패 — 저장본 유지"
+
       - name: 골프장에 다른 판매처 붙이기 (몽키트래블에 없는 골프장은 목록에 더함)
         run: node tools/golf/sellers.mjs || echo "판매처 붙이기 실패 — 몽키트래블 자료만 게시"
 

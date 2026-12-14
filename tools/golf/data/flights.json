@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-14T03:30:38.650Z",
+ "observedAt": "2026-12-14T06:23:45.335Z",
  "searchDate": "2026-12-31",
  "airports": {
   "KMI": {
@@ -2416,6 +2416,345 @@
     "rec": 896000,
     "lo": 896000,
     "hi": 896000
+   }
+  },
+  "TAO": {
+   "iata": "TAO",
+   "direct": {
+    "min": 90,
+    "airlines": [
+     "Shandong",
+     "Jin Air",
+     "Jeju Air",
+     "Qingdao Airlines"
+    ],
+    "src": "naver"
+   },
+   "fare": {
+    "src": "naver",
+    "min": 227800,
+    "direct": null,
+    "dep": "2026-12-31",
+    "ret": "2027-01-04",
+    "at": 1797229289833,
+    "url": "https://flight.naver.com/flights/international/ICN-TAO-20261231/TAO-ICN-20270104?adult=1&fareType=Y",
+    "samples": [
+     {
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 256800
+     },
+     {
+      "dep": "2027-01-07",
+      "ret": "2027-01-11",
+      "min": 227800
+     }
+    ],
+    "rec": 242300,
+    "lo": 227800,
+    "hi": 256800
+   }
+  },
+  "WEH": {
+   "iata": "WEH",
+   "direct": {
+    "min": 75,
+    "airlines": [
+     "Jeju Air"
+    ],
+    "src": "naver"
+   },
+   "fare": {
+    "src": "naver",
+    "min": 201700,
+    "direct": null,
+    "dep": "2026-12-31",
+    "ret": "2027-01-04",
+    "at": 1797229293131,
+    "url": "https://flight.naver.com/flights/international/ICN-WEH-20261231/WEH-ICN-20270104?adult=1&fareType=Y",
+    "samples": [
+     {
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 249400
+     },
+     {
+      "dep": "2027-01-07",
+      "ret": "2027-01-11",
+      "min": 201700
+     }
+    ],
+    "rec": 225600,
+    "lo": 201700,
+    "hi": 249400
+   }
+  },
+  "SYX": {
+   "iata": "SYX",
+   "fare": {
+    "src": "naver",
+    "min": 550200,
+    "direct": null,
+    "dep": "2026-12-31",
+    "ret": "2027-01-04",
+    "at": 1797229322617,
+    "url": "https://flight.naver.com/flights/international/ICN-SYX-20261231/SYX-ICN-20270104?adult=1&fareType=Y",
+    "samples": [
+     {
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 1015800
+     },
+     {
+      "dep": "2027-01-07",
+      "ret": "2027-01-11",
+      "min": 550200
+     }
+    ],
+    "rec": 550200,
+    "lo": 550200,
+    "hi": 1015800
+   }
+  },
+  "DLC": {
+   "iata": "DLC",
+   "direct": {
+    "min": 80,
+    "airlines": [
+     "China Southern"
+    ],
+    "src": "naver"
+   },
+   "fare": {
+    "src": "naver",
+    "min": 224400,
+    "direct": null,
+    "dep": "2026-12-31",
+    "ret": "2027-01-04",
+    "at": 1797229316436,
+    "url": "https://flight.naver.com/flights/international/ICN-DLC-20261231/DLC-ICN-20270104?adult=1&fareType=Y",
+    "samples": [
+     {
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 340992
+     },
+     {
+      "dep": "2027-01-07",
+      "ret": "2027-01-11",
+      "min": 224400
+     }
+    ],
+    "rec": 224400,
+    "lo": 224400,
+    "hi": 340992
+   }
+  },
+  "KMG": {
+   "iata": "KMG",
+   "fare": {
+    "src": "naver",
+    "min": 580400,
+    "direct": null,
+    "dep": "2026-12-31",
+    "ret": "2027-01-04",
+    "at": 1797229345383,
+    "url": "https://flight.naver.com/flights/international/ICN-KMG-20261231/KMG-ICN-20270104?adult=1&fareType=Y",
+    "samples": [
+     {
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 580400
+     },
+     {
+      "dep": "2027-01-07",
+      "ret": "2027-01-11",
+      "min": 580400
+     }
+    ],
+    "rec": 580400,
+    "lo": 580400,
+    "hi": 580400
+   }
+  },
+  "SZX": {
+   "iata": "SZX",
+   "direct": {
+    "min": 230,
+    "airlines": [
+     "Korean Air",
+     "WE",
+     "China Southern",
+     "Shenzhen Airlines"
+    ],
+    "src": "naver"
+   },
+   "fare": {
+    "src": "naver",
+    "min": 506800,
+    "direct": null,
+    "dep": "2026-12-31",
+    "ret": "2027-01-04",
+    "at": 1797229346060,
+    "url": "https://flight.naver.com/flights/international/ICN-SZX-20261231/SZX-ICN-20270104?adult=1&fareType=Y",
+    "samples": [
+     {
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 506800
+     },
+     {
+      "dep": "2027-01-07",
+      "ret": "2027-01-11",
+      "min": 514900
+     }
+    ],
+    "rec": 510900,
+    "lo": 506800,
+    "hi": 514900
+   }
+  },
+  "PVG": {
+   "iata": "PVG",
+   "direct": {
+    "min": 135,
+    "airlines": [
+     "EASTAR JET",
+     "Spring Airlines",
+     "China Eastern",
+     "Shanghai Airlines"
+    ],
+    "src": "naver"
+   },
+   "fare": {
+    "src": "naver",
+    "min": 369019,
+    "direct": null,
+    "dep": "2026-12-31",
+    "ret": "2027-01-04",
+    "at": 1797229365621,
+    "url": "https://flight.naver.com/flights/international/ICN-PVG-20261231/PVG-ICN-20270104?adult=1&fareType=Y",
+    "samples": [
+     {
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 399300
+     },
+     {
+      "dep": "2027-01-07",
+      "ret": "2027-01-11",
+      "min": 369019
+     }
+    ],
+    "rec": 384200,
+    "lo": 369019,
+    "hi": 399300
+   }
+  },
+  "ZUH": {
+   "iata": "ZUH"
+  },
+  "PEK": {
+   "iata": "PEK",
+   "direct": {
+    "min": 125,
+    "airlines": [
+     "Air China"
+    ],
+    "src": "naver"
+   },
+   "fare": {
+    "src": "naver",
+    "min": 320040,
+    "direct": null,
+    "dep": "2026-12-31",
+    "ret": "2027-01-04",
+    "at": 1797229389979,
+    "url": "https://flight.naver.com/flights/international/ICN-PEK-20261231/PEK-ICN-20270104?adult=1&fareType=Y",
+    "samples": [
+     {
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 320040
+     },
+     {
+      "dep": "2027-01-07",
+      "ret": "2027-01-11",
+      "min": 332967
+     }
+    ],
+    "rec": 326500,
+    "lo": 320040,
+    "hi": 332967
+   }
+  },
+  "HGH": {
+   "iata": "HGH",
+   "direct": {
+    "min": 135,
+    "airlines": [
+     "China Eastern"
+    ],
+    "src": "naver"
+   },
+   "fare": {
+    "src": "naver",
+    "min": 393100,
+    "direct": null,
+    "dep": "2026-12-31",
+    "ret": "2027-01-04",
+    "at": 1797229411061,
+    "url": "https://flight.naver.com/flights/international/ICN-HGH-20261231/HGH-ICN-20270104?adult=1&fareType=Y",
+    "samples": [
+     {
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 393100
+     },
+     {
+      "dep": "2027-01-07",
+      "ret": "2027-01-11",
+      "min": 393100
+     }
+    ],
+    "rec": 393100,
+    "lo": 393100,
+    "hi": 393100
+   }
+  },
+  "SHE": {
+   "iata": "SHE",
+   "direct": {
+    "min": 120,
+    "airlines": [
+     "China Southern",
+     "T'way Air"
+    ],
+    "src": "naver"
+   },
+   "fare": {
+    "src": "naver",
+    "min": 243400,
+    "direct": null,
+    "dep": "2026-12-31",
+    "ret": "2027-01-04",
+    "at": 1797229425332,
+    "url": "https://flight.naver.com/flights/international/ICN-SHE-20261231/SHE-ICN-20270104?adult=1&fareType=Y",
+    "samples": [
+     {
+      "dep": "2026-12-31",
+      "ret": "2027-01-04",
+      "min": 301000
+     },
+     {
+      "dep": "2027-01-07",
+      "ret": "2027-01-11",
+      "min": 243400
+     }
+    ],
+    "rec": 272200,
+    "lo": 243400,
+    "hi": 301000
    }
   }
  }

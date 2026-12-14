@@ -1,6 +1,6 @@
 // 골픽 해외 항공권: 운영자의 네이버 항공권 MCP 서버(구글 클라우드 런, 서울)에 물어 인천 왕복 최저가를 받는다.
 // 공항마다 날짜 두 번(2주 뒤 목요일 출발 4박, 그 1주 뒤) 조회해 비교하고 tools/golf/data/flights.json 의 fare 를 바꾼다.
-// 비행 시간(직항/경유)은 그대로 둔다. 네이버에서 값을 못 받은 공항은 이전 값을 그대로 둔다.
+// 비행 시간(직항/경유)은 그대로 둔다(직항 정보가 없는 공항만 네이버 결과의 편명·소요시간으로 채운다). 네이버에서 값을 못 받은 공항은 이전 값을 그대로 둔다.
 // 실행: node tools/golf/naver-fares.mjs  (공항 몇 개만: node tools/golf/naver-fares.mjs BKK NRT)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -31,8 +31,13 @@ async function search(iata, dep, ret) {
   const m = text.match(/최저가:\s*([\d,]+)원/);
   const prices = [...text.matchAll(/총요금:\s*([\d,]+)원/g)].map((x) => Number(x[1].replace(/,/g, '')));
   const min = m ? Number(m[1].replace(/,/g, '')) : prices.length ? Math.min(...prices) : null;
-  return min && min > 10000 ? min : null;
+  // 가는편: 편명 하나(예: LJ0841)이고 소요시간 300분 이하인 편 = 인천 직항으로 본다(직항 정보가 없는 공항에만 씀)
+  const outs = [...text.matchAll(/가는편:\s*([A-Z0-9]{2})\d{3,4}\s*\n[\s\S]*?가는편 출발[\s\S]*?소요시간:\s*(\d+)분/g)].map((x) => [x[1], Number(x[2])]).filter(([, m]) => m > 0 && m <= 300);
+  const res = min && min > 10000 ? min : null;
+  searchDirect.set(`${iata}|${dep}`, outs);
+  return res;
 }
+const searchDirect = new Map();
 
 // 두 값이 40% 넘게 다르면 싼 값, 아니면 평균 (기존 규칙과 같음)
 function recommend(vals) {
@@ -40,12 +45,14 @@ function recommend(vals) {
   return { lo, hi, rec: vals.length > 1 && hi <= lo * 1.4 ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length / 100) * 100 : lo };
 }
 
+const AIRLINE = { KE: 'Korean Air', OZ: 'Asiana Airlines', '7C': 'Jeju Air', LJ: 'Jin Air', TW: "T'way Air", ZE: 'EASTAR JET', BX: 'Air Busan', RS: 'Air Seoul', MU: 'China Eastern', CZ: 'China Southern', CA: 'Air China', SC: 'Shandong', QW: 'Qingdao Airlines', HU: 'Hainan Airlines', MF: 'XiamenAir', ZH: 'Shenzhen Airlines', '3U': 'Sichuan Airlines', FM: 'Shanghai Airlines', '9C': 'Spring Airlines' };
 const naverUrl = (iata, dep, ret) => `https://flight.naver.com/flights/international/ICN-${iata}-${dep.replace(/-/g, '')}/${iata}-ICN-${ret.replace(/-/g, '')}?adult=1&fareType=Y`;
 
 async function main() {
   const data = JSON.parse(readFileSync(FILE, 'utf8'));
   const only = process.argv.slice(2).map((s) => s.toUpperCase());
-  const list = Object.keys(data.airports).filter((k) => !only.length || only.includes(k));
+  // 아직 요금이 없는 공항(새로 넣은 공항)부터, 그다음 오래된 순 — 시간 제한에 걸려도 새 공항이 빠지지 않게
+  const list = Object.keys(data.airports).filter((k) => !only.length || only.includes(k)).sort((x, y) => (data.airports[x].fare?.at || 0) - (data.airports[y].fare?.at || 0));
   const dates = tripDates();
   const start = Date.now();
   let i = 0, ok = 0, fail = 0;
@@ -66,6 +73,10 @@ async function main() {
         }
       }
       const a = data.airports[iata];
+      if (!a.direct) {
+        const outs = dates.flatMap(([dep]) => searchDirect.get(`${iata}|${dep}`) || []);
+        if (outs.length) a.direct = { min: Math.min(...outs.map(([, m]) => m)), airlines: [...new Set(outs.map(([c]) => AIRLINE[c] || c))], src: 'naver' };
+      }
       if (!samples.length) { fail++; console.log(`${iata}: 네이버 결과 없음 (이전 값 유지)`); continue; }
       const { lo, hi, rec } = recommend(samples.map((s) => s.min));
       a.fare = { src: 'naver', min: lo, direct: null, dep: samples[0].dep, ret: samples[0].ret, at: Date.now(), url: naverUrl(iata, samples[0].dep, samples[0].ret), samples, rec, lo, hi };

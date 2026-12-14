@@ -64,6 +64,20 @@ if (fs.existsSync(new URL('../app/data/golf-sellers.json', import.meta.url))) {
         for (const [d, v] of Object.entries(x.days || {})) assert.ok(/^\d{4}-\d\d-\d\d$/.test(d) && v.pp > 10000 && v.pp < 3000000 && v.n > 0, `${id} AGL ${d} 값 이상`);
         continue;
       }
+      // 중국(지시서 9절): 날짜별 가격은 B, 요금표 C, 링크만 D. 포함 항목이 다 확인되지 않은 줄은 원화 합계(비교 가격)가 없어야 한다
+      if (['holf', 'gr', 'tb'].includes(x.s)) {
+        assert.ok({ holf: /^https:\/\/h5\.holf\.cn\/ko\/courses\/\d+$/, gr: /^https:\/\/golfreservations\.club\/Booking\/Detail\?CourtId=\d+$/, tb: /^https:\/\/www\.tigerbooking\.com\/kr\// }[x.s].test(x.url), `링크 이상 ${id} ${x.s} ${x.url}`);
+        assert.equal(x.grade, x.kind === 'link' ? 'D' : { holf: 'C', gr: 'B', tb: 'D' }[x.s], `${id} ${x.s} 등급 이상`);
+        assert.ok(!x.live, `${id} 중국 줄이 실시간으로 표시됨`);
+        if (x.s === 'gr') {
+          for (const [d, v] of Object.entries(x.days || {})) assert.ok(/^\d{4}-\d\d-\d\d$/.test(d) && v > 50 && v < 20000, `${id} 골프예약망 ${d} 위안 값 이상 ${v}`);
+          if (!x.full) assert.equal(x.krwDays ?? null, null, `${id} 조건 미확인인데 비교 가격 있음`);
+          for (const v of Object.values(x.krwDays || {})) assert.ok(v > 10000 && v < 4000000, `${id} 원화 범위 밖 ${v}`);
+        }
+        if (x.s === 'holf' && !x.full) assert.ok(x.krwWd == null && x.krwWe == null, `${id} HOLF 조건 미확인인데 비교 가격 있음`);
+        if (x.s === 'holf' && x.kind === 'rack') for (const k of ['krwWd', 'krwWe']) assert.ok(x[k] == null || (x[k] > 10000 && x[k] < 4000000), `${id} ${k} 범위 밖`);
+        continue;
+      }
       assert.ok({ gd: /^https:\/\/golfdigg\.com\//, dm: /^https:\/\/deemples\.com\//, gs: /^https:\/\/golfscape\.com\// }[x.s]?.test(x.url), `링크 이상 ${id} ${x.s}`);
       if (x.s === 'gs') { assert.ok(x.from > 0 && x.wd == null && x.ppWd == null, `${id} Golfscape 시작가 이상`); continue; }
       if (x.cart > 0 && !x.cartUnit) assert.equal(x.ppWd ?? null, null, `${id} 카트 단위 모르는데 합계 있음`);

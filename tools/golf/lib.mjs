@@ -275,15 +275,24 @@ export const AIRPORTS = [
   ['KIX', '오사카(간사이)', 34.434, 135.244], ['OKJ', '오카야마', 34.757, 133.855], ['HIJ', '히로시마', 34.436, 132.919], ['YGJ', '요나고', 35.492, 133.236], ['UBJ', '야마구치우베', 33.930, 131.279], ['TAK', '다카마쓰', 34.214, 134.016],
   ['MYJ', '마쓰야마', 33.827, 132.700], ['FUK', '후쿠오카', 33.586, 130.451], ['KKJ', '기타큐슈', 33.846, 131.035], ['HSG', '사가', 33.150, 130.302], ['NGS', '나가사키', 32.917, 129.914], ['KMJ', '구마모토', 32.837, 130.855],
   ['OIT', '오이타', 33.479, 131.737], ['KMI', '미야자키', 31.877, 131.449], ['KOJ', '가고시마', 31.803, 130.719], ['OKA', '오키나와', 26.196, 127.646], ['MMY', '미야코지마', 24.783, 125.295],
+  // 중국(2026-12-14 운영자 지시서 "해외골프 중국 확장"). 좌표: 오픈스트리트맵 Nominatim 검색값(2026-12-14 확인)
+  ['TAO', '칭다오', 36.362, 120.088], ['WEH', '웨이하이', 37.187, 122.229], ['YNT', '옌타이', 37.660, 120.984], ['HAK', '하이커우', 19.944, 110.459], ['SYX', '싼야', 18.305, 109.413],
+  ['DLC', '다롄', 38.964, 121.539], ['KMG', '쿤밍', 25.109, 102.940], ['SZX', '선전', 22.640, 113.803], ['CAN', '광저우', 23.386, 113.302], ['PVG', '상하이(푸둥)', 31.143, 121.804],
+  ['XMN', '샤먼', 24.544, 118.133], ['ZUH', '주하이', 22.008, 113.375], ['PEK', '베이징', 40.080, 116.594], ['NKG', '난징', 31.732, 118.872], ['FOC', '푸저우', 25.932, 119.673],
+  ['TNA', '지난', 36.853, 117.211], ['CKG', '충칭', 29.727, 106.652], ['TSN', '톈진', 39.127, 117.355], ['HGH', '항저우', 30.237, 120.429], ['WUH', '우한', 30.776, 114.217],
+  ['TFU', '청두(톈푸)', 30.304, 104.446], ['XIY', '시안', 34.442, 108.760], ['CSX', '창사', 28.191, 113.220], ['KWL', '구이린', 25.222, 110.044], ['NNG', '난닝', 22.598, 108.187],
+  ['MFM', '마카오', 22.150, 113.589], ['SHE', '선양', 41.637, 123.483], ['CGO', '정저우', 34.527, 113.847], ['HFE', '허페이', 31.988, 116.968], ['LJG', '리장', 26.675, 100.246],
 ].map(([iata, name, lat, lng]) => ({ iata, name, lat, lng }));
+/** 중국 본토 공항(마카오 MFM 제외) — 중국 골프장은 이 안에서만 고른다(국경 근처 골프장이 베트남·대만 공항으로 잡히지 않게) */
+export const CN_IATA = new Set(['TAO', 'WEH', 'YNT', 'HAK', 'SYX', 'DLC', 'KMG', 'SZX', 'CAN', 'PVG', 'XMN', 'ZUH', 'PEK', 'NKG', 'FOC', 'TNA', 'CKG', 'TSN', 'HGH', 'WUH', 'TFU', 'XIY', 'CSX', 'KWL', 'NNG', 'SHE', 'CGO', 'HFE', 'LJG']);
 
 /**
  * 골프장에서 쓸 공항: 가장 가까운 공항, 단 인천 직항이 있는 공항이 그보다 80km 안쪽으로 더 멀 뿐이면 직항 공항을 고른다.
  * flights 는 flights.json 의 airports(직항·요금 정보).
  */
-export function pickAirport(course, flights = {}) {
+export function pickAirport(course, flights = {}, pool = AIRPORTS) {
   if (!Number.isFinite(course.lat) || !Number.isFinite(course.lng)) return null;
-  const list = AIRPORTS.map((a) => ({ ...a, km: haversineKm(course, a) })).sort((x, y) => x.km - y.km);
+  const list = pool.map((a) => ({ ...a, km: haversineKm(course, a) })).sort((x, y) => x.km - y.km);
   const near = list[0];
   if (!near || near.km > 400) return null;
   const direct = list.find((a) => flights[a.iata]?.direct && a.km <= near.km + 80);
@@ -311,9 +320,9 @@ export function pickStays(course, hotels, n = 5) {
  * 공항 비교: 골프장에서 가까운 공항(가장 가까운 곳 + 150km 안쪽) 중 항공권 정보가 있는 곳을 모아
  * 추천 항공권(여러 날짜 조회 평균 rec)이 가장 싼 공항을 고른다. 차이가 5% 안쪽이면 더 가까운 공항.
  */
-export function compareAirports(course, flights = {}) {
+export function compareAirports(course, flights = {}, pool = AIRPORTS) {
   if (!Number.isFinite(course.lat) || !Number.isFinite(course.lng)) return [];
-  const list = AIRPORTS.map((a) => ({ ...a, km: haversineKm(course, a) })).sort((x, y) => x.km - y.km);
+  const list = pool.map((a) => ({ ...a, km: haversineKm(course, a) })).sort((x, y) => x.km - y.km);
   const near = list[0];
   if (!near || near.km > 400) return [];
   return list.filter((a) => flights[a.iata]?.fare && a.km <= near.km + 150).slice(0, 4)
