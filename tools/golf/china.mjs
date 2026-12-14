@@ -252,6 +252,19 @@ function cityOf(city, addr = '', name = '') {
   const m = /(?:省|自治区)?([\u4e00-\u9fff]{2,3}?)市/.exec(String(addr).replace(/^.*?(省|自治区)/, ''));
   return m ? m[1] : '';
 }
+/** 골프예약망 CourtId → HOLF 골프장 id (같은 골프장인데 이름이 달라 자동으로 못 합친 것) */
+const SAME_GR = {
+  434: 24, // 中山温泉 新场(积尼告斯场) = 积尼告斯场(Jenny Goss)
+  258: 92, // 张家界天门 = 张家界高尔夫(Sky Door), 같은 永定区
+  105: 129, // 昆明华侨城云海谷(36홀) ⊃ 山景场
+  626: 141, // 深圳观澜湖 ELS COURSE = 艾斯场(Els Course)
+  178: 218, // 康乐园 温泉场 = 汇程温泉(康乐园)
+  729: 224, // 康乐园 橡树林场 = 橡树林(Oak Forest)
+  502: 333, // 威海文登天福 = 中邦天福, 둘 다 文登 世纪大道168号
+  166: 17, // 阳江保利银滩 = 保利海陵岛(Yangjiang Poly), 둘 다 海陵岛
+  312: 328, // 威海石岛-石岛湾 = 石岛湾(StoneBay), 같은 주소
+  386: 78, // 黄山松柏(영문 Rainbow Course) = 松柏-彩虹谷, 같은 주소 迎宾大道78号
+};
 export function zhKey(s, city = '') {
   // "嶺海(领海)"처럼 괄호 안이 바로 앞 글자의 간체·다른 표기면 그 표기로 바꾼 뒤 괄호를 지운다
   // (바로 앞 글자와 한국 한자음이 같은 다른 표기일 때만: 嶺→领. "球场(老场)"처럼 다른 말이면 그대로 지운다)
@@ -269,12 +282,16 @@ export function zhKey(s, city = '') {
 // 코스 표시: "-龙场", "(龙场)", "（老场）", "2号场" → 龙 / 旧 / 2  (老=旧)
 const course = (s) => {
   const t = String(s || '').replace(/老/g, '旧').replace(/[（]/g, '(').replace(/[）]/g, ')').replace(/[—–]/g, '-');
-  const m = /(\d+)号场/.exec(t) || /[-(]\s*([^-()]{1,8}?)球?场/.exec(t) || /([旧新])场/.exec(t) || /\(([^()]{1,4}景)\)/.exec(t);
+  const m = /(\d+)号场/.exec(t) || /[-(]\s*([^-()]{1,8}?)球?场/.exec(t) || /([旧新])场/.exec(t) || /\(([^()]{1,4}景)\)/.exec(t) || /-\s*([^-()]{2,8})\s*$/.exec(t.replace(/\([^()]*\)\s*$/, '')); // 마지막: "-格诺曼"처럼 '场' 없이 붙은 코스 이름
   return m ? m[1].trim() : '';
 };
 /** 같은 골프장(코스까지)인가: 핵심 이름이 같거나 한쪽이 품고(2자 이상), 코스 표시가 같고, 좌표가 있으면 8km 안 */
 // 코스 표시가 같거나 한쪽이 품음("AB湖"와 "湖", "北雄鹰"와 "雄鹰")
-const sameCourse = (x, y) => { const a = course(x), b = course(y); return a === b || (a && b && (a.includes(b) || b.includes(a))); };
+const sameCourse = (x, y) => {
+  const a = course(x), b = course(y);
+  if (/^\d+$/.test(a) || /^\d+$/.test(b)) return a === b; // 코스 번호는 똑같아야 한다(1번 ≠ 10번)
+  return a === b || Boolean(a && b && (a.includes(b) || b.includes(a)));
+};
 export function sameZh(a, b) {
   const ka = zhKey(a.name), kb = zhKey(b.name);
   // "青岛国际高尔夫俱乐部"처럼 지명·일반어만 있는 이름: 둘 다 그렇고 2km 안이면 같은 곳
@@ -288,7 +305,7 @@ export function sameZh(a, b) {
   if (ka.length < 2 || kb.length < 2) return false;
   if (!(ka === kb || ka.includes(kb) || kb.includes(ka))) return false;
   if (!sameCourse(a.name, b.name)) return false;
-  if (a.lat && b.lat && haversineKm(a, b) > 8) return false;
+  if (!a.lat || !b.lat || haversineKm(a, b) > 8) return false; // 좌표가 없으면 같은 곳이라 하지 않는다(푸껫 미션힐스가 선전에 붙은 일, 2026-12-14)
   return true;
 }
 const enKey = (s) => String(s || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/golf|country|club|resort|international|course|&|and|the|\b(cc|gc)\b/g, '').replace(/[^a-z0-9]/g, '');
@@ -322,9 +339,14 @@ function build(src) {
   }
   // 2) 골프예약망: 같은 곳이면 붙이고, 없으면 새로
   let grMatched = 0, grAdded = 0;
+  const locked = new Set(Object.values(SAME_GR).map((h) => `cn-h${h}`)); // 손으로 확인한 짝은 자동 짝 맞추기에서 건드리지 않는다
   for (const g of Object.values(src.gr || {})) {
+    if (!/[\u3400-\u9fff]/.test(g.addr || '') || /香港|澳门|澳門|台湾|台灣|普吉|泰国|越南|日本|韩国|马来|印尼|菲律宾/.test(`${g.addr} ${g.name}`)) continue; // 중국 본토만
+    // 이름이 달라 자동으로 못 합친 같은 골프장(2026-12-14 운영자 "중복 의심 합쳐줘", 전화·주소·영문 코스명으로 확인)
+    const manual = SAME_GR[g.id] ? courses.find((c) => c.holfId === SAME_GR[g.id] || c.id === `cn-h${SAME_GR[g.id]}`) : null;
+    if (manual) { if (!manual.gr || Object.keys(g.days || {}).length > Object.keys(manual.gr.days || {}).length) manual.gr = g; grMatched++; if (!manual.tel && g.tel) manual.tel = g.tel; continue; }
     const same = (c) => sameZh({ name: c.nameZh, lat: c.lat, lng: c.lng }, { name: g.name, lat: g.lat, lng: g.lng });
-    const hit = courses.find((c) => c.holf && !c.gr && same(c)) || courses.find((c) => same(c));
+    const hit = courses.find((c) => !locked.has(c.id) && c.holf && !c.gr && same(c)) || courses.find((c) => !locked.has(c.id) && same(c));
     if (hit) {
       // 이미 골프예약망 짝이 있는 곳에 같은 골프장이 또 올라와 있으면 새로 넣지 않고, 날짜별 가격이 더 많은 쪽을 쓴다
       if (!hit.gr || Object.keys(g.days || {}).length > Object.keys(hit.gr.days || {}).length) hit.gr = g;
