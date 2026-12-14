@@ -1239,6 +1239,7 @@ svg { flex: none; }
 .pl-card-row { display: flex; gap: 10px; align-items: flex-start; }
 .pl-card-body { display: grid; gap: 2px; min-width: 0; flex: 1; }
 .pl-card-name { overflow-wrap: anywhere; font-size: 15px; }
+.pl-name-btn { display: block; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; font-weight: 800; color: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line, #ccc); text-underline-offset: 3px; }
 .pl-card-meta { font-size: 14px; }
 .pl-card-meta small { margin-left: 3px; font-size: 11px; color: #1d4ed8; }
 .pl-card-price { font-size: 14px; }
