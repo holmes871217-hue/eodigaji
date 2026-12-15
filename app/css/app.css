@@ -1483,9 +1483,7 @@ svg { flex: none; }
 :root[data-theme="dark"] .sl-tag.sl-date, :root[data-theme="dark"] .cn-grade { color: #fbbf24; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sl-tag.sl-date, :root:not([data-theme="light"]) .cn-grade { color: #fbbf24; } }
 /* 항공일정으로 비박처리 (빨간 글씨) */
-.pl-bivy { font-style: normal; font-weight: 700; color: #dc2626; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pl-bivy { color: #f87171; } }
-:root[data-theme="dark"] .pl-bivy { color: #f87171; }
+.pl-bivy { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; font-style: normal; font-size: 11px; font-weight: 700; color: var(--ink-2); padding: 0 6px; border: 1.5px dashed var(--line); border-radius: 999px; }
 .pl-bivy-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; white-space: nowrap; }
 .pl-bivy-row em { font-style: normal; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
 .pl-bivy-row .btn-mini { flex: none; }
