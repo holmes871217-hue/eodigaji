@@ -1604,3 +1604,6 @@ svg { flex: none; }
 .tee-w i { background: #fff; box-shadow: inset 0 0 0 1.5px #9aa3b5; }
 .tee-r i { background: #dc2626; }
 .ci-legend { display: inline-flex; gap: 8px; margin-left: 8px; font-size: 11px; }
+.golf-info li:has(> b > span[title]) { grid-template-columns: 22px minmax(0, 1fr); }
+.golf-info b > span[title] { display: inline-grid; color: var(--ink-2); }
+.sheet-head .card-meta svg, .golf-sub svg { vertical-align: -2px; margin: 0 2px; }

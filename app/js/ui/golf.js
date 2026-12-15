@@ -639,7 +639,7 @@ function sellerBox(c, tp, trip, data) {
   const priced = rows.filter((r) => r.pp > 0);
   const low = priced.length > 1 ? priced[0].pp : 0;
   const line = (r) => {
-    const body = `<span class="sl-l"><span class="sl-n"><b>${esc(r.name)}</b><small class="sl-tag sl-${r.cls}">${esc(r.tag)}</small></span><small class="sl-h">${esc(r.hint)}</small></span>
+    const body = `<span class="sl-l"><span class="sl-n"><b>${esc(r.name)}</b><small class="sl-tag sl-${r.cls}">${esc(r.tag)}</small></span>${(() => { const h = String(r.hint || '').replace(' 요금표', '').replace('포함 합계', '포함').replace(/^대표 상품 가격$/, ''); return h ? `<small class="sl-h">${esc(h)}</small>` : ''; })()}</span>
       <span class="sl-r">${r.pp ? `<b>${won(r.pp)}</b>${r.pp === low ? '<small class="sl-low">가장 쌈</small>' : ''}` : r.show ? `<small class="sl-ref">${esc(r.show)}</small><small class="sl-h">비교 안 함</small>` : '<small class="sl-h">가격 모름</small>'}</span>`;
     return `<li class="${r.pp && r.pp === low ? 'is-pick' : ''}">${r.url ? `<a class="sl-row" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${body}</a>` : `<div class="sl-row">${body}</div>`}</li>`;
   };
@@ -729,28 +729,27 @@ export function golfCourseSheet(state, data, id) {
       <div>
         <h2 class="sheet-title" id="sheet-title">${esc(courseTitle(c))}</h2>
         ${c.nameZh ? `<p class="cn-zh">${esc(c.nameZh)}${c.nameEn ? ` · ${esc(c.nameEn)}` : ''}</p>` : ''}
-        <p class="card-meta">${[gradeText(c.grade), c.holes ? `${c.holes}홀` : '', placeText(c)].filter(Boolean).map(esc).join(' · ')}</p>
+        <p class="card-meta">${icon('pin', 13)}${esc([c.city, c.town].filter((x, i, a) => x && x !== '기타' && a.indexOf(x) === i).join(' · ') || c.country)}</p>
         ${c.bookGrade ? `<p><span class="cn-grade g-${esc(c.bookGrade)}">예약확인 ${esc(c.bookGrade)}등급</span> <small class="muted">${esc(BOOK_GRADE[c.bookGrade] || '')}</small></p>` : ''}
       </div>
     </div>
     ${photoSlides(c)}
     <div class="stats">
-      <div class="stat"><b>${pp ? won(pp) : '-'}</b><span>${cn ? `1인 · ${esc(mdd(cn.date))} ${cn.grade === 'B' ? '게시가' : '요금표'}` : c.seller === 'cn' ? (c.bookGrade === 'D' ? '1인 · 가격 미게시' : '1인 · 가격 조건 미확인') : c.seller && !tp ? '1인(요금표)' : '1인 최저'}</span></div>
+      <div class="stat"><b>${pp ? won(pp) : '-'}</b>${local ? `<span>≈ ${esc(local)} ${esc(cur)}</span>` : ''}<span>${cn ? `1인 · ${esc(mdd(cn.date))} ${cn.grade === 'B' ? '게시가' : '요금표'}` : c.seller === 'cn' ? (c.bookGrade === 'D' ? '1인 · 가격 미게시' : '1인 · 가격 조건 미확인') : c.seller && !tp ? '1인(요금표)' : '1인 최저'}</span></div>
       <div class="stat"><b>${c.holes ? `${c.holes}홀` : '-'}</b><span>${c.par ? `파${c.par}` : '홀 수'}</span></div>
       <div class="stat"><b>${c.grade ? gradeText(c.grade) : c.bookGrade ? `${esc(c.bookGrade)}등급` : '-'}</b><span>${c.rating ? `★ ${c.rating} (${Number(c.reviews || 0).toLocaleString('ko-KR')})` : c.bookGrade ? '예약 확인' : '등급'}</span></div>
     </div>
     ${sellerBox(c, tp, trip, data)}
     ${c.agency ? `<p class="muted">몽키트래블 예약 대행 상품이에요${c.agencyFee ? ` · 대행 수수료 ${won(c.agencyFee)} · 그린피는 예약 후 따로 안내` : ''}</p>` : ''}
-    ${local ? `<p class="muted">현지 통화로 약 ${esc(local)} ${esc(cur)}예요.</p>` : ''}
     <div class="sheet-actions golf-actions">
       <a class="btn-primary" href="${esc(bookUrl(c, tp, trip.round))}" target="_blank" rel="noopener noreferrer">예약하러 가기(${esc(tp ? tp.name : sellerName(c))})</a>
     </div>
     ${teeBandBox(c, tp, trip, data)}
     <h3 class="golf-sub">가는 길</h3>
     <ul class="golf-info">
-      ${c.where ? row('위치', esc(c.where)) : ''}
-      ${a ? row('공항', `${esc(a.name)}(${esc(a.iata)})${a.km ? `에서 직선 약 ${a.km}km` : ''}`) : ''}
-      ${row('비행', flight)}
+      ${c.where ? row(`<span title="위치">${icon('pin', 16)}</span>`, esc(c.where.replace(' 에서', '에서'))) : ''}
+      ${a ? row(`<span title="공항까지 직선거리">${icon('route', 16)}</span>`, `${esc(a.name)}(${esc(a.iata)})${a.km ? ` 직선 ${a.km}km` : ''}`) : ''}
+      ${row(`<span title="비행">${icon('out', 16)}</span>`, flight)}
     </ul>
     ${a ? fareBox(c, a, trip, md) : ''}
     ${a?.fare ? `<details class="gd-inq golf-fare"><summary>항공권 예상값·주변 공항 비교</summary>
@@ -807,8 +806,8 @@ function fareBox(c, a, trip, md) {
       ${f.fitsAfter ? '' : '<p class="muted">마지막 날 저녁 귀국편이 없어 가장 싼 편으로 계산했어요.</p>'}
       ${f.min && f.min < p.price ? `<p class="muted">같은 날짜 전체 최저가는 ${won(f.min)}(귀국편이 라운딩 전에 출발)</p>` : ''}`
     : f?.state === 'loading' ? '<p>항공권 조회 중… (10초쯤 걸려요)</p>'
-    : `<p>이 날짜 항공권을 아직 못 찾았어요.${a.fare ? ` 모아 둔 예상값 <b>약 ${won(a.fare)}</b>로 계산했어요.` : ''}</p>`;
-  return `<h3 class="golf-sub">항공권 더하면 (출국 ${mdw(trip.dep)} · 귀국 ${mdw(trip.ret)})</h3>
+    : `<p>${a.fare ? `항공권 예상 <b>약 ${won(a.fare)}</b> <small class="muted">(이 날짜 실시간 값 없음)</small>` : '이 날짜 항공권을 아직 못 찾았어요.'}</p>`;
+  return `<h3 class="golf-sub">항공권 더하면 <small class="golf-asof">${icon('out', 12)}${mdw(trip.dep)} ${icon('back', 12)}${mdw(trip.ret)}</small></h3>
     <div class="golf-fare">
       ${body}
       ${cost.pp && cost.fare ? `<p>골프 ${won(cost.pp)}×${cost.rounds}회(${cost.rounds * 18}홀) + 항공권 = <b>${cost.live ? '' : '약 '}${won(cost.total)}</b></p>` : ''}
