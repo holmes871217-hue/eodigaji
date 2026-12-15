@@ -1575,3 +1575,10 @@ svg { flex: none; }
 .pl-night small { font-size: 10px; font-weight: 700; line-height: 1.1; }
 .pl-nights-p { flex: none; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
 .pl-nights-p b { color: var(--ink); }
+
+/* 한 줄 정리(2026-12-15): 칩·카드 줄 안의 작은 아이콘 */
+.why svg { vertical-align: -2px; margin-right: 2px; }
+.card-meta svg, .golf-time svg { vertical-align: -2px; margin: 0 2px 0 1px; }
+.why-park { gap: 3px; }
+.ev-wx { margin-left: 6px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.ev-wx.is-wet { color: #0b4f7a; }

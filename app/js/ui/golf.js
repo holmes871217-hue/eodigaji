@@ -226,9 +226,8 @@ function domCard({ c, cost, drive, fuel, sum }, day, rank, weather) {
         </span>
         <span class="card-body">
           <span class="card-title">${esc(c.name)}${cost.deal ? ` <span class="golf-deal">${esc(dealText(cost.deal))}</span>` : ''}</span>
-          <span class="card-meta">${esc(c.area.replace('>', '·'))}${c.holes ? ` · ${c.holes}홀` : ''}</span>
-          <span class="card-meta golf-drive ${drive.kind}" data-fit>${esc(driveText(drive))} ${drive.kind === 'kakao' ? '' : '<em>추정</em>'}</span>
-          <span class="golf-price" data-fit><b>${won(sum ?? cost.total)}</b> <small>1인 총비용</small>${cost.time ? ` <span class="golf-time">${esc(cost.time)} 티오프</span>` : ''}</span>
+          <span class="card-meta golf-drive ${drive.kind}" title="${esc(c.area.replace('>', ' '))} · ${esc(driveText(drive))}">${esc(c.area.split('>').pop())}${c.holes ? ` · ${c.holes}홀` : ''} · ${icon('car', 13)}${esc(formatMin(drive.min))}${drive.kind === 'kakao' ? '' : ' <em>추정</em>'}</span>
+          <span class="golf-price" data-fit><b>${won(sum ?? cost.total)}</b> <small>1인</small>${cost.time ? ` <span class="golf-time">${icon('clock', 12)}${esc(cost.time)}</span>` : ''}</span>
         </span>
         ${thumb(c.photo)}
         <span class="golf-break" data-fit="shrink">${esc(costBreakShort(cost, fuel))}${SRC[cost.src] ? `(${SRC[cost.src]})` : ''}</span>
@@ -544,13 +543,12 @@ function courseCardGolf(c, cost, rank, picked, fx = null) {
         <span class="pcard-rank golf-no ${rank === 1 ? 'is-top' : ''}" aria-hidden="true">${rank}</span>
         <span class="card-body">
           <span class="card-title" data-fit="shrink">${esc(courseTitle(c))}</span>
-          <span class="card-meta">${[gradeText(c.grade), c.holes ? `${c.holes}홀` : '', c.rating ? `★ ${c.rating} (${Number(c.reviews || 0).toLocaleString('ko-KR')})` : ''].filter(Boolean).map(esc).join(' · ')}</span>
-          <span class="card-meta">${esc(c.air ? `${c.air.name}(${c.air.iata}) 공항${c.air.km ? `에서 약 ${c.air.km}km` : ''}` : placeText(c))}</span>
+          <span class="card-meta" title="${esc(c.air ? `${c.air.name}(${c.air.iata}) 공항${c.air.km ? `에서 약 ${c.air.km}km` : ''}` : placeText(c))}">${[gradeText(c.grade), c.holes ? `${c.holes}홀` : '', c.rating ? `★ ${c.rating}` : ''].filter(Boolean).map(esc).join(' · ')}${c.air ? ` · ${icon('out', 12)}${esc(c.air.iata)}${c.air.km ? ` ${c.air.km}km` : ''}` : placeText(c) ? ` · ${esc(placeText(c))}` : ''}</span>
           ${bandLine(cost.tp)}
           <span class="golf-price" data-fit><b>${pp ? won(pp) : '-'}</b> <small>1인 골프(18홀 1회)</small></span>
         </span>
         ${thumb(c.photo)}
-        <span class="golf-break" data-fit="shrink">${esc(`${priceNote(c, cost.tp, fx, cost.cn)}${pp ? ' · 항공권 제외' : ''}`)}</span>
+        <span class="golf-break" data-fit="shrink">${esc(`${priceNote(c, cost.tp, fx, cost.cn)}`)}</span>
       </button>
       <button type="button" class="heart on-card golf-heart ${picked ? 'is-on' : ''}" data-action="golf-pick" data-id="${esc(c.id)}" aria-pressed="${picked}" aria-label="${picked ? '라운딩 플래너에서 빼기' : '라운딩 플래너에 담기'}">${HEART}</button>
     </li>`;
@@ -567,8 +565,7 @@ function courseCard(c, cost, rank, picked = false, fx = null) {
         <span class="pcard-rank golf-no ${rank === 1 ? 'is-top' : ''}" aria-hidden="true">${rank}</span>
         <span class="card-body">
           <span class="card-title" data-fit="shrink">${esc(courseTitle(c))}</span>
-          <span class="card-meta">${[gradeText(c.grade), c.holes ? `${c.holes}홀` : '', c.rating ? `★ ${c.rating} (${Number(c.reviews || 0).toLocaleString('ko-KR')})` : ''].filter(Boolean).map(esc).join(' · ')}</span>
-          <span class="card-meta">${esc(c.air ? `${c.air.name}(${c.air.iata}) 공항${c.air.km ? `에서 약 ${c.air.km}km` : ''}` : placeText(c))}</span>
+          <span class="card-meta" title="${esc(c.air ? `${c.air.name}(${c.air.iata}) 공항${c.air.km ? `에서 약 ${c.air.km}km` : ''}` : placeText(c))}">${[gradeText(c.grade), c.holes ? `${c.holes}홀` : '', c.rating ? `★ ${c.rating}` : ''].filter(Boolean).map(esc).join(' · ')}${c.air ? ` · ${icon('out', 12)}${esc(c.air.iata)}${c.air.km ? ` ${c.air.km}km` : ''}` : placeText(c) ? ` · ${esc(placeText(c))}` : ''}</span>
           ${bandLine(cost.tp)}
           <span class="golf-price" data-fit><b>${cost.total ? won(cost.total) : '-'}</b> <small>1인 골프+항공</small></span>
         </span>
