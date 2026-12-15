@@ -613,14 +613,21 @@ export function golfPicksSheet(state, data) {
   const addable = pl.bivy.notes.filter((n) => !n.rest);
   const added = pl.bivy.notes.filter((n) => n.rest);
   const nextAdd = addable.find((n) => n.k === 'in') || addable[0];
+  // 밤마다 한 칸: 채운 칸 = 숙박, 점선 칸 = 항공일정으로 비박(✈). 글은 줄이고 그림으로 보여 준다(2026-12-15 운영자 "글자가 너무 많아")
+  const nightCells = [];
+  for (let d = trip.dep; d < trip.out; d = nextDay(d)) {
+    const on = d >= pl.bivy.inD && d < pl.bivy.outD;
+    const n = pl.bivy.notes.find((x) => x.d === d);
+    nightCells.push(`<li class="pl-night ${on ? 'is-on' : ''}" title="${mdw(d)} 밤 ${on ? '숙박' : '비박'}">${icon(on ? 'bed' : n?.k === 'out' ? 'back' : 'out', 14)}<small>${Number(d.slice(8))}</small></li>`);
+  }
   const bivyNote = `<div class="pl-nights">
-      <div class="pl-nights-h"><span><b>숙박 ${pl.nightsN}박</b><small>${mdw(pl.bivy.inD)} 체크인 → ${mdw(pl.bivy.outD)} 체크아웃</small></span>
-        <span class="pl-step" role="group" aria-label="숙박 박 수">
-          <button type="button" class="pl-step-b" data-action="plan-add-night" data-v="-1" ${added.length ? '' : 'disabled'} aria-label="1박 빼기">−</button>
-          <button type="button" class="pl-step-b" data-action="plan-add-night" data-v="1" ${nextAdd ? '' : 'disabled'} aria-label="1박 더하기">+</button>
-        </span></div>
-      ${stay?.h.p && pl.nightsN ? `<p class="pl-nights-f">1박 ${won(stay.h.p)} × ${pl.nightsN}박 × 방 ${pl.rooms}개 = <b>${won(pl.stayAll)}</b> · 1인 <b>${won(pl.stayPer)}</b></p>` : pl.nightsN ? '' : '<p class="pl-nights-f">숙박 없음</p>'}
-      ${pl.bivy.notes.length ? `<p class="pl-nights-n">${addable.length ? `항공일정으로 ${addable.map((n) => n.k === 'in' ? `새벽 도착(${esc(n.t)})` : `새벽 출발(${esc(n.t)})`).join('·')} 밤은 비박으로 뺐어요.${nextAdd && nightPer ? ` +1박 하면 ${nextAdd.k === 'in' ? '새벽 도착' : '새벽 출발 전'} 밤이 들어가요(1인 +${won(nightPer)}).` : ''}` : '새벽 도착·출발 밤까지 모두 숙박에 넣었어요.'}</p>` : ''}
+      <span class="pl-step" role="group" aria-label="숙박 박 수">
+        <button type="button" class="pl-step-b" data-action="plan-add-night" data-v="-1" ${added.length ? '' : 'disabled'} aria-label="1박 빼기">−</button>
+        <b>${pl.nightsN}박</b>
+        <button type="button" class="pl-step-b" data-action="plan-add-night" data-v="1" ${nextAdd ? '' : 'disabled'} aria-label="1박 더하기${nextAdd ? (nextAdd.k === 'in' ? '(새벽 도착 밤)' : '(새벽 출발 전 밤)') : ''}${nextAdd && nightPer ? `, 1인 ${won(nightPer)} 더` : ''}">+</button>
+      </span>
+      <ol class="pl-night-row" aria-label="밤별 숙박">${nightCells.join('')}</ol>
+      ${pl.stayPer ? `<span class="pl-nights-p">1인 <b>${won(pl.stayPer)}</b></span>` : ''}
     </div>`;
   const stayBody = bivyNote + stayBody0;
   const stayStatus = stay ? `${esc(stay.h.n)}` : pl.sr.state === 'loading' ? '계산 중' : '-';
