@@ -1611,3 +1611,4 @@ svg { flex: none; }
 .pop-lvl-t.lvl-busy { color: #8a4b00; }
 .pop-lvl-t.lvl-full { color: #b42318; }
 .hot-pop svg { vertical-align: -2px; margin-right: 2px; }
+.gd-route { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; width: fit-content; }

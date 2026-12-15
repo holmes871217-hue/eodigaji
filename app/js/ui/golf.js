@@ -3,7 +3,8 @@ import { datePill, esc, icon } from './util.js';
 import { teeLabel, golfHoursReady, hourCost, courseTree, courseList, fareOf, fuelCost, transportCost, FUEL_LABEL, CONTINENTS, CONTINENT_OF, golfDomestic, golfDrive, golfDays, golfCountries, golfAbroad, won, localPrice, COUNTRY_CUR, sellerName, datedUrl, localWithKrw } from '../core/golf.js';
 import { sellersOf, sellersAt } from '../core/sellers.js';
 import { formatMin } from '../core/geo.js';
-import { staysFor, STAY_SRC, stayLink } from '../core/stays.js';
+import { staysFor, STAY_SRC, stayLink, airportPoint, ensureAirports } from '../core/stays.js';
+import { routeOf } from '../core/route.js';
 import { todayISO } from '../core/dates.js';
 import { badness, cellKey, codeInfo, FORECAST_DAYS } from '../core/weather.js';
 import { CITIES } from '../core/geo.js';
@@ -534,6 +535,19 @@ function bandLine(tp) {
 }
 const priceNote = (c, tp, fx, cn = null) => (cn ? `${cn.name} ${cn.grade === 'B' ? '날짜별 가격' : '요금표'} · ${mdd(cn.date)}${cn.exact ? '' : ' 기준'} · 예약확인 ${cn.grade}등급` : c.seller === 'cn' ? (c.bookGrade === 'D' ? '가격 미게시 · 전화·판매처 문의 · 예약확인 D등급' : `가격 조건 미확인 · 예약확인 ${c.bookGrade}등급`) : tp ? `${tp.name} 최저가 · ${mdd(tp.date)} 4인 기준` : c.seller ? (c.price ? `${sellerName(c)} 공개 요금표 · 평일 4인 기준` : c.greenLocal ? `그린피 ${localWithKrw(fx, c.greenLocal, c.localCur)}부터 · 캐디·카트비 확인 필요` : c.fromLocal ? `${sellerName(c)} 시작가 ${localWithKrw(fx, c.fromLocal, c.localCur)}부터 · 포함 항목 확인 필요` : '가격 정보 없음') : c.price ? '몽키트래블 1인 가격' : c.agency ? '예약 대행(그린피 별도 안내)' : '가격 정보 없음');
 
+/** 공항 → 골프장 실제 도로 길(오픈스트리트맵 OSRM) + 구글 지도 길안내. 도로 경로를 못 받으면 직선거리임을 밝힌다 */
+function airDrive(c, a) {
+  const ap = ensureAirports() ? airportPoint(a.iata) : null;
+  const ok = Number.isFinite(c.lat) && Number.isFinite(c.lng);
+  const r = ap && ok ? routeOf([ap, { lat: c.lat, lng: c.lng }]) : null;
+  const gUrl = ap && ok ? `https://www.google.com/maps/dir/?api=1&origin=${ap.lat},${ap.lng}&destination=${c.lat},${c.lng}&travelmode=driving` : '';
+  const head = `${esc(a.name)}(${esc(a.iata)}) → 골프장`;
+  const body = r?.state === 'ok' ? `${head} <b>${formatMin(r.min)}</b> · ${r.km}km<small>도로 경로 · 오픈스트리트맵 길찾기 기준, 막힘 없는 시간</small>`
+    : r?.state === 'loading' || (!ap && ok) ? `${head} 도로 경로 계산 중…${a.km ? `<small>직선 ${a.km}km</small>` : ''}`
+    : `${head}${a.km ? ` 직선 ${a.km}km` : ''}<small>도로 경로를 못 받아 직선거리만 보여요</small>`;
+  return `${body}${gUrl ? `<a class="btn-mini gd-route" href="${esc(gUrl)}" target="_blank" rel="noopener noreferrer">${icon('route', 14)} 구글 지도 길안내</a>` : ''}`;
+}
+
 /** 1인 골프만 보기 카드: 큰 숫자 = 가장 싼 예약처의 1인 가격(1회), 아래 = 시간대별 가격과 예약처 */
 function courseCardGolf(c, cost, rank, picked, fx = null) {
   const pp = cost.pp || c.price;
@@ -543,7 +557,7 @@ function courseCardGolf(c, cost, rank, picked, fx = null) {
         <span class="pcard-rank golf-no ${rank === 1 ? 'is-top' : ''}" aria-hidden="true">${rank}</span>
         <span class="card-body">
           <span class="card-title" data-fit="shrink">${esc(courseTitle(c))}</span>
-          <span class="card-meta" title="${esc(c.air ? `${c.air.name}(${c.air.iata}) 공항${c.air.km ? `에서 약 ${c.air.km}km` : ''}` : placeText(c))}">${[gradeText(c.grade), c.holes ? `${c.holes}홀` : '', c.rating ? `★ ${c.rating}` : ''].filter(Boolean).map(esc).join(' · ')}${c.air ? ` · ${icon('out', 12)}${esc(c.air.iata)}${c.air.km ? ` ${c.air.km}km` : ''}` : placeText(c) ? ` · ${esc(placeText(c))}` : ''}</span>
+          <span class="card-meta" title="${esc(c.air ? `${c.air.name}(${c.air.iata}) 공항${c.air.km ? `에서 약 ${c.air.km}km` : ''}` : placeText(c))}">${[gradeText(c.grade), c.holes ? `${c.holes}홀` : '', c.rating ? `★ ${c.rating}` : ''].filter(Boolean).map(esc).join(' · ')}${c.air ? ` · ${icon('out', 12)}${esc(c.air.iata)}${c.air.km ? ` 직선 ${c.air.km}km` : ''}` : placeText(c) ? ` · ${esc(placeText(c))}` : ''}</span>
           ${bandLine(cost.tp)}
           <span class="golf-price" data-fit><b>${pp ? won(pp) : '-'}</b> <small>1인 골프(18홀 1회)</small></span>
         </span>
@@ -565,7 +579,7 @@ function courseCard(c, cost, rank, picked = false, fx = null) {
         <span class="pcard-rank golf-no ${rank === 1 ? 'is-top' : ''}" aria-hidden="true">${rank}</span>
         <span class="card-body">
           <span class="card-title" data-fit="shrink">${esc(courseTitle(c))}</span>
-          <span class="card-meta" title="${esc(c.air ? `${c.air.name}(${c.air.iata}) 공항${c.air.km ? `에서 약 ${c.air.km}km` : ''}` : placeText(c))}">${[gradeText(c.grade), c.holes ? `${c.holes}홀` : '', c.rating ? `★ ${c.rating}` : ''].filter(Boolean).map(esc).join(' · ')}${c.air ? ` · ${icon('out', 12)}${esc(c.air.iata)}${c.air.km ? ` ${c.air.km}km` : ''}` : placeText(c) ? ` · ${esc(placeText(c))}` : ''}</span>
+          <span class="card-meta" title="${esc(c.air ? `${c.air.name}(${c.air.iata}) 공항${c.air.km ? `에서 약 ${c.air.km}km` : ''}` : placeText(c))}">${[gradeText(c.grade), c.holes ? `${c.holes}홀` : '', c.rating ? `★ ${c.rating}` : ''].filter(Boolean).map(esc).join(' · ')}${c.air ? ` · ${icon('out', 12)}${esc(c.air.iata)}${c.air.km ? ` 직선 ${c.air.km}km` : ''}` : placeText(c) ? ` · ${esc(placeText(c))}` : ''}</span>
           ${bandLine(cost.tp)}
           <span class="golf-price" data-fit><b>${cost.total ? won(cost.total) : '-'}</b> <small>1인 골프+항공</small></span>
         </span>
@@ -748,7 +762,7 @@ export function golfCourseSheet(state, data, id) {
     <h3 class="golf-sub">가는 길</h3>
     <ul class="golf-info">
       ${c.where ? row(`<span title="위치">${icon('pin', 16)}</span>`, esc(c.where.replace(' 에서', '에서'))) : ''}
-      ${a ? row(`<span title="공항까지 직선거리">${icon('route', 16)}</span>`, `${esc(a.name)}(${esc(a.iata)})${a.km ? ` 직선 ${a.km}km` : ''}`) : ''}
+      ${a ? row(`<span title="공항에서 골프장까지 차로">${icon('car', 16)}</span>`, airDrive(c, a)) : ''}
       ${row(`<span title="비행">${icon('out', 16)}</span>`, flight)}
     </ul>
     ${a ? fareBox(c, a, trip, md) : ''}
