@@ -294,12 +294,12 @@ function courseInfoBox(c) {
     ${x.desc ? `<p class="desc ci-desc">${esc(x.desc).replace(/\n/g, '<br>')}</p>` : ''}
     ${x.parts.map((p) => `
       <div class="ci-part">
-        <p class="ci-part-h"><b>${esc(p.name)}</b> <span>${p.h.length}홀 · 파${p.h.reduce((s, h) => s + h[0], 0)} · ${m(p.len)}(백티)</span></p>
+        <p class="ci-part-h"><b>${esc(p.name)}</b> <span>${p.h.length}홀 · 파${p.h.reduce((s, h) => s + h[0], 0)} · ${m(p.len)}</span><span class="ci-legend" aria-label="티 색: 백·화이트·레드, 단위 m"><span class="tee-b"><i></i>백</span><span class="tee-w"><i></i>화이트</span><span class="tee-r"><i></i>레드</span> m</span></p>
         <ol class="ci-holes" aria-label="${esc(p.name)} 코스 홀별 그림, 옆으로 넘겨 보세요">
           ${p.h.map((h, i) => `<li>
             ${h[6] ? `<a href="${esc(img + h[6])}" target="_blank" rel="noopener noreferrer" aria-label="${i + 1}번 홀 그림 크게 보기"><img src="${esc(thumb + h[6])}" alt="${esc(p.name)} ${i + 1}번 홀 파${h[0]} 그림" loading="lazy" referrerpolicy="no-referrer" width="100" height="154"></a>` : '<span class="ci-noimg" aria-hidden="true"></span>'}
             <b>${i + 1}H <em>파${h[0]}</em></b>
-            <small>${[['백', h[1]], ['화이트', h[3]], ['레드', h[5]]].filter(([, d]) => d > 0).map(([t, d]) => `${t} ${d}m`).join('<br>')}</small>
+            <small class="ci-tees">${[['b', '백', h[1]], ['w', '화이트', h[3]], ['r', '레드', h[5]]].filter(([, , d]) => d > 0).map(([k, t, d]) => `<span class="tee-${k}" title="${t}티 ${d}m"><i aria-hidden="true"></i>${d}</span>`).join('')}</small>
           </li>`).join('')}
         </ol>
       </div>`).join('')}
@@ -338,7 +338,7 @@ export function golfSheet(state, data, id, weather = null, rounds = null) {
       <div class="stat"><span>평점</span><b>${c.grade ? esc(c.grade) : '정보 없음'}</b><span>${c.grade ? '티스캐너' : ''}</span></div>
       <div class="stat" title="${esc(forecastLabel)}"><span>날씨</span><b class="golf-local-wx${wx.wet ? ' is-wet' : ''}">${wxText({ ...wx, text: wx.value || wx.text })}</b><span>${wx.value ? esc(wx.condition) : ''}</span></div>
     </div>
-    ${cost ? `<p class="desc"><b>${esc(dayLabel(day))} 1인 비용${cost.time ? ` · ${esc(cost.time)} 티오프` : ''}</b>${cost.deal ? ` <span class="golf-deal">${esc(dealText(cost.deal))}</span>` : ''}<span class="golf-break-d" data-fit>${esc(costBreak(cost))}${fuel ? `+교통비 ${esc(won(fuel.perPerson))}` : ''}${SRC[cost.src] ? `(${SRC[cost.src]})` : ''}</span></p>
+    ${cost ? `<p class="desc"><b>${icon('cal', 14)}${esc(dayLabel(day))}${cost.time ? ` ${icon('clock', 14)}${esc(cost.time)}` : ''}</b>${cost.deal ? ` <span class="golf-deal">${esc(dealText(cost.deal))}</span>` : ''}<span class="golf-break-d" data-fit>${esc(costBreak(cost))}${fuel ? `+교통비 ${esc(won(fuel.perPerson))}` : ''}${SRC[cost.src] ? `(${SRC[cost.src]})` : ''}</span></p>
     ${fuel ? `<p class="muted golf-fuel">교통비 ${won(fuel.total)} = ${state.profile.car.fuel === 'ev' ? '충전비' : '주유비'} ${won(fuel.fuel)}(왕복 ${fuel.roundKm}km ÷ 연비 ${state.profile.car.eff}km/${fuel.unit} × ${FUEL_LABEL[state.profile.car.fuel]} ${won(fuel.price)}/${fuel.unit}) + ${fuel.tollKnown ? `통행료 ${won(fuel.toll)}(왕복, 카카오 길찾기${fuel.evRate ? ` · 전기차 ${Math.round(fuel.evRate * 100)}% 감면, 원래 ${won(fuel.tollFull)}` : ''})` : `통행료 ${drive.kind === 'kakao' ? '정보 준비 중' : '모름(지도·현재 위치 출발은 거점 도시 길찾기만 통행료를 알려 줘요)'}`}${state.profile.car.fuel === 'ev' ? ' (전기 요금: 기후에너지환경부 공공 완속 충전요금 기준 고정값, 집·민간 충전기는 다를 수 있어요)' : data.fuel?.date ? ` (가격 ${esc(data.fuel.date)} ${esc(data.fuel.src || '')})` : ''}</p>` : `<p class="muted golf-fuel">마이 탭 "내 차 연비"에 연료와 연비를 적으면 왕복 교통비(주유비+통행료)도 더해져요.</p>`}` : `<p class="desc">${esc(dayLabel(day))}에는 올라온 가격이 없어요.</p>`}
     ${offers.length ? `<h3 class="golf-sub">예약하러 가기 · 플랫폼별 가격 <small class="golf-asof">${esc(kst(data.updatedAt))} 기준 · 지금은 다를 수 있어요</small></h3>
     <ul class="golf-links">

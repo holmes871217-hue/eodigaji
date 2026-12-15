@@ -157,8 +157,7 @@ function placeSheet(r, tripEvents, gp, tr) {
     <div class="park ${park.state === 'no' ? 'is-no' : ''}">
       <span class="park-icon" aria-hidden="true">P</span>
       <div class="park-body">
-        <b>${esc(park.title)}</b>
-        ${park.lines.map((t) => `<span>${esc(t)}</span>`).join('')}
+        <p><b>${esc(park.title)}</b> ${park.lines.map((t) => `<span>· ${esc(t === '요금·대수는 가기 전에 확인해 주세요.' ? '요금 확인 필요' : t)}</span>`).join(' ')}</p>
       </div>
       <button type="button" class="park-link" data-action="open-shops" data-id="${esc(p.id)}" data-v="park">근처 주차장</button>
     </div>
@@ -195,7 +194,7 @@ function placeSheet(r, tripEvents, gp, tr) {
             </span>
             <span class="near-body">
               <span class="near-title">${esc(e.title)}</span>
-              <span class="card-meta">${esc(EVENT_TYPES[e.type] || '행사')} · ${esc(rangeText(e.start, e.end))} · 여기서 ${km < 10 ? km.toFixed(1) : Math.round(km)}km</span>
+              <span class="card-meta">${esc(EVENT_TYPES[e.type] || '행사')} · ${esc(rangeText(e.start, e.end))} · ${icon('pin', 12)}${km < 10 ? km.toFixed(1) : Math.round(km)}km</span>
             </span>
             <span class="near-go" aria-hidden="true">${icon('chevron', 18)}</span>
           </button>
@@ -217,7 +216,7 @@ function placeSheet(r, tripEvents, gp, tr) {
         .map(
           (x) => `
         <li>
-          <span class="bar-name">${esc(memberLabel(x.member, x.index))} <em>${x.member.age}세 · 가중치 ${x.weight}</em></span>
+          <span class="bar-name">${esc(memberLabel(x.member, x.index))} <em>${x.member.age}세 ×${x.weight}</em></span>
           <span class="bar"><i style="width:${x.score}%"></i></span>
           <span class="bar-num">${x.score}</span>
         </li>`
@@ -278,7 +277,7 @@ function eventSheet(e) {
       <div class="stat"><b>${e.geo === 'region' ? '지역 기준' : `${Math.round(e.km)}km`}</b><span>직선거리</span></div>
       ${e.type === 'run' ? (() => { const ds = String(e.distText || '').split(/\s*,\s*/).filter(Boolean); return `<div class="stat"><b>${ds.length || '-'}${ds.length ? '종목' : ''}</b><span data-fit="shrink">${ds.length ? `(${esc(ds.join('·'))})` : '종목'}</span></div>`; })() : `<div class="stat"><b>${e.kid ? '좋음' : '보통'}</b><span>아이 동반</span></div>`}
     </div>
-    ${e.fee ? `<p class="desc"><b>요금</b> ${esc(e.fee)} <span class="muted">(공식 자료 기준, 바뀔 수 있어요)</span></p>` : ''}
+    ${e.fee ? `<p class="desc ev-fee">${icon('wallet', 16)}<b>${esc(e.fee)}</b></p>` : ''}
     ${e.type === 'run' ? runExtra(e) : ''}
     ${e.type === 'run' ? `<ul class="golf-info run-info">
       ${e.time ? `<li><b>출발</b> <span>${esc(e.time)}</span></li>` : ''}
@@ -350,13 +349,13 @@ function hotBox(p) {
     const none = k === 'pop' && !pp ? '해당 없음' : '자료 없음';
     return `<li><span class="bar-name">${esc(HOT_LABELS[k])} <em>${Math.round(HOT_WEIGHTS[k] * 100)}%</em></span>${typeof v === 'number' ? `<span class="bar"><i style="width:${Math.round(v)}%"></i></span><span class="bar-num">${Math.round(v)}</span>` : `<span class="bar-none">${none}</span>`}</li>`;
   }).join('');
-  const extra = [typeof p.hg === 'number' ? `최근 7일 검색 ${p.hg >= 0 ? '+' : ''}${p.hg}%(직전 7일 대비)` : '', typeof p.hb === 'number' ? `최근 7일 블로그 ${fmt(p.hb)}건${typeof p.hn === 'number' && !HOT_META.newsOff ? ` · 뉴스 ${fmt(p.hn)}건` : ' · 뉴스는 아직 못 모아요'}` : '', p.he ? `14일 안 근처 행사·팝업 ${p.he}곳` : ''].filter(Boolean).join(' · ');
+  const extra = [typeof p.hg === 'number' ? `<span title="최근 7일 검색, 직전 7일 대비">${icon('search', 12)}${p.hg >= 0 ? '+' : ''}${p.hg}%</span>` : '', typeof p.hb === 'number' ? `<span title="최근 7일 블로그 글 수">블로그 ${fmt(p.hb)}</span>${typeof p.hn === 'number' && !HOT_META.newsOff ? `<span title="최근 7일 뉴스 수">뉴스 ${fmt(p.hn)}</span>` : ''}` : '', p.he ? `<span title="14일 안 근처 행사·팝업">${icon('cal', 12)}근처 ${p.he}곳</span>` : ''].filter(Boolean).join('');
   const at = HOT_META.at ? new Date(HOT_META.at) : null;
   return `
     <h3 class="h3">핫플 점수 <span class="count">${hot.h == null ? '-' : Math.round(hot.h)}</span> <small class="muted">${esc(HOT_Q_LABEL[hot.q])} · 자료 확보 ${Math.round(hot.cov * 100)}%</small></h3>
     ${popLine}
     <ul class="bars hot-bars">${rows}</ul>
-    ${extra ? `<p class="muted">${esc(extra)}</p>` : ''}
+    ${extra ? `<p class="muted hot-extra"><small>최근 7일</small>${extra}</p>` : ''}
     <p class="sample-note">막대는 비교 대상 장소들 사이의 순위(0~100)예요. 검색 값은 네이버 데이터랩의 상대 지수라 실제 검색 건수가 아니에요.${at ? ` ${at.getMonth() + 1}/${at.getDate()} 갱신.` : ''}${p.hOther ? ' 이 장소는 최근 7일 검색·화제성을 아직 재지 않아 1년 인기와 최근 추세로만 계산했어요.' : ''}</p>`;
 }
 
