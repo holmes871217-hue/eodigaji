@@ -1566,14 +1566,14 @@ svg { flex: none; }
 .photo-src { position: absolute; right: 8px; bottom: 8px; z-index: 1; padding: 1px 6px; border-radius: 6px; background: rgba(0,0,0,.5); color: #fff; font-size: .7rem; }
 
 /* 라운딩 플래너 숙박 상자: [−] N박 [+] · 밤별 칸(채움 = 숙박, 점선 ✈ = 비박) · 1인 금액 */
-.pl-nights { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin: 4px 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2, #f6f7fb); }
-.pl-step { display: inline-flex; align-items: center; gap: 8px; flex: none; }
-.pl-step b { font-size: 16px; min-width: 32px; text-align: center; }
-.pl-step-b { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-size: 20px; font-weight: 800; line-height: 1; cursor: pointer; }
+.pl-nights { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px; margin: 4px 0 12px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2, #f6f7fb); }
+.pl-step { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.pl-step b { font-size: 14px; min-width: 28px; text-align: center; }
+.pl-step-b { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-size: 18px; font-weight: 800; line-height: 1; cursor: pointer; padding: 0; }
 .pl-step-b:disabled { opacity: .35; cursor: default; }
-.pl-night-row { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; order: 3; flex: 1 0 100%; min-width: 0; }
-.pl-night { display: flex; align-items: center; justify-content: center; gap: 4px; flex: 1; max-width: 72px; padding: 6px 0; border-radius: 8px; border: 1.5px dashed var(--line); color: var(--ink-2); }
+.pl-night-row { display: flex; gap: 3px; list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; }
+.pl-night { display: grid; justify-items: center; gap: 0; flex: 1; min-width: 0; max-width: 40px; padding: 2px 0; border-radius: 7px; border: 1.5px dashed var(--line); color: var(--ink-2); }
 .pl-night.is-on { border: 1.5px solid var(--ink); background: var(--ink); color: var(--surface); }
-.pl-night small { font-size: 12px; font-weight: 700; }
-.pl-nights-p { margin-left: auto; font-size: 13px; color: var(--ink-2); }
+.pl-night small { font-size: 10px; font-weight: 700; line-height: 1.1; }
+.pl-nights-p { flex: none; font-size: 12px; color: var(--ink-2); white-space: nowrap; }
 .pl-nights-p b { color: var(--ink); }
