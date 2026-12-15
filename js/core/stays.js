@@ -86,6 +86,13 @@ export function loadStays() {
   return loading;
 }
 
+/** 공항 좌표를 아직 안 불렀으면 불러 두고, 다 되면 화면을 다시 그린다 */
+export function ensureAirports() {
+  if (data) return true;
+  loadStays().then(() => notify()).catch(() => {});
+  return false;
+}
+
 export const airportPoint = (iata) => {
   const a = data?.airports?.[iata];
   return a ? { kind: 'air', label: `${a[0]} 공항`, short: '공항', iata, lat: a[1], lng: a[2] } : null;
