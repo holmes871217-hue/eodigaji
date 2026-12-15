@@ -205,7 +205,7 @@ function placeSheet(r, tripEvents, gp, tr) {
     <div class="stats">
       <div class="stat"><b>${Math.round(r.fam)}</b><span>우리 가족 관심도</span></div>
       <div class="stat"><b class="${pct >= 0 ? 'up' : 'down'}">${pct >= 0 ? '+' : ''}${pct}%${pct >= 100 ? ' 이상' : ''}</b><span>최근 4주 추세</span></div>
-      <div class="stat"><b>${crowdLabel(p.crowd)}</b><span>혼잡 예측</span></div>
+      ${p.pop && !p.pop.stale ? `<div class="stat"><b class="pop-lvl-t lvl-${{ '여유': 'calm', '보통': 'mid', '약간 붐빔': 'busy', '붐빔': 'full' }[p.pop.lvl] || 'mid'}">${esc(p.pop.lvl)}</b><span>지금 혼잡 · ${esc(p.pop.t.slice(11, 16))}</span></div>` : `<div class="stat"><b>${crowdLabel(p.crowd)}</b><span>혼잡 예측</span></div>`}
     </div>
 
     ${hotBox(p)}
@@ -232,7 +232,7 @@ function placeSheet(r, tripEvents, gp, tr) {
       ? '카카오 장소 검색으로 찾은 동네 장소예요. 인기 점수는 관광공사 등록 여부와 검색 순위로 어림한 값이라 참고만 해 주세요.'
       : p.sample
       ? '연습용 숫자예요. 실제 데이터 연결 전이라 참고만 해 주세요.'
-      : `검색 인기·추세·블로그 수는 네이버 검색 데이터("${esc(p.keyword || p.name)}" 기준)예요.${p.local ? ' 사람별 점수는 1년 인기에 장소 분류별 경향을 더한 추정이에요.' : ''} 혼잡 예측은 아직 예시 값이에요.`}${photo ? ` <a href="${esc(photo.page)}" target="_blank" rel="noopener noreferrer">사진 출처: ${esc(photo.label || '위키미디어 공용')}</a>` : ''}${gPhotos.length ? ` 일부 사진은 Google 지도에서 그때그때 불러왔어요${gBy.length ? `(${esc(gBy.join(', '))})` : ''}.` : ''}</p>
+      : `검색 인기·추세·블로그 수는 네이버 검색 데이터("${esc(p.keyword || p.name)}" 기준)예요.${p.local ? ' 사람별 점수는 1년 인기에 장소 분류별 경향을 더한 추정이에요.' : ''}${p.pop && !p.pop.stale ? '' : ' 혼잡 예측은 아직 예시 값이에요.'}`}${photo ? ` <a href="${esc(photo.page)}" target="_blank" rel="noopener noreferrer">사진 출처: ${esc(photo.label || '위키미디어 공용')}</a>` : ''}${gPhotos.length ? ` 일부 사진은 Google 지도에서 그때그때 불러왔어요${gBy.length ? `(${esc(gBy.join(', '))})` : ''}.` : ''}</p>
 
     <div class="taste-row" role="group" aria-label="내 기록">
       <button type="button" class="taste-btn ${tr?.d ? 'is-on' : ''}" data-action="taste-visit" data-id="${esc(p.id)}" aria-pressed="${tr?.d ? 'true' : 'false'}">${tr?.d ? '✓ 다녀왔어요' : '다녀왔어요'}</button>
@@ -342,7 +342,7 @@ function hotBox(p) {
   const hot = hotOf(p);
   if (!hot && !pp) return '';
   const fmt = (n) => Number(n).toLocaleString('ko-KR');
-  const popLine = pp ? `<p class="hot-pop"><b class="pop-lvl lvl-${{ '여유': 'calm', '보통': 'mid', '약간 붐빔': 'busy', '붐빔': 'full' }[pp.lvl] || 'mid'}">${esc(pp.lvl)}</b> 지금 약 ${fmt(pp.min)}~${fmt(pp.max)}명 · ${esc(pp.t.slice(11, 16))} 기준${pp.inc ? ` · 평소 같은 요일·시각의 ${pp.inc}배` : ' · 평소 대비는 기록을 쌓는 중(2주 뒤부터)'}${pp.fc?.length ? `<br><small>예상: ${pp.fc.map(([t, l]) => `${esc(t)} ${esc(l)}`).join(' · ')}</small>` : ''}<br><small>출처: 서울시 실시간 도시데이터(${esc(pp.n)})</small></p>` : '';
+  const popLine = pp ? `<p class="hot-pop">${icon('users', 14)} 지금 약 ${fmt(pp.min)}~${fmt(pp.max)}명${pp.inc ? ` · 평소의 ${pp.inc}배` : ''}${pp.fc?.length ? `<br><small>예상: ${pp.fc.map(([t, l]) => `${esc(t)} ${esc(l)}`).join(' · ')}</small>` : ''}<br><small>출처: 서울시 실시간 도시데이터(${esc(pp.n)})</small></p>` : '';
   if (!hot) return `<h3 class="h3">실시간 혼잡도</h3>${popLine}`;
   const extra = [typeof p.hg === 'number' ? `<span title="최근 7일 검색, 직전 7일 대비">${icon('search', 12)}${p.hg >= 0 ? '+' : ''}${p.hg}%</span>` : '', typeof p.hb === 'number' ? `<span title="최근 7일 블로그 글 수">블로그 ${fmt(p.hb)}</span>${typeof p.hn === 'number' && !HOT_META.newsOff ? `<span title="최근 7일 뉴스 수">뉴스 ${fmt(p.hn)}</span>` : ''}` : '', p.he ? `<span title="14일 안 근처 행사·팝업">${icon('cal', 12)}근처 ${p.he}곳</span>` : ''].filter(Boolean).join('');
   const at = HOT_META.at ? new Date(HOT_META.at) : null;

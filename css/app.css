@@ -1607,3 +1607,7 @@ svg { flex: none; }
 .golf-info li:has(> b > span[title]) { grid-template-columns: 22px minmax(0, 1fr); }
 .golf-info b > span[title] { display: inline-grid; color: var(--ink-2); }
 .sheet-head .card-meta svg, .golf-sub svg { vertical-align: -2px; margin: 0 2px; }
+.pop-lvl-t.lvl-calm { color: #11633a; }
+.pop-lvl-t.lvl-busy { color: #8a4b00; }
+.pop-lvl-t.lvl-full { color: #b42318; }
+.hot-pop svg { vertical-align: -2px; margin-right: 2px; }
