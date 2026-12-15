@@ -618,7 +618,7 @@ export function golfPicksSheet(state, data) {
   for (let d = trip.dep; d < trip.out; d = nextDay(d)) {
     const on = d >= pl.bivy.inD && d < pl.bivy.outD;
     const n = pl.bivy.notes.find((x) => x.d === d);
-    nightCells.push(`<li class="pl-night ${on ? 'is-on' : ''}" title="${mdw(d)} 밤 ${on ? '숙박' : '비박'}">${icon(on ? 'bed' : n?.k === 'out' ? 'back' : 'out', 14)}<small>${Number(d.slice(8))}</small></li>`);
+    nightCells.push(`<li class="pl-night ${on ? 'is-on' : ''}" title="${mdw(d)} 밤 ${on ? '숙박' : '비박'}">${icon(on ? 'bed' : n?.k === 'out' ? 'back' : 'out', 12)}<small>${Number(d.slice(8))}</small></li>`);
   }
   const bivyNote = `<div class="pl-nights">
       <span class="pl-step" role="group" aria-label="숙박 박 수">
