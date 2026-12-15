@@ -22,6 +22,15 @@ export const popLvl = (l) => ({ '여유': 'calm', '보통': 'mid', '약간 붐�
 
 const HOT_CHIP = { n: '🆕 신규 발견', r: '📈 급상승', h: '💎 숨은 명소' };
 
+/** 칩 글 줄이기: "최근 7일 검색 상위 7%" → 🔍상위 7%, "근처 행사·팝업 2곳" → 📅2곳 */
+function whyText(t) {
+  let m = /^최근 7일 검색 (.+)$/.exec(t);
+  if (m) return `${icon('search', 11)}${esc(m[1])}`;
+  m = /^근처 행사·팝업 (\d+)곳$/.exec(t);
+  if (m) return `${icon('cal', 11)}근처 ${esc(m[1])}곳`;
+  return esc(t);
+}
+
 /** 옆에 사진이 붙는 추천 카드 */
 function placeCard(r, i, favs) {
   const p = r.place;
@@ -41,9 +50,9 @@ function placeCard(r, i, favs) {
           <span class="pcard-meta"><span class="badge badge-${r.kind}">${KIND_LABEL[r.kind]}</span>${p.scale === 'small' ? `${esc(cat.label)} · ` : ''}${esc(p.region)} · ${tripLabel(r.km, r.min)}</span>
           <span class="pcard-chips">
             ${r.hot?.h != null ? `<span class="why why-hotscore" title="핫플 점수(0~100)">핫플 ${Math.round(r.hot.h)}${r.hot.q === 'l' ? ' · 자료 적음' : ''}</span>` : ''}${p.pop && !p.pop.stale ? `<span class="why why-pop lvl-${esc(popLvl(p.pop.lvl))}">지금 ${esc(p.pop.lvl)}</span>` : ''}
-            ${r.reasons.slice(0, 2).map((x) => (x.kind === 'rain-in' || x.kind === 'rain-out' ? `<span class="why why-${x.kind} why-tap" role="button" tabindex="0" data-action="open-weather" data-id="${esc(p.id)}">${esc(x.text)} ›</span>` : `<span class="why why-${x.kind}">${esc(x.text)}</span>`)).join('')}
+            ${r.reasons.slice(0, 2).map((x) => (x.kind === 'rain-in' || x.kind === 'rain-out' ? `<span class="why why-${x.kind} why-tap" role="button" tabindex="0" data-action="open-weather" data-id="${esc(p.id)}">${esc(x.text)} ›</span>` : `<span class="why why-${x.kind}" title="${esc(x.text)}">${whyText(x.text)}</span>`)).join('')}
             ${HOT_CHIP[p.hot] ? `<span class="why why-hot is-${p.hot}">${HOT_CHIP[p.hot]}${p.hotQ === 0 ? ' · 자료 적음' : ''}</span>` : ''}
-            ${park.short ? `<span class="why why-park ${park.state === 'no' ? 'is-no' : ''}"><i aria-hidden="true">P</i>${esc(park.short)}</span>` : ''}
+            ${park.short ? `<span class="why why-park ${park.state === 'no' ? 'is-no' : ''}" title="${esc(park.short)}" aria-label="${esc(park.short)}"><i aria-hidden="true">P</i>${park.state === 'no' ? '불가' : /무료/.test(park.short) ? '무료' : ''}</span>` : ''}
           </span>
         </span>
       </button>

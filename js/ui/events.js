@@ -21,7 +21,7 @@ function wxLine(w) {
   const worst = w.days.reduce((a, x) => (badness(x) > badness(a) ? x : a), w.days[0]);
   const ci = codeInfo(worst.code);
   const wet = w.bad >= 0.35;
-  return `<span class="why ${wet ? 'why-rain-in' : 'why-wx'}">${ci.icon} ${wet ? `${w.snow ? '눈' : '비'} 예보 ${w.pop}%` : `${esc(ci.text)} ${Math.round(worst.tmax)}°`}</span>`;
+  return `<span class="ev-wx ${wet ? 'is-wet' : ''}" title="${esc(ci.text)}">${ci.icon}${wet ? `${w.snow ? '눈' : '비'} ${w.pop}%` : `${Math.round(worst.tmax)}°`}</span>`;
 }
 
 function eventCard(e, favs, w = null) {
@@ -45,9 +45,8 @@ function eventCard(e, favs, w = null) {
           </span>
           <span class="card-title">${esc(e.title)}</span>
           <span class="card-meta">${esc(rangeText(e.start, e.end))} · ${esc(e.region)}</span>
-          ${wxLine(w)}
           ${e.type === 'run' && e.distText ? `<span class="card-meta run-dist">${esc(e.distText)}</span>` : ''}
-          <span class="card-meta">${icon('clock', 14)} 약 ${formatMin(e.min)}${e.type === 'run' && e.geo === 'region' ? ' <em class="run-approx">지역 기준</em>' : ''}${e.fee ? `<span class="card-fee ${/^무료/.test(e.fee) ? 'is-free' : ''}">· ${esc(e.fee)}</span>` : ''}</span>
+          <span class="card-meta">${icon('clock', 14)} 약 ${formatMin(e.min)}${e.type === 'run' && e.geo === 'region' ? ' <em class="run-approx">지역 기준</em>' : ''}${e.fee ? `<span class="card-fee ${/^무료/.test(e.fee) ? 'is-free' : ''}">· ${esc(e.fee)}</span>` : ''}${wxLine(w)}</span>
         </span>
       </button>
       ${heartBtn('event', e.id, favs.has(favKey('event', e.id)), 'on-card')}
