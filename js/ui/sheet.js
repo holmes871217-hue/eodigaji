@@ -3,7 +3,7 @@ import { CATEGORIES } from '../data/places.js';
 import { photoOf, photosOf } from '../data/photos.js';
 import { EVENT_TYPES } from '../data/events.js';
 import { KIND_LABEL, crowdLabel, trendPct, nearbyEvents, hotOf } from '../core/scoring.js';
-import { HOT_WEIGHTS, HOT_LABELS, HOT_Q_LABEL } from '../core/hot.js';
+import { HOT_Q_LABEL } from '../core/hot.js';
 import { HOT_META } from '../data/live.js';
 import { trustBox } from './trust.js';
 import { trendSheet } from './trendmap.js';
@@ -344,19 +344,13 @@ function hotBox(p) {
   const fmt = (n) => Number(n).toLocaleString('ko-KR');
   const popLine = pp ? `<p class="hot-pop"><b class="pop-lvl lvl-${{ '여유': 'calm', '보통': 'mid', '약간 붐빔': 'busy', '붐빔': 'full' }[pp.lvl] || 'mid'}">${esc(pp.lvl)}</b> 지금 약 ${fmt(pp.min)}~${fmt(pp.max)}명 · ${esc(pp.t.slice(11, 16))} 기준${pp.inc ? ` · 평소 같은 요일·시각의 ${pp.inc}배` : ' · 평소 대비는 기록을 쌓는 중(2주 뒤부터)'}${pp.fc?.length ? `<br><small>예상: ${pp.fc.map(([t, l]) => `${esc(t)} ${esc(l)}`).join(' · ')}</small>` : ''}<br><small>출처: 서울시 실시간 도시데이터(${esc(pp.n)})</small></p>` : '';
   if (!hot) return `<h3 class="h3">실시간 혼잡도</h3>${popLine}`;
-  const rows = Object.keys(HOT_WEIGHTS).map((k) => {
-    const v = hot.p[k];
-    const none = k === 'pop' && !pp ? '해당 없음' : '자료 없음';
-    return `<li><span class="bar-name">${esc(HOT_LABELS[k])} <em>${Math.round(HOT_WEIGHTS[k] * 100)}%</em></span>${typeof v === 'number' ? `<span class="bar"><i style="width:${Math.round(v)}%"></i></span><span class="bar-num">${Math.round(v)}</span>` : `<span class="bar-none">${none}</span>`}</li>`;
-  }).join('');
   const extra = [typeof p.hg === 'number' ? `<span title="최근 7일 검색, 직전 7일 대비">${icon('search', 12)}${p.hg >= 0 ? '+' : ''}${p.hg}%</span>` : '', typeof p.hb === 'number' ? `<span title="최근 7일 블로그 글 수">블로그 ${fmt(p.hb)}</span>${typeof p.hn === 'number' && !HOT_META.newsOff ? `<span title="최근 7일 뉴스 수">뉴스 ${fmt(p.hn)}</span>` : ''}` : '', p.he ? `<span title="14일 안 근처 행사·팝업">${icon('cal', 12)}근처 ${p.he}곳</span>` : ''].filter(Boolean).join('');
   const at = HOT_META.at ? new Date(HOT_META.at) : null;
   return `
     <h3 class="h3">핫플 점수 <span class="count">${hot.h == null ? '-' : Math.round(hot.h)}</span> <small class="muted">${esc(HOT_Q_LABEL[hot.q])} · 자료 확보 ${Math.round(hot.cov * 100)}%</small></h3>
     ${popLine}
-    <ul class="bars hot-bars">${rows}</ul>
     ${extra ? `<p class="muted hot-extra"><small>최근 7일</small>${extra}</p>` : ''}
-    <p class="sample-note">막대는 비교 대상 장소들 사이의 순위(0~100)예요. 검색 값은 네이버 데이터랩의 상대 지수라 실제 검색 건수가 아니에요.${at ? ` ${at.getMonth() + 1}/${at.getDate()} 갱신.` : ''}${p.hOther ? ' 이 장소는 최근 7일 검색·화제성을 아직 재지 않아 1년 인기와 최근 추세로만 계산했어요.' : ''}</p>`;
+    <p class="sample-note">핫플 점수는 비교 대상 장소들 사이의 순위(0~100)로 계산해요. 검색 값은 네이버 데이터랩의 상대 지수라 실제 검색 건수가 아니에요.${at ? ` ${at.getMonth() + 1}/${at.getDate()} 갱신.` : ''}${p.hOther ? ' 이 장소는 최근 7일 검색·화제성을 아직 재지 않아 1년 인기와 최근 추세로만 계산했어요.' : ''}</p>`;
 }
 
 export function renderSheet(state, c) {
