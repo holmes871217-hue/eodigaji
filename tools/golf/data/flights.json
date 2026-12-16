@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-16T10:13:05.955Z",
+ "observedAt": "2026-12-16T20:43:40.654Z",
  "searchDate": "2026-12-31",
  "airports": {
   "KMI": {
@@ -198,22 +198,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 446000,
+    "min": 446300,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797217835795,
+    "at": 1797453708557,
     "url": "https://flight.naver.com/flights/international/ICN-NGS-20270107/NGS-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 446000
+      "min": 446300
      }
     ],
-    "rec": 446000,
-    "lo": 446000,
-    "hi": 446000
+    "rec": 446300,
+    "lo": 446300,
+    "hi": 446300
    }
   },
   "KIX": {
@@ -264,27 +264,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 371800,
+    "min": 395200,
     "direct": null,
     "dep": "2026-12-31",
     "ret": "2027-01-04",
-    "at": 1797217861700,
+    "at": 1797453817362,
     "url": "https://flight.naver.com/flights/international/ICN-NRT-20261231/NRT-ICN-20270104?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2026-12-31",
       "ret": "2027-01-04",
-      "min": 371800
-     },
-     {
-      "dep": "2027-01-07",
-      "ret": "2027-01-11",
-      "min": 411979
+      "min": 395200
      }
     ],
-    "rec": 391900,
-    "lo": 371800,
-    "hi": 411979
+    "rec": 395200,
+    "lo": 395200,
+    "hi": 395200
    }
   },
   "HIJ": {
@@ -303,27 +298,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 375400,
+    "min": 376800,
     "direct": null,
     "dep": "2026-12-31",
     "ret": "2027-01-04",
-    "at": 1797217861763,
+    "at": 1797453820654,
     "url": "https://flight.naver.com/flights/international/ICN-HIJ-20261231/HIJ-ICN-20270104?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2026-12-31",
       "ret": "2027-01-04",
-      "min": 375400
-     },
-     {
-      "dep": "2027-01-07",
-      "ret": "2027-01-11",
-      "min": 421300
+      "min": 376800
      }
     ],
-    "rec": 398400,
-    "lo": 375400,
-    "hi": 421300
+    "rec": 376800,
+    "lo": 376800,
+    "hi": 376800
    }
   },
   "MYJ": {
