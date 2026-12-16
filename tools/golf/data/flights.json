@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-16T09:20:07.734Z",
+ "observedAt": "2026-12-16T10:13:05.955Z",
  "searchDate": "2026-12-31",
  "airports": {
   "KMI": {
@@ -91,7 +91,7 @@
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797412590147,
+    "at": 1797415782743,
     "url": "https://flight.naver.com/flights/international/ICN-HSG-20270107/HSG-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
@@ -163,7 +163,7 @@
     "direct": null,
     "dep": "2026-12-31",
     "ret": "2027-01-04",
-    "at": 1797412609461,
+    "at": 1797415787135,
     "url": "https://flight.naver.com/flights/international/ICN-KMJ-20261231/KMJ-ICN-20270104?adult=1&fareType=Y",
     "samples": [
      {
@@ -235,7 +235,7 @@
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797412807733,
+    "at": 1797415985954,
     "url": "https://flight.naver.com/flights/international/ICN-KIX-20270107/KIX-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
