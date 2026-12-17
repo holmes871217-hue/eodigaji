@@ -560,7 +560,17 @@ async function driveTimes(courses, hubs, meta) {
   const dep = nextSaturday0600();
   meta.drive = { source: KAKAO ? 'kakao-future' : 'none', departure: dep, calls: 0, errors: 0, status: KAKAO ? 'ok' : '카카오 키 없음 — 앱이 직선거리 추정으로 표시' };
   const now = Date.now();
-  const keyOf = (co, h) => `${co.lat.toFixed(4)},${co.lng.toFixed(4)}|${h.name}`;
+  // 열쇠에 거점 좌표까지 넣는다: 거점을 옮기면(2026-12-17 서울 → 강남 한석타워) 예전 자리에서 잰 값을 다시 쓰지 않는다
+  const keyOf = (co, h) => `${co.lat.toFixed(4)},${co.lng.toFixed(4)}|${h.name}@${h.lat.toFixed(4)},${h.lng.toFixed(4)}`;
+  // 예전 열쇠(거점 이름만)는 자리가 그대로인 거점만 새 열쇠로 옮긴다. 옮긴 거점(MOVED_HUBS)은 버리고 새로 잰다
+  const MOVED_HUBS = new Set(['서울']);
+  for (const k of Object.keys(cache)) {
+    const m = /^([^|]+)\|([^@]+)$/.exec(k);
+    if (!m) continue;
+    const h = hubs.find((x) => x.name === m[2]);
+    if (h && !MOVED_HUBS.has(h.name)) { const nk = `${m[1]}|${h.name}@${h.lat.toFixed(4)},${h.lng.toFixed(4)}`; if (!cache[nk]) cache[nk] = cache[k]; }
+    delete cache[k];
+  }
   // 새로 불러야 하는 것만 모은다(가까운 거점부터 → 시간이 모자라도 많이 쓰는 값부터 채워진다)
   const jobs = [];
   for (const co of courses.values()) for (const h of hubs) {
@@ -601,6 +611,8 @@ async function driveTimes(courses, hubs, meta) {
   };
   await Promise.all(Array.from({ length: 3 }, worker));
   meta.drive.errorCodes = errCodes;
+  // 앱이 "지금 고른 거점과 같은 자리에서 잰 값인지" 확인할 수 있게 거점 좌표를 함께 적는다
+  meta.drive.hubs = Object.fromEntries(hubs.map((h) => [h.name, [h.lat, h.lng]]));
   meta.drive.pending = Math.max(0, jobs.length - i);
   // co.drive[거점] = [분, km, 출발시각, 편도 통행료(원)]
   for (const co of courses.values()) {

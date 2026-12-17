@@ -4,13 +4,17 @@ import { driveEstimate } from './geo.js';
 import { todayISO } from './dates.js';
 
 let golfPromise = null;
+// 차 시간을 잰 거점 좌표(자료의 drive.hubs). 지금 고른 거점과 자리가 다르면 그 값을 쓰지 않는다
+let driveHubs = null;
+// 자리를 옮긴 거점: 거점 좌표가 적힌 새 자료가 오기 전에는 예전 자리에서 잰 값을 쓰지 않는다(2026-12-17 서울 → 강남 한석타워)
+const MOVED_HUBS = new Set(['서울']);
 /** 골프 자료를 한 번만 받아 온다. 실패하면 null. */
 export function loadGolf() {
   if (!golfPromise) {
     golfPromise = Promise.all([
       fetch('data/golf.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
       fetch('data/fuel.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-    ]).then(([g, f]) => { if (g) g.fuel = f; return g; })
+    ]).then(([g, f]) => { if (g) { g.fuel = f; driveHubs = g.drive?.hubs || null; } return g; })
       .then((j) => { if (!j) golfPromise = null; return j; });
   }
   return golfPromise;
@@ -21,7 +25,9 @@ export function loadGolf() {
  * 출발지가 거점 도시이고 카카오 미래 길찾기 결과가 있으면 그 값(kind 'kakao'), 아니면 직선거리 추정(kind 'est').
  */
 export function golfDrive(course, origin) {
-  const d = origin?.type === 'city' ? course.drive?.[origin.name] : null;
+  const hub = origin?.type === 'city' ? driveHubs?.[origin.name] : null;
+  const sameHub = origin?.type === 'city' && (hub ? Math.abs(hub[0] - origin.lat) < 5e-4 && Math.abs(hub[1] - origin.lng) < 5e-4 : !MOVED_HUBS.has(origin.name));
+  const d = sameHub ? course.drive?.[origin.name] : null;
   if (d) return { min: d[0], km: d[1], dep: d[2], toll: Number.isFinite(d[3]) ? d[3] : null, kind: 'kakao' };
   const e = driveEstimate(origin, course);
   return { min: e.min, km: Math.round(e.km * 1.35 * 10) / 10, kind: 'est' };
