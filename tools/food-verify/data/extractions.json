@@ -4420,7 +4420,7 @@
  },
  "ep:5": {
   "descHash": "6801d03abe472849",
-  "extractedAt": 1795506393098,
+  "extractedAt": 1797471124735,
   "region": "서울 서대문구",
   "source": "manual",
   "items": [
@@ -4430,9 +4430,9 @@
     "cue": "manual",
     "addr": "",
     "match": {
-     "level": "ambiguous",
+     "level": "none",
      "key": "",
-     "why": "WEAK_MATCH"
+     "why": ""
     }
    },
    {
