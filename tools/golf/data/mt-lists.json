@@ -59,7 +59,7 @@
    "reviewCount": "144",
    "displayDistanceStringSimple": "빠통비치 에서 75km  (95분)",
    "mainImg": "https://product.monkeytravel.com/992654675/d43def313c71cd7af803e33dabb5d42f.jpg_2.jpg",
-   "lowPrice": "133920",
+   "lowPrice": "129735",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -118,7 +118,7 @@
    "longitude": "100.7319104",
    "grade": 4.5,
    "reviewRatingAvg": "4.6",
-   "reviewCount": 2642,
+   "reviewCount": 2643,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 30km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992654388/da5217dcec57cfc3dc5b12e6e363e27f.jpg_2.jpg",
    "lowPrice": "117180",
@@ -149,7 +149,7 @@
    "longitude": "101.0423756",
    "grade": 4,
    "reviewRatingAvg": "4.4",
-   "reviewCount": 882,
+   "reviewCount": 884,
    "displayDistanceStringSimple": "파타야 중부 에서 35km  (50분)",
    "mainImg": "https://product.monkeytravel.com/1076867109/46e0922ca0ab351f794f96b2cca741e7.jpg_2.jpg",
    "lowPrice": "96255",
@@ -305,7 +305,7 @@
    "reviewCount": 88,
    "displayDistanceStringSimple": "빠통비치 에서 30km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992654359/1/20260318/97d72810cf22bf82d4f4a2f9ad541cd7.jpg_2.jpg",
-   "lowPrice": "188325",
+   "lowPrice": "182047",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -395,7 +395,7 @@
    "longitude": "98.9581597",
    "grade": 4.5,
    "reviewRatingAvg": "4.4",
-   "reviewCount": 1448,
+   "reviewCount": 1449,
    "displayDistanceStringSimple": "님만해민 에서 25km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076747486/c2ccb7599b99451a5da11c984f4ac20e.jpg_2.jpg",
    "lowPrice": "41850",
@@ -488,10 +488,10 @@
    "longitude": "99.0378488",
    "grade": 4,
    "reviewRatingAvg": "4.1",
-   "reviewCount": 465,
+   "reviewCount": 466,
    "displayDistanceStringSimple": "님만해민 에서 20km  (35분)",
    "mainImg": "https://product.monkeytravel.com/992654611/52387055a401d002e5dcaf6619d54c77.jpg_2.jpg",
-   "lowPrice": "127642",
+   "lowPrice": "121365",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -580,7 +580,7 @@
    "longitude": "99.0868218",
    "grade": 4,
    "reviewRatingAvg": "4.1",
-   "reviewCount": 945,
+   "reviewCount": 946,
    "displayDistanceStringSimple": "님만해민 에서 25km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076736802/247c67f8ff36a3e67184bab9eb56f3a0.jpeg_2.jpg",
    "lowPrice": "77422",
@@ -703,7 +703,7 @@
    "longitude": "98.9880824",
    "grade": 3.5,
    "reviewRatingAvg": "3.8",
-   "reviewCount": 161,
+   "reviewCount": 162,
    "displayDistanceStringSimple": "올드시티 에서 31km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992654497/a158bf2cd0edd6e0944fb42a82305868.jpg_2.jpg",
    "lowPrice": "54405",
@@ -851,8 +851,8 @@
    "latitude": "14.0312532",
    "longitude": "101.6648589",
    "grade": 4.5,
-   "reviewRatingAvg": "4.5",
-   "reviewCount": 13,
+   "reviewRatingAvg": "4.4",
+   "reviewCount": 14,
    "displayDistanceStringSimple": "카오야이 에서 151km  (150분)",
    "mainImg": "https://product.monkeytravel.com/1076864158/1/20260316/9a8bc5983439093ad6209044e743137e.jpg_2.jpg",
    "lowPrice": "58590",
@@ -1003,10 +1003,10 @@
    "longitude": "101.0396659",
    "grade": 3.5,
    "reviewRatingAvg": "4.3",
-   "reviewCount": 961,
+   "reviewCount": 963,
    "displayDistanceStringSimple": "파타야 중부 에서 50km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992653203/1/20261127/4b2bd1b8b53458d1510cc455ac45f352.jpg_2.jpg",
-   "lowPrice": "104625",
+   "lowPrice": "98347",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1064,7 +1064,7 @@
    "longitude": "100.5409108",
    "grade": 4,
    "reviewRatingAvg": "4.4",
-   "reviewCount": 526,
+   "reviewCount": 527,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 35km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992653093/1a019008ad60c6c0478456019c7609c1.jpg_2.jpg",
    "lowPrice": "71145",
@@ -1157,7 +1157,7 @@
    "longitude": "100.9682871",
    "grade": 4,
    "reviewRatingAvg": "4.2",
-   "reviewCount": 707,
+   "reviewCount": 709,
    "displayDistanceStringSimple": "파타야 중부 에서 50km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992654424/015560ca17b75aade9abc411770fc517.jpg_2.jpg",
    "lowPrice": "102532",
@@ -1219,7 +1219,7 @@
    "longitude": "100.9506120",
    "grade": 3,
    "reviewRatingAvg": "4",
-   "reviewCount": 689,
+   "reviewCount": 690,
    "displayDistanceStringSimple": "파타야비치 에서 45km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992654541/6c5780853522d490497042beca95408d.jpg_2.jpg",
    "lowPrice": "75330",
@@ -1615,7 +1615,7 @@
    "reviewCount": "473",
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992653274/1/20260319/5e977b654ea77def1eac7d3cf09f137d.jpg_2.jpg",
-   "lowPrice": "68006",
+   "lowPrice": "62565",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1643,7 +1643,7 @@
    "longitude": "100.9877539",
    "grade": 5,
    "reviewRatingAvg": "4.8",
-   "reviewCount": 982,
+   "reviewCount": 984,
    "displayDistanceStringSimple": "기타 에서 25km  (25분)",
    "mainImg": "https://product.monkeytravel.com/992654353/c881990d6b118612618d95bf2783af2e.jpg_2.jpg",
    "lowPrice": "238545",
@@ -1674,7 +1674,7 @@
    "longitude": "101.1448360",
    "grade": 4,
    "reviewRatingAvg": "4.5",
-   "reviewCount": 1075,
+   "reviewCount": 1077,
    "displayDistanceStringSimple": "시라차 에서 50km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992654501/ad46655c8e345f46f98c9bc66d2f2e2b.jpg_2.jpg",
    "lowPrice": "102532",
@@ -1704,7 +1704,7 @@
    "longitude": "101.0587250",
    "grade": 4,
    "reviewRatingAvg": "4.6",
-   "reviewCount": 617,
+   "reviewCount": 618,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 60km  (80분)",
    "mainImg": "https://product.monkeytravel.com/992654575/a74e9c89c8a3b92c52b9fe454cc966c5.jpg_2.jpg",
    "lowPrice": "43942",
@@ -2063,7 +2063,7 @@
    "reviewCount": "236",
    "displayDistanceStringSimple": "빠통비치 에서 37km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992654360/1/20260318/cca4280989e6a949931e9636129cb9ec.jpg_2.jpg",
-   "lowPrice": "133920",
+   "lowPrice": "127642",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2094,7 +2094,7 @@
    "reviewCount": 403,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 47km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992654397/5a04cc5147cfd63aa8664d2db921bc76.jpg_2.jpg",
-   "lowPrice": "46035",
+   "lowPrice": "43942",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2388,7 +2388,7 @@
    "longitude": "100.9477848",
    "grade": 2.5,
    "reviewRatingAvg": "3.7",
-   "reviewCount": 137,
+   "reviewCount": 138,
    "displayDistanceStringSimple": "파타야 중부 에서 40km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992653382/9620aaef9385d0b035c3397fd7e9c1bd.jpg_2.jpg",
    "lowPrice": "81607",
@@ -3057,7 +3057,7 @@
    "longitude": "100.6842491",
    "grade": 4,
    "reviewRatingAvg": "4.3",
-   "reviewCount": 56,
+   "reviewCount": 57,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076845517/49fdf4935b7e6b86fc69acd40044cd1b.jpg_2.jpg",
    "lowPrice": "54405",
@@ -3173,7 +3173,7 @@
    "reviewCount": 56,
    "displayDistanceStringSimple": "빠통비치 에서 11km  (25분)",
    "mainImg": "https://product.monkeytravel.com/992654609/1/20260316/4a805bf547089f1d81ca148a1dcb7c9e.jpg_2.jpg",
-   "lowPrice": "112995",
+   "lowPrice": "108810",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -5033,8 +5033,8 @@
    "latitude": "13.7563000",
    "longitude": "100.5018000",
    "grade": 3,
-   "reviewRatingAvg": "4.3",
-   "reviewCount": 24,
+   "reviewRatingAvg": "4.2",
+   "reviewCount": 25,
    "displayDistanceStringSimple": "앙헬레스 클락 국제 공항 에서 11.5km  (20분)",
    "mainImg": "https://product.monkeytravel.com/2000001211/1/20250701/07f271c128afa76b98e41a7bb1315839.webp_2.jpg",
    "lowPrice": "113974",
@@ -5086,7 +5086,7 @@
    "longitude": "120.4872510",
    "grade": 4,
    "reviewRatingAvg": "4.1",
-   "reviewCount": 16,
+   "reviewCount": 17,
    "displayDistanceStringSimple": "앙헬레스 클락 국제 공항 에서 14.9km  (23분)",
    "mainImg": "https://product.monkeytravel.com/2000001213/1/20250701/2bdf594e1a52ef9435e0db6c594de5fe.webp_2.jpg",
    "lowPrice": "137234",
@@ -5349,7 +5349,7 @@
    "reviewCount": 10,
    "displayDistanceStringSimple": "니노이아퀴노(마닐라) 에서 58.5km  (70분)",
    "mainImg": "https://product.monkeytravel.com/1076735450/ce66a12fa0ae613192a80ade135cc2c8.jpg_2.jpg",
-   "lowPrice": "203990",
+   "lowPrice": "250510",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6126,7 +6126,7 @@
    "longitude": "105.8957718",
    "grade": 5,
    "reviewRatingAvg": "4.7",
-   "reviewCount": 430,
+   "reviewCount": 431,
    "displayDistanceStringSimple": "하노이 시내 에서 15km  (45분)",
    "mainImg": "https://product.monkeytravel.com/1076765222/b2b7d5300f292fd1ffc0925605a77771.png_2.jpg",
    "lowPrice": "160893",
@@ -6203,7 +6203,7 @@
    "longitude": "106.5167856",
    "grade": 5,
    "reviewRatingAvg": "4.7",
-   "reviewCount": 37,
+   "reviewCount": 38,
    "displayDistanceStringSimple": "1군 에서 37km  (120분)",
    "mainImg": "https://product.monkeytravel.com/1076869810/1/20251020/d20d73e47acb459b2c6c645d3c61aa16.jpg_2.jpg",
    "lowPrice": "129844",
@@ -6307,7 +6307,7 @@
    "longitude": "105.4945643",
    "grade": 5,
    "reviewRatingAvg": "4.4",
-   "reviewCount": 293,
+   "reviewCount": 294,
    "displayDistanceStringSimple": "하노이 시내 에서 47km  (80분)",
    "mainImg": "https://product.monkeytravel.com/1076765220/ae14d3bc666ec5b42fdf92beed40d2d4.jpg_2.jpg",
    "lowPrice": "143957",
@@ -6515,7 +6515,7 @@
    "longitude": "106.8357315",
    "grade": 5,
    "reviewRatingAvg": "4.5",
-   "reviewCount": "284",
+   "reviewCount": 286,
    "displayDistanceStringSimple": "1군 에서 34km  (70분)",
    "mainImg": "https://product.monkeytravel.com/1076765100/6dc9439635efca55f14502c59b55a192.jpg_2.jpg",
    "lowPrice": "149603",
@@ -6541,7 +6541,7 @@
    "longitude": "105.6920242",
    "grade": 4.5,
    "reviewRatingAvg": "4.7",
-   "reviewCount": 163,
+   "reviewCount": 164,
    "displayDistanceStringSimple": "하노이 시내 에서 60km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076864262/6ed6b05c844abc9d05429f0b4e9b4c60.jpg_2.jpg",
    "lowPrice": "150054",
@@ -6671,7 +6671,7 @@
    "longitude": "105.8415291",
    "grade": 5,
    "reviewRatingAvg": "4.5",
-   "reviewCount": 98,
+   "reviewCount": 99,
    "displayDistanceStringSimple": "하노이 시내 에서 40km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076775327/97feb5171a5a61c17ec125c8b4dfc699.jpg_2.jpg",
    "lowPrice": "143957",
@@ -6723,7 +6723,7 @@
    "longitude": "106.8237249",
    "grade": 4,
    "reviewRatingAvg": "4.4",
-   "reviewCount": "276",
+   "reviewCount": 277,
    "displayDistanceStringSimple": "1군 에서 22km  (43분)",
    "mainImg": "https://product.monkeytravel.com/1076765099/c95aba3a548a0dc20188eb4683e25c32.jpg_2.jpg",
    "lowPrice": "126456",
@@ -6879,7 +6879,7 @@
    "longitude": "106.7060283",
    "grade": 4,
    "reviewRatingAvg": "4.4",
-   "reviewCount": 171,
+   "reviewCount": 172,
    "displayDistanceStringSimple": "1군 에서 24km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076765097/2e97b44b508250d6cd7b55235c08682d.jpg_2.jpg",
    "lowPrice": "145086",
@@ -7689,6 +7689,32 @@
    "lowPriceCurrency": "KRW"
   },
   {
+   "product_id": 11462849679,
+   "productName": "[Thai Nguyen] Glory Golf Club & City",
+   "menuJson": [
+    {
+     "m1": "golf",
+     "m2": "golf",
+     "m3": "hanoi"
+    }
+   ],
+   "region": {
+    "country": "베트남",
+    "city": "하노이",
+    "city_id": "240",
+    "town": "기타지역"
+   },
+   "latitude": "21.4163828",
+   "longitude": "105.7581411",
+   "grade": 0,
+   "reviewRatingAvg": "0",
+   "reviewCount": 0,
+   "displayDistanceStringSimple": "올드쿼터-호안키엠 에서 80km  (90분)",
+   "mainImg": "https://product.monkeytravel.com/11462849679/1/20261217/c08827a122e3f917e5f013440340abc0.png_2.jpg",
+   "lowPrice": "81858",
+   "lowPriceCurrency": "KRW"
+  },
+  {
    "product_id": 11462840116,
    "productName": "[푸토] 몬타나 골프 코스",
    "menuJson": [
@@ -8488,7 +8514,7 @@
   },
   {
    "product_id": 11462848657,
-   "productName": "욧카이치노 사토 골프클럽",
+   "productName": "[기타지역] 욧카이치노 사토 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -8539,7 +8565,7 @@
   },
   {
    "product_id": 11462848655,
-   "productName": "스즈카노모리 골프클럽",
+   "productName": "[기타지역] 스즈카노모리 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -9027,7 +9053,7 @@
   },
   {
    "product_id": 11462843892,
-   "productName": "묘켄후지 컨트리클럽",
+   "productName": "[고베] 묘켄후지 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -9277,7 +9303,7 @@
   },
   {
    "product_id": 11462841404,
-   "productName": "코코파 리조트 클럽 하쿠산 빌리지 골프 코스",
+   "productName": "[기타지역] 코코파 리조트 클럽 하쿠산 빌리지 골프 코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -9303,7 +9329,7 @@
   },
   {
    "product_id": 11462841402,
-   "productName": "즈이엔 컨트리 클럽 캐니언 우에노 코스",
+   "productName": "[기타지역] 즈이엔 컨트리 클럽 캐니언 우에노 코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -9354,7 +9380,7 @@
   },
   {
    "product_id": 11462841400,
-   "productName": "요시카와 인터골프 클럽 메카",
+   "productName": "[고베] 요시카와 인터골프 클럽 메카",
    "menuJson": [
     {
      "m1": "golf",
@@ -9611,7 +9637,7 @@
   },
   {
    "product_id": 11462841385,
-   "productName": "데일리 시가라키 컨트리 클럽",
+   "productName": "[기타지역] 데일리 시가라키 컨트리 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -9863,7 +9889,7 @@
   },
   {
    "product_id": 11462835852,
-   "productName": "기시가와 골프클럽",
+   "productName": "[기타지역] 기시가와 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -10093,7 +10119,7 @@
   },
   {
    "product_id": 11462835842,
-   "productName": "신유 컨트리 클럽",
+   "productName": "[고베] 신유 컨트리 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -10369,7 +10395,7 @@
   },
   {
    "product_id": 11462835827,
-   "productName": "미카즈키 컨트리클럽",
+   "productName": "[고베] 미카즈키 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -10447,7 +10473,7 @@
   },
   {
    "product_id": 11462835824,
-   "productName": "라이온스 컨트리 클럽",
+   "productName": "[고베] 라이온스 컨트리 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -10473,7 +10499,7 @@
   },
   {
    "product_id": 11462835823,
-   "productName": "야시로 컨트리 클럽",
+   "productName": "[고베] 야시로 컨트리 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -10499,7 +10525,7 @@
   },
   {
    "product_id": 11462835822,
-   "productName": "[일본어 의사소통 가능자 필수 ]이바라키 국제 골프 클럽",
+   "productName": "[오사카] [일본어 의사소통 가능자 필수 ]이바라키 국제 골프 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -10524,7 +10550,7 @@
   },
   {
    "product_id": 11462835821,
-   "productName": "기시와다 컨트리 클럽",
+   "productName": "[오사카] 기시와다 컨트리 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -10549,7 +10575,7 @@
   },
   {
    "product_id": 11462835820,
-   "productName": "히라카타 국제 골프 클럽",
+   "productName": "[오사카] 히라카타 국제 골프 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -10626,7 +10652,7 @@
   },
   {
    "product_id": 11462835815,
-   "productName": "PGM 이케다 컨트리클럽",
+   "productName": "[오사카] PGM 이케다 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -10677,7 +10703,7 @@
   },
   {
    "product_id": 11462835812,
-   "productName": "키즈가와 컨트리클럽",
+   "productName": "[나라] 키즈가와 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -10779,7 +10805,7 @@
   },
   {
    "product_id": 11462835806,
-   "productName": "카사기 골프클럽",
+   "productName": "[기타지역] 카사기 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -11520,7 +11546,7 @@
   },
   {
    "product_id": 11462835590,
-   "productName": "마이즈루 컨트리클럽",
+   "productName": "[기타지역] 마이즈루 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -12318,7 +12344,7 @@
   },
   {
    "product_id": 11462835554,
-   "productName": "다이타카라즈카 골프클럽",
+   "productName": "[고베] 다이타카라즈카 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -12370,7 +12396,7 @@
   },
   {
    "product_id": 11462835552,
-   "productName": "즈이엔 컨트리클럽 니시고베 코스",
+   "productName": "[고베] 즈이엔 컨트리클럽 니시고베 코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -12422,7 +12448,7 @@
   },
   {
    "product_id": 11462835549,
-   "productName": "타카가와 오센트 골프클럽",
+   "productName": "[고베] 타카가와 오센트 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -12499,7 +12525,7 @@
   },
   {
    "product_id": 11462835546,
-   "productName": "오오카 골프클럽",
+   "productName": "[고베] 오오카 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -12551,7 +12577,7 @@
   },
   {
    "product_id": 11462835544,
-   "productName": "후나토야마 골프클럽",
+   "productName": "[기타지역] 후나토야마 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -12654,7 +12680,7 @@
   },
   {
    "product_id": 11462835540,
-   "productName": "터틀 에이스 골프클럽",
+   "productName": "[기타지역] 터틀 에이스 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -13013,7 +13039,7 @@
   },
   {
    "product_id": 11462835522,
-   "productName": "야마노하라 골프클럽",
+   "productName": "[고베] 야마노하라 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -13065,7 +13091,7 @@
   },
   {
    "product_id": 11462835499,
-   "productName": "야시로 토조 골프클럽",
+   "productName": "[고베] 야시로 토조 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -13091,7 +13117,7 @@
   },
   {
    "product_id": 11462835498,
-   "productName": "로즈우드 골프클럽",
+   "productName": "[고베] 로즈우드 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -13117,7 +13143,7 @@
   },
   {
    "product_id": 11462835496,
-   "productName": "미키 세븐 헌드레드 클럽",
+   "productName": "[고베] 미키 세븐 헌드레드 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -13143,7 +13169,7 @@
   },
   {
    "product_id": 11462835495,
-   "productName": "후지 오노 골프클럽",
+   "productName": "[고베] 후지 오노 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -13169,7 +13195,7 @@
   },
   {
    "product_id": 11462835494,
-   "productName": "아타고하라 골프클럽",
+   "productName": "[고베] 아타고하라 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -13195,7 +13221,7 @@
   },
   {
    "product_id": 11462835492,
-   "productName": "롯코 컨트리클럽",
+   "productName": "[고베] 롯코 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -13221,7 +13247,7 @@
   },
   {
    "product_id": 11462835491,
-   "productName": "아크요카와 골프클럽",
+   "productName": "[고베] 아크요카와 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -13247,7 +13273,7 @@
   },
   {
    "product_id": 11462835490,
-   "productName": "선 리조트 컨트리클럽",
+   "productName": "[기타지역] 선 리조트 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -13299,7 +13325,7 @@
   },
   {
    "product_id": 11462835488,
-   "productName": "로타리 골프클럽",
+   "productName": "[고베] 로타리 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -13351,7 +13377,7 @@
   },
   {
    "product_id": 11462835486,
-   "productName": "도조 파인밸리 골프클럽",
+   "productName": "[고베] 도조 파인밸리 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -13427,7 +13453,7 @@
   },
   {
    "product_id": 11462835482,
-   "productName": "고베 파인우즈 골프클럽",
+   "productName": "[고베] 고베 파인우즈 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -13999,7 +14025,7 @@
   },
   {
    "product_id": 11462835456,
-   "productName": "키사이치 컨트리 클럽",
+   "productName": "[오사카] 키사이치 컨트리 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -14024,7 +14050,7 @@
   },
   {
    "product_id": 11462835455,
-   "productName": "사카이 컨트리 클럽",
+   "productName": "[오사카] 사카이 컨트리 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -14049,7 +14075,7 @@
   },
   {
    "product_id": 11462835454,
-   "productName": "미사키 컨트리 클럽",
+   "productName": "[오사카] 미사키 컨트리 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -14123,7 +14149,7 @@
   },
   {
    "product_id": 11462835450,
-   "productName": "이즈미 사노 컨트리 클럽",
+   "productName": "[오사카] 이즈미 사노 컨트리 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -14148,7 +14174,7 @@
   },
   {
    "product_id": 11462835449,
-   "productName": "무코노다이 골프 코스",
+   "productName": "[고베] 무코노다이 골프 코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -14174,7 +14200,7 @@
   },
   {
    "product_id": 11462835448,
-   "productName": "엑설런트 골프클럽 이세 후타미 코스",
+   "productName": "[기타지역] 엑설런트 골프클럽 이세 후타미 코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -14200,7 +14226,7 @@
   },
   {
    "product_id": 11462835446,
-   "productName": "엑설런트 골프클럽 이치시 온센 코스",
+   "productName": "[기타지역] 엑설런트 골프클럽 이치시 온센 코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -14226,7 +14252,7 @@
   },
   {
    "product_id": 11462835445,
-   "productName": "포레스트 미키 골프클럽",
+   "productName": "[고베] 포레스트 미키 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -14252,7 +14278,7 @@
   },
   {
    "product_id": 11462835444,
-   "productName": "엑설런트 골프클럽 이세 오오와시 코스",
+   "productName": "[기타지역] 엑설런트 골프클럽 이세 오오와시 코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -14278,7 +14304,7 @@
   },
   {
    "product_id": 11462835443,
-   "productName": "고베 그랜드 힐 골프클럽",
+   "productName": "[고베] 고베 그랜드 힐 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -14507,7 +14533,7 @@
   },
   {
    "product_id": 11462835427,
-   "productName": "간사이 공항 골프 클럽",
+   "productName": "[오사카] 간사이 공항 골프 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16260,7 +16286,7 @@
   },
   {
    "product_id": 11462835344,
-   "productName": "하나야시키 골프클럽 요카와 코스",
+   "productName": "[고베] 하나야시키 골프클럽 요카와 코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -16286,7 +16312,7 @@
   },
   {
    "product_id": 11462835342,
-   "productName": "미키 요카와 컨트리클럽",
+   "productName": "[고베] 미키 요카와 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16312,7 +16338,7 @@
   },
   {
    "product_id": 11462835341,
-   "productName": "후쿠사키 토요 골프 클럽",
+   "productName": "[고베] 후쿠사키 토요 골프 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16363,7 +16389,7 @@
   },
   {
    "product_id": 11462835338,
-   "productName": "아리마로얄 골프클럽",
+   "productName": "[고베] 아리마로얄 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16414,7 +16440,7 @@
   },
   {
    "product_id": 11462835336,
-   "productName": "히바리 골프 클럽",
+   "productName": "[고베] 히바리 골프 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16440,7 +16466,7 @@
   },
   {
    "product_id": 11462835335,
-   "productName": "효고 컨트리 클럽",
+   "productName": "[고베] 효고 컨트리 클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16466,7 +16492,7 @@
   },
   {
    "product_id": 11462835334,
-   "productName": "젠 컨트리클럽",
+   "productName": "[고베] 젠 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16492,7 +16518,7 @@
   },
   {
    "product_id": 11462835333,
-   "productName": "타카라즈카 케야키 힐 컨트리클럽",
+   "productName": "[고베] 타카라즈카 케야키 힐 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16518,7 +16544,7 @@
   },
   {
    "product_id": 11462835332,
-   "productName": "이쿠노 고겐 컨트리클럽",
+   "productName": "[고베] 이쿠노 고겐 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16544,7 +16570,7 @@
   },
   {
    "product_id": 11462835331,
-   "productName": "레오그라드 골프클럽",
+   "productName": "[기타지역] 레오그라드 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16570,7 +16596,7 @@
   },
   {
    "product_id": 11462835330,
-   "productName": "와카야마 컨트리클럽",
+   "productName": "[기타지역] 와카야마 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16596,7 +16622,7 @@
   },
   {
    "product_id": 11462835329,
-   "productName": "아와지 컨트리클럽",
+   "productName": "[고베] 아와지 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16622,7 +16648,7 @@
   },
   {
    "product_id": 11462835328,
-   "productName": "라 그레이스 골프클럽 와카야마 코스",
+   "productName": "[기타지역] 라 그레이스 골프클럽 와카야마 코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -16648,7 +16674,7 @@
   },
   {
    "product_id": 11462835327,
-   "productName": "기이 고겐 골프클럽",
+   "productName": "[기타지역] 기이 고겐 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16674,7 +16700,7 @@
   },
   {
    "product_id": 11462835326,
-   "productName": "세타 골프코스 북코스",
+   "productName": "[기타지역] 세타 골프코스 북코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -16700,7 +16726,7 @@
   },
   {
    "product_id": 11462835325,
-   "productName": "아리타 리솔 골프클럽",
+   "productName": "[기타지역] 아리타 리솔 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16726,7 +16752,7 @@
   },
   {
    "product_id": 11462835323,
-   "productName": "시프레 컨트리클럽",
+   "productName": "[나라] 시프레 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16752,7 +16778,7 @@
   },
   {
    "product_id": 11462835322,
-   "productName": "세타 골프코스 동코스/서코스",
+   "productName": "[기타지역] 세타 골프코스 동코스/서코스",
    "menuJson": [
     {
      "m1": "golf",
@@ -16778,7 +16804,7 @@
   },
   {
    "product_id": 11462835321,
-   "productName": "한나 컨트리클럽",
+   "productName": "[오사카] 한나 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16798,12 +16824,12 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835321/1/20260127/1871b430bbc9de663da699a1dcbf4d92.jpg_2.jpg",
-   "lowPrice": "0",
+   "lowPrice": "208264",
    "lowPriceCurrency": "KRW"
   },
   {
    "product_id": 11462835320,
-   "productName": "컴우드 골프클럽",
+   "productName": "[기타지역] 컴우드 골프클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16829,7 +16855,7 @@
   },
   {
    "product_id": 11462835319,
-   "productName": "카메오카 컨트리클럽",
+   "productName": "[기타지역] 카메오카 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16855,7 +16881,7 @@
   },
   {
    "product_id": 11462835318,
-   "productName": "킨테츠 카시코지마 컨트리클럽",
+   "productName": "[기타지역] 킨테츠 카시코지마 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16881,7 +16907,7 @@
   },
   {
    "product_id": 11462835317,
-   "productName": "오렌지 시가 컨트리클럽",
+   "productName": "[기타지역] 오렌지 시가 컨트리클럽",
    "menuJson": [
     {
      "m1": "golf",
@@ -16907,7 +16933,7 @@
   },
   {
    "product_id": 11462835316,
-   "productName": "이세시마 컨트리클럽 로얄 코스",
+   "productName": "[기타지역] 이세시마 컨트리클럽 로얄 코스",
    "menuJson": [
     {
      "m1": "golf",
