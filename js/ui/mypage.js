@@ -65,7 +65,7 @@ export function renderMy(state) {
     <section class="my-card">
     <h2 class="h2">${icon('pin', 20)}어디서 출발하세요?</h2>
     <div class="my-loc-row">
-      <b class="my-loc-now" aria-live="polite">${esc(p.origin.name)}</b>
+      <b class="my-loc-now" aria-live="polite">${esc(p.origin.name)}${(() => { const c = p.origin.type === 'city' && CITIES.find((x) => x.name === p.origin.name); return c?.spot ? ` <small class="muted">· ${esc(c.spot)}</small>` : ''; })()}</b>
       <button type="button" class="btn-mini" data-action="use-gps">${icon('target', 16)}현재 위치</button>
     </div>
     <form class="loc-search" data-form="loc-search" role="search">
