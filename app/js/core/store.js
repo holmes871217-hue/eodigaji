@@ -74,6 +74,8 @@ export function loadState() {
       Object.assign(state.profile, saved.profile);
       // 지역 선택으로 저장된 이름에 붙어 있던 "(거점 설명)"은 떼어 낸다
       if (state.profile.origin?.type === 'city' && typeof state.profile.origin.name === 'string') state.profile.origin.name = state.profile.origin.name.replace(/\s*\([^)]*\)\s*$/, '');
+      // 지역 거점이 바뀌면(예: 서울 → 강남 한석타워) 저장된 지역 위치도 새 거점으로 맞춘다
+      { const o = state.profile.origin; const c = o?.type === 'city' ? CITIES.find((x) => x.name === o.name) : null; if (c) { o.lat = c.lat; o.lng = c.lng; } }
       const car = state.profile.car || {};
       state.profile.car = { fuel: ['gasoline', 'diesel', 'ev'].includes(car.fuel) ? car.fuel : '', eff: Number(car.eff) > 0 && Number(car.eff) < 100 ? Number(car.eff) : null };
       if (typeof saved.maxMin === 'number') state.ui.maxMin = saved.maxMin;
