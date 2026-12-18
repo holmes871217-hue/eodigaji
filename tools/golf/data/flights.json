@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-17T22:48:09.499Z",
+ "observedAt": "2026-12-17T23:54:00.304Z",
  "searchDate": "2027-01-07",
  "airports": {
   "KMI": {
@@ -1545,7 +1545,7 @@
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797547552260,
+    "at": 1797551492177,
     "url": "https://flight.naver.com/flights/international/ICN-OIT-20270107/OIT-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
@@ -1583,7 +1583,7 @@
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797547573317,
+    "at": 1797551510324,
     "url": "https://flight.naver.com/flights/international/ICN-CTS-20270107/CTS-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
@@ -1622,27 +1622,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 420683,
+    "min": 429977,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797547581920,
+    "at": 1797551532318,
     "url": "https://flight.naver.com/flights/international/ICN-TPE-20270107/TPE-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 420683
+      "min": 429977
      },
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 524099
+      "min": 519901
      }
     ],
-    "rec": 472400,
-    "lo": 420683,
-    "hi": 524099
+    "rec": 474900,
+    "lo": 429977,
+    "hi": 519901
    }
   },
   "AKJ": {
@@ -2424,7 +2424,7 @@
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797547685700,
+    "at": 1797551626020,
     "url": "https://flight.naver.com/flights/international/ICN-TAO-20270107/TAO-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
@@ -2453,7 +2453,7 @@
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797547689498,
+    "at": 1797551640303,
     "url": "https://flight.naver.com/flights/international/ICN-WEH-20270107/WEH-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
