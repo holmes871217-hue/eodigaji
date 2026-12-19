@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-19T13:50:03.425Z",
+ "observedAt": "2026-12-19T18:09:05.529Z",
  "searchDate": "2027-01-07",
  "airports": {
   "KMI": {
@@ -2074,27 +2074,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 485600,
+    "min": 509700,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797578036788,
+    "at": 1797703610447,
     "url": "https://flight.naver.com/flights/international/ICN-PQC-20270107/PQC-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 485600
+      "min": 509700
      },
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 620140
+      "min": 638600
      }
     ],
-    "rec": 552900,
-    "lo": 485600,
-    "hi": 620140
+    "rec": 574200,
+    "lo": 509700,
+    "hi": 638600
    }
   },
   "KIJ": {
@@ -2113,27 +2113,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 475600,
+    "min": 475500,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797578054237,
+    "at": 1797703625627,
     "url": "https://flight.naver.com/flights/international/ICN-KIJ-20270107/KIJ-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 511600
+      "min": 480000
      },
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 475600
+      "min": 475500
      }
     ],
-    "rec": 493600,
-    "lo": 475600,
-    "hi": 511600
+    "rec": 477800,
+    "lo": 475500,
+    "hi": 480000
    }
   },
   "KMQ": {
@@ -2152,27 +2152,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 529600,
+    "min": 529500,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797578070555,
+    "at": 1797703742316,
     "url": "https://flight.naver.com/flights/international/ICN-KMQ-20270107/KMQ-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 529600
-     },
-     {
-      "dep": "2027-01-14",
-      "ret": "2027-01-18",
-      "min": 534100
+      "min": 529500
      }
     ],
-    "rec": 531900,
-    "lo": 529600,
-    "hi": 534100
+    "rec": 529500,
+    "lo": 529500,
+    "hi": 529500
    }
   },
   "AOJ": {
@@ -2227,23 +2222,18 @@
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797578081433,
+    "at": 1797703745527,
     "url": "https://flight.naver.com/flights/international/ICN-KLO-20270107/KLO-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
       "min": 701100
-     },
-     {
-      "dep": "2027-01-14",
-      "ret": "2027-01-18",
-      "min": 732600
      }
     ],
-    "rec": 716900,
+    "rec": 701100,
     "lo": 701100,
-    "hi": 732600
+    "hi": 701100
    },
    "direct": {
     "min": 275,
