@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-20T00:19:51.040Z",
+ "observedAt": "2026-12-20T07:12:15.100Z",
  "searchDate": "2027-01-07",
  "airports": {
   "KMI": {
@@ -87,22 +87,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 340200,
+    "min": 323000,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797604442083,
+    "at": 1797750512787,
     "url": "https://flight.naver.com/flights/international/ICN-HSG-20270107/HSG-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 340200
+      "min": 340100
+     },
+     {
+      "dep": "2027-01-14",
+      "ret": "2027-01-18",
+      "min": 323000
      }
     ],
-    "rec": 340200,
-    "lo": 340200,
-    "hi": 340200
+    "rec": 331600,
+    "lo": 323000,
+    "hi": 340100
    },
    "direct": {
     "min": 85,
@@ -159,22 +164,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 500700,
+    "min": 437559,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797604438741,
+    "at": 1797750490914,
     "url": "https://flight.naver.com/flights/international/ICN-KMJ-20270107/KMJ-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 500700
+      "min": 500600
+     },
+     {
+      "dep": "2027-01-14",
+      "ret": "2027-01-18",
+      "min": 437559
      }
     ],
-    "rec": 500700,
-    "lo": 500700,
-    "hi": 500700
+    "rec": 469100,
+    "lo": 437559,
+    "hi": 500600
    }
   },
   "NGS": {
@@ -197,7 +207,7 @@
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797635803275,
+    "at": 1797750528944,
     "url": "https://flight.naver.com/flights/international/ICN-NGS-20270107/NGS-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
@@ -231,27 +241,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 343900,
+    "min": 352900,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797635799655,
+    "at": 1797750532525,
     "url": "https://flight.naver.com/flights/international/ICN-KIX-20270107/KIX-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 356510
+      "min": 358060
      },
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 343900
+      "min": 352900
      }
     ],
-    "rec": 350200,
-    "lo": 343900,
-    "hi": 356510
+    "rec": 355500,
+    "lo": 352900,
+    "hi": 358060
    }
   },
   "NRT": {
