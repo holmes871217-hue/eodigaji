@@ -1,15 +1,24 @@
 {
  "source": "골프몬 해외투어 목록(https://www.golfmon.net/overseas/tour), 서울 서버(플레이라이트)",
- "collectedAt": "2026-12-20T07:34:35.090Z",
+ "collectedAt": "2026-12-20T14:18:07.613Z",
  "items": [
   {
    "city": "1월-2월",
    "title": "[1월-2월] 큐슈 명문 2색 (간몬시내 숙박) 2박 / 3박",
-   "price": 1699000,
+   "price": 799000,
    "from": null,
    "to": null,
    "air": null,
    "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/banner/20260731_b24675c935024ddb87435bba2d72e84c.jpg"
+  },
+  {
+   "city": "광저우-크리스마스",
+   "title": "[광저우-크리스마스] #모두포함 #3색코스 - 12/22 또는 12/26 출발 크리스마스 연휴기간 특가패키지",
+   "price": 1349000,
+   "from": "12.22",
+   "to": "12.29",
+   "air": "파라타항공",
+   "img": ""
   },
   {
    "city": "오사카",
@@ -3196,15 +3205,6 @@
    "to": "04.05",
    "air": "실시간 최저가",
    "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261215_3a69e373213f40d89030d15bf4628d8c.png"
-  },
-  {
-   "city": "하롱베이",
-   "title": "[하롱베이] 하루 골프 대신 크루즈를? 동계시즌 같은 요금 골프+관광 36·54홀 3박5일·4박6일",
-   "price": 990000,
-   "from": "10.01",
-   "to": "04.05",
-   "air": "실시간 최저가",
-   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261215_35d683a4bfe84e638c5ba3b82fa41a5f.png"
   }
  ]
 }
