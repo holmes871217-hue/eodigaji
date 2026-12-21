@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-21T00:56:32.545Z",
+ "observedAt": "2026-12-21T07:57:07.485Z",
  "searchDate": "2027-01-07",
  "airports": {
   "KMI": {
@@ -1386,23 +1386,23 @@
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797663580798,
+    "at": 1797839654472,
     "url": "https://flight.naver.com/flights/international/ICN-FOC-20270107/FOC-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 409700
+      "min": 428700
      },
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 447100
+      "min": 409700
      }
     ],
-    "rec": 428400,
+    "rec": 419200,
     "lo": 409700,
-    "hi": 447100
+    "hi": 428700
    }
   },
   "CGK": {
@@ -1421,27 +1421,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 731800,
+    "min": 780400,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797663590451,
+    "at": 1797839674824,
     "url": "https://flight.naver.com/flights/international/ICN-CGK-20270107/CGK-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 975751
+      "min": 953170
      },
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 731800
+      "min": 780400
      }
     ],
-    "rec": 853800,
-    "lo": 731800,
-    "hi": 975751
+    "rec": 866800,
+    "lo": 780400,
+    "hi": 953170
    }
   },
   "TNA": {
@@ -1465,7 +1465,7 @@
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797663604672,
+    "at": 1797839690517,
     "url": "https://flight.naver.com/flights/international/ICN-TNA-20270107/TNA-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
@@ -1528,27 +1528,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 344200,
+    "min": 346100,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797663609735,
+    "at": 1797839701144,
     "url": "https://flight.naver.com/flights/international/ICN-TAK-20270107/TAK-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 345000
+      "min": 367500
      },
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 344200
+      "min": 346100
      }
     ],
-    "rec": 344600,
-    "lo": 344200,
-    "hi": 345000
+    "rec": 356800,
+    "lo": 346100,
+    "hi": 367500
    }
   },
   "FSZ": {
@@ -1563,27 +1563,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 392500,
+    "min": 378700,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797663618985,
+    "at": 1797839798511,
     "url": "https://flight.naver.com/flights/international/ICN-FSZ-20270107/FSZ-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 392500
-     },
-     {
-      "dep": "2027-01-14",
-      "ret": "2027-01-18",
-      "min": 783900
+      "min": 378700
      }
     ],
-    "rec": 392500,
-    "lo": 392500,
-    "hi": 783900
+    "rec": 378700,
+    "lo": 378700,
+    "hi": 378700
    }
   },
   "OIT": {
@@ -1602,27 +1597,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 509600,
+    "min": 523100,
     "direct": null,
-    "dep": "2027-01-07",
-    "ret": "2027-01-11",
-    "at": 1797663636203,
-    "url": "https://flight.naver.com/flights/international/ICN-OIT-20270107/OIT-ICN-20270111?adult=1&fareType=Y",
+    "dep": "2027-01-14",
+    "ret": "2027-01-18",
+    "at": 1797839827485,
+    "url": "https://flight.naver.com/flights/international/ICN-OIT-20270114/OIT-ICN-20270118?adult=1&fareType=Y",
     "samples": [
-     {
-      "dep": "2027-01-07",
-      "ret": "2027-01-11",
-      "min": 563600
-     },
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 509600
+      "min": 523100
      }
     ],
-    "rec": 536600,
-    "lo": 509600,
-    "hi": 563600
+    "rec": 523100,
+    "lo": 523100,
+    "hi": 523100
    }
   },
   "CTS": {
