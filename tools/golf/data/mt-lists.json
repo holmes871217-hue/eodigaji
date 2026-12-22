@@ -87,7 +87,7 @@
    "longitude": "99.1770145",
    "grade": 4.5,
    "reviewRatingAvg": "4.5",
-   "reviewCount": 862,
+   "reviewCount": 864,
    "displayDistanceStringSimple": "님만해민 에서 35km  (45분)",
    "mainImg": "https://product.monkeytravel.com/992654499/8c16ed2d9d541bb3f2e088344b3b10ca.jpg_2.jpg",
    "lowPrice": "204800",
@@ -122,6 +122,36 @@
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 30km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992654388/da5217dcec57cfc3dc5b12e6e363e27f.jpg_2.jpg",
    "lowPrice": "0",
+   "lowPriceCurrency": "KRW"
+  },
+  {
+   "product_id": 11462849693,
+   "productName": "[플링골프] 치찬 골프 리조트",
+   "menuJson": [
+    {
+     "m1": "golf",
+     "m2": "golf",
+     "m3": "pattaya"
+    },
+    {
+     "m1": "golf",
+     "m2": "golf",
+     "m3": "eastern-region"
+    }
+   ],
+   "region": {
+    "country": "태국",
+    "city": "파타야",
+    "city_id": "5"
+   },
+   "latitude": "12.7661422",
+   "longitude": "100.9591627",
+   "grade": 0,
+   "reviewRatingAvg": "0",
+   "reviewCount": 0,
+   "displayDistanceStringSimple": "",
+   "mainImg": "https://product.monkeytravel.com/11462849693/1/20261222/dedd601b35281323ae18d33da646410b.jpg_2.jpg",
+   "lowPrice": "52019",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -641,7 +671,7 @@
    "longitude": "100.8910815",
    "grade": 3.5,
    "reviewRatingAvg": "4.5",
-   "reviewCount": "568",
+   "reviewCount": 569,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 45km  (70분)",
    "mainImg": "https://product.monkeytravel.com/992653134/6818e7cd5826c39f86495bd04652f4ac.jpg_2.jpg",
    "lowPrice": "75776",
@@ -734,7 +764,7 @@
    "longitude": "100.9525859",
    "grade": 4,
    "reviewRatingAvg": "4.5",
-   "reviewCount": 3316,
+   "reviewCount": 3317,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992653209/41773655116d260791cfd269a5504d48.jpg_2.jpg",
    "lowPrice": "83968",
@@ -796,7 +826,7 @@
    "longitude": "101.0476542",
    "grade": 3.5,
    "reviewRatingAvg": "4.3",
-   "reviewCount": 1456,
+   "reviewCount": 1457,
    "displayDistanceStringSimple": "기타 에서 25km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992654354/8060c859ed391a961a8a0ebf6e90d9b7.jpg_2.jpg",
    "lowPrice": "73728",
@@ -912,7 +942,7 @@
    "longitude": "100.6006120",
    "grade": 4,
    "reviewRatingAvg": "4.3",
-   "reviewCount": 1091,
+   "reviewCount": 1092,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 40km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992653135/34aa51b468180950bfb2af5464abd141.jpg_2.jpg",
    "lowPrice": "63897",
@@ -1095,7 +1125,7 @@
    "longitude": "100.7794165",
    "grade": 3.5,
    "reviewRatingAvg": "4.3",
-   "reviewCount": 1179,
+   "reviewCount": 1180,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 36km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992653389/0e58783787e5cd5a95d8c8ec036eef7a.jpg_2.jpg",
    "lowPrice": "93798",
@@ -4357,8 +4387,7 @@
    "region": {
     "country": "대만",
     "city": "가오슝",
-    "city_id": 95,
-    "town": "가오슝"
+    "city_id": "95"
    },
    "latitude": "22.8951783",
    "longitude": "120.3709331",
@@ -6307,7 +6336,7 @@
    "longitude": "108.2757816",
    "grade": 5,
    "reviewRatingAvg": "4.4",
-   "reviewCount": 1255,
+   "reviewCount": 1257,
    "displayDistanceStringSimple": "다낭시내 에서 15km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076765208/e5a07ba6b450d13b7c7b505db142856b.jpg_2.jpg",
    "lowPrice": "204931",
@@ -6437,7 +6466,7 @@
    "longitude": "108.2850819",
    "grade": 5,
    "reviewRatingAvg": "4.5",
-   "reviewCount": 1039,
+   "reviewCount": 1040,
    "displayDistanceStringSimple": "다낭시내 에서 17km  (35분)",
    "mainImg": "https://product.monkeytravel.com/1076765212/89585913f0d815a425b7884b50fa7cca.jpg_2.jpg",
    "lowPrice": "202162",
@@ -6567,7 +6596,7 @@
    "longitude": "108.0491866",
    "grade": 5,
    "reviewRatingAvg": "4.6",
-   "reviewCount": 777,
+   "reviewCount": 780,
    "displayDistanceStringSimple": "다낭시내 에서 24km  (35분)",
    "mainImg": "https://product.monkeytravel.com/1076765210/f1ffbfb2dc76e0d6a141173f5c9b6d4e.jpg_2.jpg",
    "lowPrice": "204931",
@@ -6619,7 +6648,7 @@
    "longitude": "108.4045676",
    "grade": 5,
    "reviewRatingAvg": "4.8",
-   "reviewCount": 870,
+   "reviewCount": 872,
    "displayDistanceStringSimple": "다낭 외곽 에서 38km  (58분)",
    "mainImg": "https://product.monkeytravel.com/1076836594/75d3bd2bd69f43108882ff305616514c.jpg_2.jpg",
    "lowPrice": "396017",
@@ -6775,7 +6804,7 @@
    "longitude": "107.9558334",
    "grade": 5,
    "reviewRatingAvg": "4.5",
-   "reviewCount": 282,
+   "reviewCount": 283,
    "displayDistanceStringSimple": "다낭시내 에서 50km  (80분)",
    "mainImg": "https://product.monkeytravel.com/1076765217/b718278e02ffd2f61eb4197c8929d3e9.jpg_2.jpg",
    "lowPrice": "160622",
@@ -6959,7 +6988,7 @@
    "reviewCount": 36,
    "displayDistanceStringSimple": "하노이 시내 에서 40km  (70분)",
    "mainImg": "https://product.monkeytravel.com/1076765240/3d5f2f58ba75ba55a41f33904367d235.jpg_2.jpg",
-   "lowPrice": "141790",
+   "lowPrice": "127943",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7504,7 +7533,7 @@
    "reviewCount": "10",
    "displayDistanceStringSimple": "하노이 시내 에서 60km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076866704/1/20260801/ac13600585af97e5c7e7df1f1c1831c0.jpeg_2.jpg",
-   "lowPrice": "163668",
+   "lowPrice": "167822",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -15116,7 +15145,7 @@
    "longitude": "132.9443336",
    "grade": 4,
    "reviewRatingAvg": "4.5",
-   "reviewCount": 1,
+   "reviewCount": 2,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835396/1/20260129/51a69617ea0c78e199cf57837375af7d.jpg_2.jpg",
    "lowPrice": "61228",
@@ -16024,7 +16053,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835355/1/20260127/96733e450c87d713841ef9f42e4f644f.jpg_2.jpg",
-   "lowPrice": "69908",
+   "lowPrice": "77457",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -17209,7 +17238,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835296/1/20260126/11bc7cd1d4472a1c5bc51f705703b98a.png_2.jpg",
-   "lowPrice": "74647",
+   "lowPrice": "77164",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -17684,7 +17713,7 @@
    "reviewCount": 1,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835272/1/20260126/f70a9a78a3e1660bfb6a8fb126bae236.png_2.jpg",
-   "lowPrice": "72131",
+   "lowPrice": "78002",
    "lowPriceCurrency": "KRW"
   },
   {
