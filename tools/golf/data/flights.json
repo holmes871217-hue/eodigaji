@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-23T00:16:07.679Z",
+ "observedAt": "2026-12-23T01:53:40.714Z",
  "searchDate": "2027-01-07",
  "airports": {
   "KMI": {
@@ -241,27 +241,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 352900,
+    "min": 334421,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797750532525,
+    "at": 1797990708415,
     "url": "https://flight.naver.com/flights/international/ICN-KIX-20270107/KIX-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 358060
+      "min": 334421
      },
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 352900
+      "min": 348200
      }
     ],
-    "rec": 355500,
-    "lo": 352900,
-    "hi": 358060
+    "rec": 341300,
+    "lo": 334421,
+    "hi": 348200
    }
   },
   "NRT": {
@@ -279,27 +279,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 403377,
+    "min": 389132,
     "direct": null,
-    "dep": "2027-01-07",
-    "ret": "2027-01-11",
-    "at": 1797774966740,
-    "url": "https://flight.naver.com/flights/international/ICN-NRT-20270107/NRT-ICN-20270111?adult=1&fareType=Y",
+    "dep": "2027-01-14",
+    "ret": "2027-01-18",
+    "at": 1797990820713,
+    "url": "https://flight.naver.com/flights/international/ICN-NRT-20270114/NRT-ICN-20270118?adult=1&fareType=Y",
     "samples": [
-     {
-      "dep": "2027-01-07",
-      "ret": "2027-01-11",
-      "min": 412996
-     },
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 403377
+      "min": 389132
      }
     ],
-    "rec": 408200,
-    "lo": 403377,
-    "hi": 412996
+    "rec": 389132,
+    "lo": 389132,
+    "hi": 389132
    }
   },
   "HIJ": {
@@ -318,27 +313,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 423300,
+    "min": 422000,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797774939721,
+    "at": 1797990700011,
     "url": "https://flight.naver.com/flights/international/ICN-HIJ-20270107/HIJ-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 423300
+      "min": 422000
      },
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 432800
+      "min": 450300
      }
     ],
-    "rec": 428100,
-    "lo": 423300,
-    "hi": 432800
+    "rec": 436200,
+    "lo": 422000,
+    "hi": 450300
    }
   },
   "MYJ": {
@@ -511,27 +506,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 304200,
+    "min": 476900,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797774964847,
+    "at": 1797990804980,
     "url": "https://flight.naver.com/flights/international/ICN-GUM-20270107/GUM-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 352000
-     },
-     {
-      "dep": "2027-01-14",
-      "ret": "2027-01-18",
-      "min": 304200
+      "min": 476900
      }
     ],
-    "rec": 328100,
-    "lo": 304200,
-    "hi": 352000
+    "rec": 476900,
+    "lo": 476900,
+    "hi": 476900
    }
   },
   "SPN": {
