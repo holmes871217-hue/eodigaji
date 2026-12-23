@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-23T01:53:40.714Z",
+ "observedAt": "2026-12-23T11:00:41.473Z",
  "searchDate": "2027-01-07",
  "airports": {
   "KMI": {
@@ -469,27 +469,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 493600,
+    "min": 513000,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797774989185,
+    "at": 1798023619984,
     "url": "https://flight.naver.com/flights/international/ICN-XMN-20270107/XMN-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 493600
-     },
-     {
-      "dep": "2027-01-14",
-      "ret": "2027-01-18",
-      "min": 543700
+      "min": 513000
      }
     ],
-    "rec": 518700,
-    "lo": 493600,
-    "hi": 543700
+    "rec": 513000,
+    "lo": 513000,
+    "hi": 513000
    }
   },
   "GUM": {
@@ -534,27 +529,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 661900,
+    "min": 687600,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797774979814,
+    "at": 1798023515792,
     "url": "https://flight.naver.com/flights/international/ICN-SPN-20270107/SPN-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 718700
-     },
-     {
-      "dep": "2027-01-14",
-      "ret": "2027-01-18",
-      "min": 661900
+      "min": 687600
      }
     ],
-    "rec": 690300,
-    "lo": 661900,
-    "hi": 718700
+    "rec": 687600,
+    "lo": 687600,
+    "hi": 687600
    },
    "direct": {
     "min": 265,
@@ -619,27 +609,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 467254,
+    "min": 533653,
     "direct": null,
-    "dep": "2027-01-07",
-    "ret": "2027-01-11",
-    "at": 1797775002822,
-    "url": "https://flight.naver.com/flights/international/ICN-MNL-20270107/MNL-ICN-20270111?adult=1&fareType=Y",
+    "dep": "2027-01-14",
+    "ret": "2027-01-18",
+    "at": 1798023641472,
+    "url": "https://flight.naver.com/flights/international/ICN-MNL-20270114/MNL-ICN-20270118?adult=1&fareType=Y",
     "samples": [
-     {
-      "dep": "2027-01-07",
-      "ret": "2027-01-11",
-      "min": 504800
-     },
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 467254
+      "min": 533653
      }
     ],
-    "rec": 486000,
-    "lo": 467254,
-    "hi": 504800
+    "rec": 533653,
+    "lo": 533653,
+    "hi": 533653
    }
   },
   "KUL": {
