@@ -179,7 +179,7 @@
    "longitude": "101.0423756",
    "grade": 4,
    "reviewRatingAvg": "4.4",
-   "reviewCount": 886,
+   "reviewCount": 887,
    "displayDistanceStringSimple": "파타야 중부 에서 35km  (50분)",
    "mainImg": "https://product.monkeytravel.com/1076867109/46e0922ca0ab351f794f96b2cca741e7.jpg_2.jpg",
    "lowPrice": "78394",
@@ -397,7 +397,7 @@
    "reviewCount": 500,
    "displayDistanceStringSimple": "파타야 중부 에서 20km  (35분)",
    "mainImg": "https://product.monkeytravel.com/1076793318/c7934116c1bcc4a4b92cfbf11021c2de.jpg_2.jpg",
-   "lowPrice": "152662",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -826,7 +826,7 @@
    "longitude": "101.0476542",
    "grade": 3.5,
    "reviewRatingAvg": "4.3",
-   "reviewCount": 1458,
+   "reviewCount": 1459,
    "displayDistanceStringSimple": "기타 에서 25km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992654354/8060c859ed391a961a8a0ebf6e90d9b7.jpg_2.jpg",
    "lowPrice": "74268",
@@ -1033,7 +1033,7 @@
    "longitude": "101.0396659",
    "grade": 3.5,
    "reviewRatingAvg": "4.3",
-   "reviewCount": 971,
+   "reviewCount": 972,
    "displayDistanceStringSimple": "파타야 중부 에서 50km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992653203/1/20261127/4b2bd1b8b53458d1510cc455ac45f352.jpg_2.jpg",
    "lowPrice": "55701",
@@ -1645,7 +1645,7 @@
    "reviewCount": 474,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992653274/1/20260319/5e977b654ea77def1eac7d3cf09f137d.jpg_2.jpg",
-   "lowPrice": "61683",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1704,7 +1704,7 @@
    "longitude": "101.1448360",
    "grade": 4,
    "reviewRatingAvg": "4.5",
-   "reviewCount": 1079,
+   "reviewCount": 1080,
    "displayDistanceStringSimple": "시라차 에서 50km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992654501/ad46655c8e345f46f98c9bc66d2f2e2b.jpg_2.jpg",
    "lowPrice": "80457",
@@ -2482,7 +2482,7 @@
    "reviewCount": "81",
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076864253/73024ddecf17966ea774082e56d60aea.jpg_2.jpg",
-   "lowPrice": "173292",
+   "lowPrice": "214552",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3513,7 +3513,7 @@
    "reviewCount": 51,
    "displayDistanceStringSimple": "카오야이 에서 27km  (35분)",
    "mainImg": "https://product.monkeytravel.com/992654672/1/20261215/730cf8ed088adae6268be2d9c7d5936c.jpg_2.jpg",
-   "lowPrice": "78394",
+   "lowPrice": "103150",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4164,7 +4164,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462841075/1/20260724/6313e1067c01a030c5cd58c5814b8a5a.png_2.jpg",
-   "lowPrice": "107276",
+   "lowPrice": "105213",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -5066,7 +5066,7 @@
    "reviewCount": 20,
    "displayDistanceStringSimple": "앙헬레스 클락 국제 공항 에서 11km  (20분)",
    "mainImg": "https://product.monkeytravel.com/2000001200/1/20250701/71a985f250dad7a44eab4722387e3a2d.jpg_2.jpg",
-   "lowPrice": "105754",
+   "lowPrice": "119548",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -5792,7 +5792,7 @@
    "reviewCount": 1,
    "displayDistanceStringSimple": "앙헬레스 클락 국제 공항 에서 34.9km  (60분)",
    "mainImg": "https://product.monkeytravel.com/2000001198/1/20250702/a8318c262acb52bccc2a9e6da4a41d10.webp_2.jpg",
-   "lowPrice": "57475",
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6106,7 +6106,7 @@
    "reviewCount": "166",
    "displayDistanceStringSimple": "달랏시내에서 50분 에서 25km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076771011/09df36233646b526f389e69051c8ddaa.jpg_2.jpg",
-   "lowPrice": "103004",
+   "lowPrice": "116923",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6181,7 +6181,7 @@
    "longitude": "106.6499197",
    "grade": 4,
    "reviewRatingAvg": "4.6",
-   "reviewCount": 952,
+   "reviewCount": 953,
    "displayDistanceStringSimple": "1군 에서 14km  (60분)",
    "mainImg": "https://product.monkeytravel.com/1076764997/1/20261223/2801f6c621bb2bd0829d96c472b6053d.jpg_2.jpg",
    "lowPrice": "141978",
@@ -6287,7 +6287,7 @@
    "reviewCount": "108",
    "displayDistanceStringSimple": "달랏 시내 에서 3km  (10분)",
    "mainImg": "https://product.monkeytravel.com/1076771010/3611f6442f68e070c38dfbc32c9cd516.jpg_2.jpg",
-   "lowPrice": "86300",
+   "lowPrice": "108572",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6417,7 +6417,7 @@
    "reviewCount": 78,
    "displayDistanceStringSimple": "달랏 시내 에서 35km  (45분)",
    "mainImg": "https://product.monkeytravel.com/1076771013/5356c0242681f9b86d0921537217a22c.jpg_2.jpg",
-   "lowPrice": "136411",
+   "lowPrice": "108850",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6469,7 +6469,7 @@
    "reviewCount": 1041,
    "displayDistanceStringSimple": "다낭시내 에서 17km  (35분)",
    "mainImg": "https://product.monkeytravel.com/1076765212/1/20261223/98c79558bb11f30d7ad75cabbbf78ad0.png_2.jpg",
-   "lowPrice": "203224",
+   "lowPrice": "227166",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6726,7 +6726,7 @@
    "longitude": "106.8237249",
    "grade": 4,
    "reviewRatingAvg": "4.4",
-   "reviewCount": 279,
+   "reviewCount": 280,
    "displayDistanceStringSimple": "1군 에서 22km  (43분)",
    "mainImg": "https://product.monkeytravel.com/1076765099/c95aba3a548a0dc20188eb4683e25c32.jpg_2.jpg",
    "lowPrice": "124718",
@@ -7040,7 +7040,7 @@
    "reviewCount": 30,
    "displayDistanceStringSimple": "하노이 시내 에서 60km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076765243/81f5297fd46cf0e385aef653073e0b50.jpg_2.jpg",
-   "lowPrice": "114139",
+   "lowPrice": "122491",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7144,7 +7144,7 @@
    "reviewCount": 57,
    "displayDistanceStringSimple": "호짬 인근 에서 2.8km  (5분)",
    "mainImg": "https://product.monkeytravel.com/1076765109/1/20260922/bdd9844388414f6768dfb1ba184dbf08.jpg_2.jpg",
-   "lowPrice": "262800",
+   "lowPrice": "217144",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7611,7 +7611,7 @@
    "reviewCount": 14,
    "displayDistanceStringSimple": "하노이 시내 에서 113km  (120분)",
    "mainImg": "https://product.monkeytravel.com/1076865060/96774ac10be3a3a8ba773d4aa9f9e260.jpg_2.jpg",
-   "lowPrice": "119707",
+   "lowPrice": "84630",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7663,7 +7663,7 @@
    "reviewCount": 2,
    "displayDistanceStringSimple": "라오까이 에서 25km  (40분)",
    "mainImg": "https://product.monkeytravel.com/1076871021/a9a5f896befab2ce85f20d7b439f9eb7.jpg_2.jpg",
-   "lowPrice": "97436",
+   "lowPrice": "83517",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7714,7 +7714,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "올드쿼터-호안키엠 에서 80km  (90분)",
    "mainImg": "https://product.monkeytravel.com/11462849679/1/20261217/772753d7273a59cde393afcfcce56bc4.png_2.jpg",
-   "lowPrice": "80733",
+   "lowPrice": "97436",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -10093,7 +10093,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835844/1/20260321/dcb8f22276a9265e7e117f8c7a758479.jpg_2.jpg",
-   "lowPrice": "0",
+   "lowPrice": "78572",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -10194,7 +10194,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835838/1/20260321/f44fc51573ffcd5c9bb52dd47326c11d.jpg_2.jpg",
-   "lowPrice": "0",
+   "lowPrice": "81937",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -10219,7 +10219,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835836/1/20260320/5d8fcdd2c2218581a2ca3bdbc5e0eaeb.jpg_2.jpg",
-   "lowPrice": "0",
+   "lowPrice": "69319",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -10294,7 +10294,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835832/1/20260320/bc557231ed85af5816a791b7f7043e1b.jpg_2.jpg",
-   "lowPrice": "0",
+   "lowPrice": "100108",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -10906,7 +10906,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835779/1/20260316/a31cf5348e9ce0e6a28a073f83158bdb.jpg_2.jpg",
-   "lowPrice": "65617",
+   "lowPrice": "61411",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -10956,7 +10956,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462835757/1/20260314/e0a76b2abb3e381f64a3878c17a0e5c0.jpg_2.jpg",
-   "lowPrice": "76553",
+   "lowPrice": "95061",
    "lowPriceCurrency": "KRW"
   },
   {
