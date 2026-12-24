@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-24T02:01:57.740Z",
+ "observedAt": "2026-12-24T11:08:46.976Z",
  "searchDate": "2027-01-07",
  "airports": {
   "KMI": {
@@ -203,27 +203,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 446400,
+    "min": 446300,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797750528944,
+    "at": 1798110381755,
     "url": "https://flight.naver.com/flights/international/ICN-NGS-20270107/NGS-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 446400
-     },
-     {
-      "dep": "2027-01-14",
-      "ret": "2027-01-18",
-      "min": 456100
+      "min": 446300
      }
     ],
-    "rec": 451300,
-    "lo": 446400,
-    "hi": 456100
+    "rec": 446300,
+    "lo": 446300,
+    "hi": 446300
    }
   },
   "KIX": {
@@ -352,27 +347,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 539100,
+    "min": 527190,
     "direct": null,
     "dep": "2027-01-07",
     "ret": "2027-01-11",
-    "at": 1797807449161,
+    "at": 1798110502718,
     "url": "https://flight.naver.com/flights/international/ICN-MYJ-20270107/MYJ-ICN-20270111?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-07",
       "ret": "2027-01-11",
-      "min": 551000
-     },
-     {
-      "dep": "2027-01-14",
-      "ret": "2027-01-18",
-      "min": 539100
+      "min": 527190
      }
     ],
-    "rec": 545100,
-    "lo": 539100,
-    "hi": 551000
+    "rec": 527190,
+    "lo": 527190,
+    "hi": 527190
    }
   },
   "CAN": {
@@ -434,27 +424,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 190941,
+    "min": 192340,
     "direct": null,
-    "dep": "2027-01-07",
-    "ret": "2027-01-11",
-    "at": 1797807468230,
-    "url": "https://flight.naver.com/flights/international/ICN-YNT-20270107/YNT-ICN-20270111?adult=1&fareType=Y",
+    "dep": "2027-01-14",
+    "ret": "2027-01-18",
+    "at": 1798110526975,
+    "url": "https://flight.naver.com/flights/international/ICN-YNT-20270114/YNT-ICN-20270118?adult=1&fareType=Y",
     "samples": [
-     {
-      "dep": "2027-01-07",
-      "ret": "2027-01-11",
-      "min": 201194
-     },
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 190941
+      "min": 192340
      }
     ],
-    "rec": 196100,
-    "lo": 190941,
-    "hi": 201194
+    "rec": 192340,
+    "lo": 192340,
+    "hi": 192340
    }
   },
   "XMN": {
