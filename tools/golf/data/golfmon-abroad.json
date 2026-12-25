@@ -1,15 +1,177 @@
 {
  "source": "골프몬 해외투어 목록(https://www.golfmon.net/overseas/tour), 서울 서버(플레이라이트)",
- "collectedAt": "2026-12-24T18:33:41.047Z",
+ "collectedAt": "2026-12-25T02:12:46.951Z",
  "items": [
   {
-   "city": "치앙마이",
-   "title": "[치앙마이] 실시간 항공료 오르기 전에 1인 1캐디 명품 3색 골프 54홀 3박5일 5성급",
-   "price": 1090000,
+   "city": "1월-2월",
+   "title": "[1월-2월] 큐슈 명문 2색 (간몬시내 숙박) 2박 / 3박",
+   "price": 1099000,
    "from": null,
    "to": null,
    "air": null,
    "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/banner/20260729_b0a9f6f8018d4a72ae0114e0f6152a9c.png"
+  },
+  {
+   "city": "바탐·빈탄",
+   "title": "[바탐·빈탄] 바탐 4곳과 빈탄 3곳 7개 골프장 126홀 도장깨기, 5성 래디슨 5박+빈탄 모벤픽 2박, 카트비·캐디피 포함 제주항공 직항 7박9일 장박",
+   "price": 2190000,
+   "from": "12.26",
+   "to": "03.28",
+   "air": "제주항공",
+   "img": ""
+  },
+  {
+   "city": "구마모토 아소",
+   "title": "[구마모토 아소] 아소 국립공원 고원의 카도만 온천호텔, 6가지 온천탕과 주류 무제한 뷔페 석식, 매일 다른 아소 고원 코스 3박4일 54홀",
+   "price": 1499000,
+   "from": "12.28",
+   "to": "04.03",
+   "air": "트리니티항공(구 티웨이)",
+   "img": ""
+  },
+  {
+   "city": "치앙마이",
+   "title": "[치앙마이] 가산 레가시 골프텔에 묵고 레가시·파노라마 2색 매일 36홀 총 108홀, 2~4일차 세 끼 클럽식 포함 노쇼핑 제주항공 3박5일",
+   "price": 1440000,
+   "from": "01.01",
+   "to": "03.03",
+   "air": "제주항공",
+   "img": ""
+  },
+  {
+   "city": "푸저우",
+   "title": "[푸저우] 5성급 쉐라톤 푸칭 호텔에 묵고 마조·신동양·해협 매일 다른 3색 54홀, 야시장·삼방칠항 등 시내 투어 2회와 가이드 포함 샤먼항공 3박4일",
+   "price": 1190000,
+   "from": "01.01",
+   "to": "01.18",
+   "air": "샤먼항공",
+   "img": ""
+  },
+  {
+   "city": "미야자키",
+   "title": "[미야자키] 평일엔 27홀이 기본? 일본 겨울 골프 가성비 끝판왕 모치오CC 2박3일~7박8일 귀국일 18홀",
+   "price": 870000,
+   "from": "11.11",
+   "to": "04.01",
+   "air": "이스타항공",
+   "img": ""
+  },
+  {
+   "city": "가고시마",
+   "title": "[가고시마] 객실 창밖이 바로 코스, 케도인 14층 골프 리조트 노천온천 + 가이세키 석식 포함 케도인CC 2박3일~5박6일",
+   "price": 960000,
+   "from": "11.23",
+   "to": "04.05",
+   "air": "이스타항공",
+   "img": ""
+  },
+  {
+   "city": "가고시마",
+   "title": "[가고시마] 2025년 새로 연 텐몬칸 시내 호텔 탄산온천 대욕장, 사쿠라지마 보는 남국CC + 치란CC 2색 2박3일~5박6일",
+   "price": 960000,
+   "from": "11.23",
+   "to": "04.05",
+   "air": "이스타항공",
+   "img": ""
+  },
+  {
+   "city": "가고시마 기리시마",
+   "title": "[가고시마 기리시마] 석식 노미호다이 90분 포함, 리뉴얼 온천호텔 더 펄스에서 걸어가는 타카치호CC 2박3일~6박7일",
+   "price": 1000000,
+   "from": "11.23",
+   "to": "04.04",
+   "air": "이스타항공",
+   "img": ""
+  },
+  {
+   "city": "가고시마",
+   "title": "[가고시마] 겨울에도 따뜻한 온천 골프! 골든팜CC 도보 리조트 36~90홀 2박3일~5박6일 매일 출발",
+   "price": 1120000,
+   "from": "10.04",
+   "to": "04.05",
+   "air": "이스타항공",
+   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261225_be942d75a5a540e58244dfe905f8daf8.png"
+  },
+  {
+   "city": "하노이",
+   "title": "[하노이] 노가이드로 가성비까지? 박린 3색 노가이드 자유일정 선택 54·72홀 3박5일·4박6일",
+   "price": 890000,
+   "from": "10.01",
+   "to": "04.05",
+   "air": "실시간 최저가",
+   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261225_604aa201ae8c4e8d811920236e2aec07.png"
+  },
+  {
+   "city": "하노이",
+   "title": "[하노이] 시내 가이드 없이 하루는 자유롭게 노가이드 3색 골프 3박5일·4박6일 시내 숙박",
+   "price": 850000,
+   "from": "10.01",
+   "to": "04.05",
+   "air": "실시간 최저가",
+   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261225_6868bce210f4458e9517d411059f9adf.png"
+  },
+  {
+   "city": "광저우",
+   "title": "[광저우] 캐디팁만 준비하세요! 명문 3색 골프 54홀 3박4일 올포함 국적기",
+   "price": 1349000,
+   "from": "10.01",
+   "to": "03.03",
+   "air": "대한항공",
+   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261225_75005675f54f4910b246b634a23acbcb.png"
+  },
+  {
+   "city": "호치민",
+   "title": "[호치민] 겨울골프 항공료 오르기 전에 잡는 6색 골프 54·72홀 3박5일·4박6일 1군 시내 호텔",
+   "price": 1060000,
+   "from": "10.01",
+   "to": "04.05",
+   "air": "실시간 최저가",
+   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261225_03770aba644c4001aa260cee67e57bfd.png"
+  },
+  {
+   "city": "나트랑",
+   "title": "[나트랑] 가이드를 뺄 수도 있다고? 매일 라운드·하루 자유 4타입 선택 3색 골프 54·72홀",
+   "price": 910000,
+   "from": "10.01",
+   "to": "04.05",
+   "air": "실시간 최저가",
+   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261225_c2e54ed0c1b341a79ed61f939fb2c944.png"
+  },
+  {
+   "city": "다낭",
+   "title": "[다낭] 겨울골프 미케비치가 코앞? 동계 시즌 3색 골프 54·72홀 3박5일·4박6일 5성급",
+   "price": 990000,
+   "from": "10.01",
+   "to": "04.05",
+   "air": "실시간 최저가",
+   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261225_6c4954806c4f41c7b7a185213229bfff.png"
+  },
+  {
+   "city": "하롱베이",
+   "title": "[하롱베이] 하루 골프 대신 크루즈를? 동계시즌 같은 요금 골프+관광 36·54홀 3박5일·4박6일",
+   "price": 990000,
+   "from": "10.01",
+   "to": "04.05",
+   "air": "실시간 최저가",
+   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261225_d851096c13c74644a0c141442c0649f2.png"
+  },
+  {
+   "city": "하노이",
+   "title": "[하노이] 빈푹 노가이드로 가장 저렴하게 자유일정 4색 골프 54·72홀 3박5일·4박6일",
+   "price": 880000,
+   "from": "10.01",
+   "to": "04.05",
+   "air": "실시간 최저가",
+   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261225_d94a9a9fd14044e19bf33b0ee8319926.png"
+  },
+  {
+   "city": "미야자키",
+   "title": "[미야자키] 이제 매일 출발이라고? 매년 항공권부터 마감되는 겨울골프 성지 아이와 리조트 올포함 2박3일~7박8일 아시아나 직항",
+   "price": 890000,
+   "from": "08.28",
+   "to": "04.07",
+   "air": "아시아나항공",
+   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261225_5ca4a77095a04626aa526a28300c5c60.png"
   },
   {
    "city": "설날연휴",
@@ -2935,69 +3097,6 @@
    "to": "04.05",
    "air": "실시간 최저가",
    "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261219_333f694ea28b44c097aa7cf4980bb4c5.png"
-  },
-  {
-   "city": "광저우",
-   "title": "[광저우] 캐디팁만 준비하세요! 명문 3색 골프 54홀 3박4일 올포함 국적기",
-   "price": 1349000,
-   "from": "10.01",
-   "to": "03.03",
-   "air": "대한항공",
-   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261219_726ca4c2b9c747b4bcce489b3a5b7f28.png"
-  },
-  {
-   "city": "호치민",
-   "title": "[호치민] 겨울골프 항공료 오르기 전에 잡는 6색 골프 54·72홀 3박5일·4박6일 1군 시내 호텔",
-   "price": 1060000,
-   "from": "10.01",
-   "to": "04.05",
-   "air": "실시간 최저가",
-   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261219_22132a2e89e84fd5bc86e505399f51cf.png"
-  },
-  {
-   "city": "나트랑",
-   "title": "[나트랑] 가이드를 뺄 수도 있다고? 매일 라운드·하루 자유 4타입 선택 3색 골프 54·72홀",
-   "price": 910000,
-   "from": "10.01",
-   "to": "04.05",
-   "air": "실시간 최저가",
-   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261219_c04cfc0f8d2549f9a1817a36bbc226ef.png"
-  },
-  {
-   "city": "다낭",
-   "title": "[다낭] 겨울골프 미케비치가 코앞? 동계 시즌 3색 골프 54·72홀 3박5일·4박6일 5성급",
-   "price": 990000,
-   "from": "10.01",
-   "to": "04.05",
-   "air": "실시간 최저가",
-   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261219_4295e61e8c6344dca54e3da2b50fe8f4.png"
-  },
-  {
-   "city": "하롱베이",
-   "title": "[하롱베이] 하루 골프 대신 크루즈를? 동계시즌 같은 요금 골프+관광 36·54홀 3박5일·4박6일",
-   "price": 990000,
-   "from": "10.01",
-   "to": "04.05",
-   "air": "실시간 최저가",
-   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261219_ba4a2502d25b4a728db3a80192144058.png"
-  },
-  {
-   "city": "하노이",
-   "title": "[하노이] 빈푹 노가이드로 가장 저렴하게 자유일정 4색 골프 54·72홀 3박5일·4박6일",
-   "price": 880000,
-   "from": "10.01",
-   "to": "04.05",
-   "air": "실시간 최저가",
-   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261219_ad63a3fd21754ba1bc91dec4f4e85d09.png"
-  },
-  {
-   "city": "미야자키",
-   "title": "[미야자키] 이제 매일 출발이라고? 매년 항공권부터 마감되는 겨울골프 성지 아이와 리조트 올포함 2박3일~7박8일 아시아나 직항",
-   "price": 890000,
-   "from": "08.28",
-   "to": "04.07",
-   "air": "아시아나항공",
-   "img": "https://gmon-files.s3.ap-northeast-2.amazonaws.com/overseasTour/240/20261219_2e8d2238d1074fa3a6c49b7168576d25.png"
   }
  ]
 }
