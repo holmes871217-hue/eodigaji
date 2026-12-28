@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-28T01:48:32.314Z",
+ "observedAt": "2026-12-28T09:01:19.693Z",
  "searchDate": "2027-01-14",
  "airports": {
   "KMI": {
@@ -2092,7 +2092,7 @@
     "direct": null,
     "dep": "2027-01-14",
     "ret": "2027-01-18",
-    "at": 1798242500274,
+    "at": 1798448340071,
     "url": "https://flight.naver.com/flights/international/ICN-KIJ-20270114/KIJ-ICN-20270118?adult=1&fareType=Y",
     "samples": [
      {
@@ -2103,12 +2103,12 @@
      {
       "dep": "2027-01-21",
       "ret": "2027-01-25",
-      "min": 569800
+      "min": 641800
      }
     ],
-    "rec": 506800,
+    "rec": 443800,
     "lo": 443800,
-    "hi": 569800
+    "hi": 641800
    }
   },
   "KMQ": {
@@ -2127,27 +2127,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 544300,
+    "min": 551800,
     "direct": null,
     "dep": "2027-01-14",
     "ret": "2027-01-18",
-    "at": 1798242517457,
+    "at": 1798448449348,
     "url": "https://flight.naver.com/flights/international/ICN-KMQ-20270114/KMQ-ICN-20270118?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 544300
-     },
-     {
-      "dep": "2027-01-21",
-      "ret": "2027-01-25",
-      "min": 581000
+      "min": 551800
      }
     ],
-    "rec": 562700,
-    "lo": 544300,
-    "hi": 581000
+    "rec": 551800,
+    "lo": 551800,
+    "hi": 551800
    }
   },
   "AOJ": {
@@ -2200,25 +2195,20 @@
     "src": "naver",
     "min": 755100,
     "direct": null,
-    "dep": "2027-01-14",
-    "ret": "2027-01-18",
-    "at": 1798242540382,
-    "url": "https://flight.naver.com/flights/international/ICN-KLO-20270114/KLO-ICN-20270118?adult=1&fareType=Y",
+    "dep": "2027-01-21",
+    "ret": "2027-01-25",
+    "at": 1798448479692,
+    "url": "https://flight.naver.com/flights/international/ICN-KLO-20270121/KLO-ICN-20270125?adult=1&fareType=Y",
     "samples": [
-     {
-      "dep": "2027-01-14",
-      "ret": "2027-01-18",
-      "min": 827100
-     },
      {
       "dep": "2027-01-21",
       "ret": "2027-01-25",
       "min": 755100
      }
     ],
-    "rec": 791100,
+    "rec": 755100,
     "lo": 755100,
-    "hi": 827100
+    "hi": 755100
    },
    "direct": {
     "min": 275,
@@ -2297,18 +2287,23 @@
     "direct": null,
     "dep": "2027-01-14",
     "ret": "2027-01-18",
-    "at": 1798222445597,
+    "at": 1798448323513,
     "url": "https://flight.naver.com/flights/international/ICN-YGJ-20270114/YGJ-ICN-20270118?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
       "min": 414600
+     },
+     {
+      "dep": "2027-01-21",
+      "ret": "2027-01-25",
+      "min": 428100
      }
     ],
-    "rec": 414600,
+    "rec": 421400,
     "lo": 414600,
-    "hi": 414600
+    "hi": 428100
    },
    "direct": {
     "min": 90,
