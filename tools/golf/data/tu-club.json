@@ -594,10 +594,10 @@
   "has9only": false
  },
  "655": {
-  "at": 1795425509766,
+  "at": 1798415368054,
   "photo": "https://file.teeupnjoy.com/uploads/club/club_20220120104605123655.png",
-  "has18": false,
-  "has9only": true
+  "has18": true,
+  "has9only": false
  },
  "658": {
   "at": 1798111754866,
@@ -816,7 +816,7 @@
   "has9only": false
  },
  "787": {
-  "at": 1795726402304,
+  "at": 1798415368054,
   "photo": "https://file.teeupnjoy.com/uploads/club/club_20261126013820931787.jpg",
   "has18": true,
   "has9only": false
