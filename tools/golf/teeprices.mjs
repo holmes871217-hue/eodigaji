@@ -7,7 +7,7 @@
 // 비교 규칙: 4인 18홀 1인 가격(원화). 캐디·카트 포함 여부가 같은 것끼리만 비교한다(몽키트래블 최저 상품의 조건이 기준).
 //   조건을 모르는 값(카트비 미확인 등)은 비교에서 뺀다. 지어낸 값·0원은 넣지 않는다.
 // 날짜: 2주 뒤부터 5개월까지 달마다 첫 수요일·토요일(기준일 10개, tools/golf/gora.mjs horizonDates).
-//   하루에 다 부르면 시간이 5배 걸려서, 매일 가장 가까운 2개 + 돌아가며 2개를 새로 받고 나머지는 지난 값을 그대로 둔다(5일에 한 번씩 모두 새로).
+//   2주 안쪽 수·토 4개도 넣는다. 하루에 다 부르면 너무 오래 걸려서, 3주 안쪽은 매일 + 나머지는 돌아가며 2개를 새로 받고 나머지는 지난 값을 그대로 둔다(4일에 한 번씩 모두 새로).
 //   앱은 라운딩 날과 가장 가까운 같은 요일 종류(평일/주말)의 기준일을 쓴다.
 // 실행: node tools/golf/teeprices.mjs [--only=mt-123] [--no-gt]
 import fs from 'node:fs';
@@ -153,12 +153,15 @@ const norm = (s) => String(s || '').replace(/\[[^\]]*\]/g, '').replace(/골프\s
 
 async function main() {
   const all = horizonDates();
-  // 오늘 새로 받을 기준일: 가장 가까운 2개 + 나머지에서 날마다 돌아가며 2개
+  // 오늘 새로 받을 기준일: 3주 안쪽(2주 안쪽 4개 + 2주 뒤 2개)은 매일, 나머지는 날마다 돌아가며 2개
+  const soon = new Date(Date.now() + 9 * 3600e3 + 21 * 864e5).toISOString().slice(0, 10);
+  const near = all.filter((d) => d <= soon);
+  const far = all.filter((d) => d > soon);
   const rest = [];
-  for (let i = 2; i < all.length; i += 2) rest.push(all.slice(i, i + 2));
+  for (let i = 0; i < far.length; i += 2) rest.push(far.slice(i, i + 2));
   const day = Math.floor((Date.now() + 9 * 3600e3) / 864e5);
   const pick = arg('dates'); // --dates=all 또는 --dates=2027-03-24,2027-03-27 (손으로 한 번에 채울 때)
-  const dates = pick === 'all' ? all : pick ? pick.split(',').filter((d) => all.includes(d)) : [...all.slice(0, 2), ...(rest.length ? rest[day % rest.length] : [])];
+  const dates = pick === 'all' ? all : pick ? pick.split(',').filter((d) => all.includes(d)) : [...near, ...(rest.length ? rest[day % rest.length] : [])];
   const only = arg('only');
   const list = (golf.courses || []).filter((c) => c.pid && (!only || c.id === only));
   const prev = (() => { try { return JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { return null; } })();

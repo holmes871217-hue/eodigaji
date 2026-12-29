@@ -25,23 +25,23 @@ export function tokyoToWgs(lat, lng) {
   return { lat: lat - 0.00010695 * lat + 0.000017464 * lng + 0.0046017, lng: lng - 0.000046038 * lat - 0.000083043 * lng + 0.01004 };
 }
 
-/** 조회할 날짜: 오늘(한국) 기준 14일 뒤부터 첫 수요일과 첫 토요일 */
-export function refDates(now = new Date()) {
+/** 조회할 날짜: 오늘(한국) 기준 after 일 뒤(기본 14일)부터 첫 수요일과 첫 토요일 */
+export function refDates(now = new Date(), after = 14) {
   const base = new Date(now.getTime() + 9 * 3600e3);
   base.setUTCHours(0, 0, 0, 0);
   const out = [];
   for (const dow of [3, 6]) {
-    const d = new Date(base.getTime() + 14 * 864e5);
+    const d = new Date(base.getTime() + after * 864e5);
     while (d.getUTCDay() !== dow) d.setUTCDate(d.getUTCDate() + 1);
     out.push(d.toISOString().slice(0, 10));
   }
   return out.sort();
 }
 
-/** 해외 가격 기준일 전체: 2주 뒤부터 5개월까지 달마다 첫 수요일·토요일(10개).
- *  2026-12-29 운영자 "해외는 미리 예약을 하는 경우가 많으니까 5개월을 기준으로 잡아서 가져오고" */
+/** 해외 가격 기준일 전체: 2주 안쪽 수·토(내일부터 1주, 2주째) + 2주 뒤부터 5개월까지 달마다 첫 수요일·토요일.
+ *  2026-12-29 운영자 "해외는 미리 예약을 하는 경우가 많으니까 5개월을 기준으로 잡아서 가져오고", "2주 안쪽 날짜도 가격 나오게 해줘" */
 export function horizonDates(now = new Date(), months = 5) {
-  const out = new Set();
+  const out = new Set([...refDates(now, 1), ...refDates(now, 8)]);
   const step = months > 1 ? (months * 30 - 14) / (months - 1) : 0; // 마지막 기준일이 약 5개월(150일) 뒤가 되게
   for (let k = 0; k < months; k++) for (const d of refDates(new Date(now.getTime() + Math.round(k * step) * 864e5))) out.add(d);
   return [...out].sort();
