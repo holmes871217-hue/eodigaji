@@ -180,6 +180,17 @@ app.get('/homepage', one(async (req) => {
 //   want: ['text','html','links','imgs','xhr','screenshot'], mode: 'headless'|'headed', xhrMax: JSON 응답 글자 수(기본 4000, 최대 200000) }
 app.use(express.json({ limit: '200kb' }));
 const TOKEN = process.env.KR_BROWSER_TOKEN || '';
+// 티업엔조이 공개 목록·골프장 화면을 한국(서울) 서버에서 받는다. 미국 GitHub 서버는 403 을 받아서(2026-12-29 운영자 "한국 서버에서 시험해 보면 되잖아"). 티업엔조이 주소만 허용
+app.get('/tu', async (req, res) => {
+  if (!TOKEN || req.get('authorization') !== `Bearer ${TOKEN}`) return res.status(401).json({ error: '토큰 필요' });
+  const path = String(req.query.path || '');
+  if (!/^\/(api\/proxy\/booking\/search\/(list|club\/teetimes)|club\/\d+)\?[\w=&%.:-]*$/i.test(path)) return res.status(400).json({ error: '허용 안 된 주소' });
+  try {
+    const r = await fetch(`https://app.teeupnjoy.com${path}`, { headers: { 'User-Agent': 'Mozilla/5.0', Referer: 'https://app.teeupnjoy.com/booking' }, signal: AbortSignal.timeout(20000) });
+    res.status(r.status).type(r.headers.get('content-type') || 'text/plain').send(await r.text());
+  } catch (e) { res.status(502).json({ error: String(e.message || e).slice(0, 200) }); }
+});
+
 app.post('/browse', async (req, res) => {
   if (!TOKEN || req.get('authorization') !== `Bearer ${TOKEN}`) return res.status(401).json({ error: '토큰 필요' });
   if (busy) return res.status(429).json({ error: '다른 일 처리 중' });

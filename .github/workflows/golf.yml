@@ -47,7 +47,7 @@ jobs:
       - name: 골프 자료 수집
         env:
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
-          KR_BROWSER_TOKEN: ${{ secrets.KR_BROWSER_TOKEN }} # 한국 창구(오피넷 유가)
+          KR_BROWSER_TOKEN: ${{ secrets.KR_BROWSER_TOKEN }} # 한국 창구(오피넷 유가, 티업엔조이)
           GOLF_GM_CACHE_ONLY: '1' # 골프몬 국내는 골프몬 작업(golfmon.yml)이 받아 둔 저장본만 읽는다
         run: node tools/golf/collect.mjs
 

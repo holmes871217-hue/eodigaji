@@ -452,6 +452,17 @@ async function collectGolfmonAbroad() {
 
 // ── 티업엔조이: 지역·날짜별 골프장 최저가(공개 목록 API, robots.txt 가 /api/proxy/ 허용) ─────────
 const TU = 'https://app.teeupnjoy.com';
+// 미국 GitHub 서버는 목록 주소에서 403 을 받는 날이 많다 → 403 이면 한국(서울) 서버(/tu)에서 받는다(2026-12-29 운영자 "한국 서버에서 시험해 보면 되잖아")
+let tuKr = false;
+async function tuFetch(path, referer) {
+  if (!tuKr) {
+    const r = await fetch(`${TU}${path}`, { headers: { 'User-Agent': 'Mozilla/5.0', Referer: referer || `${TU}/booking` }, signal: AbortSignal.timeout(20000) });
+    if (r.status !== 403 || !process.env.KR_BROWSER_TOKEN) return r;
+    tuKr = true;
+    log('티업엔조이: 미국 서버 403 → 한국 서버에서 받음');
+  }
+  return fetch(`${GOLFMON_SERVER}/tu?path=${encodeURIComponent(path)}`, { headers: { Authorization: `Bearer ${process.env.KR_BROWSER_TOKEN}` }, signal: AbortSignal.timeout(30000) });
+}
 const TU_AREAS = ['ARE10', 'ARE20', 'ARE30', 'ARE40', 'ARE50', 'ARE60', 'ARE70'];
 
 async function collectTeeupnjoy(dates, courses, stat) {
@@ -459,9 +470,8 @@ async function collectTeeupnjoy(dates, courses, stat) {
   for (const day of dates) {
     for (const cat of TU_AREAS) {
       for (let page = 1; page <= 10; page++) {
-        const u = `${TU}/api/proxy/booking/search/list?dateFirst=${day}&searchType=golfClub&sortBy=clubName&category=${cat}&subCategory=0&pageIndex=${page}&today=N&isManager=false`;
-        const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0', Referer: `${TU}/booking` } });
-        if (!r.ok) { stat.errors++; break; }
+        const r = await tuFetch(`/api/proxy/booking/search/list?dateFirst=${day}&searchType=golfClub&sortBy=clubName&category=${cat}&subCategory=0&pageIndex=${page}&today=N&isManager=false`);
+        if (!r.ok) { stat.errors++; stat.lastStatus = r.status; break; }
         const j = await r.json();
         for (const c of j.resultList || []) {
           const price = Number(String(c.disPrice || '').replace(/[^\d]/g, ''));
@@ -487,7 +497,7 @@ async function collectTeeupnjoy(dates, courses, stat) {
     if (c && now - c.at < 30 * 864e5) continue;
     try {
       const day = rows.find((r) => r.id === id).day;
-      const h = await (await fetch(`${TU}/club/${id}?dateFirst=${day}`, { headers: { 'User-Agent': 'Mozilla/5.0' } })).text();
+      const h = await (await tuFetch(`/club/${id}?dateFirst=${day}`)).text();
       const m = /<script type="application\/ld\+json">(\{"@context":"https:\/\/schema.org","@type":"GolfCourse"[\s\S]*?)<\/script>/.exec(h);
       const ld = m ? JSON.parse(m[1]) : null;
       const offers = ld?.makesOffer || [];
@@ -537,7 +547,7 @@ async function collectTeeupnjoy(dates, courses, stat) {
     while (i < jobs.length) {
       const { id, day, tu } = jobs[i++];
       try {
-        const r = await fetch(`${TU}/api/proxy/booking/search/club/teetimes?clubId=${id}&bookingDay=${day}&today=N`, { headers: { 'User-Agent': 'Mozilla/5.0', Referer: `${TU}/club/${id}` } });
+        const r = await tuFetch(`/api/proxy/booking/search/club/teetimes?clubId=${id}&bookingDay=${day}&today=N`, `${TU}/club/${id}`);
         const list = ((await r.json()).resultList || []).filter((t) => (!t.holeName || /18/.test(t.holeName)) && !repeatsShortHoles(`${t.holeName || ''} ${t.prEvent || ''} ${t.bookingCourse || ''}`));
         const hm = (t) => (t.bookingTime ? `${String(t.bookingTime).slice(0, 2)}:${String(t.bookingTime).slice(2, 4)}` : null);
         const { min, time } = earliestAtMin(list, (t) => Number(t.disPrice) || 0, hm);
