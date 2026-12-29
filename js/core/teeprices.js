@@ -37,8 +37,12 @@ export function teePriceOf(id, round) {
   const date = same.length ? near(same) : near(dates);
   const e = byDate[date];
   if (!(e?.pp > 0)) return null;
+  // 라운딩 날과 기준일이 3주 넘게 떨어지면 = 그 근처 기준일에 가격이 없다(예: 몽키트래블이 시간만 열고 가격은 0원) → 화면에 "참고"로 알린다
+  const gapDays = round ? Math.round(Math.abs(Date.parse(`${date}T00:00:00Z`) - Date.parse(`${round}T00:00:00Z`)) / 864e5) : 0;
   return {
     date,
+    round: round || '',
+    far: gapDays > 21,
     weekend: isWeekend(date),
     src: e.src,
     name: data.names?.[e.src] || e.src,

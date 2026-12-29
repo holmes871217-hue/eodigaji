@@ -533,7 +533,7 @@ function bandLine(tp) {
   const txt = same ? `${tp.bands.map((b) => b.band).join('·')} ${man(tp.bands[0].pp)}` : tp.bands.map((b) => `${b.band} ${man(b.pp)}`).join(' · ');
   return `<span class="card-meta golf-bands">${icon('clock', 13)} ${esc(txt)}</span>`;
 }
-const priceNote = (c, tp, fx, cn = null) => (cn ? `${cn.name} ${cn.grade === 'B' ? '날짜별 가격' : '요금표'} · ${mdd(cn.date)}${cn.exact ? '' : ' 기준'} · 예약확인 ${cn.grade}등급` : c.seller === 'cn' ? (c.bookGrade === 'D' ? '가격 미게시 · 전화·판매처 문의 · 예약확인 D등급' : `가격 조건 미확인 · 예약확인 ${c.bookGrade}등급`) : tp ? `${tp.name} 최저가 · ${mdd(tp.date)} 4인 기준` : c.seller ? (c.price ? `${sellerName(c)} 공개 요금표 · 평일 4인 기준` : c.greenLocal ? `그린피 ${localWithKrw(fx, c.greenLocal, c.localCur)}부터 · 캐디·카트비 확인 필요` : c.fromLocal ? `${sellerName(c)} 시작가 ${localWithKrw(fx, c.fromLocal, c.localCur)}부터 · 포함 항목 확인 필요` : '가격 정보 없음') : c.price ? '몽키트래블 1인 가격' : c.agency ? '예약 대행(그린피 별도 안내)' : '가격 정보 없음');
+const priceNote = (c, tp, fx, cn = null) => (cn ? `${cn.name} ${cn.grade === 'B' ? '날짜별 가격' : '요금표'} · ${mdd(cn.date)}${cn.exact ? '' : ' 기준'} · 예약확인 ${cn.grade}등급` : c.seller === 'cn' ? (c.bookGrade === 'D' ? '가격 미게시 · 전화·판매처 문의 · 예약확인 D등급' : `가격 조건 미확인 · 예약확인 ${c.bookGrade}등급`) : tp ? (tp.far ? `${mdd(tp.round)} 근처 가격 없음 · ${tp.name} ${mdd(tp.date)} 가격 참고` : `${tp.name} 최저가 · ${mdd(tp.date)} 4인 기준`) : c.seller ? (c.price ? `${sellerName(c)} 공개 요금표 · 평일 4인 기준` : c.greenLocal ? `그린피 ${localWithKrw(fx, c.greenLocal, c.localCur)}부터 · 캐디·카트비 확인 필요` : c.fromLocal ? `${sellerName(c)} 시작가 ${localWithKrw(fx, c.fromLocal, c.localCur)}부터 · 포함 항목 확인 필요` : '가격 정보 없음') : c.price ? '몽키트래블 1인 가격' : c.agency ? '예약 대행(그린피 별도 안내)' : '가격 정보 없음');
 
 /** 공항 → 골프장 실제 도로 길(오픈스트리트맵 OSRM) + 구글 지도 길안내. 도로 경로를 못 받으면 직선거리임을 밝힌다 */
 function airDrive(c, a) {
@@ -595,7 +595,7 @@ function teeBandBox(c, tp, trip, data) {
   if (!tp) return '';
   const rate = tp.cur && tp.cur !== 'KRW' ? data?.fx?.perUnit?.[tp.cur] : null;
   return `
-    <h3 class="golf-sub">티업 시간대별 가격 <small class="golf-asof">${esc(mdd(tp.date))} 기준 · 4인 18홀 1인</small></h3>
+    <h3 class="golf-sub">티업 시간대별 가격 <small class="golf-asof">${esc(mdd(tp.date))} ${tp.far ? '값 참고' : '기준'} · 4인 18홀 1인</small></h3>${tp.far ? `<p class="golf-pick-warn">${esc(mdd(trip.round))} 근처 날짜는 아직 가격이 없어요(예약처가 시간만 열고 가격을 안 올린 경우 포함). 아래는 ${esc(mdd(tp.date))} 가격이에요.</p>` : ''}
     <ul class="golf-bands-list">${tp.bands.map((b) => `<li><span><b>${esc(b.band)}</b> ${esc(b.from === b.to ? b.from : `${b.from}~${b.to}`)}<small>열린 시간 ${b.n}개${b.local ? ` · 현지 ${Number(b.local).toLocaleString('ko-KR')} ${esc(tp.cur)}` : ''}</small></span><b>${won(b.pp)}</b></li>`).join('')}</ul>
     <p class="muted">예약처: <b>${esc(tp.name)}</b>${tp.inc ? ` · 포함: ${esc(tp.inc)}` : ''}${tp.plan ? ` · ${esc(tp.plan)}` : ''}${rate ? ` · 원화는 환율 1 ${esc(tp.cur)} = ${rate.toLocaleString('ko-KR')}원으로 바꾼 값` : ''}</p>
     <p class="muted">${tp.weekend ? '주말' : '평일'} 기준일(${esc(mdd(tp.date))}) 값이에요. 라운딩 날(${esc(mdd(trip.round))}) 가격과 열린 시간은 예약 화면에서 다시 확인해 주세요.</p>`;
