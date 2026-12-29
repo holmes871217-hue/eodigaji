@@ -1,16 +1,39 @@
 // 골프장별 최저가 예약처와 티업 시간대 가격(tools/golf/teeprices.mjs 가 매일 모음). 처음 필요할 때 한 번만 받는다.
 // 몽키트래블·골프티온·골프장 공식 예약 중 포함 조건(캐디·카트)이 같은 것끼리 비교해 가장 싼 한 곳만 들어 있다.
+// 그날 가격이 없는 일본 골프장은 라쿠텐 GORA(tools/golf/gora.mjs) 값으로 채운다.
+import { loadGolf } from './golf.js';
 let data = null;
 let loading = null;
 let notify = () => {};
 export const onTeePricesChange = (fn) => { notify = fn; };
 
+const getJson = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 function load() {
   if (!loading) {
-    loading = fetch('data/golf-teeprices.json')
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null)
-      .then((j) => { data = j && j.courses ? j : { courses: {}, dates: [], names: {} }; notify(); });
+    loading = Promise.all([getJson('data/golf-teeprices.json'), getJson('data/golf-gora.json'), loadGolf().catch(() => null)])
+      .then(([j, gora, g]) => {
+        data = j && j.courses ? j : { courses: {}, dates: [], names: {} };
+        mergeGora(data, gora, g?.fx?.perUnit?.JPY);
+        notify();
+      });
+  }
+}
+
+/**
+ * 라쿠텐 GORA(일본) 날짜별 최저 플랜 요금을 같은 골프장(몽키트래블 번호로 묶음)의 빈 날짜에 채운다.
+ * 몽키트래블 등과 포함 조건(캐디·카트)을 맞춰 비교할 수 없어서, 그 날짜에 다른 가격이 없을 때만 쓴다.
+ * GORA 한 날 = [바로 예약 최저가(엔), 바로 예약 플랜 수, 요청 예약 플랜 수, [[플랜명, 가격, 시간대, 상태, 예약 주소, 점심, 카트, 캐디]…]]
+ */
+function mergeGora(d, gora, jpy) {
+  if (!gora?.courses || !(jpy > 0)) return;
+  (d.names ||= {}).gora = '라쿠텐 GORA';
+  for (const c of Object.values(gora.courses)) {
+    if (!c.mt) continue;
+    for (const [day, s] of Object.entries(c.days || {})) {
+      if (!(s?.[0] > 0) || d.courses?.[c.mt]?.[day]?.pp > 0) continue;
+      const top = (s[3] || [])[0] || [];
+      ((d.courses ||= {})[c.mt] ||= {})[day] = { src: 'gora', url: top[4] || c.url || '', pp: Math.round(s[0] * jpy), cur: 'JPY', inc: '', plan: top[0] || '', bands: [] };
+    }
   }
 }
 export const teePricesReady = () => { if (!data) load(); return Boolean(data); };
