@@ -57,7 +57,8 @@ function add(base) {
   if (mt?.price) { grade = 'B'; if (!sys) sys = 'mt'; price = mt.price; cur = 'KRW'; if (!book) book = mt.url; }
   if (gp && goraMin(gp[1])) { grade = 'B'; sys = 'gora'; book = gp[1].url || book; price = goraMin(gp[1]); cur = 'JPY'; note = `gora:${gp[0]}`; }
   // 다른 판매처(Golfdigg·Deemples 공개 요금표, Golfscape 시작가): 가격 + 예약 링크 → B. 몽키트래블만 있던 곳은 몽키트래블 없이도 예약할 길이 생긴다
-  const sl = (sellers.courses?.[base.mt] || []).filter((x) => x.url && SELLER_SYS[x.s]).sort((a, b) => (a.wd ? 0 : 1) - (b.wd ? 0 : 1))[0];
+  // 가격 없는 판매처 줄은 B 로 올리지 않는다(2026-12-21부터 매일 점검 실패하던 원인)
+  const sl = (sellers.courses?.[base.mt] || []).filter((x) => x.url && SELLER_SYS[x.s] && (x.wd || x.we || x.from) > 0).sort((a, b) => (a.wd ? 0 : 1) - (b.wd ? 0 : 1))[0];
   if (sl && grade !== 'A' && (grade !== 'B' || sys === 'mt')) { grade = 'B'; sys = SELLER_SYS[sl.s]; book = sl.url; price = sl.wd || sl.we || sl.from || null; cur = sl.cur || 'THB'; note = sl.s; }
   if (tt && Object.keys(tt.days || {}).length && !tt.stale) { grade = 'A'; sys = tt.sys; book = tt.url; cur = tt.cur || cur; price = null; }
   rows.push([
