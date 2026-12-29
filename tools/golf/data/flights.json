@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-29T04:13:47.646Z",
+ "observedAt": "2026-12-29T07:30:00.605Z",
  "searchDate": "2027-01-14",
  "airports": {
   "KMI": {
@@ -393,27 +393,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 559800,
+    "min": 519100,
     "direct": null,
     "dep": "2027-01-14",
     "ret": "2027-01-18",
-    "at": 1798334265574,
+    "at": 1798529339802,
     "url": "https://flight.naver.com/flights/international/ICN-CAN-20270114/CAN-ICN-20270118?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 575433
-     },
-     {
-      "dep": "2027-01-21",
-      "ret": "2027-01-25",
-      "min": 559800
+      "min": 519100
      }
     ],
-    "rec": 567600,
-    "lo": 559800,
-    "hi": 575433
+    "rec": 519100,
+    "lo": 519100,
+    "hi": 519100
    }
   },
   "YNT": {
@@ -579,27 +574,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 617500,
+    "min": 509900,
     "direct": null,
     "dep": "2027-01-14",
     "ret": "2027-01-18",
-    "at": 1798334244049,
+    "at": 1798529211004,
     "url": "https://flight.naver.com/flights/international/ICN-MDC-20270114/MDC-ICN-20270118?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 617500
+      "min": 509900
      },
      {
       "dep": "2027-01-21",
       "ret": "2027-01-25",
-      "min": 617500
+      "min": 613500
      }
     ],
-    "rec": 617500,
-    "lo": 617500,
-    "hi": 617500
+    "rec": 561700,
+    "lo": 509900,
+    "hi": 613500
    }
   },
   "MNL": {
@@ -619,27 +614,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 530830,
+    "min": 518280,
     "direct": null,
     "dep": "2027-01-14",
     "ret": "2027-01-18",
-    "at": 1798334226308,
+    "at": 1798529187582,
     "url": "https://flight.naver.com/flights/international/ICN-MNL-20270114/MNL-ICN-20270118?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 530830
+      "min": 529743
      },
      {
       "dep": "2027-01-21",
       "ret": "2027-01-25",
-      "min": 531000
+      "min": 518280
      }
     ],
-    "rec": 530900,
-    "lo": 530830,
-    "hi": 531000
+    "rec": 524000,
+    "lo": 518280,
+    "hi": 529743
    }
   },
   "KUL": {
@@ -750,27 +745,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 392900,
+    "min": 389200,
     "direct": null,
     "dep": "2027-01-14",
     "ret": "2027-01-18",
-    "at": 1798334247474,
+    "at": 1798529263979,
     "url": "https://flight.naver.com/flights/international/ICN-DAD-20270114/DAD-ICN-20270118?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 422800
+      "min": 396800
      },
      {
       "dep": "2027-01-21",
       "ret": "2027-01-25",
-      "min": 392900
+      "min": 389200
      }
     ],
-    "rec": 407900,
-    "lo": 392900,
-    "hi": 422800
+    "rec": 393000,
+    "lo": 389200,
+    "hi": 396800
    }
   },
   "CNX": {
