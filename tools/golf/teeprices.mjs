@@ -6,10 +6,12 @@
 // 타이거부킹은 티타임 가격을 수집 금지 구역(/api/)에서 불러와서 넣지 않는다.
 // 비교 규칙: 4인 18홀 1인 가격(원화). 캐디·카트 포함 여부가 같은 것끼리만 비교한다(몽키트래블 최저 상품의 조건이 기준).
 //   조건을 모르는 값(카트비 미확인 등)은 비교에서 뺀다. 지어낸 값·0원은 넣지 않는다.
-// 날짜: 기준일 2개(2주 뒤 첫 수요일·토요일, tools/golf/gora.mjs refDates). 앱은 라운딩 날의 평일/주말에 맞는 기준일을 쓴다.
+// 날짜: 2주 뒤부터 5개월까지 달마다 첫 수요일·토요일(기준일 10개, tools/golf/gora.mjs horizonDates).
+//   하루에 다 부르면 시간이 5배 걸려서, 매일 가장 가까운 2개 + 돌아가며 2개를 새로 받고 나머지는 지난 값을 그대로 둔다(5일에 한 번씩 모두 새로).
+//   앱은 라운딩 날과 가장 가까운 같은 요일 종류(평일/주말)의 기준일을 쓴다.
 // 실행: node tools/golf/teeprices.mjs [--only=mt-123] [--no-gt]
 import fs from 'node:fs';
-import { refDates } from './gora.mjs';
+import { horizonDates } from './gora.mjs';
 
 const OUT = new URL('../../app/data/golf-teeprices.json', import.meta.url);
 const golf = JSON.parse(fs.readFileSync(new URL('../../app/data/golf.json', import.meta.url), 'utf8'));
@@ -150,14 +152,21 @@ async function golfteeon(dates) {
 const norm = (s) => String(s || '').replace(/\[[^\]]*\]/g, '').replace(/골프\s*코스|골프클럽|골프\s*클럽|컨트리\s*클럽|CC|GC|\s|[·・\-/()]/gi, '').toLowerCase();
 
 async function main() {
-  const dates = refDates();
+  const all = horizonDates();
+  // 오늘 새로 받을 기준일: 가장 가까운 2개 + 나머지에서 날마다 돌아가며 2개
+  const rest = [];
+  for (let i = 2; i < all.length; i += 2) rest.push(all.slice(i, i + 2));
+  const day = Math.floor((Date.now() + 9 * 3600e3) / 864e5);
+  const pick = arg('dates'); // --dates=all 또는 --dates=2027-03-24,2027-03-27 (손으로 한 번에 채울 때)
+  const dates = pick === 'all' ? all : pick ? pick.split(',').filter((d) => all.includes(d)) : [...all.slice(0, 2), ...(rest.length ? rest[day % rest.length] : [])];
   const only = arg('only');
   const list = (golf.courses || []).filter((c) => c.pid && (!only || c.id === only));
   const prev = (() => { try { return JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { return null; } })();
   const offers = new Map(); // id → date → [{src, url, ...}]
   const add = (id, date, o) => { if (!offers.has(id)) offers.set(id, {}); (offers.get(id)[date] ||= []).push(o); };
 
-  console.log(`기준일 ${dates.join(', ')} · 몽키트래블 골프장 ${list.length}곳`);
+  console.log(`기준일 전체 ${all.join(', ')}`);
+  console.log(`오늘 새로 받는 기준일 ${dates.join(', ')} · 몽키트래블 골프장 ${list.length}곳`);
   let done = 0, fail = 0;
   const failed = new Set(); // 응답을 못 받은 골프장·날짜(이것만 지난 값을 이어받는다)
   const queue = list.flatMap((c) => dates.map((d) => [c, d]));
@@ -203,7 +212,7 @@ async function main() {
   }
 
   // 골프장·날짜마다 가장 싼 예약처 한 곳만 남긴다
-  const out = { v: 1, at: new Date().toISOString(), dates, basis: '4인 18홀 1인 가격(원화), 같은 포함 조건끼리 비교', names: { mt: '몽키트래블', gt: '골프티온', gooddrive: '골프장 공식 예약(Good Drive)', softcom: '골프장 공식 예약(SOFTCOM)' }, courses: {} };
+  const out = { v: 1, at: new Date().toISOString(), dates: all, basis: '4인 18홀 1인 가격(원화), 같은 포함 조건끼리 비교', names: { mt: '몽키트래블', gt: '골프티온', gooddrive: '골프장 공식 예약(Good Drive)', softcom: '골프장 공식 예약(SOFTCOM)' }, courses: {} };
   let cheaperElsewhere = 0;
   for (const [id, byDate] of offers) {
     for (const [d, os] of Object.entries(byDate)) {
@@ -215,7 +224,7 @@ async function main() {
       if (best.src !== 'mt') cheaperElsewhere++;
       const bands = mergeBands(os.filter((o) => o.src === best.src && o.key === best.key && (o.plan || '') === (best.plan || ''))
         .map((o) => [o.band, o.from, o.to, o.pp, o.n, o.local ?? null]));
-      (out.courses[id] ||= {})[d] = { src: best.src, url: best.url, pp: best.pp, cur: best.cur || 'KRW', inc: best.inc, plan: best.plan || best.promo || '', bands };
+      (out.courses[id] ||= {})[d] = { at: new Date().toISOString().slice(0, 10), src: best.src, url: best.url, pp: best.pp, cur: best.cur || 'KRW', inc: best.inc, plan: best.plan || best.promo || '', bands };
     }
   }
   const fresh = Object.keys(out.courses).length;
@@ -223,7 +232,11 @@ async function main() {
   // 응답을 못 받은 골프장·날짜만 지난 값(같은 기준일)을 이어받는다. 응답은 받았는데 쓸 만한 가격이 없으면 비운다
   for (const [id, byDate] of Object.entries(prev?.courses || {})) {
     if (only && only !== id) { out.courses[id] = byDate; continue; }
-    for (const [d, v] of Object.entries(byDate)) if (dates.includes(d) && failed.has(`${id}|${d}`) && !out.courses[id]?.[d]) (out.courses[id] ||= {})[d] = v;
+    for (const [d, v] of Object.entries(byDate)) {
+      if (!all.includes(d) || out.courses[id]?.[d]) continue;
+      // 오늘 받지 않은 기준일은 지난 값을 그대로 둔다. 오늘 받은 기준일은 응답을 못 받았을 때만 이어받는다
+      if (!dates.includes(d) || failed.has(`${id}|${d}`)) (out.courses[id] ||= {})[d] = v;
+    }
   }
   fs.writeFileSync(OUT, JSON.stringify(out));
   const n = Object.keys(out.courses).length;

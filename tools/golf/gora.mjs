@@ -38,6 +38,15 @@ export function refDates(now = new Date()) {
   return out.sort();
 }
 
+/** 해외 가격 기준일 전체: 2주 뒤부터 5개월까지 달마다 첫 수요일·토요일(10개).
+ *  2026-12-29 운영자 "해외는 미리 예약을 하는 경우가 많으니까 5개월을 기준으로 잡아서 가져오고" */
+export function horizonDates(now = new Date(), months = 5) {
+  const out = new Set();
+  const step = months > 1 ? (months * 30 - 14) / (months - 1) : 0; // 마지막 기준일이 약 5개월(150일) 뒤가 되게
+  for (let k = 0; k < months; k++) for (const d of refDates(new Date(now.getTime() + Math.round(k * step) * 864e5))) out.add(d);
+  return [...out].sort();
+}
+
 /** 한 골프장 노드 → 그날 요약 [최저가, 바로예약 플랜 수, 요청예약 플랜 수, [[플랜명, 1인 가격, 시간대, 상태, 예약주소, 점심, 카트, 캐디]…싼 3개]] */
 export function summarize(node) {
   const plans = [];

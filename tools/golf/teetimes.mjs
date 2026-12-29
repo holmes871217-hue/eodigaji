@@ -15,11 +15,11 @@ const SOURCES = [
   { id: 'mt-992653204', sys: 'gooddrive', host: 'laemchabanggolf.gooddrive.golf', name: 'Laem Chabang International Country Club', cancel: '' },
   // 판야 인드라: 요금표 https://www.panyagolf.com/rate-en/ (캐디 500฿, 카트 1,000฿/대, 환불 불가, 7일 전까지 1회 변경)
   { id: 'mt-992653132', sys: 'softcom', base: 'https://www.thailandgolfbooking.com/panya/', entry: 'customer-pny.html', code: 'PNYGF', name: 'Panya Indra Golf Club',
-    caddie: 500, cart: 1000, cartUnit: '대', days: 30,
+    caddie: 500, cart: 1000, cartUnit: '대', days: 150,
     cancel: '환불 불가(대회 등 골프장 사정 시 10일 전 안내 후 변경·환불). 티타임 7일 전까지 1회 변경 가능. 티타임 30분 전 도착, 예약 확인서 출력 지참.' },
   // 같은 SOFTCOM 예약 사이트(thailandgolfbooking.com 첫 화면)에 걸린 골프장. 캐디·카트비는 확인 전이라 비워 둔다.
   // Lam Luk Ka(lamlukka/customer-llk.html)는 다른 형식의 새 예약 화면이라 아직 못 붙임
-  { id: 'mt-992654433', sys: 'softcom', base: 'https://thailandgolfbooking.com/gwg/', entry: 'customer-gwg.html', code: 'GWGGF', name: 'Greenwood Golf Club', days: 30, cancel: '' },
+  { id: 'mt-992654433', sys: 'softcom', base: 'https://thailandgolfbooking.com/gwg/', entry: 'customer-gwg.html', code: 'GWGGF', name: 'Greenwood Golf Club', days: 150, cancel: '' },
 ];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -71,7 +71,7 @@ async function gooddrive(src, today) {
   const last = first.day.lastDate || (first.day.dates || []).at(-1) || today;
   const days = {}, stat = {};
   let n = 0;
-  for (let date = today; date <= last && n < 31; date = nextISO(date), n++) {
+  for (let date = today; date <= last && n < (src.days || 150); date = nextISO(date), n++) {
     let day;
     try { day = date === today ? first.day : (await goodDriveDay(src.host, date)).day; } catch (e) { console.log('  건너뜀', e.message); continue; }
     const all = day.slots || [];
@@ -115,7 +115,7 @@ async function softcom(src, today) {
   await get(src.base + action, { method: 'POST', body: new URLSearchParams(form).toString(), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
   const days = {}, stat = {};
   let date = today;
-  for (let i = 0; i < (src.days || 30); i++, date = nextISO(date)) {
+  for (let i = 0; i < (src.days || 150); i++, date = nextISO(date)) {
     const [y, m, d] = date.split('-');
     let html;
     try { html = await get(`${src.base}individualbooking/TeetimesResults2.aspx?show_covid=show&date=${d}/${m}/${y}`); } catch (e) { console.log('  건너뜀', e.message); continue; }

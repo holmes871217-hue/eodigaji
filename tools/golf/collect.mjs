@@ -17,7 +17,9 @@ fs.mkdirSync(DATA, { recursive: true });
 
 // 오늘부터 한 달 뒤 같은 날까지(예: 12/6 → 1/6, 32일치) — 2026-12-06 운영자 "한달 후까지 수집해줘 골프몬도 있었잖아"
 const MONTH_DAYS = (() => { const n = new Date(Date.now() + 9 * 3600e3); const a = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()); return Math.round((Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate()) - a) / 864e5) + 1; })();
-const DAYS = Number(process.env.GOLF_DAYS || MONTH_DAYS); // 티스캐너·골팡·티업엔조이(예전 7일이라 다음 주말부터 골프장이 확 줄었음, 운영자 "국내골프 왜이렇게 적어?")
+// 국내 가격은 두 달 뒤 같은 날까지(2026-12-29 운영자 "국내는 그래도 근처의 일정을 알아보니까 2개월 까지로 해줘")
+const TWO_MONTH_DAYS = (() => { const n = new Date(Date.now() + 9 * 3600e3); const a = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()); return Math.round((Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 2, n.getUTCDate()) - a) / 864e5) + 1; })();
+const DAYS = Number(process.env.GOLF_DAYS || TWO_MONTH_DAYS); // 티스캐너·골팡·티업엔조이(예전 7일이라 다음 주말부터 골프장이 확 줄었음, 운영자 "국내골프 왜이렇게 적어?")
 const GP_MAX_PAGES = Number(process.env.GOLF_GP_PAGES || 8);
 const KAKAO = process.env.KAKAO_REST_KEY || '';
 const FIRECRAWL = process.env.FIRECRAWL_API_KEY || ''; // 골프몬(한국 밖 접속 차단)을 한국 위치로 열 때 쓴다

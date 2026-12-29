@@ -29,8 +29,12 @@ export function teePriceOf(id, round) {
   if (!byDate) return null;
   const dates = Object.keys(byDate).sort();
   if (!dates.length) return null;
+  // 라운딩 날과 가장 가까운 기준일(같은 평일/주말 종류 먼저). 기준일은 5개월까지 달마다 있다(2026-12-29)
   const want = round ? isWeekend(round) : false;
-  const date = dates.find((d) => isWeekend(d) === want) || dates[0];
+  const gap = (d) => (round ? Math.abs(Date.parse(`${d}T00:00:00Z`) - Date.parse(`${round}T00:00:00Z`)) : Date.parse(`${d}T00:00:00Z`));
+  const near = (arr) => arr.reduce((a, b) => (gap(b) < gap(a) ? b : a), arr[0]);
+  const same = dates.filter((d) => isWeekend(d) === want && byDate[d]?.pp > 0);
+  const date = same.length ? near(same) : near(dates);
   const e = byDate[date];
   if (!(e?.pp > 0)) return null;
   return {
