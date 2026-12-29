@@ -12,7 +12,7 @@ import { haversineKm } from './lib.mjs';
 const APP = process.env.RAKUTEN_APP_ID || '';
 const KEY = process.env.RAKUTEN_ACCESS_KEY || '';
 const ORIGIN = process.env.RAKUTEN_ORIGIN || 'https://holmes871217-hue.github.io';
-const MAX_CALLS = Number(process.env.GORA_MAX_CALLS || 900);
+const MAX_CALLS = Number(process.env.GORA_MAX_CALLS || 2500); // 하루 날짜 8개 안팎 × 47개 지역(초당 1번 이하)
 const OUT = new URL('../../app/data/golf-gora.json', import.meta.url);
 const GOLF = new URL('../../app/data/golf.json', import.meta.url);
 const OSM = new URL('./data/courses-osm.json', import.meta.url);
@@ -82,7 +82,16 @@ async function main() {
   const golf = JSON.parse(fs.readFileSync(GOLF, 'utf8'));
   const mt = (golf.courses || []).filter((c) => c.country === '일본' && Number.isFinite(c.lat));
   const osm = fs.existsSync(OSM) ? (JSON.parse(fs.readFileSync(OSM, 'utf8')).countries?.JP?.courses || []) : [];
-  const dates = refDates();
+  // 날짜: 해외 티 가격과 같은 기준일(2주 안쪽 + 5개월까지, horizonDates). 3주 안쪽은 매일, 나머지는 날마다 2개씩 돌아가며 받는다
+  // (2026-12-29 운영자 "해외는 … 5개월을 기준으로", 라쿠텐 GORA 도 같이)
+  const all = horizonDates();
+  const soon = new Date(Date.now() + 9 * 3600e3 + 21 * 864e5).toISOString().slice(0, 10);
+  const far = all.filter((d) => d > soon);
+  const rest = [];
+  for (let i = 0; i < far.length; i += 2) rest.push(far.slice(i, i + 2));
+  const dayNo = Math.floor((Date.now() + 9 * 3600e3) / 864e5);
+  const dates = [...all.filter((d) => d <= soon), ...(rest.length ? rest[dayNo % rest.length] : [])];
+  const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
   const courses = {};
   let calls = 0, errors = 0;
   outer: for (const date of dates) {
@@ -124,9 +133,17 @@ async function main() {
     for (const o of osm) { const d = haversineKm(o, c); if (d < bd) { bd = d; b = o; } }
     if (b) { c.osm = b.id; linkedOsm++; }
   }
+  // 오늘 받지 않은 기준일은 지난 값을 그대로 둔다
+  for (const [id, pc] of Object.entries(prev?.courses || {})) {
+    for (const [d, v] of Object.entries(pc.days || {})) {
+      if (!all.includes(d) || dates.includes(d)) continue;
+      const c = courses[id] ||= { ...pc, days: {} };
+      if (!c.days[d]) c.days[d] = v;
+    }
+  }
   const n = Object.keys(courses).length;
   if (!n) { log(`받은 골프장 없음(호출 ${calls}, 오류 ${errors}) → 이전 파일 유지`); process.exit(errors ? 1 : 0); }
-  fs.writeFileSync(OUT, JSON.stringify({ v: 1, at: new Date().toISOString(), src: '라쿠텐 GORA 공식 API', credit: 'Supported by Rakuten Developers', dates, courses }));
+  fs.writeFileSync(OUT, JSON.stringify({ v: 1, at: new Date().toISOString(), src: '라쿠텐 GORA 공식 API', credit: 'Supported by Rakuten Developers', dates: all, courses }));
   log(`라쿠텐 GORA: 호출 ${calls}번, 오류 ${errors}, 골프장 ${n}곳 (몽키트래블과 같은 곳 ${linkedMt}, 지도 목록과 같은 곳 ${linkedOsm}), 날짜 ${dates.join(', ')}`);
 }
 
