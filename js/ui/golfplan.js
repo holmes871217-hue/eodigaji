@@ -245,7 +245,7 @@ export function computePlan(state, data, modeOverride, { lite = false } = {}) {
     const tp = teeOf(state, data, r, mode, prev?.tee != null ? prev.tee + ROUND_MIN + 60 : null);
     r.tp = tp;
     r.tee = tp.slot ? toMin(tp.slot.t) : null;
-    r.best = tp.perKrw ? null : teePriceOf(r.c.id, r.date); // 공식 티타임이 없으면 가장 싼 예약처 값
+    r.best = tp.perKrw ? null : ((b) => (b && !b.far ? b : null))(teePriceOf(r.c.id, r.date)); // 근처 날짜 가격이 없으면 다른 달 가격을 쓰지 않음. // 공식 티타임이 없으면 가장 싼 예약처 값
     // 시간대를 고르면 그 시간대 값, 안 고르면 가장 싼 시간대 값
     r.band = r.best ? r.best.bands.find((b) => b.band === P.tt[r.key]) || null : null;
     r.unit = tp.perKrw || r.band?.pp || r.best?.pp || r.c.price || 0;
