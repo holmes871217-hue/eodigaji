@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-28T20:35:05.548Z",
+ "observedAt": "2026-12-29T02:54:30.812Z",
  "searchDate": "2027-01-14",
  "airports": {
   "KMI": {
@@ -17,7 +17,7 @@
     "direct": null,
     "dep": "2027-01-14",
     "ret": "2027-01-18",
-    "at": 1798272084126,
+    "at": 1798512867606,
     "url": "https://flight.naver.com/flights/international/ICN-KMI-20270114/KMI-ICN-20270118?adult=1&fareType=Y",
     "samples": [
      {
@@ -54,27 +54,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 381700,
+    "min": 376100,
     "direct": null,
     "dep": "2027-01-14",
     "ret": "2027-01-18",
-    "at": 1798271987735,
+    "at": 1798512758651,
     "url": "https://flight.naver.com/flights/international/ICN-FUK-20270114/FUK-ICN-20270118?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 395200
+      "min": 381500
      },
      {
       "dep": "2027-01-21",
       "ret": "2027-01-25",
-      "min": 381700
+      "min": 376100
      }
     ],
-    "rec": 388500,
-    "lo": 381700,
-    "hi": 395200
+    "rec": 378800,
+    "lo": 376100,
+    "hi": 381500
    }
   },
   "HSG": {
@@ -133,22 +133,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 326500,
+    "min": 294800,
     "direct": null,
-    "dep": "2027-01-21",
-    "ret": "2027-01-25",
-    "at": 1798272094258,
-    "url": "https://flight.naver.com/flights/international/ICN-KKJ-20270121/KKJ-ICN-20270125?adult=1&fareType=Y",
+    "dep": "2027-01-14",
+    "ret": "2027-01-18",
+    "at": 1798512870811,
+    "url": "https://flight.naver.com/flights/international/ICN-KKJ-20270114/KKJ-ICN-20270118?adult=1&fareType=Y",
     "samples": [
      {
-      "dep": "2027-01-21",
-      "ret": "2027-01-25",
-      "min": 326500
+      "dep": "2027-01-14",
+      "ret": "2027-01-18",
+      "min": 294800
      }
     ],
-    "rec": 326500,
-    "lo": 326500,
-    "hi": 326500
+    "rec": 294800,
+    "lo": 294800,
+    "hi": 294800
    }
   },
   "KMJ": {
@@ -665,27 +665,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 650300,
+    "min": 686000,
     "direct": null,
     "dep": "2027-01-14",
     "ret": "2027-01-18",
-    "at": 1798271974542,
+    "at": 1798512753158,
     "url": "https://flight.naver.com/flights/international/ICN-KUL-20270114/KUL-ICN-20270118?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 715800
+      "min": 843900
      },
      {
       "dep": "2027-01-21",
       "ret": "2027-01-25",
-      "min": 650300
+      "min": 686000
      }
     ],
-    "rec": 683100,
-    "lo": 650300,
-    "hi": 715800
+    "rec": 765000,
+    "lo": 686000,
+    "hi": 843900
    }
   },
   "VTE": {
@@ -704,17 +704,17 @@
    },
    "fare": {
     "src": "naver",
-    "min": 670200,
+    "min": 690900,
     "direct": null,
     "dep": "2027-01-14",
     "ret": "2027-01-18",
-    "at": 1798271953355,
+    "at": 1798512731402,
     "url": "https://flight.naver.com/flights/international/ICN-VTE-20270114/VTE-ICN-20270118?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 670200
+      "min": 690900
      },
      {
       "dep": "2027-01-21",
@@ -722,8 +722,8 @@
       "min": 699900
      }
     ],
-    "rec": 685100,
-    "lo": 670200,
+    "rec": 695400,
+    "lo": 690900,
     "hi": 699900
    }
   },
@@ -1749,7 +1749,7 @@
     "direct": null,
     "dep": "2027-01-14",
     "ret": "2027-01-18",
-    "at": 1798271968316,
+    "at": 1798512737264,
     "url": "https://flight.naver.com/flights/international/ICN-HKT-20270114/HKT-ICN-20270118?adult=1&fareType=Y",
     "samples": [
      {
@@ -1784,27 +1784,27 @@
    },
    "fare": {
     "src": "naver",
-    "min": 435600,
+    "min": 408600,
     "direct": null,
     "dep": "2027-01-14",
     "ret": "2027-01-18",
-    "at": 1798271935773,
+    "at": 1798512674685,
     "url": "https://flight.naver.com/flights/international/ICN-SDJ-20270114/SDJ-ICN-20270118?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 624600
+      "min": 444600
      },
      {
       "dep": "2027-01-21",
       "ret": "2027-01-25",
-      "min": 435600
+      "min": 408600
      }
     ],
-    "rec": 435600,
-    "lo": 435600,
-    "hi": 624600
+    "rec": 426600,
+    "lo": 408600,
+    "hi": 444600
    }
   },
   "HKD": {
