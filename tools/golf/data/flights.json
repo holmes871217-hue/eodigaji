@@ -1,6 +1,6 @@
 {
  "source": "네이버 항공권(운영자 네이버 항공권 MCP 서버, 서울) 인천 왕복 최저가. 비행 시간은 구글 항공편 조회값",
- "observedAt": "2026-12-29T07:30:00.605Z",
+ "observedAt": "2026-12-29T09:08:20.664Z",
  "searchDate": "2027-01-14",
  "airports": {
   "KMI": {
@@ -352,27 +352,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 469100,
+    "min": 523500,
     "direct": null,
     "dep": "2027-01-14",
     "ret": "2027-01-18",
-    "at": 1798334352260,
+    "at": 1798535274976,
     "url": "https://flight.naver.com/flights/international/ICN-MYJ-20270114/MYJ-ICN-20270118?adult=1&fareType=Y",
     "samples": [
      {
       "dep": "2027-01-14",
       "ret": "2027-01-18",
-      "min": 522100
-     },
-     {
-      "dep": "2027-01-21",
-      "ret": "2027-01-25",
-      "min": 469100
+      "min": 523500
      }
     ],
-    "rec": 495600,
-    "lo": 469100,
-    "hi": 522100
+    "rec": 523500,
+    "lo": 523500,
+    "hi": 523500
    }
   },
   "CAN": {
@@ -429,27 +424,22 @@
    },
    "fare": {
     "src": "naver",
-    "min": 206100,
+    "min": 231160,
     "direct": null,
-    "dep": "2027-01-14",
-    "ret": "2027-01-18",
-    "at": 1798357861714,
-    "url": "https://flight.naver.com/flights/international/ICN-YNT-20270114/YNT-ICN-20270118?adult=1&fareType=Y",
+    "dep": "2027-01-21",
+    "ret": "2027-01-25",
+    "at": 1798535300663,
+    "url": "https://flight.naver.com/flights/international/ICN-YNT-20270121/YNT-ICN-20270125?adult=1&fareType=Y",
     "samples": [
-     {
-      "dep": "2027-01-14",
-      "ret": "2027-01-18",
-      "min": 206100
-     },
      {
       "dep": "2027-01-21",
       "ret": "2027-01-25",
-      "min": 218900
+      "min": 231160
      }
     ],
-    "rec": 212500,
-    "lo": 206100,
-    "hi": 218900
+    "rec": 231160,
+    "lo": 231160,
+    "hi": 231160
    }
   },
   "XMN": {
