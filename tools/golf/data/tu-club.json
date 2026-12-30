@@ -821,9 +821,21 @@
   "has18": true,
   "has9only": false
  },
+ "788": {
+  "at": 1798598995475,
+  "photo": "https://file.teeupnjoy.com/uploads/club/club_20261203094917804788.jpg",
+  "has18": true,
+  "has9only": false
+ },
  "790": {
   "at": 1797548992388,
   "photo": "https://file.teeupnjoy.com/uploads/club/club_20261216103711948790.jpg",
+  "has18": true,
+  "has9only": false
+ },
+ "791": {
+  "at": 1798598995475,
+  "photo": "https://file.teeupnjoy.com/uploads/club/club_20261217030534325791.jpg",
   "has18": true,
   "has9only": false
  },
@@ -836,6 +848,12 @@
  "793": {
   "at": 1797906543575,
   "photo": "https://file.teeupnjoy.com/uploads/club/club_20261222120000000793.jpg",
+  "has18": true,
+  "has9only": false
+ },
+ "795": {
+  "at": 1798598995475,
+  "photo": "https://file.teeupnjoy.com/uploads/club/cms_club_dd95b7ff-028d-47fe-b85a-868be5bbf22f.jpg",
   "has18": true,
   "has9only": false
  }
