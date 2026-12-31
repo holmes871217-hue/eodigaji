@@ -209,7 +209,7 @@
    "longitude": "100.1094580",
    "grade": 5,
    "reviewRatingAvg": "4.9",
-   "reviewCount": 1225,
+   "reviewCount": 1226,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 65km  (75분)",
    "mainImg": "https://product.monkeytravel.com/1076735660/762d68a4b5dfabb70de15b216e55d1e9.png_2.jpg",
    "lowPrice": "218470",
@@ -301,7 +301,7 @@
    "longitude": "99.2604554",
    "grade": 4.5,
    "reviewRatingAvg": "4.5",
-   "reviewCount": 1013,
+   "reviewCount": 1014,
    "displayDistanceStringSimple": "님만해민 에서 45km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992654608/4e7014defd861307af95c7e8838fce3d.jpg_2.jpg",
    "lowPrice": "123540",
@@ -425,7 +425,7 @@
    "longitude": "98.9581597",
    "grade": 4.5,
    "reviewRatingAvg": "4.3",
-   "reviewCount": 1466,
+   "reviewCount": 1469,
    "displayDistanceStringSimple": "님만해민 에서 25km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076747486/c2ccb7599b99451a5da11c984f4ac20e.jpg_2.jpg",
    "lowPrice": "41180",
@@ -610,7 +610,7 @@
    "longitude": "99.0868218",
    "grade": 4,
    "reviewRatingAvg": "4.1",
-   "reviewCount": 949,
+   "reviewCount": 951,
    "displayDistanceStringSimple": "님만해민 에서 25km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076736802/247c67f8ff36a3e67184bab9eb56f3a0.jpeg_2.jpg",
    "lowPrice": "76183",
@@ -709,6 +709,36 @@
    "lowPriceCurrency": "KRW"
   },
   {
+   "product_id": 992654570,
+   "productName": "더 로얄 젬스 골프 앤 컨트리 클럽(살라야)",
+   "menuJson": [
+    {
+     "m1": "golf",
+     "m2": "golf",
+     "m3": "bangkok"
+    },
+    {
+     "m1": "golf",
+     "m2": "golf",
+     "m3": "central-region"
+    }
+   ],
+   "region": {
+    "country": "태국",
+    "city": "방콕",
+    "city_id": "1"
+   },
+   "latitude": "13.8232151",
+   "longitude": "100.3064471",
+   "grade": 4,
+   "reviewRatingAvg": "4.3",
+   "reviewCount": 228,
+   "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 44km  (57분)",
+   "mainImg": "https://product.monkeytravel.com/992654570/51637c1aabf0e19cff613d6719d4409a.png_2.jpg",
+   "lowPrice": "119422",
+   "lowPriceCurrency": "KRW"
+  },
+  {
    "product_id": 992654497,
    "productName": "더 로얄 치앙마이 골프 리조트",
    "menuJson": [
@@ -764,7 +794,7 @@
    "longitude": "100.9525859",
    "grade": 4,
    "reviewRatingAvg": "4.5",
-   "reviewCount": 3332,
+   "reviewCount": 3333,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992653209/41773655116d260791cfd269a5504d48.jpg_2.jpg",
    "lowPrice": "84419",
@@ -857,7 +887,7 @@
    "longitude": "100.7309184",
    "grade": 4,
    "reviewRatingAvg": "4.1",
-   "reviewCount": 392,
+   "reviewCount": 393,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 38km  (44분)",
    "mainImg": "https://product.monkeytravel.com/992653096/1/20260504/c0a59defaeeffdc7bb1276f93f3492e0.jpg_2.jpg",
    "lowPrice": "111186",
@@ -886,36 +916,6 @@
    "displayDistanceStringSimple": "카오야이 에서 151km  (150분)",
    "mainImg": "https://product.monkeytravel.com/1076864158/1/20260316/9a8bc5983439093ad6209044e743137e.jpg_2.jpg",
    "lowPrice": "41180",
-   "lowPriceCurrency": "KRW"
-  },
-  {
-   "product_id": 992654570,
-   "productName": "더 로얄 젬스 골프 앤 컨트리 클럽(살라야)",
-   "menuJson": [
-    {
-     "m1": "golf",
-     "m2": "golf",
-     "m3": "bangkok"
-    },
-    {
-     "m1": "golf",
-     "m2": "golf",
-     "m3": "central-region"
-    }
-   ],
-   "region": {
-    "country": "태국",
-    "city": "방콕",
-    "city_id": "1"
-   },
-   "latitude": "13.8232151",
-   "longitude": "100.3064471",
-   "grade": 4,
-   "reviewRatingAvg": "4.3",
-   "reviewCount": 228,
-   "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 44km  (57분)",
-   "mainImg": "https://product.monkeytravel.com/992654570/51637c1aabf0e19cff613d6719d4409a.png_2.jpg",
-   "lowPrice": "119422",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1033,7 +1033,7 @@
    "longitude": "101.0396659",
    "grade": 3.5,
    "reviewRatingAvg": "4.3",
-   "reviewCount": 978,
+   "reviewCount": 980,
    "displayDistanceStringSimple": "파타야 중부 에서 50km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992653203/1/20261127/4b2bd1b8b53458d1510cc455ac45f352.jpg_2.jpg",
    "lowPrice": "55593",
@@ -1492,7 +1492,7 @@
    "longitude": "99.0848941",
    "grade": 3.5,
    "reviewRatingAvg": "4.2",
-   "reviewCount": 570,
+   "reviewCount": 571,
    "displayDistanceStringSimple": "님만해민 에서 29km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076783288/1/20260924/fcb9bdf4845cc365d2781b6f407d990c.jpg_2.jpg",
    "lowPrice": "92655",
@@ -1704,7 +1704,7 @@
    "longitude": "101.1448360",
    "grade": 4,
    "reviewRatingAvg": "4.5",
-   "reviewCount": 1080,
+   "reviewCount": 1081,
    "displayDistanceStringSimple": "시라차 에서 50km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992654501/ad46655c8e345f46f98c9bc66d2f2e2b.jpg_2.jpg",
    "lowPrice": "80301",
@@ -1885,7 +1885,7 @@
    "longitude": "100.6875106",
    "grade": 4,
    "reviewRatingAvg": "4.3",
-   "reviewCount": 998,
+   "reviewCount": 1000,
    "displayDistanceStringSimple": "짜오프라야강변 에서 30km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992653132/bfebe78df99296c528d11aef2112219d.jpg_2.jpg",
    "lowPrice": "82360",
@@ -2300,7 +2300,7 @@
    "longitude": "100.6742932",
    "grade": 5,
    "reviewRatingAvg": "4.6",
-   "reviewCount": 275,
+   "reviewCount": 277,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 25km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992653130/3b528633fdbefaac6274b63e11768211.jpg_2.jpg",
    "lowPrice": "207959",
@@ -2449,7 +2449,7 @@
    "longitude": "100.8083320",
    "grade": 3.5,
    "reviewRatingAvg": "4.4",
-   "reviewCount": 220,
+   "reviewCount": 221,
    "displayDistanceStringSimple": "수완나품 공항주변 에서 16km  (15분)",
    "mainImg": "https://product.monkeytravel.com/992653170/579a9c0e34a2e99a404d3fb84e0d63f3.jpg_2.jpg",
    "lowPrice": "107068",
@@ -2734,7 +2734,7 @@
    "longitude": "100.0178650",
    "grade": 3.5,
    "reviewRatingAvg": "4.4",
-   "reviewCount": 104,
+   "reviewCount": 105,
    "displayDistanceStringSimple": "짜오프라야강변 에서 80km  (90분)",
    "mainImg": "https://product.monkeytravel.com/992654646/20a544a4218bf301eec2f99558f2f577.jpg_2.jpg",
    "lowPrice": "92655",
@@ -3169,7 +3169,7 @@
    "longitude": "100.1881698",
    "grade": 3.5,
    "reviewRatingAvg": "4.4",
-   "reviewCount": 35,
+   "reviewCount": 36,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076864957/1/20260114/3660a29540905bd5ad1fbd609e0575f8.jpg_2.jpg",
    "lowPrice": "98832",
@@ -5037,7 +5037,7 @@
    "longitude": "100.5018000",
    "grade": 3,
    "reviewRatingAvg": "4.1",
-   "reviewCount": 27,
+   "reviewCount": 28,
    "displayDistanceStringSimple": "앙헬레스 클락 국제 공항 에서 11.5km  (20분)",
    "mainImg": "https://product.monkeytravel.com/2000001211/1/20250701/07f271c128afa76b98e41a7bb1315839.webp_2.jpg",
    "lowPrice": "103005",
@@ -5089,7 +5089,7 @@
    "longitude": "120.4872510",
    "grade": 4,
    "reviewRatingAvg": "4.3",
-   "reviewCount": 21,
+   "reviewCount": 22,
    "displayDistanceStringSimple": "앙헬레스 클락 국제 공항 에서 14.9km  (23분)",
    "mainImg": "https://product.monkeytravel.com/2000001213/1/20250701/2bdf594e1a52ef9435e0db6c594de5fe.webp_2.jpg",
    "lowPrice": "112161",
@@ -5141,7 +5141,7 @@
    "longitude": "123.9675486",
    "grade": 3,
    "reviewRatingAvg": "3.3",
-   "reviewCount": 81,
+   "reviewCount": 82,
    "displayDistanceStringSimple": "막탄-세부  에서 4.8km  (15분)",
    "mainImg": "https://product.monkeytravel.com/1076866242/7b9767bef396fcd0848cf8971c3ab1db.jpg_2.jpg",
    "lowPrice": "70959",
@@ -5582,7 +5582,7 @@
    "longitude": "120.4899442",
    "grade": 4.5,
    "reviewRatingAvg": "4.6",
-   "reviewCount": 13,
+   "reviewCount": 14,
    "displayDistanceStringSimple": "클락/앙헬레스 에서 20km  (30분)",
    "mainImg": "https://product.monkeytravel.com/11462835619/1/20260207/9899e494991efdb236ff4cf2874fb5b7.png_2.jpg",
    "lowPrice": "0",
@@ -6028,7 +6028,7 @@
    "reviewCount": 60,
    "displayDistanceStringSimple": "하롱 시내 에서 8.6km  (20분)",
    "mainImg": "https://product.monkeytravel.com/1076786609/41ea8a623043f11132538c2fd77994a2.jpg_2.jpg",
-   "lowPrice": "150592",
+   "lowPrice": "145015",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -6051,7 +6051,7 @@
    "longitude": "108.4123484",
    "grade": 5,
    "reviewRatingAvg": "4.6",
-   "reviewCount": 954,
+   "reviewCount": 955,
    "displayDistanceStringSimple": "다낭시내 에서 41km  (60분)",
    "mainImg": "https://product.monkeytravel.com/1076778612/1/20261223/3868ab5dca4ac56fe5389ced4841a491.png_2.jpg",
    "lowPrice": "186846",
@@ -6155,7 +6155,7 @@
    "longitude": "106.6499197",
    "grade": 4,
    "reviewRatingAvg": "4.6",
-   "reviewCount": 958,
+   "reviewCount": 959,
    "displayDistanceStringSimple": "1군 에서 14km  (60분)",
    "mainImg": "https://product.monkeytravel.com/1076764997/1/20261223/2801f6c621bb2bd0829d96c472b6053d.jpg_2.jpg",
    "lowPrice": "142226",
@@ -6570,7 +6570,7 @@
    "longitude": "108.0491866",
    "grade": 5,
    "reviewRatingAvg": "4.6",
-   "reviewCount": 785,
+   "reviewCount": 786,
    "displayDistanceStringSimple": "다낭시내 에서 24km  (35분)",
    "mainImg": "https://product.monkeytravel.com/1076765210/1/20261223/a133cf5ea9ead6b9f0be77af27a54529.png_2.jpg",
    "lowPrice": "206367",
@@ -6752,7 +6752,7 @@
    "longitude": "105.7223550",
    "grade": 4,
    "reviewRatingAvg": "4.1",
-   "reviewCount": 163,
+   "reviewCount": 164,
    "displayDistanceStringSimple": "하노이 시내 에서 41km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076765236/a1c122d13ac534785cf83a6fa4f9da7a.jpg_2.jpg",
    "lowPrice": "94259",
@@ -6804,7 +6804,7 @@
    "longitude": "107.7852419",
    "grade": 5,
    "reviewRatingAvg": "4.1",
-   "reviewCount": "21",
+   "reviewCount": 21,
    "displayDistanceStringSimple": "다낭시내 에서 91km  (120분)",
    "mainImg": "https://product.monkeytravel.com/1076868469/3913727f9120015ceca628fb5949912d.jpg_2.jpg",
    "lowPrice": "92028",
@@ -7037,7 +7037,7 @@
    "longitude": "103.8536578",
    "grade": 5,
    "reviewRatingAvg": "4.6",
-   "reviewCount": "196",
+   "reviewCount": 197,
    "displayDistanceStringSimple": "북부 에서 15km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076772428/361b692d94b06fdd4704fc277df9c0f6.jpeg_2.jpg",
    "lowPrice": "188519",
@@ -7221,7 +7221,7 @@
    "reviewCount": 23,
    "displayDistanceStringSimple": "1군 에서 50km  (90분)",
    "mainImg": "https://product.monkeytravel.com/1076869339/cfd2db8866ce2de586ec38f24e647e88.jpg_2.jpg",
-   "lowPrice": "103183",
+   "lowPrice": "92028",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7247,7 +7247,7 @@
    "reviewCount": 15,
    "displayDistanceStringSimple": "하노이 시내 에서 64km  (115분)",
    "mainImg": "https://product.monkeytravel.com/1076867265/4cf97183c656fc97bd8d7888ec1982a5.jpg_2.jpg",
-   "lowPrice": "117127",
+   "lowPrice": "108761",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7299,7 +7299,7 @@
    "reviewCount": 11,
    "displayDistanceStringSimple": "붕따우 시내 에서 39km  (50분)",
    "mainImg": "https://product.monkeytravel.com/1076864252/c0d54f1913167e57aafc780c9ba9905d.jpg_2.jpg",
-   "lowPrice": "117127",
+   "lowPrice": "126609",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7325,7 +7325,7 @@
    "reviewCount": 20,
    "displayDistanceStringSimple": "하이퐁 시내 에서 25km  (39분)",
    "mainImg": "https://product.monkeytravel.com/1076866782/dfee5d88c6d4973d112577c790ba2725.jpg_2.jpg",
-   "lowPrice": "111550",
+   "lowPrice": "108761",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7373,8 +7373,8 @@
    "latitude": "20.2239890",
    "longitude": "105.7894003",
    "grade": 4,
-   "reviewRatingAvg": "4.5",
-   "reviewCount": 13,
+   "reviewRatingAvg": "4.7",
+   "reviewCount": 14,
    "displayDistanceStringSimple": "하노이 시내 에서 128km  (137분)",
    "mainImg": "https://product.monkeytravel.com/1076837683/aab10f16e1c54afa0435a96da62c30d9.jpg_2.jpg",
    "lowPrice": "69718",
@@ -7426,7 +7426,7 @@
    "longitude": "109.2786837",
    "grade": 5,
    "reviewRatingAvg": "4.7",
-   "reviewCount": "15",
+   "reviewCount": 15,
    "displayDistanceStringSimple": "꾸이년 시내 에서 19km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076844292/578785265e9c7814f68bd7d12b569654.jpg_2.jpg",
    "lowPrice": "117127",
@@ -7452,7 +7452,7 @@
    "longitude": "105.8181923",
    "grade": 4,
    "reviewRatingAvg": "4.2",
-   "reviewCount": 18,
+   "reviewCount": 19,
    "displayDistanceStringSimple": "하노이 시내 에서 67km  (100분)",
    "mainImg": "https://product.monkeytravel.com/1076837680/7123e9a6eb06948c3f7a8f2e3b7a1e76.jpg_2.jpg",
    "lowPrice": "89240",
@@ -7481,7 +7481,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "하노이 시내 에서 100km  (130분)",
    "mainImg": "https://product.monkeytravel.com/1076871010/0d9340f273ddfc756ecd4649db4c1028.jpg_2.jpg",
-   "lowPrice": "97606",
+   "lowPrice": "81152",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7582,7 +7582,7 @@
    "longitude": "105.9663805",
    "grade": 4.5,
    "reviewRatingAvg": "4.1",
-   "reviewCount": 14,
+   "reviewCount": 15,
    "displayDistanceStringSimple": "하노이 시내 에서 113km  (120분)",
    "mainImg": "https://product.monkeytravel.com/1076865060/96774ac10be3a3a8ba773d4aa9f9e260.jpg_2.jpg",
    "lowPrice": "119916",
@@ -7611,7 +7611,7 @@
    "reviewCount": 2,
    "displayDistanceStringSimple": "하롱베이오른쪽 에서 151km  (135분)",
    "mainImg": "https://product.monkeytravel.com/1076866462/32d8a0e8c64062a2d8cbd7f50df63ed9.jpg_2.jpg",
-   "lowPrice": "100395",
+   "lowPrice": "83662",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -7766,7 +7766,7 @@
    "reviewCount": 7,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076870472/baa37cc24f962eceba2a4516a7a572cf.png_2.jpg",
-   "lowPrice": "133860",
+   "lowPrice": "125493",
    "lowPriceCurrency": "KRW"
   }
  ],
@@ -11296,15 +11296,13 @@
    "menuJson": [
     {
      "m1": "golf",
-     "m2": "chubu",
-     "m3": "nagano"
+     "m2": "narita-haneda"
     }
    ],
    "region": {
     "country": "일본",
-    "city": "츄부 지역(나고야 근교)",
-    "city_id": "625",
-    "town": "나가노"
+    "city": "도쿄",
+    "city_id": "609"
    },
    "latitude": "36.2056120",
    "longitude": "138.3254990",
@@ -11322,15 +11320,13 @@
    "menuJson": [
     {
      "m1": "golf",
-     "m2": "chubu",
-     "m3": "nagano"
+     "m2": "narita-haneda"
     }
    ],
    "region": {
     "country": "일본",
-    "city": "츄부 지역(나고야 근교)",
-    "city_id": "625",
-    "town": "나가노"
+    "city": "도쿄",
+    "city_id": "609"
    },
    "latitude": "36.3360615",
    "longitude": "138.6329801",
@@ -11348,15 +11344,13 @@
    "menuJson": [
     {
      "m1": "golf",
-     "m2": "chubu",
-     "m3": "nagano"
+     "m2": "narita-haneda"
     }
    ],
    "region": {
     "country": "일본",
-    "city": "츄부 지역(나고야 근교)",
-    "city_id": "625",
-    "town": "나가노"
+    "city": "도쿄",
+    "city_id": "609"
    },
    "latitude": "36.3090477",
    "longitude": "138.6304086",
@@ -11374,15 +11368,13 @@
    "menuJson": [
     {
      "m1": "golf",
-     "m2": "chubu",
-     "m3": "nagano"
+     "m2": "narita-haneda"
     }
    ],
    "region": {
     "country": "일본",
-    "city": "츄부 지역(나고야 근교)",
-    "city_id": "625",
-    "town": "나가노"
+    "city": "도쿄",
+    "city_id": "609"
    },
    "latitude": "36.3123703",
    "longitude": "138.6319916",
@@ -11451,15 +11443,13 @@
    "menuJson": [
     {
      "m1": "golf",
-     "m2": "chubu",
-     "m3": "nagano"
+     "m2": "narita-haneda"
     }
    ],
    "region": {
     "country": "일본",
-    "city": "츄부 지역(나고야 근교)",
-    "city_id": "625",
-    "town": "나가노"
+    "city": "도쿄",
+    "city_id": "609"
    },
    "latitude": "36.3182448",
    "longitude": "138.6063910",
@@ -15725,15 +15715,13 @@
    "menuJson": [
     {
      "m1": "golf",
-     "m2": "chubu",
-     "m3": "nagano"
+     "m2": "narita-haneda"
     }
    ],
    "region": {
     "country": "일본",
-    "city": "츄부 지역(나고야 근교)",
-    "city_id": "625",
-    "town": "나가노"
+    "city": "도쿄",
+    "city_id": "609"
    },
    "latitude": "36.3366950",
    "longitude": "138.6306220",
@@ -15777,15 +15765,13 @@
    "menuJson": [
     {
      "m1": "golf",
-     "m2": "chubu",
-     "m3": "nagano"
+     "m2": "narita-haneda"
     }
    ],
    "region": {
     "country": "일본",
-    "city": "츄부 지역(나고야 근교)",
-    "city_id": "625",
-    "town": "나가노"
+    "city": "도쿄",
+    "city_id": "609"
    },
    "latitude": "36.3026537",
    "longitude": "138.6446205",
