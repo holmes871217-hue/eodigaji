@@ -744,7 +744,69 @@
   "39.0,121.8": "2026-12-14",
   "38.9,121.5": "2026-12-14",
   "39.3,121.4": "2026-12-14",
-  "31.6,121.2": "2026-12-14"
+  "31.6,121.2": "2026-12-14",
+  "32.4,130.3": "2027-01-01",
+  "32.3,130.3": "2027-01-01",
+  "32.2,130.2": "2027-01-01",
+  "32.1,130.2": "2027-01-01",
+  "32.4,130.4": "2027-01-01",
+  "32.3,130.2": "2027-01-01",
+  "42.9,142.5": "2027-01-01",
+  "34.7,134.8": "2027-01-01",
+  "42.8,141.2": "2027-01-01",
+  "43.0,141.6": "2027-01-01",
+  "42.9,142.3": "2027-01-01",
+  "42.6,141.4": "2027-01-01",
+  "42.7,141.6": "2027-01-01",
+  "42.9,141.5": "2027-01-01",
+  "42.8,141.7": "2027-01-01",
+  "42.8,141.8": "2027-01-01",
+  "42.8,141.6": "2027-01-01",
+  "43.0,141.8": "2027-01-01",
+  "43.0,141.4": "2027-01-01",
+  "43.0,141.3": "2027-01-01",
+  "42.8,141.3": "2027-01-01",
+  "34.3,132.6": "2027-01-01",
+  "42.9,141.6": "2027-01-01",
+  "33.4,131.0": "2027-01-01",
+  "33.4,131.1": "2027-01-01",
+  "32.2,130.1": "2027-01-01",
+  "32.4,130.2": "2027-01-01",
+  "32.2,130.4": "2027-01-01",
+  "42.7,141.5": "2027-01-01",
+  "42.9,141.7": "2027-01-01",
+  "42.7,141.2": "2027-01-01",
+  "42.7,141.7": "2027-01-01",
+  "34.0,132.7": "2027-01-01",
+  "34.3,134.6": "2027-01-01",
+  "34.2,134.9": "2027-01-01",
+  "34.2,134.8": "2027-01-01",
+  "34.3,134.9": "2027-01-01",
+  "34.3,134.7": "2027-01-01",
+  "23.5,113.2": "2027-01-01",
+  "23.3,113.5": "2027-01-01",
+  "23.3,113.2": "2027-01-01",
+  "23.2,113.4": "2027-01-01",
+  "23.3,113.1": "2027-01-01",
+  "23.4,113.2": "2027-01-01",
+  "24.1,113.5": "2027-01-01",
+  "23.2,113.0": "2027-01-01",
+  "20.7,109.8": "2027-01-01",
+  "24.6,113.1": "2027-01-01",
+  "30.0,119.3": "2027-01-01",
+  "23.1,113.0": "2027-01-01",
+  "23.2,113.1": "2027-01-01",
+  "23.4,113.4": "2027-01-01",
+  "23.4,113.0": "2027-01-01",
+  "23.2,113.3": "2027-01-01",
+  "23.4,112.3": "2027-01-01",
+  "30.7,120.4": "2027-01-01",
+  "30.6,120.2": "2027-01-01",
+  "30.4,120.1": "2027-01-01",
+  "30.4,120.0": "2027-01-01",
+  "23.2,113.2": "2027-01-01",
+  "23.3,113.3": "2027-01-01",
+  "23.5,113.5": "2027-01-01"
  },
  "hotels": {
   "ChIJIQNLA7m0AjERqH8sHvvqADc": {
@@ -14513,7 +14575,7 @@
    "lat": 32.5011277,
    "lng": 130.6111522,
    "r": 4.3,
-   "c": 389,
+   "c": 390,
    "u": "https://maps.google.com/?cid=6855510621872768403&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "4-1 Yūbachō, Yatsushiro"
   },
@@ -14549,7 +14611,7 @@
    "lat": 32.431713,
    "lng": 130.573277,
    "r": 4.2,
-   "c": 377,
+   "c": 381,
    "u": "https://maps.google.com/?cid=11252634224868733102&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "379 Hinagunaka Nishimachi, Yatsushiro"
   },
@@ -14639,7 +14701,7 @@
    "lat": 32.2337614,
    "lng": 130.4167722,
    "r": 4.2,
-   "c": 766,
+   "c": 783,
    "u": "https://maps.google.com/?cid=13476277348770887440&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "1213 Ōsako, Minamata"
   },
@@ -14666,7 +14728,7 @@
    "lat": 32.0562834,
    "lng": 130.6056298,
    "r": 4.3,
-   "c": 76,
+   "c": 78,
    "u": "https://maps.google.com/?cid=9844259531281676755&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "687-1 Ōkuchisato, Isa"
   },
@@ -15566,7 +15628,7 @@
    "lat": 34.6317605,
    "lng": 135.0387774,
    "r": 4,
-   "c": 3028,
+   "c": 3060,
    "u": "https://maps.google.com/?cid=15151537399542689736&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "18-11 Higashimaikochō, Tarumi-ku, Kobe"
   },
@@ -18608,7 +18670,7 @@
    "lat": 42.6278114,
    "lng": 141.0267791,
    "r": 4,
-   "c": 2255,
+   "c": 2275,
    "u": "https://maps.google.com/?cid=2556445626667082844&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "300-7 Ōtakiku Kitayuzawaonsenchō, Date"
   },
@@ -18617,7 +18679,7 @@
    "lat": 42.6242446,
    "lng": 141.02563469999998,
    "r": 4.3,
-   "c": 2257,
+   "c": 2279,
    "u": "https://maps.google.com/?cid=12253134033201731717&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "300-2 Ōtakiku Kitayuzawaonsenchō, Date"
   },
@@ -18634,8 +18696,8 @@
    "n": "호시노 리조트 카이 포로토",
    "lat": 42.5601463,
    "lng": 141.3618455,
-   "r": 4.2,
-   "c": 661,
+   "r": 4.3,
+   "c": 686,
    "u": "https://maps.google.com/?cid=5949770878943695116&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "1-chōme-2-1018-94 Wakakusachō, Shiraoi"
   },
@@ -18653,7 +18715,7 @@
    "lat": 42.621328399999996,
    "lng": 141.0217302,
    "r": 4,
-   "c": 1360,
+   "c": 1377,
    "u": "https://maps.google.com/?cid=9740441092678865508&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Date, Ōtakiku Kitayuzawaonsenchō, ３４−33-3"
   },
@@ -19499,7 +19561,7 @@
    "lat": 42.9977832,
    "lng": 141.7768451,
    "r": 4.1,
-   "c": 2849,
+   "c": 2860,
    "u": "https://maps.google.com/?cid=11325810694727102082&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "122 Fushimi, Yuni"
   },
@@ -19508,7 +19570,7 @@
    "lat": 43.0027083,
    "lng": 141.7246908,
    "r": 4,
-   "c": 2306,
+   "c": 2322,
    "u": "https://maps.google.com/?cid=6796567901616567481&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "6 Senkita-4番地 Higashi, Naganuma"
   },
@@ -19535,7 +19597,7 @@
    "lat": 42.949066099999996,
    "lng": 141.7151463,
    "r": 4.5,
-   "c": 169,
+   "c": 170,
    "u": "https://maps.google.com/?cid=9008281040710555923&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "7, 10 Senminami Higashi, Naganuma"
   },
@@ -19580,7 +19642,7 @@
    "lat": 42.7802356,
    "lng": 141.310632,
    "r": 4.2,
-   "c": 2964,
+   "c": 2981,
    "u": "https://maps.google.com/?cid=11087407262865102433&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Chitose, Horobinai, 7 7番地"
   },
@@ -19589,7 +19651,7 @@
    "lat": 42.7739671,
    "lng": 141.4036734,
    "r": 4.3,
-   "c": 1766,
+   "c": 1782,
    "u": "https://maps.google.com/?cid=1375308123952883133&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "17 Shikotsukoonsen, Chitose"
   },
@@ -19598,7 +19660,7 @@
    "lat": 42.6393189,
    "lng": 141.5997725,
    "r": 4.1,
-   "c": 1562,
+   "c": 1575,
    "u": "https://maps.google.com/?cid=3700164390452031487&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "5-chōme-7-1 Omotemachi, Tomakomai"
   },
@@ -19607,7 +19669,7 @@
    "lat": 42.6338151,
    "lng": 141.5997008,
    "r": 4.1,
-   "c": 1587,
+   "c": 1600,
    "u": "https://maps.google.com/?cid=7449958919484151902&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "2-chōme-1-22 Nishikimachi, Tomakomai"
   },
@@ -19616,7 +19678,7 @@
    "lat": 42.768839,
    "lng": 141.404806,
    "r": 4.1,
-   "c": 866,
+   "c": 872,
    "u": "https://maps.google.com/?cid=639330228482171145&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "番外地 Shikotsukoonsen, Chitose"
   },
@@ -19877,7 +19939,7 @@
    "lat": 43.0633092,
    "lng": 142.6313058,
    "r": 4.1,
-   "c": 6427,
+   "c": 6486,
    "u": "https://maps.google.com/?cid=1654790641032619290&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "시무캇푸무라 나카토마무"
   },
@@ -19886,7 +19948,7 @@
    "lat": 43.0669937,
    "lng": 142.6339569,
    "r": 4.3,
-   "c": 2436,
+   "c": 2461,
    "u": "https://maps.google.com/?cid=10931816958928920366&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "시무캇푸무라 나카토마무"
   },
@@ -19895,7 +19957,7 @@
    "lat": 43.064077499999996,
    "lng": 142.6198823,
    "r": 4.7,
-   "c": 2908,
+   "c": 3015,
    "u": "https://maps.google.com/?cid=1356926652323341112&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "2171-2 Nakatomamu, Shimukappu"
   },
@@ -19904,7 +19966,7 @@
    "lat": 43.0633227,
    "lng": 142.63129229999998,
    "r": 4.2,
-   "c": 130,
+   "c": 134,
    "u": "https://maps.google.com/?cid=3554039651411769529&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "시무캇푸무라 나카토마무"
   },
@@ -19922,7 +19984,7 @@
    "lat": 43.0555927,
    "lng": 142.6234264,
    "r": 4.2,
-   "c": 51,
+   "c": 54,
    "u": "https://maps.google.com/?cid=10498876058581936305&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "2187 Nakatomamu, Shimukappu"
   },
@@ -19976,7 +20038,7 @@
    "lat": 34.720312799999995,
    "lng": 135.0181585,
    "r": 4,
-   "c": 1401,
+   "c": 1416,
    "u": "https://maps.google.com/?cid=254615655349128957&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Kobe, Nishi Ward, Kōjidai, 5-chōme−6番3"
   },
@@ -20885,7 +20947,7 @@
    "lat": 33.256184499999996,
    "lng": 131.0371334,
    "r": 4.1,
-   "c": 463,
+   "c": 478,
    "u": "https://maps.google.com/?cid=14230100633959301506&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "108-1 Amagasemachi Akaiwa, Hita"
   },
@@ -21803,7 +21865,7 @@
    "lat": 42.7748663,
    "lng": 141.4026462,
    "r": 4.2,
-   "c": 789,
+   "c": 795,
    "u": "https://maps.google.com/?cid=9776150555896227579&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "지토세시 시코쓰코온센"
   },
@@ -22901,7 +22963,7 @@
    "lat": 34.5598984,
    "lng": 135.0083326,
    "r": 4.3,
-   "c": 2735,
+   "c": 2750,
    "u": "https://maps.google.com/?cid=1607091232364612847&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Awaji, Yumebutai, ２ 2番地"
   },
@@ -27194,7 +27256,7 @@
    "lat": 33.5972085,
    "lng": 131.1909361,
    "r": 4,
-   "c": 631,
+   "c": 635,
    "u": "https://maps.google.com/?cid=894833981834098025&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "3-12 Higashihonmachi, Nakatsu"
   },
@@ -27203,7 +27265,7 @@
    "lat": 33.5350478,
    "lng": 131.3264561,
    "r": 4,
-   "c": 147,
+   "c": 150,
    "u": "https://maps.google.com/?cid=1409497953070941500&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "144-1 Yokkaichi, Usa"
   },
@@ -27221,7 +27283,7 @@
    "lat": 33.5066142,
    "lng": 131.3302157,
    "r": 4,
-   "c": 53,
+   "c": 55,
    "u": "https://maps.google.com/?cid=3676268493603372633&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "698-1 Shimohaita, Usa"
   },
@@ -27230,7 +27292,7 @@
    "lat": 33.6207874,
    "lng": 131.1242569,
    "r": 4.1,
-   "c": 76,
+   "c": 77,
    "u": "https://maps.google.com/?cid=6661500679089886507&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "1921-1 Hachiya, Buzen"
   },
@@ -29668,8 +29730,8 @@
    "n": "天ノ寂",
    "lat": 32.5257498,
    "lng": 130.4243525,
-   "r": 4.8,
-   "c": 116,
+   "r": 4.7,
+   "c": 117,
    "u": "https://maps.google.com/?cid=9048939070105444959&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "6136-13 Matsushimamachi Aitsu, Kamiamakusa"
   },
@@ -29678,7 +29740,7 @@
    "lat": 32.526274,
    "lng": 130.4241626,
    "r": 4.4,
-   "c": 1012,
+   "c": 1016,
    "u": "https://maps.google.com/?cid=17489456304814583834&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "6136-20 Matsushimamachi Aitsu, Kamiamakusa"
   },
@@ -29687,7 +29749,7 @@
    "lat": 32.5226825,
    "lng": 130.4204341,
    "r": 4.4,
-   "c": 579,
+   "c": 581,
    "u": "https://maps.google.com/?cid=9946862783629767222&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "5984-2 Matsushimamachi Aitsu, Kamiamakusa"
   },
@@ -29822,7 +29884,7 @@
    "lat": 34.3861749,
    "lng": 132.4621291,
    "r": 4.4,
-   "c": 2729,
+   "c": 2778,
    "u": "https://maps.google.com/?cid=3098714976758768787&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "11-12 Fujimichō, Naka Ward, Hiroshima"
   },
@@ -29831,7 +29893,7 @@
    "lat": 34.342739099999996,
    "lng": 132.4640808,
    "r": 4.1,
-   "c": 7019,
+   "c": 7050,
    "u": "https://maps.google.com/?cid=4259427815805802071&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "23-1 Motoujinamachi, Minami Ward, Hiroshima"
   },
@@ -29840,7 +29902,7 @@
    "lat": 34.397438,
    "lng": 132.4573815,
    "r": 4.2,
-   "c": 5567,
+   "c": 5603,
    "u": "https://maps.google.com/?cid=2793274772327511974&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "6-78 Motomachi, Naka Ward, Hiroshima"
   },
@@ -29849,7 +29911,7 @@
    "lat": 34.3953227,
    "lng": 132.472098,
    "r": 4.1,
-   "c": 7499,
+   "c": 7538,
    "u": "https://maps.google.com/?cid=3817660363507370289&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "2-26 Kyōbashichō, Minami Ward, Hiroshima"
   },
@@ -29858,7 +29920,7 @@
    "lat": 34.390445199999995,
    "lng": 132.4569381,
    "r": 4.1,
-   "c": 4468,
+   "c": 4483,
    "u": "https://maps.google.com/?cid=11046349142872237735&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "7-7-20 Nakamachi, Naka Ward, Hiroshima"
   },
@@ -29867,7 +29929,7 @@
    "lat": 34.3894008,
    "lng": 132.4552309,
    "r": 4.2,
-   "c": 1874,
+   "c": 1897,
    "u": "https://maps.google.com/?cid=3852773620326198519&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Hiroshima, Naka Ward, Ōtemachi, 3-chōme−1−1 ＴＨＥ ＫＮＯＴ ＨＩＲＯＳＨＩＭＡ １階"
   },
@@ -29876,7 +29938,7 @@
    "lat": 34.389545999999996,
    "lng": 132.4592915,
    "r": 4.1,
-   "c": 3097,
+   "c": 3110,
    "u": "https://maps.google.com/?cid=5257298685018243840&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "9-12 Nakamachi, Naka Ward, Hiroshima"
   },
@@ -29885,7 +29947,7 @@
    "lat": 34.3961525,
    "lng": 132.4646098,
    "r": 4.4,
-   "c": 1829,
+   "c": 1850,
    "u": "https://maps.google.com/?cid=10032108468975298456&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "5-16 Teppōchō, Naka Ward, Hiroshima"
   },
@@ -29894,7 +29956,7 @@
    "lat": 34.3991328,
    "lng": 132.47546739999999,
    "r": 4.2,
-   "c": 6679,
+   "c": 6711,
    "u": "https://maps.google.com/?cid=2164297971011770743&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "1-5 Matsubarachō, Minami Ward, Hiroshima"
   },
@@ -29903,7 +29965,7 @@
    "lat": 34.3955744,
    "lng": 132.4643456,
    "r": 4.4,
-   "c": 1354,
+   "c": 1375,
    "u": "https://maps.google.com/?cid=16934243330737314260&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "6-15 Teppōchō, Naka Ward, Hiroshima"
   },
@@ -29912,7 +29974,7 @@
    "lat": 34.3917043,
    "lng": 132.4625027,
    "r": 4.2,
-   "c": 1825,
+   "c": 1842,
    "u": "https://maps.google.com/?cid=11196172446231498269&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "2-7 Shintenchi, Naka Ward, Hiroshima"
   },
@@ -29921,7 +29983,7 @@
    "lat": 34.39045670000001,
    "lng": 132.45752389999998,
    "r": 4,
-   "c": 2264,
+   "c": 2276,
    "u": "https://maps.google.com/?cid=3270891312011589875&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "7-7 Nakamachi, Naka Ward, Hiroshima"
   },
@@ -29930,7 +29992,7 @@
    "lat": 34.398019999999995,
    "lng": 132.4779122,
    "r": 4.3,
-   "c": 2816,
+   "c": 2830,
    "u": "https://maps.google.com/?cid=6613574254604478329&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "12-1 Wakakusachō, Higashi Ward, Hiroshima"
   },
@@ -29939,7 +30001,7 @@
    "lat": 34.394952499999995,
    "lng": 132.47664799999998,
    "r": 4.3,
-   "c": 1089,
+   "c": 1096,
    "u": "https://maps.google.com/?cid=9598145011695842804&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "5-2 Enkōbashichō, Minami Ward, Hiroshima"
   },
@@ -29948,7 +30010,7 @@
    "lat": 34.395041899999995,
    "lng": 132.4635908,
    "r": 4.1,
-   "c": 1669,
+   "c": 1685,
    "u": "https://maps.google.com/?cid=16294118784322024507&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "14-1 Hatchōbori, Naka Ward, Hiroshima"
   },
@@ -29957,7 +30019,7 @@
    "lat": 34.387591,
    "lng": 132.4553566,
    "r": 4,
-   "c": 1538,
+   "c": 1543,
    "u": "https://maps.google.com/?cid=16850200211907382242&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "1-chōme-3-20 Kokutaijimachi, Naka Ward, Hiroshima"
   },
@@ -29966,7 +30028,7 @@
    "lat": 34.3889607,
    "lng": 132.4631042,
    "r": 4.4,
-   "c": 594,
+   "c": 597,
    "u": "https://maps.google.com/?cid=16022175124284105031&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "7-10 Nagarekawachō, Naka Ward, Hiroshima"
   },
@@ -29975,7 +30037,7 @@
    "lat": 34.3940658,
    "lng": 132.4725776,
    "r": 4.2,
-   "c": 797,
+   "c": 805,
    "u": "https://maps.google.com/?cid=12971200217189007863&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "10-3 Kyōbashichō, Minami Ward, Hiroshima"
   },
@@ -30380,7 +30442,7 @@
    "lat": 33.4911458,
    "lng": 130.907979,
    "r": 4,
-   "c": 285,
+   "c": 287,
    "u": "https://maps.google.com/?cid=18229088305881362761&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "233-5 Hikosan, Soeda"
   },
@@ -31019,7 +31081,7 @@
    "lat": 23.146281,
    "lng": 113.320612,
    "r": 4.4,
-   "c": 702,
+   "c": 705,
    "u": "https://maps.google.com/?cid=11935389611952074059&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Hilton Guangzhou Tianhe, 215 Lin He Xi Heng Lu, Tian He Qu, Guang Zhou Shi"
   },
@@ -31028,7 +31090,7 @@
    "lat": 23.1326365,
    "lng": 113.3262609,
    "r": 4.5,
-   "c": 313,
+   "c": 316,
    "u": "https://maps.google.com/?cid=6501078415215724415&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "228 Tian He Lu, Tian He Qu, Guang Zhou Shi"
   },
@@ -31037,7 +31099,7 @@
    "lat": 23.132587,
    "lng": 113.32221799999999,
    "r": 4.6,
-   "c": 412,
+   "c": 416,
    "u": "https://maps.google.com/?cid=17034859072739493836&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "광저우 시 톈허 구"
   },
@@ -31046,7 +31108,7 @@
    "lat": 23.1384927,
    "lng": 113.28255039999999,
    "r": 4.4,
-   "c": 1421,
+   "c": 1428,
    "u": "https://maps.google.com/?cid=14525098880739916540&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Crowne Plaza Guangzhou City Centre, 339 Huan Shi Dong Lu, Yue Xiu Qu, Guang Zhou Shi"
   },
@@ -31055,7 +31117,7 @@
    "lat": 23.117792,
    "lng": 113.323427,
    "r": 4.6,
-   "c": 501,
+   "c": 503,
    "u": "https://maps.google.com/?cid=8895320691059189173&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Guangzhou Int'l. Finance Centre, Tian He Qu, Guang Zhou Shi"
   },
@@ -31064,7 +31126,7 @@
    "lat": 23.120690999999997,
    "lng": 113.26933,
    "r": 4.6,
-   "c": 163,
+   "c": 162,
    "u": "https://maps.google.com/?cid=15786563885497235980&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Guangyong Lido Hotel, 182 Bei Jing Lu, Yue Xiu Qu, Guang Zhou Shi"
   },
@@ -31073,7 +31135,7 @@
    "lat": 23.13826,
    "lng": 113.28014730000001,
    "r": 4.2,
-   "c": 800,
+   "c": 815,
    "u": "https://maps.google.com/?cid=2364364227805129153&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Guang Zhou Shi, Yue Xiu Qu, Huan Shi Dong Lu, 326号之一"
   },
@@ -31082,7 +31144,7 @@
    "lat": 23.138415,
    "lng": 113.31581659999999,
    "r": 4.5,
-   "c": 1131,
+   "c": 1175,
    "u": "https://maps.google.com/?cid=4299510610552405965&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Sofitel Guangzhou Sunrich, 988 Guang Zhou Da Dao Zhong, 天河北 Tian He Qu, Guang Zhou Shi"
   },
@@ -31091,7 +31153,7 @@
    "lat": 23.102532999999998,
    "lng": 113.370184,
    "r": 4.5,
-   "c": 703,
+   "c": 708,
    "u": "https://maps.google.com/?cid=11260204722736274017&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Shangri-La Hotel Guangzhou, 1 Hui Zhan Dong Lu, Hai Zhu Qu, Guang Zhou Shi"
   },
@@ -31100,7 +31162,7 @@
    "lat": 23.097852,
    "lng": 113.36007099999999,
    "r": 4.5,
-   "c": 299,
+   "c": 301,
    "u": "https://maps.google.com/?cid=10222622349902651982&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Nan Fung Int'l Conv.&Exhib. Center, 638 Xin Gang Dong Lu, Hai Zhu Qu, Guang Zhou Shi"
   },
@@ -31109,7 +31171,7 @@
    "lat": 23.131667099999998,
    "lng": 113.27124620000001,
    "r": 4.1,
-   "c": 215,
+   "c": 217,
    "u": "https://maps.google.com/?cid=17079641553384316034&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "391 Dong Feng Dong Lu, Yue Xiu Qu, No"
   },
@@ -31127,7 +31189,7 @@
    "lat": 23.137819099999998,
    "lng": 113.28606599999999,
    "r": 4.5,
-   "c": 177,
+   "c": 180,
    "u": "https://maps.google.com/?cid=4053251486238232416&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Guang Zhou Shi, Yue Xiu Qu, 环市东路371-375号"
   },
@@ -31136,7 +31198,7 @@
    "lat": 23.143349399999998,
    "lng": 113.3262623,
    "r": 4.3,
-   "c": 293,
+   "c": 296,
    "u": "https://maps.google.com/?cid=13521597631655416875&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "The Westin Guangzhou, 6 Lin He Zhong Lu, Tian He Qu, Guang Zhou Shi"
   },
@@ -31145,7 +31207,7 @@
    "lat": 23.145176,
    "lng": 113.32628,
    "r": 4.6,
-   "c": 66,
+   "c": 68,
    "u": "https://maps.google.com/?cid=10242584392798521893&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Building B, Tianyu Huayuan II, No.142, Lin He Zhong Lu, Guang Zhou Shi"
   },
@@ -31154,7 +31216,7 @@
    "lat": 23.116601,
    "lng": 113.32699699999999,
    "r": 4.5,
-   "c": 372,
+   "c": 378,
    "u": "https://maps.google.com/?cid=6169806379889771319&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "3 Xing An Lu, Tian He Qu, Guang Zhou Shi"
   },
@@ -31163,7 +31225,7 @@
    "lat": 23.132659999999998,
    "lng": 113.33144,
    "r": 4.7,
-   "c": 178,
+   "c": 183,
    "u": "https://maps.google.com/?cid=17303835757636510023&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "230 Tian He Lu, 天河中心 Tian He Qu, Guang Zhou Shi"
   },
@@ -31172,7 +31234,7 @@
    "lat": 23.139977,
    "lng": 113.26054400000001,
    "r": 4.3,
-   "c": 412,
+   "c": 416,
    "u": "https://maps.google.com/?cid=493190762791655546&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "China Grand Hotel, 122 Liu Hua Lu, Yue Xiu Qu, Guang Zhou Shi"
   },
@@ -31181,7 +31243,7 @@
    "lat": 23.122529,
    "lng": 113.266779,
    "r": 4.5,
-   "c": 120,
+   "c": 125,
    "u": "https://maps.google.com/?cid=758171712056170558&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Belle Trade Center, 81 Xi Hu Lu, Yue Xiu Qu, Guang Zhou Shi"
   },
@@ -31190,7 +31252,7 @@
    "lat": 23.1150035,
    "lng": 113.2677782,
    "r": 4.2,
-   "c": 216,
+   "c": 220,
    "u": "https://maps.google.com/?cid=18132094653181573386&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Overseas Chinese Building, 8 Qiao Guang Lu, Yue Xiu Qu, Guang Zhou Shi"
   },
@@ -31316,7 +31378,7 @@
    "lat": 23.09611,
    "lng": 113.36361199999999,
    "r": 4.5,
-   "c": 167,
+   "c": 168,
    "u": "https://maps.google.com/?cid=2290847701140208215&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "The Westin Hotel Pazhou, 681 Feng Pu Zhong Lu, Hai Zhu Qu, Guang Zhou Shi"
   },
@@ -31874,7 +31936,7 @@
    "lat": 23.031188,
    "lng": 113.1134577,
    "r": 4.4,
-   "c": 233,
+   "c": 237,
    "u": "https://maps.google.com/?cid=6692491996195066685&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "97 Ren Min Lu, 祖庙 Chan Cheng Qu, Fo Shan Shi"
   },
@@ -31883,7 +31945,7 @@
    "lat": 22.986172200000002,
    "lng": 113.1237551,
    "r": 4.3,
-   "c": 123,
+   "c": 125,
    "u": "https://maps.google.com/?cid=6853151365718696524&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "127 Ling Nan Da Dao Bei, Chan Cheng Qu, Fo Shan Shi"
   },
@@ -31901,7 +31963,7 @@
    "lat": 23.025085,
    "lng": 113.109146,
    "r": 4.4,
-   "c": 131,
+   "c": 133,
    "u": "https://maps.google.com/?cid=15515506163661702912&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Fo Shan Shi, Chan Cheng Qu, 汾江中路118号"
   },
@@ -31910,7 +31972,7 @@
    "lat": 23.056715,
    "lng": 113.14800699999999,
    "r": 4.4,
-   "c": 229,
+   "c": 231,
    "u": "https://maps.google.com/?cid=9576674486808146276&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Fo Shan Shi, Nan Hai Qu, 灯湖东路20号"
   },
@@ -31946,7 +32008,7 @@
    "lat": 23.045295,
    "lng": 113.1564138,
    "r": 4.2,
-   "c": 148,
+   "c": 149,
    "u": "https://maps.google.com/?cid=4343194070459171811&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Hilton Garden Inn, 20 Gui Lan Zhong Lu, 桂城街道, Nan Hai Qu, Fo Shan Shi"
   },
@@ -34754,7 +34816,7 @@
    "lat": 30.274640500000004,
    "lng": 120.1573705,
    "r": 4.5,
-   "c": 211,
+   "c": 212,
    "u": "https://maps.google.com/?cid=9912195018721025025&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "Courtyard Marriott Hangzhou Wulin, 28 Hu Shu Nan Lu, Gong Shu Qu, Hang Zhou Shi"
   },
@@ -34763,7 +34825,7 @@
    "lat": 30.274300999999998,
    "lng": 120.157288,
    "r": 4.3,
-   "c": 85,
+   "c": 86,
    "u": "https://maps.google.com/?cid=4382561209869253587&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "28 Hushu South Road,Gongshu District, Hangzhou 310006"
   },
@@ -34781,7 +34843,7 @@
    "lat": 30.272340000000003,
    "lng": 120.1657,
    "r": 4.9,
-   "c": 45,
+   "c": 46,
    "u": "https://maps.google.com/?cid=8157132810423945389&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "493 Zhong Shan Bei Lu, Xia Cheng Qu, Hang Zhou Shi"
   },
@@ -34790,7 +34852,7 @@
    "lat": 30.304957999999996,
    "lng": 120.14086,
    "r": 4.7,
-   "c": 42,
+   "c": 45,
    "u": "https://maps.google.com/?cid=16991440863074466434&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "No.66, Li Shui Lu, Hang Zhou Shi"
   },
@@ -35828,8 +35890,1727 @@
    "c": 76,
    "u": "https://maps.google.com/?cid=7923836894215168055&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
    "loc": "9 Xin Hua Xi Lu, Tai Cang Shi, Su Zhou Shi"
+  },
+  "ChIJ_a801xfuPzURTqxixmnJePw": {
+   "n": "호텔 알레그리아 가든스 아마쿠사",
+   "lat": 32.4729321,
+   "lng": 130.2069673,
+   "r": 4.2,
+   "c": 1111,
+   "u": "https://maps.google.com/?cid=18192512150900223054&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "996 Hondomachi Hirose, Amakusa"
+  },
+  "ChIJfxRm8H53QDUR_mm9aSyj5GI": {
+   "n": "L'isola THE BIRD(リゾラザバード)",
+   "lat": 32.5964232,
+   "lng": 130.4025417,
+   "r": 4.6,
+   "c": 141,
+   "u": "https://maps.google.com/?cid=7125999921554876926&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "5252-44 Ōyanomachikami, Kamiamakusa"
+  },
+  "ChIJn_hGUvfmPzURq2f_gbc84TQ": {
+   "n": "아마쿠사 시모다온천 보요카쿠",
+   "lat": 32.4242527,
+   "lng": 130.00729099999998,
+   "r": 4.1,
+   "c": 639,
+   "u": "https://maps.google.com/?cid=3810393518589831083&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1201 Amakusamachi Shimodakita, Amakusa"
+  },
+  "ChIJjZ-FF1fuPzURC74VTnmrb-o": {
+   "n": "호텔 선로드",
+   "lat": 32.4544796,
+   "lng": 130.1945294,
+   "r": 4,
+   "c": 463,
+   "u": "https://maps.google.com/?cid=16892909264779460107&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1-5 Minamishinmachi, Amakusa"
+  },
+  "ChIJF6lhf_PuPzURLN6M3VaJhCU": {
+   "n": "아마쿠사 산타커밍 호텔",
+   "lat": 32.442406,
+   "lng": 130.20399899999998,
+   "r": 4.1,
+   "c": 303,
+   "u": "https://maps.google.com/?cid=2703436682506329644&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "74-3 Kamebamachi Kamegawa, Amakusa"
+  },
+  "ChIJc7J6xzzcPzURLq51PQkpTcU": {
+   "n": "아마쿠사 종합 교류 시설 아무리",
+   "lat": 32.329558899999995,
+   "lng": 130.0740022,
+   "r": 4,
+   "c": 298,
+   "u": "https://maps.google.com/?cid=14217064718341090862&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "4747-1 Kawauramachi Kawaura, Amakusa"
+  },
+  "ChIJHdXkagm3PzUROBfqE_O-arI": {
+   "n": "HOTEL R9 The Yard 出水",
+   "lat": 32.0822073,
+   "lng": 130.3408417,
+   "r": 4.3,
+   "c": 75,
+   "u": "https://maps.google.com/?cid=12856298037502940984&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "790 Kamichishikichō, Izumi"
+  },
+  "ChIJNSkqsyvvPzURR6CjReNITLA": {
+   "n": "ヒノキノホテル",
+   "lat": 32.460437899999995,
+   "lng": 130.19823,
+   "r": 4.2,
+   "c": 72,
+   "u": "https://maps.google.com/?cid=12703608789868453959&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3709, Imagamashinn-machi, Amakusa"
+  },
+  "ChIJKxKZDx2zPzURMC6xNe1I2YQ": {
+   "n": "시비유노야도 쿠스노키",
+   "lat": 31.974718999999997,
+   "lng": 130.430388,
+   "r": 4.4,
+   "c": 226,
+   "u": "https://maps.google.com/?cid=9572762666597953072&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2162-1 Shibi, Satsuma"
+  },
+  "ChIJH_2njT3NPzUR97OqGFJUzl0": {
+   "n": "napookala beach Resort（ナプーカラビーチリゾート）グランピング",
+   "lat": 32.075874899999995,
+   "lng": 130.20220179999998,
+   "r": 4.7,
+   "c": 172,
+   "u": "https://maps.google.com/?cid=6759432802307585015&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Akune, Wakimoto, 中津原7325"
+  },
+  "ChIJlRdMr169PzURWr0RyZDZkBw": {
+   "n": "츠나기 온천 시키사이",
+   "lat": 32.2324404,
+   "lng": 130.4561352,
+   "r": 4.1,
+   "c": 563,
+   "u": "https://maps.google.com/?cid=2058384245580217690&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "435 Iwaki, Tsunagi"
+  },
+  "ChIJ4wKhiAKzPzURINPmVfUVsm0": {
+   "n": "全室源泉掛け流し温泉付離れの旅館 四季の杜 紫尾庵",
+   "lat": 31.973745599999994,
+   "lng": 130.4306659,
+   "r": 4.7,
+   "c": 135,
+   "u": "https://maps.google.com/?cid=7904404439441003296&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1663 Shibi, Satsuma"
+  },
+  "ChIJ9bBYigKzPzURTvhlMKCO8M8": {
+   "n": "Hatago Shibi-sou",
+   "lat": 31.974161,
+   "lng": 130.4304928,
+   "r": 4.4,
+   "c": 175,
+   "u": "https://maps.google.com/?cid=14983632778919540814&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2168 Shibi, Satsuma"
+  },
+  "ChIJ-wN6Kw27PzURvkxlsiegjE0": {
+   "n": "유노츠루 온천 아사히소",
+   "lat": 32.1484743,
+   "lng": 130.43917629999999,
+   "r": 4.3,
+   "c": 119,
+   "u": "https://maps.google.com/?cid=5588017330017094846&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1559-2 Yude, Minamata"
+  },
+  "ChIJ08ZGIsGPdF8RpnRczgj_IM0": {
+   "n": "호텔 닛쇼",
+   "lat": 42.876945299999996,
+   "lng": 142.4407742,
+   "r": 4.1,
+   "c": 30,
+   "u": "https://maps.google.com/?cid=14781094390316954790&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2-chōme-328-11 Honchōnishi, Hidaka"
+  },
+  "ChIJl1DIDA3gVDURC0qsG89_Ko8": {
+   "n": "호텔 몬토레 히메지",
+   "lat": 34.8273266,
+   "lng": 134.6925827,
+   "r": 4.3,
+   "c": 2834,
+   "u": "https://maps.google.com/?cid=10316198423944776203&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "60 Ekimaechō, Himeji"
+  },
+  "ChIJEXsCTS_hVDURBn1ku35lPgk": {
+   "n": "토요코인 히메지역 신칸센 키타구치",
+   "lat": 34.8291027,
+   "lng": 134.6878927,
+   "r": 4,
+   "c": 826,
+   "u": "https://maps.google.com/?cid=666081389881621766&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "52-2 Nishiekimaechō, Himeji"
+  },
+  "ChIJw8zUBFKdAGARyKzXji-dXII": {
+   "n": "아와지 유메부타이",
+   "lat": 34.560849499999996,
+   "lng": 135.0084363,
+   "r": 4.2,
+   "c": 1778,
+   "u": "https://maps.google.com/?cid=9393555750373534920&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Awaji, Yumebutai, 2番地"
+  },
+  "ChIJgQDAk8LhVDURD5VnUdLuOeM": {
+   "n": "다이와 로이넷 호텔 히메지",
+   "lat": 34.8294363,
+   "lng": 134.6922684,
+   "r": 4.4,
+   "c": 1470,
+   "u": "https://maps.google.com/?cid=16373380507358434575&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "353 Ekimaechō, Himeji"
+  },
+  "ChIJU087FmzgVDURm9MGzntBN0Q": {
+   "n": "리치몬드호텔 히메지",
+   "lat": 34.8241842,
+   "lng": 134.6875,
+   "r": 4.4,
+   "c": 1312,
+   "u": "https://maps.google.com/?cid=4915469518291522459&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2-chōme-7番地 Nounenchō, Himeji"
+  },
+  "ChIJFeH7GwzgVDURYdsWKrGUgTI": {
+   "n": "컴포트 호텔 히메지",
+   "lat": 34.8284662,
+   "lng": 134.6950693,
+   "r": 4,
+   "c": 1083,
+   "u": "https://maps.google.com/?cid=3639353462528334689&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1-chōme-50-3 Hōjōguchi, Himeji"
+  },
+  "ChIJ47AfrUqCAGAROHy_jjtdnsc": {
+   "n": "호텔 세트레 고베 마이코",
+   "lat": 34.6286558,
+   "lng": 135.037197,
+   "r": 4.2,
+   "c": 653,
+   "u": "https://maps.google.com/?cid=14384036770247310392&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "11-1 Kaigandōri, Tarumi-ku, Kobe"
+  },
+  "ChIJ0cls-V3TCl8RxgHC-tZK164": {
+   "n": "조잔케이 유라쿠소안",
+   "lat": 42.967495799999995,
+   "lng": 141.1674438,
+   "r": 4.4,
+   "c": 1166,
+   "u": "https://maps.google.com/?cid=12598620769782727110&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3-chōme-228-1 Jōzankeionsenhigashi, Minami Ward, Sapporo"
+  },
+  "ChIJ90A7cSLSCl8Rgyf2R9uiVV4": {
+   "n": "조잔케이 온센 시카노유 하나모미지",
+   "lat": 42.9660375,
+   "lng": 141.1618483,
+   "r": 4.2,
+   "c": 1616,
+   "u": "https://maps.google.com/?cid=6797518275274483587&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Sapporo, Minami Ward, Jōzankeionsennishi, 3-chōme−32 ホテル鹿の湯"
+  },
+  "ChIJhX1BaCPSCl8R-_R8ADVCTBk": {
+   "n": "Jozankei Tsuruga Resort Spa MORI no UTA",
+   "lat": 42.966422800000004,
+   "lng": 141.1698298,
+   "r": 4.3,
+   "c": 1931,
+   "u": "https://maps.google.com/?cid=1822904744587097339&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3-chōme-192番地 Jōzankeionsenhigashi, Minami Ward, Sapporo"
+  },
+  "ChIJV7UyiyHSCl8Rz2mQ5LxF6g0": {
+   "n": "조잔케이 다이이치 호텔 스이잔테이",
+   "lat": 42.967319599999996,
+   "lng": 141.16183809999998,
+   "r": 4.2,
+   "c": 1438,
+   "u": "https://maps.google.com/?cid=1002690544634194383&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Sapporo, Minami Ward, Jōzankeionsennishi, 3-chōme−105 定山渓第一寶亭留翠山亭 内1階"
+  },
+  "ChIJ40psoxjSCl8RD10nqM1X6A0": {
+   "n": "누쿠모리노 야도 후루카와",
+   "lat": 42.9657336,
+   "lng": 141.16125359999998,
+   "r": 4.4,
+   "c": 1614,
+   "u": "https://maps.google.com/?cid=1002147457890999567&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "4-chōme-353 Jōzankeionsennishi, Minami Ward, Sapporo"
+  },
+  "ChIJ5ZLDP7rTCl8R7-xT0N7PUn4": {
+   "n": "Yumoto KOGANEYU",
+   "lat": 42.968492499999996,
+   "lng": 141.2199153,
+   "r": 4.1,
+   "c": 2542,
+   "u": "https://maps.google.com/?cid=9102566352754044143&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "25 Koganeyu, Minami Ward, Sapporo"
+  },
+  "ChIJ0ewjvhzTCl8R3PWakXuIYfU": {
+   "n": "Grand Blissen Hotel Jozankei",
+   "lat": 42.9636059,
+   "lng": 141.1599052,
+   "r": 4.3,
+   "c": 662,
+   "u": "https://maps.google.com/?cid=17681563676338484700&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "4-chōme-328 Jōzankeionsenhigashi, Minami Ward, Sapporo"
+  },
+  "ChIJxWzciiLSCl8R6vG9U43x-h4": {
+   "n": "쇼게쓰 그랜드 호텔",
+   "lat": 42.9655457,
+   "lng": 141.164856,
+   "r": 4.3,
+   "c": 954,
+   "u": "https://maps.google.com/?cid=2232362154613141994&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3-chōme-239 Jōzankeionsenhigashi, Minami Ward, Sapporo"
+  },
+  "ChIJjXSpv-vNCl8RgrDJGsBN3ng": {
+   "n": "오쿠조잔케이 온천 가마쓰 교엔 (카쇼교엔)",
+   "lat": 42.9418678,
+   "lng": 141.1291656,
+   "r": 4.4,
+   "c": 500,
+   "u": "https://maps.google.com/?cid=8709484216859603074&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "857 Jōzankei, Minami Ward, Sapporo"
+  },
+  "ChIJPc7EviY7dV8R6N237TKT7r4": {
+   "n": "Lake Shikotsu Tsuruga Bessou Ao no Za",
+   "lat": 42.7750177,
+   "lng": 141.40483079999998,
+   "r": 4.4,
+   "c": 224,
+   "u": "https://maps.google.com/?cid=13758095758609341928&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "18番地1 Shikotsukoonsen, Chitose"
+  },
+  "ChIJq8CHViLSCl8R06nDD5SaDuU": {
+   "n": "Chalet Ivy Jozankei",
+   "lat": 42.966419099999996,
+   "lng": 141.1654432,
+   "r": 4.4,
+   "c": 150,
+   "u": "https://maps.google.com/?cid=16505299645069765075&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3-chōme-231 Jōzankeionsenhigashi, Minami Ward, Sapporo"
+  },
+  "ChIJd8VMBSfSCl8REvfyFPL_J6Y": {
+   "n": "수이잔테이 클럽 조잔케이",
+   "lat": 42.9718616,
+   "lng": 141.1658683,
+   "r": 4.3,
+   "c": 434,
+   "u": "https://maps.google.com/?cid=11972819549586388754&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2-chōme-2-10 Jōzankeionsennishi, Minami Ward, Sapporo"
+  },
+  "ChIJrSzW2CPSCl8RgH5JFbLJ7t8": {
+   "n": "스파 & 에스테틱 스이쵸칸",
+   "lat": 42.9680405,
+   "lng": 141.164856,
+   "r": 4.1,
+   "c": 271,
+   "u": "https://maps.google.com/?cid=16136056281613565568&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3-chōme-57 Jōzankeionsennishi, Minami Ward, Sapporo"
+  },
+  "ChIJgYdDQSLSCl8Rbq2XQCsMpOk": {
+   "n": "쿠리야 스이잔",
+   "lat": 42.9665053,
+   "lng": 141.1641237,
+   "r": 4.4,
+   "c": 357,
+   "u": "https://maps.google.com/?cid=16835594686924565870&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3-chōme-4 Jōzankeionsennishi, Minami Ward, Sapporo"
+  },
+  "ChIJnWhgH4QpC18RoM2Nb1a22k0": {
+   "n": "호텔 에미시아 삿포로",
+   "lat": 43.040188099999995,
+   "lng": 141.4733219,
+   "r": 4.1,
+   "c": 4453,
+   "u": "https://maps.google.com/?cid=5609996768198380960&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "5-chōme-5-25 Atsubetsuchūō 2 Jō, Atsubetsu Ward, Sapporo"
+  },
+  "ChIJt0Ud7gItC18RwwGUH-sY-oU": {
+   "n": "La'gent Stay Shin-Sapporo",
+   "lat": 43.0394759,
+   "lng": 141.4750417,
+   "r": 4.4,
+   "c": 553,
+   "u": "https://maps.google.com/?cid=9654056149348254147&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "6-chōme-3-5 Atsubetsuchūō 1 Jō, Atsubetsu Ward, Sapporo"
+  },
+  "ChIJZ12CYHnTdF8RSCgWLIOseRA": {
+   "n": "Hokkaido Ballpark F Village",
+   "lat": 42.9900571,
+   "lng": 141.5497732,
+   "r": 4.5,
+   "c": 6323,
+   "u": "https://maps.google.com/?cid=1187169656169179208&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "기타히로시마시"
+  },
+  "ChIJm0FRnJItC18RnIWIeG1RxtQ": {
+   "n": "HOTEL REBORN NOPPORO",
+   "lat": 43.0914165,
+   "lng": 141.52918409999998,
+   "r": 4.2,
+   "c": 251,
+   "u": "https://maps.google.com/?cid=15332031512044930460&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Ebetsu, Higashinopporohonchō, ６−43"
+  },
+  "ChIJNQMnEakuC18RWmbluUUrTo0": {
+   "n": "Hotel Y's",
+   "lat": 43.078618299999995,
+   "lng": 141.4191414,
+   "r": 4.5,
+   "c": 131,
+   "u": "https://maps.google.com/?cid=10182123386002826842&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2-chōme-2-3 Yonesato 1 Jō, Shiroishi Ward, Sapporo"
+  },
+  "ChIJoUMG13_WdF8Rtk9PGSmhJak": {
+   "n": "Takeyama Kogen Hot Spring",
+   "lat": 42.9515138,
+   "lng": 141.5322948,
+   "r": 4,
+   "c": 1036,
+   "u": "https://maps.google.com/?cid=12188325164438474678&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "896-5 Tomigaoka, Kitahiroshima"
+  },
+  "ChIJtdlCVkjTdF8RQmdbvZmUIEQ": {
+   "n": "Minn 北広島 Station East",
+   "lat": 42.9813136,
+   "lng": 141.56505869999998,
+   "r": 4.4,
+   "c": 89,
+   "u": "https://maps.google.com/?cid=4909086981861631810&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "5-chōme-8-1 Chūō, Kitahiroshima"
+  },
+  "ChIJJWqlS4jTdF8RpsNchONVRbc": {
+   "n": "tower eleven hotel​",
+   "lat": 42.9899594,
+   "lng": 141.5510468,
+   "r": 4.6,
+   "c": 253,
+   "u": "https://maps.google.com/?cid=13206055918000456614&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "tower eleven hotel, エスコンフィールド北海道 tower eleven hotel, 4F, 1 F Village, Kitahiroshima"
+  },
+  "ChIJJ-jlN8zxdF8R_AkgSbaajzY": {
+   "n": "民宿ポレポーレ",
+   "lat": 42.764719199999995,
+   "lng": 142.1389158,
+   "r": 4.4,
+   "c": 57,
+   "u": "https://maps.google.com/?cid=3931531107419294204&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "75番地12 Hobetsu, Mukawa"
+  },
+  "ChIJndIXUohrdV8RgqKFWhojxKc": {
+   "n": "Pirika Rera Hotel",
+   "lat": 42.559274599999995,
+   "lng": 141.3691317,
+   "r": 4.5,
+   "c": 144,
+   "u": "https://maps.google.com/?cid=12088825895864083074&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1-chōme-3-15 Hinodechō, Shiraoi"
+  },
+  "ChIJFywuTfVpdV8RUMacjNGmIAQ": {
+   "n": "Toshi's House",
+   "lat": 42.537410799999996,
+   "lng": 141.29717019999998,
+   "r": 4.6,
+   "c": 37,
+   "u": "https://maps.google.com/?cid=297420994343913040&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "39-320 Ishiyama, Shiraoi"
+  },
+  "ChIJTSlCUnVsdV8R-WDxmsnIsFw": {
+   "n": "旅館おぎた",
+   "lat": 42.554750999999996,
+   "lng": 141.362204,
+   "r": 4.3,
+   "c": 39,
+   "u": "https://maps.google.com/?cid=6679059015603937529&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2-chōme-2-2 Higashimachi, Shiraoi"
+  },
+  "ChIJx56YabEQdV8RYSknwm9lpq4": {
+   "n": "신 도마코마이 프린스 호텔 「나고미」",
+   "lat": 42.6467473,
+   "lng": 141.6083808,
+   "r": 4.1,
+   "c": 518,
+   "u": "https://maps.google.com/?cid=12584857739406551393&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3-chōme-2-8 Futabachō, Tomakomai"
+  },
+  "ChIJXaI9U9gYdV8RaMJYX7CN1No": {
+   "n": "호텔 니돔",
+   "lat": 42.715464999999995,
+   "lng": 141.655472,
+   "r": 4.3,
+   "c": 451,
+   "u": "https://maps.google.com/?cid=15768383983984362088&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "430 Uenae, Tomakomai"
+  },
+  "ChIJT8sMasQQdV8RnQ3ilmrGraU": {
+   "n": "Hotel Sugita",
+   "lat": 42.635930699999996,
+   "lng": 141.60136459999998,
+   "r": 4.2,
+   "c": 267,
+   "u": "https://maps.google.com/?cid=11938416348329282973&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "4-chōme-2-4 Omotemachi, Tomakomai"
+  },
+  "ChIJteCGlrQQdV8RuQU8dmzH5I0": {
+   "n": "Hotel Stay Village",
+   "lat": 42.6455598,
+   "lng": 141.6048705,
+   "r": 4.1,
+   "c": 69,
+   "u": "https://maps.google.com/?cid=10224516322691909049&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1-chōme-2-2番5号 Kasugachō, Tomakomai"
+  },
+  "ChIJ8dpPF5vXdF8RlgYpk8CNNTk": {
+   "n": "Fairfield by Marriott Hokkaido Eniwa",
+   "lat": 42.8973023,
+   "lng": 141.58799009999998,
+   "r": 4.5,
+   "c": 233,
+   "u": "https://maps.google.com/?cid=4122356892169733782&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "828-9 Minamishimamatsu, Eniwa"
+  },
+  "ChIJqS87Aa0rdV8RObyXTgOYqx4": {
+   "n": "芸森ワーサム",
+   "lat": 42.9331228,
+   "lng": 141.33712169999998,
+   "r": 4.3,
+   "c": 37,
+   "u": "https://maps.google.com/?cid=2210027182126251065&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3-chōme-915-17 Geijutsunomori, Minami Ward, Sapporo"
+  },
+  "ChIJC0BAiKogdV8RKSEDI1QM4Pk": {
+   "n": "ANA 크라운 플라자 치토세",
+   "lat": 42.8310307,
+   "lng": 141.6469107,
+   "r": 4.1,
+   "c": 2758,
+   "u": "https://maps.google.com/?cid=18005404865731436841&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2-chōme-2-1 Hokuei, Chitose"
+  },
+  "ChIJ483ZK68gdV8RgHUbMzEqdio": {
+   "n": "Best Western Plus Hotel Fino Chitose",
+   "lat": 42.8250466,
+   "lng": 141.6467788,
+   "r": 4.1,
+   "c": 1198,
+   "u": "https://maps.google.com/?cid=3059679387644032384&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3-chōme-13 Chiyodachō, Chitose"
+  },
+  "ChIJuxDasPbfdF8RxxFKMpw1ZWA": {
+   "n": "Minn Chitose",
+   "lat": 42.814626399999995,
+   "lng": 141.6776838,
+   "r": 4.3,
+   "c": 671,
+   "u": "https://maps.google.com/?cid=6946016945263743431&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2-chōme-1-1 Kashiwadaiminami, Chitose"
+  },
+  "ChIJa4jXYAjfdF8RhF3NpSUamkQ": {
+   "n": "JR INN Chitose",
+   "lat": 42.828576999999996,
+   "lng": 141.65257839999998,
+   "r": 4.3,
+   "c": 1167,
+   "u": "https://maps.google.com/?cid=4943292289990352260&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "6-chōme-4-4 Suehiro, Chitose"
+  },
+  "ChIJWRQkkKggdV8RX4xBlRGTPLI": {
+   "n": "퀸즈 호텔 치토세",
+   "lat": 42.825598,
+   "lng": 141.650814,
+   "r": 4,
+   "c": 1004,
+   "u": "https://maps.google.com/?cid=12843301941081640031&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "5-chōme-6-1 Saiwaichō, Chitose"
+  },
+  "ChIJn2MeiWcgdV8RDUAo8COqPXQ": {
+   "n": "에어 터미널 호텔",
+   "lat": 42.785672999999996,
+   "lng": 141.6807017,
+   "r": 4.1,
+   "c": 2409,
+   "u": "https://maps.google.com/?cid=8376037953308737549&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Chitose, Bibi, ターミナルビル内 3階 신치토세 공항 (CTS)"
+  },
+  "ChIJAy6BWWogdV8RptulLpGjFYk": {
+   "n": "포르톰 인터내셔널 홋카이도",
+   "lat": 42.7848268,
+   "lng": 141.6764045,
+   "r": 4.7,
+   "c": 547,
+   "u": "https://maps.google.com/?cid=9877981201655258022&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Chitose, Bibi, 신치토세 공항 (CTS) 国際線旅客ターミナルビル 4～8F"
+  },
+  "ChIJq6qqXq8gdV8R3Yo3b9Xr-KA": {
+   "n": "Hotel Classe Stay Chitose",
+   "lat": 42.8243515,
+   "lng": 141.64766459999998,
+   "r": 4,
+   "c": 286,
+   "u": "https://maps.google.com/?cid=11599280142219184861&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3-chōme-16-1 Saiwaichō, Chitose"
+  },
+  "ChIJRWE_uv0fdV8RFWaOOUw9TN8": {
+   "n": "고젠스이 골프클럽",
+   "lat": 42.7764428,
+   "lng": 141.7302421,
+   "r": 4.2,
+   "c": 609,
+   "u": "https://maps.google.com/?cid=16090302966280381973&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "114-1 Misawa, Tomakomai"
+  },
+  "ChIJD7EtYJchdV8RIkO4c1zLLKs": {
+   "n": "Yuyukan",
+   "lat": 42.822851,
+   "lng": 141.6441184,
+   "r": 4.2,
+   "c": 169,
+   "u": "https://maps.google.com/?cid=12334457077399831330&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2-chōme-17-4 Nishikichō, Chitose"
+  },
+  "ChIJ-byiYsghdV8RwdS65Tw2UUk": {
+   "n": "Piece Chitose S1",
+   "lat": 42.821529399999996,
+   "lng": 141.6476123,
+   "r": 4.4,
+   "c": 77,
+   "u": "https://maps.google.com/?cid=5283063473062466753&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1-chōme-7-1 Shimizuchō, Chitose"
+  },
+  "ChIJJVZ2ZsbhdF8RsqtIorRQ0Oo": {
+   "n": "鶴の湯温泉",
+   "lat": 42.7560498,
+   "lng": 141.79754219999998,
+   "r": 4.1,
+   "c": 812,
+   "u": "https://maps.google.com/?cid=16920112536777960370&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "5番地 Hayakita Kitamachi, Abira"
+  },
+  "ChIJ9QCdMW0edV8RNtGbstGJVRE": {
+   "n": "North gate Inn Abira",
+   "lat": 42.7290287,
+   "lng": 141.7703189,
+   "r": 4.8,
+   "c": 114,
+   "u": "https://maps.google.com/?cid=1249056005402906934&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "56-1 Toasa, Abira"
+  },
+  "ChIJDc5ku2vYdF8R0874FoeU9zY": {
+   "n": "에니와 온센 호노카",
+   "lat": 42.876168,
+   "lng": 141.6071029,
+   "r": 4,
+   "c": 2425,
+   "u": "https://maps.google.com/?cid=3960797705222541011&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "397-2 Toiso, Eniwa"
+  },
+  "ChIJ43JI0VchdV8RWrUwM84PJSY": {
+   "n": "Piece Chitose S4 (ピエス チトセ エスフォー)",
+   "lat": 42.823087,
+   "lng": 141.6500944,
+   "r": 4.4,
+   "c": 62,
+   "u": "https://maps.google.com/?cid=2748620525876065626&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "4-chōme-2 Shimizuchō, Chitose"
+  },
+  "ChIJ0QFkC0_adF8RCEIevPiJa6o": {
+   "n": "Matsubara Hot Spring",
+   "lat": 42.9130694,
+   "lng": 141.7222583,
+   "r": 4.2,
+   "c": 366,
+   "u": "https://maps.google.com/?cid=12280060510356783624&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "708 Izumisato, Chitose"
+  },
+  "ChIJmZbkUwDbdF8RYAkIZ5oBfGY": {
+   "n": "瀾山ホテル",
+   "lat": 42.931305699999996,
+   "lng": 141.726833,
+   "r": 4,
+   "c": 57,
+   "u": "https://maps.google.com/?cid=7384779251645942112&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2275-82 Horonai, Naganuma"
+  },
+  "ChIJ20SGLnQpC18R86AZajR89gY": {
+   "n": "ANA 크라운 플라자 삿포로",
+   "lat": 43.0658819,
+   "lng": 141.35536349999998,
+   "r": 4,
+   "c": 4176,
+   "u": "https://maps.google.com/?cid=501724973058597107&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Kita 3-Jo, 1-chōme-2-9 Nishi, Chuo Ward, Sapporo"
+  },
+  "ChIJL2v8tJEpC18RjXUnDgRzyxc": {
+   "n": "삿포로 프린스 호텔",
+   "lat": 43.056033199999995,
+   "lng": 141.3408313,
+   "r": 4.1,
+   "c": 5372,
+   "u": "https://maps.google.com/?cid=1714590544399136141&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "삿포로시 주오구 미나미 2 조니시 11 조메"
+  },
+  "ChIJHXj30Z0pC18RVn4iPTDF3ns": {
+   "n": "삿포로 그랜드 호텔",
+   "lat": 43.062686899999996,
+   "lng": 141.3509469,
+   "r": 4.3,
+   "c": 3215,
+   "u": "https://maps.google.com/?cid=8925788322469674582&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "삿포로시 주오구 기타 1 조니시 4 조메"
+  },
+  "ChIJtTmIh58pC18Rix5qYUxc104": {
+   "n": "게이오 플라자 호텔 삿포로",
+   "lat": 43.066489399999995,
+   "lng": 141.34544130000003,
+   "r": 4.2,
+   "c": 5055,
+   "u": "https://maps.google.com/?cid=5681110938072784523&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "7-chōme-２番地１ Kita 5 Jōnishi, Chuo Ward, Sapporo"
+  },
+  "ChIJcXx_4_QpC18RHO3qFPXs9OQ": {
+   "n": "베셀호텔 캄파나 스스키노",
+   "lat": 43.0542308,
+   "lng": 141.3492526,
+   "r": 4.5,
+   "c": 2560,
+   "u": "https://maps.google.com/?cid=16498071872327052572&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "6-chōme-16番地1 Minami 5 Jōnishi, Chuo Ward, Sapporo"
+  },
+  "ChIJaSTJxZkpC18RIsObQ5h1DJw": {
+   "n": "그랜드 메르큐르 삿포로 오도리 공원",
+   "lat": 43.060918099999995,
+   "lng": 141.33979040000003,
+   "r": 4,
+   "c": 4276,
+   "u": "https://maps.google.com/?cid=11244491666467046178&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Kita1jo, 1 Nishi11chome, Sapporo"
+  },
+  "ChIJj6WiaHYpC18R6fAXVI_Nhd0": {
+   "n": "호텔 몬토레 에델호프 삿포로",
+   "lat": 43.0644685,
+   "lng": 141.3556164,
+   "r": 4.1,
+   "c": 3332,
+   "u": "https://maps.google.com/?cid=15962390469759463657&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Sapporo, Chuo Ward, Kita 2 Jōnishi, 1-chōme−１"
+  },
+  "ChIJ6fvS1McpC18RytmSv0oTHr0": {
+   "n": "스스키노 그랑벨 호텔",
+   "lat": 43.0550034,
+   "lng": 141.3565401,
+   "r": 4.1,
+   "c": 1230,
+   "u": "https://maps.google.com/?cid=13627350734232279498&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Sapporo, Chuo Ward, Minami 5 Jōnishi, 2-chōme−６−2"
+  },
+  "ChIJJ55C258pC18RH_bn2hppiWM": {
+   "n": "솔라리아 니시테츠 호텔 삿포로",
+   "lat": 43.0655469,
+   "lng": 141.3485191,
+   "r": 4.4,
+   "c": 1795,
+   "u": "https://maps.google.com/?cid=7172379445626926623&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "5-chōme-1-2 Kita 4 Jōnishi, Chuo Ward, Sapporo"
+  },
+  "ChIJ7XWeWZopC18RdgN3LhBRgMk": {
+   "n": "삿포로 뷰 호텔",
+   "lat": 43.0591736,
+   "lng": 141.3463457,
+   "r": 4.1,
+   "c": 3781,
+   "u": "https://maps.google.com/?cid=14519694328583357302&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Sapporo, Chuo Ward, Ōdōrinishi, 8-chōme 1番地"
+  },
+  "ChIJDzkt7espC18R7JoceaBT2SM": {
+   "n": "삿포로 스트림 호텔",
+   "lat": 43.0552826,
+   "lng": 141.3525147,
+   "r": 4.5,
+   "c": 1500,
+   "u": "https://maps.google.com/?cid=2583187809965480684&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "4-chōme-1-1 Minami 4 Jōnishi, Chuo Ward, Sapporo"
+  },
+  "ChIJ19Z56nUpC18RV9afpUdSli4": {
+   "n": "호텔 포르자 삿포로 스테이션",
+   "lat": 43.065455,
+   "lng": 141.35267629999998,
+   "r": 4.4,
+   "c": 937,
+   "u": "https://maps.google.com/?cid=3356961039926154839&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Sapporo, Chuo Ward, Kita 3 Jōnishi, 2-chōme−１−1"
+  },
+  "ChIJ2TqFwoMpC18R_J1kE-9fRec": {
+   "n": "스마일 호텔 프리미엄 삿포로 스스키노",
+   "lat": 43.0565474,
+   "lng": 141.35750769999999,
+   "r": 4.1,
+   "c": 1773,
+   "u": "https://maps.google.com/?cid=16664831476581572092&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1-chōme-13-1 Minami 4 Jōnishi, Chuo Ward, Sapporo"
+  },
+  "ChIJrVbbLYgpC18RkQDSb6BRMR4": {
+   "n": "삿포로 엑셀 호텔 토큐",
+   "lat": 43.0494661,
+   "lng": 141.35216459999998,
+   "r": 4.2,
+   "c": 3109,
+   "u": "https://maps.google.com/?cid=2175609844509311121&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "5-chōme-420 Minami 8 Jōnishi, Chuo Ward, Sapporo"
+  },
+  "ChIJF4N3sicqC18RRMpEKDmZdO0": {
+   "n": "삿포로 파크 호텔",
+   "lat": 43.0477002,
+   "lng": 141.35620699999998,
+   "r": 4.2,
+   "c": 4704,
+   "u": "https://maps.google.com/?cid=17110469355055139396&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3-chōme-1-1 Minami 10 Jōnishi, Chuo Ward, Sapporo"
+  },
+  "ChIJcbWqVlspC18Rtqpl-jTBGp0": {
+   "n": "삿포로 그랑벨 호텔 타누키코지",
+   "lat": 43.0561035,
+   "lng": 141.3457694,
+   "r": 4.1,
+   "c": 961,
+   "u": "https://maps.google.com/?cid=11320573046632590006&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Sapporo, Chuo Ward, Minami 3 Jōnishi, 8-chōme−１０−1"
+  },
+  "ChIJWQfJOCc7dV8Rx_sz6P97hxY": {
+   "n": "Lakeside Villa Suimeikaku onsen",
+   "lat": 42.7734953,
+   "lng": 141.4022271,
+   "r": 4.5,
+   "c": 204,
+   "u": "https://maps.google.com/?cid=1623402529732950983&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "지토세시 시코쓰코온센"
+  },
+  "ChIJeS_27ZltQTURhU-Fq9k2bYQ": {
+   "n": "페어필드 바이 메리어트 후쿠오카 우키하",
+   "lat": 33.3342497,
+   "lng": 130.8192708,
+   "r": 4.7,
+   "c": 162,
+   "u": "https://maps.google.com/?cid=9542343493981392773&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "734-6 Ukihamachi Yamakita, Ukiha"
+  },
+  "ChIJ-5piU7NrQTURV72VWhb5la8": {
+   "n": "Hita Hanano-ki RIVER TERRACE",
+   "lat": 33.3126613,
+   "lng": 130.9180508,
+   "r": 4,
+   "c": 1059,
+   "u": "https://maps.google.com/?cid=12652292602571636055&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Hita, 中ノ島町685-6"
+  },
+  "ChIJFfRaJYpyQTURN6fWpTKYmQs": {
+   "n": "호텔 파렌스 오노야",
+   "lat": 33.3515889,
+   "lng": 130.7811484,
+   "r": 4.2,
+   "c": 1092,
+   "u": "https://maps.google.com/?cid=835866549152032567&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1841-1 Hakikugumiya, Asakura"
+  },
+  "ChIJeS9DKhZqQTURdjtzl57Ml5Y": {
+   "n": "호텔 루트-인 히타-에키마에",
+   "lat": 33.316424399999995,
+   "lng": 130.9387199,
+   "r": 4.1,
+   "c": 842,
+   "u": "https://maps.google.com/?cid=10851366808690310006&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "21-14 Motomachi, Hita"
+  },
+  "ChIJ6-3mfzhqQTURtBPyiBHEIuM": {
+   "n": "히타 온센 키잔테이 호텔",
+   "lat": 33.3126472,
+   "lng": 130.9309225,
+   "r": 4.1,
+   "c": 681,
+   "u": "https://maps.google.com/?cid=16366859575408858036&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1-chōme-3-10 Kuma, Hita"
+  },
+  "ChIJSye5fjhqQTURdihmgfFvY00": {
+   "n": "카펠 히나노사토",
+   "lat": 33.313006400000006,
+   "lng": 130.93077689999998,
+   "r": 4.3,
+   "c": 615,
+   "u": "https://maps.google.com/?cid=5576423846663563382&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1-chōme-3-8 Kuma, Hita"
+  },
+  "ChIJI_31YkdqQTURJxh0K-wszaM": {
+   "n": "미쿠마 호텔",
+   "lat": 33.3121765,
+   "lng": 130.93181819999998,
+   "r": 4,
+   "c": 485,
+   "u": "https://maps.google.com/?cid=11803139591260870695&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1-chōme-3-19 Kuma, Hita"
+  },
+  "ChIJu09WIGdyQTUReiqTQXlZFGs": {
+   "n": "뷰 호텔 헤이세이",
+   "lat": 33.3599205,
+   "lng": 130.77908399999998,
+   "r": 4.1,
+   "c": 568,
+   "u": "https://maps.google.com/?cid=7715890438918580858&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "203-1 Hakishiwa, Asakura"
+  },
+  "ChIJ6aW27I1tQTURM1THsVk2c9M": {
+   "n": "구와노야",
+   "lat": 33.35856,
+   "lng": 130.8061512,
+   "r": 4,
+   "c": 506,
+   "u": "https://maps.google.com/?cid=15236581723187139635&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1099-10 Ukihamachi Furukawa, Ukiha"
+  },
+  "ChIJySGRC11qQTURDtJPaCsUp4U": {
+   "n": "하타고 카야우사기",
+   "lat": 33.2987111,
+   "lng": 130.9369972,
+   "r": 4.5,
+   "c": 348,
+   "u": "https://maps.google.com/?cid=9630688504821305870&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1529-1 Takase, Hita"
+  },
+  "ChIJCw6_yCBBQTURMfW633f-tEc": {
+   "n": "우키하 별관 신시요",
+   "lat": 33.2547235,
+   "lng": 131.03136229999998,
+   "r": 4.1,
+   "c": 303,
+   "u": "https://maps.google.com/?cid=5167034463308936497&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "357 Amagasemachi Sakuradake, Hita"
+  },
+  "ChIJKxW2kmfgPzURM9MjY1WUZi4": {
+   "n": "湯の郷 くれよん (Ryokan Crayon)",
+   "lat": 32.4249413,
+   "lng": 130.01237,
+   "r": 4.7,
+   "c": 213,
+   "u": "https://maps.google.com/?cid=3343522867825595187&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1394-3 Amakusamachi Shimodakita, Amakusa"
+  },
+  "ChIJBxGf-HyJPzUR2w4mmKMnZSI": {
+   "n": "TAYUTA",
+   "lat": 32.5397944,
+   "lng": 130.4002162,
+   "r": 4.8,
+   "c": 55,
+   "u": "https://maps.google.com/?cid=2478430753523109595&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "7488-1 Matsushimamachi Aitsu, Kamiamakusa"
+  },
+  "ChIJyZsK5VLuPzURIk2CLruHATo": {
+   "n": "Hana no Tsuki",
+   "lat": 32.461154,
+   "lng": 130.1880421,
+   "r": 4,
+   "c": 113,
+   "u": "https://maps.google.com/?cid=4179771167185456418&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "17-13 Ōhamamachi, Amakusa"
+  },
+  "ChIJEQQAIxysPzUR-FYxwNfDVIA": {
+   "n": "사츠마골프&온천리조트",
+   "lat": 31.974131,
+   "lng": 130.538624,
+   "r": 4.5,
+   "c": 85,
+   "u": "https://maps.google.com/?cid=9247231266308314872&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "6122 Gumyō, Satsuma"
+  },
+  "ChIJI7Z4r4dbdV8RlO6MVXRY6W4": {
+   "n": "Bangakusō",
+   "lat": 42.587145199999995,
+   "lng": 141.0252313,
+   "r": 4.1,
+   "c": 100,
+   "u": "https://maps.google.com/?cid=7992016270420405908&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "18 Bankei, Sobetsu"
+  },
+  "ChIJ6-POTQAhdV8RfO5NI11ZVVg": {
+   "n": "스마 모 인 치토세",
+   "lat": 42.8121101,
+   "lng": 141.6384984,
+   "r": 4.5,
+   "c": 105,
+   "u": "https://maps.google.com/?cid=6365091904917204604&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "20 4-chōme-9-12 Mamachi, Chitose"
+  },
+  "ChIJ76hCVezlTzURmMTZkH2KK1w": {
+   "n": "ANA Crowne Plaza Matsuyama by IHG",
+   "lat": 33.840780699999996,
+   "lng": 132.7686357,
+   "r": 4,
+   "c": 2633,
+   "u": "https://maps.google.com/?cid=6641554347393664152&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3-chōme-2-1 Ichibanchō, Matsuyama"
+  },
+  "ChIJg_garBjmTzURHKUhC4irslw": {
+   "n": "히가시도고 소라토모리",
+   "lat": 33.8185581,
+   "lng": 132.80494919999998,
+   "r": 4.3,
+   "c": 2563,
+   "u": "https://maps.google.com/?cid=6679589798134523164&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3-1 Minamikumemachi, Matsuyama"
+  },
+  "ChIJpWzNzu3lTzUR7GzmosxclL0": {
+   "n": "도미 인 마쓰야마",
+   "lat": 33.839537899999996,
+   "lng": 132.7705703,
+   "r": 4.4,
+   "c": 1881,
+   "u": "https://maps.google.com/?cid=13660645603697650924&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2-chōme-6-5 Ōkaidō, Matsuyama"
+  },
+  "ChIJf_wCr-7lTzURERidtUfsa10": {
+   "n": "다이와 로이넷 호텔 마쓰야마",
+   "lat": 33.841515699999995,
+   "lng": 132.7715136,
+   "r": 4.3,
+   "c": 2008,
+   "u": "https://maps.google.com/?cid=6731733860769142801&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2-chōme-6-5 Ichibanchō, Matsuyama"
+  },
+  "ChIJKSJMp8rlTzURKnphYorCaQ0": {
+   "n": "REF 마쓰야마 시티 스테이션 by VESSEL HOTELS",
+   "lat": 33.8358585,
+   "lng": 132.7617501,
+   "r": 4.5,
+   "c": 1038,
+   "u": "https://maps.google.com/?cid=966517494659512874&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Matsuyama, Minatomachi, 5-chōme−2番地 2号"
+  },
+  "ChIJBwDiGY_lTzURLYY9aE7-q1k": {
+   "n": "호텔 마이스테이즈 마쓰야마",
+   "lat": 33.83965,
+   "lng": 132.758421,
+   "r": 4,
+   "c": 1487,
+   "u": "https://maps.google.com/?cid=6461537703102875181&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1-chōme-10-10 Ōtemachi, Matsuyama"
+  },
+  "ChIJ0f4_OYTlTzURuQXnkA1plxY": {
+   "n": "키스케노유 JR마츠야마에키마에점",
+   "lat": 33.841538199999995,
+   "lng": 132.7531986,
+   "r": 4.2,
+   "c": 2314,
+   "u": "https://maps.google.com/?cid=1627885297304274361&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "4 Miyatamachi, Matsuyama"
+  },
+  "ChIJq7QcMezlTzURfxkiPBzZOEM": {
+   "n": "칸데오 호텔 마쓰야마 오카이도",
+   "lat": 33.840962399999995,
+   "lng": 132.77057929999998,
+   "r": 4.2,
+   "c": 1798,
+   "u": "https://maps.google.com/?cid=4843860114528147839&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2-chōme-5-12 Ōkaidō, Matsuyama"
+  },
+  "ChIJSUVTOmvlTzURXib9RcrmruA": {
+   "n": "Comfort Hotel Matsuyama",
+   "lat": 33.8379268,
+   "lng": 132.7614343,
+   "r": 4.3,
+   "c": 794,
+   "u": "https://maps.google.com/?cid=16190131466875512414&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3-18 Hanazonomachi, Matsuyama"
+  },
+  "ChIJW3TW9nnmTzURsX8ybSqxWlk": {
+   "n": "도고 프린스 호텔",
+   "lat": 33.8478863,
+   "lng": 132.7907224,
+   "r": 4.2,
+   "c": 1598,
+   "u": "https://maps.google.com/?cid=6438653413058314161&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "100 Dōgohimezuka, Matsuyama"
+  },
+  "ChIJy28s4e3lTzURt7v-u7LEgBM": {
+   "n": "체크 인 마츠야마",
+   "lat": 33.838333299999995,
+   "lng": 132.7708333,
+   "r": 4,
+   "c": 1549,
+   "u": "https://maps.google.com/?cid=1405339355676851127&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2-chōme-7-3 Sanbanchō, Matsuyama"
+  },
+  "ChIJkeY0rWA6UDURyjiiOo4Dy4c": {
+   "n": "이마바리 고쿠사이 호텔",
+   "lat": 34.0620614,
+   "lng": 133.0005845,
+   "r": 4.1,
+   "c": 2491,
+   "u": "https://maps.google.com/?cid=9784918524796483786&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "2-chōme-3-4 Asahimachi, Imabari"
+  },
+  "ChIJF_2ALf-NTzURYbjbqywQmtk": {
+   "n": "오쿠도고 이치유노모리",
+   "lat": 33.8652089,
+   "lng": 132.8242285,
+   "r": 4,
+   "c": 2471,
+   "u": "https://maps.google.com/?cid=15679862836691712097&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "乙２６７−１, 267 Suemachi, Matsuyama"
+  },
+  "ChIJiy7sonjmTzURINjtGNfnmHE": {
+   "n": "야마토야 혼텐",
+   "lat": 33.8528339,
+   "lng": 132.78613959999998,
+   "r": 4.3,
+   "c": 1593,
+   "u": "https://maps.google.com/?cid=8185547233768101920&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "20-8 Dōgoyunomachi, Matsuyama"
+  },
+  "ChIJ1_4G6JrlTzUReVlIEwEbi5I": {
+   "n": "HOTEL ROUTE-INN MATSUYAMA CHUO-KATSUYAMA DORI-",
+   "lat": 33.8396024,
+   "lng": 132.77580849999998,
+   "r": 4.1,
+   "c": 469,
+   "u": "https://maps.google.com/?cid=10559563442732685689&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "107 Asahimachi, Matsuyama"
+  },
+  "ChIJsegaRNblTzURPto4VMBip3s": {
+   "n": "호텔 도고 야야",
+   "lat": 33.853123,
+   "lng": 132.784215,
+   "r": 4.4,
+   "c": 1083,
+   "u": "https://maps.google.com/?cid=8910198965962070590&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "6-1 Dōgotakōchō, Matsuyama"
+  },
+  "ChIJVd4da1JvUzURA3pczloUDCk": {
+   "n": "아오아오 나루토 리조트",
+   "lat": 34.2202309,
+   "lng": 134.6330987,
+   "r": 4.1,
+   "c": 3293,
+   "u": "https://maps.google.com/?cid=2957761435517352451&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Ōge-16-45 Narutochō Tosadomariura, Naruto"
+  },
+  "ChIJU5pNAJOxVDUR8cfkd5_3480": {
+   "n": "호텔 뉴 아와지",
+   "lat": 34.334674199999995,
+   "lng": 134.9135506,
+   "r": 4.3,
+   "c": 2853,
+   "u": "https://maps.google.com/?cid=14835973861771888625&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "20 Orodani, Sumoto"
+  },
+  "ChIJc7h-HCx3UzURYe77mrQsBLM": {
+   "n": "그랜드 엑시브 나루토",
+   "lat": 34.203011,
+   "lng": 134.47035599999998,
+   "r": 4.4,
+   "c": 1982,
+   "u": "https://maps.google.com/?cid=12899484386901880417&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Kamimitsu-167-3 Kitanadachō Orino, Naruto"
+  },
+  "ChIJO6VZJp5yUzURO-W5c-Tm0RM": {
+   "n": "JR Hotel Clement Tokushima",
+   "lat": 34.0746417,
+   "lng": 134.5508697,
+   "r": 4.1,
+   "c": 2221,
+   "u": "https://maps.google.com/?cid=1428176425721652539&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1-chōme-61 Terashimahonchōnishi, Tokushima"
+  },
+  "ChIJszae-r6xVDURxi_3iZ2lYIw": {
+   "n": "유메카이유 아와지시마",
+   "lat": 34.3398821,
+   "lng": 134.9038985,
+   "r": 4,
+   "c": 1403,
+   "u": "https://maps.google.com/?cid=10115266859117260742&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Main Building, 1-chōme-1-50 Yamate, Sumoto"
+  },
+  "ChIJAQkG1yheUzURXW5UPyNTm38": {
+   "n": "Hotel New Awaji Plaza Awajishima",
+   "lat": 34.2263169,
+   "lng": 134.7048804,
+   "r": 4.2,
+   "c": 1263,
+   "u": "https://maps.google.com/?cid=9195034475058458205&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1433-2 Amafukiagemachi, Minamiawaji"
+  },
+  "ChIJD7x-qdRvUzURcz380tYk9Eo": {
+   "n": "호텔 루트인 도쿠시마 공항 마츠시게 스마트인터",
+   "lat": 34.144204099999996,
+   "lng": 134.57991619999999,
+   "r": 4.3,
+   "c": 330,
+   "u": "https://maps.google.com/?cid=5400982358205414771&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Matsushige, Nakagirai, 宮前四番越13番1"
+  },
+  "ChIJgUSqAEO3VDUR9a4NW8ea0NA": {
+   "n": "Kozora-so",
+   "lat": 34.400212599999996,
+   "lng": 134.890809,
+   "r": 4.4,
+   "c": 379,
+   "u": "https://maps.google.com/?cid=15046696536061619957&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "170 601 Sato, Awaji"
+  },
+  "ChIJbVqKWtlfUzURSQ9PG-eOIyY": {
+   "n": "KYUKAMURA MINAMI-AWAJI",
+   "lat": 34.2456763,
+   "lng": 134.7047732,
+   "r": 4.1,
+   "c": 2116,
+   "u": "https://maps.google.com/?cid=2748197320872890185&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Hei-870-1 Fukura, Minamiawaji"
+  },
+  "ChIJbTZlS2BtUzURZ0OnDGS-TII": {
+   "n": "다이와 로이넷 호텔 도쿠시마에키마에",
+   "lat": 34.0735741,
+   "lng": 134.5518958,
+   "r": 4.2,
+   "c": 1617,
+   "u": "https://maps.google.com/?cid=9389088660078936935&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "3-chōme-8 Terashimahonchōhigashi, Tokushima"
+  },
+  "ChIJLxD1JGBtUzURwuULdJjAKF8": {
+   "n": "Hotel Sunroute Tokushima",
+   "lat": 34.0732188,
+   "lng": 134.5506254,
+   "r": 4.2,
+   "c": 1783,
+   "u": "https://maps.google.com/?cid=6856942193686078914&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1-chōme-5-1 Motomachi, Tokushima"
+  },
+  "ChIJCcho2q9mUzUR_4vkq2cDc0E": {
+   "n": "나루토 그랜드 호텔 가이게츠",
+   "lat": 34.222561,
+   "lng": 134.634513,
+   "r": 4,
+   "c": 898,
+   "u": "https://maps.google.com/?cid=4716116978587438079&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Naruto, Narutochō Tosadomariura, Ōge−８２−88"
+  },
+  "ChIJ98UVJ5KxVDUR0OZCOoTDpSM": {
+   "n": "아와지시마 간코 호텔",
+   "lat": 34.336422999999996,
+   "lng": 134.91445299999998,
+   "r": 4.1,
+   "c": 1085,
+   "u": "https://maps.google.com/?cid=2568674135165298384&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1053-17 Orodani, Sumoto"
+  },
+  "ChIJh2cFhItfUzUR5B7pmPuioVk": {
+   "n": "Fairfield by Marriott Hyogo Awaji Fukura",
+   "lat": 34.2569107,
+   "lng": 134.72218469999999,
+   "r": 4.3,
+   "c": 275,
+   "u": "https://maps.google.com/?cid=6458622542111907556&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "154 Fukurako, Kō-512 Fukura, Minamiawaji"
+  },
+  "ChIJaaxYfzWvAGARYrdNDyw0kEs": {
+   "n": "큐카무라 키슈 카다",
+   "lat": 34.2929564,
+   "lng": 135.0724683,
+   "r": 4.2,
+   "c": 2967,
+   "u": "https://maps.google.com/?cid=5444909313330886498&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "483 Miyama, Wakayama"
+  },
+  "ChIJw4HENteoAGAR6XXDEe_Xk7Y": {
+   "n": "와카야마 가다 온천 가다 카다 가이게츠(구 아즈마야 씨사이드 호텔)",
+   "lat": 34.27305,
+   "lng": 135.065622,
+   "r": 4,
+   "c": 1092,
+   "u": "https://maps.google.com/?cid=13156096358274528745&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1905 Kada, Wakayama"
+  },
+  "ChIJgYnxzeyxVDURuAHJQ9sJ9kU": {
+   "n": "Awaji Yumesenkei",
+   "lat": 34.3328908,
+   "lng": 134.9130063,
+   "r": 4.3,
+   "c": 1364,
+   "u": "https://maps.google.com/?cid=5041227670227583416&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1052-2 Orodani, Sumoto"
+  },
+  "ChIJD717QO2xVDURl38tS79snRw": {
+   "n": "Umi no Hotel Shimahana",
+   "lat": 34.3308506,
+   "lng": 134.9148569,
+   "r": 4.2,
+   "c": 760,
+   "u": "https://maps.google.com/?cid=2061923773261381527&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1277-5 Orodani, Sumoto"
+  },
+  "ChIJ46yRMDKiVDURoLoUR-SOrN8": {
+   "n": "Awaji Hamarikyu",
+   "lat": 34.3370017,
+   "lng": 134.7342033,
+   "r": 4.4,
+   "c": 786,
+   "u": "https://maps.google.com/?cid=16117414277548391072&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "970-81 Matsuhokotsuro, Minamiawaji"
+  },
+  "ChIJ1Y1fKdeoAGAR8lUHw_85RiM": {
+   "n": "Osaka-ya Hiina no Yu",
+   "lat": 34.2744615,
+   "lng": 135.06723449999998,
+   "r": 4.1,
+   "c": 845,
+   "u": "https://maps.google.com/?cid=2541782810348705266&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Wakayama, Kada, 142 加太淡嶋温泉大阪屋ひいなの湯"
+  },
+  "ChIJ85gflXGhVDURvjoPBfe1WV8": {
+   "n": "SolaVilla",
+   "lat": 34.3214999,
+   "lng": 134.7117822,
+   "r": 4.6,
+   "c": 152,
+   "u": "https://maps.google.com/?cid=6870722779076836030&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1131-1 Minato, Minamiawaji"
+  },
+  "ChIJHw5nrkhhUzURTl19Pl7N7Xc": {
+   "n": "베이리조트 호텔 나루토 가이게츠",
+   "lat": 34.2376404,
+   "lng": 134.6422895,
+   "r": 4,
+   "c": 924,
+   "u": "https://maps.google.com/?cid=8641789064652873038&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Fukuike-65-7 Narutochō Tosadomariura, Naruto"
+  },
+  "ChIJO5U4iypkUzUR5IC1FyDVbNY": {
+   "n": "Resort hotel Moana Coast",
+   "lat": 34.20084920000001,
+   "lng": 134.6243102,
+   "r": 4.3,
+   "c": 702,
+   "u": "https://maps.google.com/?cid=15450958755414769892&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Takasuna-186-16 Narutochō Tosadomariura, Naruto"
+  },
+  "ChIJ4bYPQLKmVDURi6FYSopa19k": {
+   "n": "Awaji Island Maritime Hotel",
+   "lat": 34.2493337,
+   "lng": 134.7218217,
+   "r": 4,
+   "c": 840,
+   "u": "https://maps.google.com/?cid=15697114576222462347&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Kō-21-1 Fukura, Minamiawaji"
+  },
+  "ChIJ5-RiHHjqAjQR7qHPCYaAnkU": {
+   "n": "Country Garden Holiday Islands Hotel",
+   "lat": 23.489193,
+   "lng": 113.06044999999999,
+   "r": 4.4,
+   "c": 36,
+   "u": "https://maps.google.com/?cid=5016588348115886574&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "F3Q6+M5G, Shanqian Main Road, Huadu District, Qing Yuan Shi"
+  },
+  "ChIJlVSphR__AjQREuzpWPYakJY": {
+   "n": "만다린 오리엔탈 호텔 광저우",
+   "lat": 23.134807,
+   "lng": 113.33352099999999,
+   "r": 4.5,
+   "c": 297,
+   "u": "https://maps.google.com/?cid=10849201147691527186&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "389 Tian He Lu, Tian He Qu, Guang Zhou Shi"
+  },
+  "ChIJW-iRgBz_AjQRC7mQ6hDK210": {
+   "n": "Paco Hotel-Guangzhou Tiyu Xilu Metro Branch",
+   "lat": 23.130287,
+   "lng": 113.31989999999999,
+   "r": 4.3,
+   "c": 141,
+   "u": "https://maps.google.com/?cid=6763221439430572299&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "107 No.69 Guangli Road, Guang Zhou Shi"
+  },
+  "ChIJXxAkYlv-AjQRRZrXxFnamNA": {
+   "n": "Grand Hyatt Guangzhou",
+   "lat": 23.1221998,
+   "lng": 113.32352569999999,
+   "r": 4.3,
+   "c": 252,
+   "u": "https://maps.google.com/?cid=15031003835438438981&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "12 Zhu Jiang Xi Lu, Tian He Qu, Guang Zhou Shi"
+  },
+  "ChIJL1zR4Av_AjQRxbQEW8x0qi8": {
+   "n": "Conrad Guangzhou",
+   "lat": 23.115842999999998,
+   "lng": 113.3326563,
+   "r": 4.4,
+   "c": 241,
+   "u": "https://maps.google.com/?cid=3434686086872609989&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Guang Zhou Shi, 珠江新城兴民路222号"
+  },
+  "ChIJfUmvLJD_AjQR1nBc9PV8qOM": {
+   "n": "Rosewood Guangzhou",
+   "lat": 23.117376099999998,
+   "lng": 113.32604920000001,
+   "r": 4.4,
+   "c": 194,
+   "u": "https://maps.google.com/?cid=16404499038505562326&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "6 Zhu Jiang Dong Lu, Tian He Qu, Guang Zhou Shi"
+  },
+  "ChIJdXaT4QP_AjQRG1fxk_Ta3Mk": {
+   "n": "오크우드 프리미어 광저우",
+   "lat": 23.1298124,
+   "lng": 113.32866279999999,
+   "r": 4.4,
+   "c": 148,
+   "u": "https://maps.google.com/?cid=14545741640488802075&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Oakwood Premier-Conference Hall, 28 Ti Yu Dong Lu, Tian He Qu, Guang Zhou Shi"
+  },
+  "ChIJi1Ct2RH_AjQR0IVNM4W2NYk": {
+   "n": "W Guangzhou",
+   "lat": 23.121450499999998,
+   "lng": 113.3285116,
+   "r": 4.5,
+   "c": 240,
+   "u": "https://maps.google.com/?cid=9887009240169416144&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "26 Xian Cun Lu, 珠江新城, Tian He Qu, Guang Zhou Shi"
+  },
+  "ChIJW0y9VPXmAjQRoR1H4fy-IpE": {
+   "n": "Guangzhou Crystal Orange Huadu Branch",
+   "lat": 23.394883999999998,
+   "lng": 113.23977,
+   "r": 4.2,
+   "c": 103,
+   "u": "https://maps.google.com/?cid=10458131278028283297&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "No.163 Yinbing Road, Huadu District, Guang Zhou Shi"
+  },
+  "ChIJp8PGJaTnAjQR-AkumSyotgg": {
+   "n": "Wanda Vista Guangzhou",
+   "lat": 23.433104000000004,
+   "lng": 113.23303999999999,
+   "r": 4,
+   "c": 31,
+   "u": "https://maps.google.com/?cid=627874107566721528&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "No.75, Feng Huang Bei Lu, Guang Zhou Shi"
+  },
+  "ChIJe5zz7s-JAjQREbpvtxV_4_0": {
+   "n": "Hampton By Hilton Foshan Sanshui",
+   "lat": 23.172439999999998,
+   "lng": 112.86917,
+   "r": 4.4,
+   "c": 32,
+   "u": "https://maps.google.com/?cid=18294605842557680145&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Fo Shan Shi, 西青大道8号广佛新动力广场 三水区西南街道"
+  },
+  "ChIJkyPm1g5YAjQRLbdYlYKryfc": {
+   "n": "DoubleTree by Hilton Foshan Nanhai",
+   "lat": 23.1038562,
+   "lng": 113.1818967,
+   "r": 4.6,
+   "c": 63,
+   "u": "https://maps.google.com/?cid=17854990775026759469&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "段和华商贸广场, 南海区大沥镇, Guang Fo Lu, Yan Bu Jie Dao, Fo Shan Shi"
+  },
+  "ChIJSUE7pA1ZAjQRlo2b8ItvMeU": {
+   "n": "Park Lane Hotel Foshan",
+   "lat": 23.055483,
+   "lng": 113.13422399999999,
+   "r": 4.4,
+   "c": 35,
+   "u": "https://maps.google.com/?cid=16515103955372182934&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "6 Hai Wu Lu, 桂城 Nan Hai Qu, Fo Shan Shi"
+  },
+  "ChIJsUtZXINbAjQRtCqLCLTonrQ": {
+   "n": "Holiday Inn Express Foshan Chancheng",
+   "lat": 22.994197999999997,
+   "lng": 113.107185,
+   "r": 4.3,
+   "c": 64,
+   "u": "https://maps.google.com/?cid=13015095833082407604&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Block A7, No.9, 魁奇西路 Fo Shan Shi"
+  },
+  "ChIJMYfw9bBZAjQRkFcv-CqS2ao": {
+   "n": "Fairfield by Marriott, Foshan Nanhai",
+   "lat": 23.06137,
+   "lng": 113.15907999999999,
+   "r": 4.6,
+   "c": 30,
+   "u": "https://maps.google.com/?cid=12311031769644095376&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "No 22, Yong Sheng Xi Lu, Fo Shan Shi"
+  },
+  "ChIJp44oh1hZAjQRsOEk93ETToU": {
+   "n": "佳宁娜大酒店",
+   "lat": 23.0335082,
+   "lng": 113.11172289999999,
+   "r": 4.1,
+   "c": 88,
+   "u": "https://maps.google.com/?cid=9605636435426468272&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "14 Zu Miao Lu, Chan Cheng Qu, Fo Shan Shi"
+  },
+  "ChIJ-a2EZNhH2TYRRg6amCkuSsU": {
+   "n": "풀만 광저우 바이윈 에어포트",
+   "lat": 23.388834,
+   "lng": 113.30383929999999,
+   "r": 4.2,
+   "c": 273,
+   "u": "https://maps.google.com/?cid=14216225929937161798&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Guang Zhou Shi, Hua Du Qu, Kong Gang Jiu Dian Lu, 白云国际机场"
+  },
+  "ChIJxRTfPjnhAjQRqWWXvipTI-M": {
+   "n": "Novotel Guangzhou Baiyun Airport (Opening Jan 2022)",
+   "lat": 23.388795,
+   "lng": 113.30375599999999,
+   "r": 4.5,
+   "c": 114,
+   "u": "https://maps.google.com/?cid=16367016913845839273&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "1 Kong Gang Jiu Dian Lu, Hua Du Qu, Guang Zhou Shi"
+  },
+  "ChIJG0hCZOvgAjQRXfSmnIReHuc": {
+   "n": "Hilton Garden Inn Guangzhou Airport Aerotropolis",
+   "lat": 23.425749999999997,
+   "lng": 113.316384,
+   "r": 4.3,
+   "c": 50,
+   "u": "https://maps.google.com/?cid=16653852395719554141&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "B3栋, 9 空港大道, Jiu Yi Cun, Hua Dong Zhen, Hua Du Qu, Guang Zhou Shi"
+  },
+  "ChIJq6r6TSpwsjURGY_EDk2emlI": {
+   "n": "홀리데이 인 광저우 에어포트 존",
+   "lat": 23.436764600000004,
+   "lng": 113.3574297,
+   "r": 4,
+   "c": 306,
+   "u": "https://maps.google.com/?cid=5952243911320964889&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Town花东镇 Jin Gu Nan Lu, CN 广东省 广州市 花都区 No.11 North"
+  },
+  "ChIJwZEztprgAjQRy0N03pAAFuM": {
+   "n": "GINCO Hotel Guangzhou Baiyun Airport",
+   "lat": 23.439234000000003,
+   "lng": 113.32226999999999,
+   "r": 4.1,
+   "c": 32,
+   "u": "https://maps.google.com/?cid=16363266918304728011&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Shop 102, 2-8, No.3-2 Konggang Avenue (Airport, Hua Du Qu, Guang Zhou Shi"
+  },
+  "ChIJJzL52JPgAjQRSVCyo1EjuB0": {
+   "n": "Mercure Guangzhou Baiyun International Airport",
+   "lat": 23.432672999999998,
+   "lng": 113.31889,
+   "r": 4.1,
+   "c": 34,
+   "u": "https://maps.google.com/?cid=2141500456360366153&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "10 Ji Chang Lu, Hua Du Qu, Guang Zhou Shi"
+  },
+  "ChIJvenf_pDgAjQRe0JmqrgTJBo": {
+   "n": "Kaiserdom Hotel",
+   "lat": 23.435774,
+   "lng": 113.31964400000001,
+   "r": 4,
+   "c": 31,
+   "u": "https://maps.google.com/?cid=1883652228001448571&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Guang Zhou Shi, Hua Du Qu, 中花路花东镇顺详路2号"
+  },
+  "ChIJd_e4NZPgAjQRdPFGw43RZzU": {
+   "n": "Southern Airlines Pearl Airport Hotel",
+   "lat": 23.427542,
+   "lng": 113.318474,
+   "r": 4.2,
+   "c": 58,
+   "u": "https://maps.google.com/?cid=3848274813408178548&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "No.9 Konggang Avenue, Guang Zhou Shi"
+  },
+  "ChIJ7RdnH8DgAjQRsdD1ENbMHuI": {
+   "n": "Baiyun Airport Cocoa Hotel",
+   "lat": 23.427146999999998,
+   "lng": 113.310633,
+   "r": 4.5,
+   "c": 30,
+   "u": "https://maps.google.com/?cid=16293685721652646065&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "C8G6+V72, Ji Chang Da Dao, Hua Du Qu, Guang Zhou Shi"
+  },
+  "ChIJ-5d6rLj4AjQRCSVCO1bCIP0": {
+   "n": "Guangzhou Hotel",
+   "lat": 23.115819000000002,
+   "lng": 113.265594,
+   "r": 4.1,
+   "c": 227,
+   "u": "https://maps.google.com/?cid=18239792166467675401&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Guangzhou Hotel, 2 起义路 Yue Xiu Qu, Guang Zhou Shi"
+  },
+  "ChIJK_cAB4H4AjQR518kbaWPiqI": {
+   "n": "화이트 스완 호텔",
+   "lat": 23.105743,
+   "lng": 113.24297299999999,
+   "r": 4.6,
+   "c": 357,
+   "u": "https://maps.google.com/?cid=11712331721593872359&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "White Swan Hotel, 1 Sha Mian Nan Jie, 沙面 Li Wan Qu, Guang Zhou Shi"
+  },
+  "ChIJzRmUL4VJszURuTs04uja7RU": {
+   "n": "枕水度假酒店",
+   "lat": 30.749003,
+   "lng": 120.48191700000001,
+   "r": 4.5,
+   "c": 283,
+   "u": "https://maps.google.com/?cid=1580159738039253945&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "118 Nv Hong Jie, Tong Xiang Shi, Jia Xing Shi"
+  },
+  "ChIJcZeS-5tJszURUgxBl2ByZTk": {
+   "n": "Alila Wuzhen",
+   "lat": 30.7428,
+   "lng": 120.48806,
+   "r": 4.1,
+   "c": 44,
+   "u": "https://maps.google.com/?cid=4135837591989718098&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "No. 939, Ziye East Road, Wuzhen Township, Tongxiang"
+  },
+  "ChIJdSuLvqJJszURQ4npUjAIAxI": {
+   "n": "通安客栈",
+   "lat": 30.748201,
+   "lng": 120.489482,
+   "r": 4.4,
+   "c": 76,
+   "u": "https://maps.google.com/?cid=1297890121255323971&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Jia Xing Shi, Tong Xiang Shi, 乌镇西栅大街129号"
+  },
+  "ChIJXQKuL5klszURMxi_i9cMMMk": {
+   "n": "더블트리 바이 힐튼 자싱",
+   "lat": 30.7706254,
+   "lng": 120.6934362,
+   "r": 4.7,
+   "c": 63,
+   "u": "https://maps.google.com/?cid=14497101320407685171&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Jia Xing Shi, Xiu Zhou Qu, 聚贤路688号"
+  },
+  "ChIJeSC5dyrKTDQRgtbGYZ4R8Ao": {
+   "n": "Eden Platinum Hotel",
+   "lat": 30.5398882,
+   "lng": 120.57024349999999,
+   "r": 4.8,
+   "c": 74,
+   "u": "https://maps.google.com/?cid=788149306732762754&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "5210 南大道, 5210, Wu Zhen Zhen, Tong Xiang Shi, Jia Xing Shi"
+  },
+  "ChIJmxGSlM0xfDYRHdv0u-2xFwo": {
+   "n": "Dockside Boutique Hotel",
+   "lat": 30.751536,
+   "lng": 120.480395,
+   "r": 4.6,
+   "c": 43,
+   "u": "https://maps.google.com/?cid=727245499462376221&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Jia Xing Shi, Tong Xiang Shi, Wu Zhen Zhen, 茶艺街18号西栅景区"
+  },
+  "ChIJ88jT6nw-szURDSHhEkmsolM": {
+   "n": "Renaissance Suzhou Wujiang Hotel",
+   "lat": 30.907601999999994,
+   "lng": 120.61007000000001,
+   "r": 4.6,
+   "c": 45,
+   "u": "https://maps.google.com/?cid=6026568681224478989&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "199 Hami Road, Su Zhou Shi"
+  },
+  "ChIJR_reveQzszURLFxh_6GapKQ": {
+   "n": "Puyuan Fashion Ancient Town Meshang Resort Hotel",
+   "lat": 30.683871999999997,
+   "lng": 120.63283,
+   "r": 4.8,
+   "c": 33,
+   "u": "https://maps.google.com/?cid=11863777338965711916&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Jia Xing Shi, Tong Xiang Shi, Pu Yuan Zhen, Si Bang Lu, 濮院时尚古镇游客服务中心旁"
+  },
+  "ChIJY0Z7t1OcTDQRARNAq2Y5KrU": {
+   "n": "윈덤 그랜드 플라자 로열 항저우",
+   "lat": 30.262534000000002,
+   "lng": 120.158803,
+   "r": 4.4,
+   "c": 181,
+   "u": "https://maps.google.com/?cid=13054309583009354497&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Wyndham Grand Plaza Royale Hangzhou, 555 Feng Qi Lu, 湖滨 Xia Cheng Qu, Hang Zhou Shi"
+  },
+  "ChIJt5KXz8FiSzQRv39XVXHHrnw": {
+   "n": "샹그릴라 호텔, 항저우",
+   "lat": 30.254313,
+   "lng": 120.13230999999998,
+   "r": 4.4,
+   "c": 255,
+   "u": "https://maps.google.com/?cid=8984337596227747775&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "78 Beishan Road, Hang Zhou Shi"
+  },
+  "ChIJA8b4M2edTDQR_o7-tHhhqsw": {
+   "n": "Sheraton Hangzhou Wetland Park Resort 호텔",
+   "lat": 30.2677993,
+   "lng": 120.08853889999999,
+   "r": 4.3,
+   "c": 126,
+   "u": "https://maps.google.com/?cid=14747707100838661886&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "739Q+4C7, Zi Jin Gang Lu, Xi Hu Qu, Hang Zhou Shi"
+  },
+  "ChIJ0cAWhmpjSzQRsFiaObkMniU": {
+   "n": "Banyan Tree Spa Hangzhou",
+   "lat": 30.267114,
+   "lng": 120.08703200000001,
+   "r": 4.1,
+   "c": 79,
+   "u": "https://maps.google.com/?cid=2710618015398516912&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "21 Zi Jin Gang Lu, Xi Hu Qu, Hang Zhou Shi"
+  },
+  "ChIJJy9Kj4xiSzQR7DIuW03njFg": {
+   "n": "더 드래곤 호텔 항저우",
+   "lat": 30.266730000000003,
+   "lng": 120.14302599999999,
+   "r": 4.3,
+   "c": 52,
+   "u": "https://maps.google.com/?cid=6380729091505402604&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "The Dragon Hotel Hangzhou, 120 Shu Guang Lu, 黄龙 Xi Hu Qu, Hang Zhou Shi"
+  },
+  "ChIJESJ_yo1iSzQRSSWHi0cicwE": {
+   "n": "Zhejiang Narada Grand Hotel",
+   "lat": 30.265753999999998,
+   "lng": 120.14060099999999,
+   "r": 4.2,
+   "c": 39,
+   "u": "https://maps.google.com/?cid=104464907038565705&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "122 Shu Guang Lu, 黄龙 Xi Hu Qu, Hang Zhou Shi"
+  },
+  "ChIJ576mGStjSzQRtr13SnqAvO4": {
+   "n": "포시즌 호텔 항저우 앳 웨스트 레이크",
+   "lat": 30.251272099999998,
+   "lng": 120.1276479,
+   "r": 4.7,
+   "c": 147,
+   "u": "https://maps.google.com/?cid=17202765939372178870&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "5 Ling Yin Lu, Xi Hu Qu, Hang Zhou Shi"
+  },
+  "ChIJFa2HnM58SzQROP979iy2PjQ": {
+   "n": "Amanfayun",
+   "lat": 30.237438999999995,
+   "lng": 120.097404,
+   "r": 4.3,
+   "c": 59,
+   "u": "https://maps.google.com/?cid=3764646642758451000&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "항저우 시 시후 구"
+  },
+  "ChIJmepy9VDhAjQRly2VJTnkeu4": {
+   "n": "Southern Airlines Pearl Hotel",
+   "lat": 23.371686999999998,
+   "lng": 113.29732399999999,
+   "r": 4,
+   "c": 103,
+   "u": "https://maps.google.com/?cid=17184298262280351127&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "97CW+MWG, Kong Gang Nan Wu Lu, Bai Yun Qu, Guang Zhou Shi"
+  },
+  "ChIJfRgLrlbhAjQRhQSTsj_xATw": {
+   "n": "Fairfield by Marriott Guangzhou Konggang",
+   "lat": 23.369176,
+   "lng": 113.293697,
+   "r": 4.5,
+   "c": 36,
+   "u": "https://maps.google.com/?cid=4324002373133599877&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Airport South 6th Road, Bai Yun Qu, Guang Zhou Shi"
+  },
+  "ChIJmZ1ieFnhAjQREdr0dPFi4PY": {
+   "n": "아우소텔 스마트 바이윈 에어포트",
+   "lat": 23.3677077,
+   "lng": 113.30202609999999,
+   "r": 4.1,
+   "c": 45,
+   "u": "https://maps.google.com/?cid=17789327317302303249&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA",
+   "loc": "Guang Zhou Shi, 白云区白云国际机场东南工作区空港三路横二路交汇"
   }
  },
  "source": "구글 장소 검색(Places API New, Nearby Search: hotel·resort_hotel, 인기순 20곳, 평점 4.0↑·후기 30↑)",
- "collectedAt": "2026-12-14T07:34:40.669Z"
+ "collectedAt": "2027-01-01T19:56:38.935Z"
 }
