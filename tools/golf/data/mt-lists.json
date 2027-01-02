@@ -28,7 +28,7 @@
    "reviewCount": 1304,
    "displayDistanceStringSimple": "파타야 중부 에서 23km  (40분)",
    "mainImg": "https://product.monkeytravel.com/1076780744/905cd8ec2eddf2c9180530f1f0377f52.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -59,7 +59,7 @@
    "reviewCount": 147,
    "displayDistanceStringSimple": "빠통비치 에서 75km  (95분)",
    "mainImg": "https://product.monkeytravel.com/992654675/d43def313c71cd7af803e33dabb5d42f.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "135498",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -90,7 +90,7 @@
    "reviewCount": 880,
    "displayDistanceStringSimple": "님만해민 에서 35km  (45분)",
    "mainImg": "https://product.monkeytravel.com/992654499/8c16ed2d9d541bb3f2e088344b3b10ca.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "205300",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -121,7 +121,7 @@
    "reviewCount": 2670,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 30km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992654388/da5217dcec57cfc3dc5b12e6e363e27f.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "114968",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -151,7 +151,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/11462849693/1/20261222/dedd601b35281323ae18d33da646410b.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "52146",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -182,7 +182,7 @@
    "reviewCount": 893,
    "displayDistanceStringSimple": "파타야 중부 에서 35km  (50분)",
    "mainImg": "https://product.monkeytravel.com/1076867109/46e0922ca0ab351f794f96b2cca741e7.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "94438",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -243,7 +243,7 @@
    "reviewCount": 720,
    "displayDistanceStringSimple": "님만해민 에서 15km  (20분)",
    "mainImg": "https://product.monkeytravel.com/992654356/9b900829939ec2527feed47a193ad852.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "143710",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -273,7 +273,7 @@
    "reviewCount": 1240,
    "displayDistanceStringSimple": "스쿰빗(나나-플런칫) 에서 50km  (60분)",
    "mainImg": "https://product.monkeytravel.com/1076764980/0ae3626c42e978777bf6421dcfdedc6b.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "149869",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -304,7 +304,7 @@
    "reviewCount": 1022,
    "displayDistanceStringSimple": "님만해민 에서 45km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992654608/4e7014defd861307af95c7e8838fce3d.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "123180",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -335,7 +335,7 @@
    "reviewCount": 88,
    "displayDistanceStringSimple": "빠통비치 에서 30km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992654359/1/20260318/97d72810cf22bf82d4f4a2f9ad541cd7.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "178611",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -366,7 +366,7 @@
    "reviewCount": 2255,
    "displayDistanceStringSimple": "파타야 중부 에서 35km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992653204/b17704a0cad8abfd6868d25fc1704fd5.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "112915",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -428,7 +428,7 @@
    "reviewCount": 1471,
    "displayDistanceStringSimple": "님만해민 에서 25km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076747486/c2ccb7599b99451a5da11c984f4ac20e.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "41060",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -459,7 +459,7 @@
    "reviewCount": 1234,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654534/fb964d05d678d4878d0a42b9ad5f6807.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "188876",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -490,7 +490,7 @@
    "reviewCount": 2878,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 30km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992653200/9f78203da9aa10db780afc98a8023436.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "61590",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -521,7 +521,7 @@
    "reviewCount": 467,
    "displayDistanceStringSimple": "님만해민 에서 20km  (35분)",
    "mainImg": "https://product.monkeytravel.com/992654611/52387055a401d002e5dcaf6619d54c77.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "119074",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -582,7 +582,7 @@
    "reviewCount": 859,
    "displayDistanceStringSimple": "기타 에서 40km  (45분)",
    "mainImg": "https://product.monkeytravel.com/992653349/f4597b77ffb79b79295bc93f8e5382f7.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "137551",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -613,7 +613,7 @@
    "reviewCount": 952,
    "displayDistanceStringSimple": "님만해민 에서 25km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076736802/247c67f8ff36a3e67184bab9eb56f3a0.jpeg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "75961",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -674,7 +674,7 @@
    "reviewCount": 571,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 45km  (70분)",
    "mainImg": "https://product.monkeytravel.com/992653134/6818e7cd5826c39f86495bd04652f4ac.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "104703",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -705,7 +705,7 @@
    "reviewCount": 65,
    "displayDistanceStringSimple": "수완나품 공항주변 에서 40km  (50분)",
    "mainImg": "https://product.monkeytravel.com/1076746706/e3f8c9a10d884b33780181c29ca37aab.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "69802",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -735,7 +735,7 @@
    "reviewCount": 229,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 44km  (57분)",
    "mainImg": "https://product.monkeytravel.com/992654570/51637c1aabf0e19cff613d6719d4409a.png_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "172452",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -766,7 +766,7 @@
    "reviewCount": 163,
    "displayDistanceStringSimple": "올드시티 에서 31km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992654497/a158bf2cd0edd6e0944fb42a82305868.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "53378",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -797,7 +797,7 @@
    "reviewCount": 3339,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992653209/41773655116d260791cfd269a5504d48.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "96491",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -859,7 +859,7 @@
    "reviewCount": 1465,
    "displayDistanceStringSimple": "기타 에서 25km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992654354/8060c859ed391a961a8a0ebf6e90d9b7.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -890,7 +890,7 @@
    "reviewCount": 395,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 38km  (44분)",
    "mainImg": "https://product.monkeytravel.com/992653096/1/20260504/c0a59defaeeffdc7bb1276f93f3492e0.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "129339",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -915,7 +915,7 @@
    "reviewCount": 14,
    "displayDistanceStringSimple": "카오야이 에서 151km  (150분)",
    "mainImg": "https://product.monkeytravel.com/1076864158/1/20260316/9a8bc5983439093ad6209044e743137e.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "57484",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -945,7 +945,7 @@
    "reviewCount": 1100,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 40km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992653135/34aa51b468180950bfb2af5464abd141.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "72676",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1036,7 +1036,7 @@
    "reviewCount": 983,
    "displayDistanceStringSimple": "파타야 중부 에서 50km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992653203/1/20261127/4b2bd1b8b53458d1510cc455ac45f352.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "71855",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1097,7 +1097,7 @@
    "reviewCount": 534,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 35km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992653093/1a019008ad60c6c0478456019c7609c1.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "69802",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1159,7 +1159,7 @@
    "reviewCount": 113,
    "displayDistanceStringSimple": "기타 에서 50km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992654463/10c87d849e3bee5a30deb0c9afedeb31.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "109630",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1190,7 +1190,7 @@
    "reviewCount": 721,
    "displayDistanceStringSimple": "파타야 중부 에서 50km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992654424/015560ca17b75aade9abc411770fc517.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "100597",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1221,7 +1221,7 @@
    "reviewCount": 2070,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 25km  (35분)",
    "mainImg": "https://product.monkeytravel.com/992654352/64ff121cc797c4f30269d24811bf8dbe.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "106756",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1252,7 +1252,7 @@
    "reviewCount": 694,
    "displayDistanceStringSimple": "파타야비치 에서 45km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992654541/6c5780853522d490497042beca95408d.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "73908",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1283,7 +1283,7 @@
    "reviewCount": 744,
    "displayDistanceStringSimple": "기타 에서 25km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992654668/01e3ae9543777decf84aa0f423b51fa4.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "188876",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1402,7 +1402,7 @@
    "reviewCount": 475,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654658/01aa347125c13b0a01a735b798c14526.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "49272",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1433,7 +1433,7 @@
    "reviewCount": 818,
    "displayDistanceStringSimple": "파타야 중부 에서 40km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992654648/f1ba10018e7b2fa734a5afaeee065a15.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "123180",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1464,7 +1464,7 @@
    "reviewCount": 293,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 35km  (45분)",
    "mainImg": "https://product.monkeytravel.com/992654607/a67303acef54f7b5072bb83d503f64d4.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "131392",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1495,7 +1495,7 @@
    "reviewCount": 571,
    "displayDistanceStringSimple": "님만해민 에서 29km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076783288/1/20260924/fcb9bdf4845cc365d2781b6f407d990c.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "92385",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1588,7 +1588,7 @@
    "reviewCount": 466,
    "displayDistanceStringSimple": "파타야 중부 에서 60km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992654433/761d5a7db9951931316d88a710c9026a.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "34901",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1619,7 +1619,7 @@
    "reviewCount": 421,
    "displayDistanceStringSimple": "파타야 중부 에서 40km  (45분)",
    "mainImg": "https://product.monkeytravel.com/992653347/cb23570850c9e18c335f34f04ed037fa.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "137551",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1645,7 +1645,7 @@
    "reviewCount": 475,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992653274/1/20260319/5e977b654ea77def1eac7d3cf09f137d.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "61384",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1676,7 +1676,7 @@
    "reviewCount": 997,
    "displayDistanceStringSimple": "기타 에서 25km  (25분)",
    "mainImg": "https://product.monkeytravel.com/992654353/c881990d6b118612618d95bf2783af2e.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "234042",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1707,7 +1707,7 @@
    "reviewCount": 1081,
    "displayDistanceStringSimple": "시라차 에서 50km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992654501/ad46655c8e345f46f98c9bc66d2f2e2b.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "100597",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1737,7 +1737,7 @@
    "reviewCount": 626,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 60km  (80분)",
    "mainImg": "https://product.monkeytravel.com/992654575/a74e9c89c8a3b92c52b9fe454cc966c5.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "43113",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1767,7 +1767,7 @@
    "reviewCount": 949,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992653133/1b6d28a3b0e863d6b11836e2e5a1c460.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "84173",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1798,7 +1798,7 @@
    "reviewCount": 230,
    "displayDistanceStringSimple": "빠통비치 에서 10km  (20분)",
    "mainImg": "https://product.monkeytravel.com/992654610/3b7d77b13797fcba0cf096ff283dfcd4.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "180664",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1828,7 +1828,7 @@
    "reviewCount": 1759,
    "displayDistanceStringSimple": "짜오프라야강변 에서 60km  (70분)",
    "mainImg": "https://product.monkeytravel.com/992654642/63445238afe96d4fe90316ecf9bbd9f1.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "168346",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1888,7 +1888,7 @@
    "reviewCount": 1000,
    "displayDistanceStringSimple": "짜오프라야강변 에서 30km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992653132/bfebe78df99296c528d11aef2112219d.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "94438",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1919,7 +1919,7 @@
    "reviewCount": 228,
    "displayDistanceStringSimple": "빠통비치 에서 10km  (20분)",
    "mainImg": "https://product.monkeytravel.com/992654357/be67db4105c14709f3a0101a596167fc.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "160134",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1945,7 +1945,7 @@
    "reviewCount": 446,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654606/f840468e7391ecc69ed506d21f2df9a6.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "158081",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -1976,7 +1976,7 @@
    "reviewCount": 146,
    "displayDistanceStringSimple": "치앙마이 에서 65km  (55분)",
    "mainImg": "https://product.monkeytravel.com/992654651/367f89b749c1d055237ee9a00d2cc773.jpeg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "69802",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2036,7 +2036,7 @@
    "reviewCount": 1005,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992653101/b927add97b8369480883d28e205066ed.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "94438",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2062,7 +2062,7 @@
    "reviewCount": 629,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654605/7e2ff497e6d18f2fc6be9b8cbd0d5b80.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "180664",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2093,7 +2093,7 @@
    "reviewCount": 237,
    "displayDistanceStringSimple": "빠통비치 에서 37km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992654360/1/20260318/cca4280989e6a949931e9636129cb9ec.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "125233",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2124,7 +2124,7 @@
    "reviewCount": 408,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 47km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992654397/5a04cc5147cfd63aa8664d2db921bc76.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "41060",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2186,7 +2186,7 @@
    "reviewCount": "158",
    "displayDistanceStringSimple": "빠통비치 에서 20km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992654355/e057bd7071caaee317ac0cc29c03d74b.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "215565",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2212,7 +2212,7 @@
    "reviewCount": 325,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992653279/bdf357b8e5357a68076285cf12138e69.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "49272",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2242,7 +2242,7 @@
    "reviewCount": 132,
    "displayDistanceStringSimple": "카오야이 에서 14km  (20분)",
    "mainImg": "https://product.monkeytravel.com/992654654/825cd717b8b81fa924dce03105ab8cd9.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "69802",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2273,7 +2273,7 @@
    "reviewCount": 428,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992653385/bd5e864fa8c6f48a466c6ad4d2fd36a3.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "114968",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2303,7 +2303,7 @@
    "reviewCount": 277,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 25km  (40분)",
    "mainImg": "https://product.monkeytravel.com/992653130/3b528633fdbefaac6274b63e11768211.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "256625",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2333,7 +2333,7 @@
    "reviewCount": 203,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 56km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992654540/2b5da9672cf473cde2122ab2bcd11165.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "86226",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2359,7 +2359,7 @@
    "reviewCount": 184,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654659/3bda49177c2c4e7f7f70f5a73dd4f399.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "57484",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2390,7 +2390,7 @@
    "reviewCount": 70,
    "displayDistanceStringSimple": "치앙라이 시내 에서 14km  (20분)",
    "mainImg": "https://product.monkeytravel.com/992654496/3cf2c06624acc560525efe46ae2ad676.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "102650",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2421,7 +2421,7 @@
    "reviewCount": 141,
    "displayDistanceStringSimple": "파타야 중부 에서 40km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992653382/9620aaef9385d0b035c3397fd7e9c1bd.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "80067",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2452,7 +2452,7 @@
    "reviewCount": 222,
    "displayDistanceStringSimple": "수완나품 공항주변 에서 16km  (15분)",
    "mainImg": "https://product.monkeytravel.com/992653170/579a9c0e34a2e99a404d3fb84e0d63f3.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "114968",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2482,7 +2482,7 @@
    "reviewCount": 82,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076864253/73024ddecf17966ea774082e56d60aea.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "213512",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2508,7 +2508,7 @@
    "reviewCount": 27,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076868826/612ad27d8937c78ec3699a36fcc65cc2.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2539,7 +2539,7 @@
    "reviewCount": 162,
    "displayDistanceStringSimple": "수완나품 에서 109km  (103분)",
    "mainImg": "https://product.monkeytravel.com/1076636709/e2ae0edc782f2d0a655cc1c120f4c052.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "49272",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2565,7 +2565,7 @@
    "reviewCount": "40",
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076782284/ced7d4c1a7e25e0343ea6289c3314965.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "102650",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2591,7 +2591,7 @@
    "reviewCount": 22,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654498/4643d918c9241ca7a5f773e60f3d66a9.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2621,7 +2621,7 @@
    "reviewCount": 45,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992653388/15be74992082fe5fd3df1328302ee43d.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "65696",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2651,7 +2651,7 @@
    "reviewCount": 148,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 50km  (70분)",
    "mainImg": "https://product.monkeytravel.com/992654643/c788adfb84f005dbe0eb4162c5c85eb4.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "84173",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2682,7 +2682,7 @@
    "reviewCount": 40,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 75km  (70분)",
    "mainImg": "https://product.monkeytravel.com/992654569/6e6e0c957408045cf953acccbf493f98.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "410600",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2707,7 +2707,7 @@
    "reviewCount": 57,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654647/08409ab303d34e5daeb559b8efbf5104.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "90332",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2737,7 +2737,7 @@
    "reviewCount": 105,
    "displayDistanceStringSimple": "짜오프라야강변 에서 80km  (90분)",
    "mainImg": "https://product.monkeytravel.com/992654646/20a544a4218bf301eec2f99558f2f577.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "112915",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2768,7 +2768,7 @@
    "reviewCount": 78,
    "displayDistanceStringSimple": "올드시티 에서 42km  (45분)",
    "mainImg": "https://product.monkeytravel.com/1076867388/881686332488ac4fee44a791e0035273.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "65696",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2799,7 +2799,7 @@
    "reviewCount": "56",
    "displayDistanceStringSimple": "기타 에서 35km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992654500/61039c96f4c58bcaa052bb2395f870a5.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "143710",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2830,7 +2830,7 @@
    "reviewCount": 95,
    "displayDistanceStringSimple": "파타야 중부 에서 55km  (70분)",
    "mainImg": "https://product.monkeytravel.com/992654533/9943898ec0d9e19c13a801884ec098a8.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "80067",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2860,7 +2860,7 @@
    "reviewCount": 50,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076865450/4c389d4f880e834856de747f8f5a3fab.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "41060",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2891,7 +2891,7 @@
    "reviewCount": 21,
    "displayDistanceStringSimple": "치앙라이 시내 에서 16km  (30분)",
    "mainImg": "https://product.monkeytravel.com/1076736113/5b13af6fe5a3cb62eeddf97c599b83c6.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2921,7 +2921,7 @@
    "reviewCount": 41,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 33km  (65분)",
    "mainImg": "https://product.monkeytravel.com/992653131/f188149601236fec2df2489f94546954.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "102650",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2947,7 +2947,7 @@
    "reviewCount": 96,
    "displayDistanceStringSimple": "후아힌 에서 22km  (30분)",
    "mainImg": "https://product.monkeytravel.com/992653245/1/20260319/f3b4ab3bd9a77dfc4c749e5b05b9707e.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "55431",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -2977,7 +2977,7 @@
    "reviewCount": 47,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654576/442d529ad969fc7b9bb366e2cb5976cc.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "65696",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3028,7 +3028,7 @@
    "reviewCount": 37,
    "displayDistanceStringSimple": "후아힌 에서 1.5km  (5분)",
    "mainImg": "https://product.monkeytravel.com/992654431/1/20260323/fbe08e6f6415ff730762732343e45a97.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "47219",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3059,7 +3059,7 @@
    "reviewCount": 15,
    "displayDistanceStringSimple": "푸켓  에서 102km  (105분)",
    "mainImg": "https://product.monkeytravel.com/1076864967/967ae396eb68785a90a31df54e72dfb8.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "30795",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3090,7 +3090,7 @@
    "reviewCount": 59,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076845517/49fdf4935b7e6b86fc69acd40044cd1b.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "53378",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3116,7 +3116,7 @@
    "reviewCount": 18,
    "displayDistanceStringSimple": "콘 캔 에서 18km  (22분)",
    "mainImg": "https://product.monkeytravel.com/1076840269/9a7aadefba1290790691cdf577b872dc.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "69802",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3142,7 +3142,7 @@
    "reviewCount": 38,
    "displayDistanceStringSimple": "후아힌 에서 30km  (35분)",
    "mainImg": "https://product.monkeytravel.com/992653272/0f355f05d3fb099f414032fcb51da5d2.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "98544",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3172,7 +3172,7 @@
    "reviewCount": 36,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076864957/1/20260114/3660a29540905bd5ad1fbd609e0575f8.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "84173",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3203,7 +3203,7 @@
    "reviewCount": 56,
    "displayDistanceStringSimple": "빠통비치 에서 11km  (25분)",
    "mainImg": "https://product.monkeytravel.com/992654609/1/20260316/4a805bf547089f1d81ca148a1dcb7c9e.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "106756",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3228,7 +3228,7 @@
    "reviewCount": 4,
    "displayDistanceStringSimple": "코사무이  에서 16km  (35분)",
    "mainImg": "https://product.monkeytravel.com/1076868168/0f5520f78347b089beaf0d6b053178fd.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "149869",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3259,7 +3259,7 @@
    "reviewCount": 16,
    "displayDistanceStringSimple": "칸차나부리 에서 45km  (40분)",
    "mainImg": "https://product.monkeytravel.com/1076866563/3e5b039480065c1ba87d4f477a335abb.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3290,7 +3290,7 @@
    "reviewCount": 57,
    "displayDistanceStringSimple": "치앙라이 시내 에서 40km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992654469/4cb37f8b03852a3ebec7dc989b0a0c1f.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "41060",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3320,7 +3320,7 @@
    "reviewCount": 4,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076844846/1/20250819/fca401a2fc3d10fc652dd764756dc18d.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "82120",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3345,7 +3345,7 @@
    "reviewCount": 31,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654650/9aabd626a86f9e8399fd763609f724e9.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3370,7 +3370,7 @@
    "reviewCount": "16",
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654390/616bdb955579df425c4038c0173311ba.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3396,7 +3396,7 @@
    "reviewCount": "17",
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076746516/e01aca4bdd5ff920c84ce8efbd551b04.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "53378",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3426,7 +3426,7 @@
    "reviewCount": 11,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 75km  (70분)",
    "mainImg": "https://product.monkeytravel.com/1076740141/07dcea6582014357e8fd7451b2491eae.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3483,7 +3483,7 @@
    "reviewCount": 10,
    "displayDistanceStringSimple": "빠통비치 에서 110km  (130분)",
    "mainImg": "https://product.monkeytravel.com/1076864966/d4f8349ebf1703ff3ac77e5dfe3a15f5.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "123180",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3513,7 +3513,7 @@
    "reviewCount": 52,
    "displayDistanceStringSimple": "카오야이 에서 27km  (35분)",
    "mainImg": "https://product.monkeytravel.com/992654672/1/20261215/730cf8ed088adae6268be2d9c7d5936c.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "102650",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3538,7 +3538,7 @@
    "reviewCount": 8,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 55km  (70분)",
    "mainImg": "https://product.monkeytravel.com/992654503/09d0cb5797c37ff92e4adcb96cc72ba2.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3564,7 +3564,7 @@
    "reviewCount": 9,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654467/c28159af53750d153fff7e37f32a2119.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3590,7 +3590,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076868462/1/20250812/c40c440c7bdc6a7bc53978ed97a84ef1.png_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3621,7 +3621,7 @@
    "reviewCount": 1,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076866999/3a2aea095f9bc2b16373c796da777e6f.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3646,7 +3646,7 @@
    "reviewCount": 9,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 40km  (50분)",
    "mainImg": "https://product.monkeytravel.com/992653387/b55052809e0a4cc41c1383895e746b14.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3672,7 +3672,7 @@
    "reviewCount": 2,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076868269/2b10169370b8ed81b223f6b87f1c493c.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "14371",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3703,7 +3703,7 @@
    "reviewCount": 2,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076792326/14fd049db02934cb475318598340c199.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "98544",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3728,7 +3728,7 @@
    "reviewCount": 2,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076815592/b4235d7be78a6dc0256cecc013d66401.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3754,7 +3754,7 @@
    "reviewCount": 3,
    "displayDistanceStringSimple": "우돈 타니 에서 580km  (540분)",
    "mainImg": "https://product.monkeytravel.com/1076842294/e00908a0877d0b0af45d209ab122cf3a.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "24636",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3779,7 +3779,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "푸켓  에서 158km  (150분)",
    "mainImg": "https://product.monkeytravel.com/1076864968/6b23d566438a74b465a0a9a49447150f.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3810,7 +3810,7 @@
    "reviewCount": 15,
    "displayDistanceStringSimple": "스쿰빗(아속-프롬퐁) 에서 48km  (60분)",
    "mainImg": "https://product.monkeytravel.com/992654574/d575f5ce195305c536c13319a0c44759.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3836,7 +3836,7 @@
    "reviewCount": 2,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076866635/77ce3d117836e9f48d06da53bc533dd4.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "32848",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3867,7 +3867,7 @@
    "reviewCount": "3",
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076868270/b1e93b40285ada51168cbc088cccad6d.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "73908",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3944,7 +3944,7 @@
    "reviewCount": 1,
    "displayDistanceStringSimple": "농 카이 에서 11km  (18분)",
    "mainImg": "https://product.monkeytravel.com/1076842481/e91fbce66ebd96a1ec0710ba7b72c923.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3969,7 +3969,7 @@
    "reviewCount": 3,
    "displayDistanceStringSimple": "카오야이 에서 130km  (120분)",
    "mainImg": "https://product.monkeytravel.com/1076738197/97ad8d6e806472a157e51f3f4f117416.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "78014",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -3995,7 +3995,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "핫야이  에서 14km  (20분)",
    "mainImg": "https://product.monkeytravel.com/1076868225/c579d395567e648b02c2513d99aad03d.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4026,7 +4026,7 @@
    "reviewCount": 380,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076747038/25bb6b254fb6459059971260f5adc3b4.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "119074",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4052,7 +4052,7 @@
    "reviewCount": 0,
    "displayDistanceStringSimple": "치앙마이  에서 225km  (200분)",
    "mainImg": "https://product.monkeytravel.com/1076864965/e951afa3178f9af0c94f246db4b5c367.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4082,7 +4082,7 @@
    "reviewCount": 22,
    "displayDistanceStringSimple": "카오야이 에서 40km  (35분)",
    "mainImg": "https://product.monkeytravel.com/992654655/bcebaf96d1677714d33fc113594eeff1.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "49272",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4113,7 +4113,7 @@
    "reviewCount": 4,
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/992654465/662be45fc870533aecdc134b7aff362e.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4163,7 +4163,7 @@
    "reviewCount": 4,
    "displayDistanceStringSimple": "",
    "mainImg": "https://cdn.monkeytravel.com/img/common/no-image.svg?a=1750660942",
-   "lowPrice": 0,
+   "lowPrice": "0",
    "lowPriceCurrency": "KRW"
   },
   {
@@ -4188,7 +4188,7 @@
    "reviewCount": "17",
    "displayDistanceStringSimple": "",
    "mainImg": "https://product.monkeytravel.com/1076780733/f7adbda7c7d1201821e5e73a51c54994.jpg_2.jpg",
-   "lowPrice": 0,
+   "lowPrice": "4106",
    "lowPriceCurrency": "KRW"
   }
  ],
@@ -7217,8 +7217,8 @@
    "latitude": "10.6113678",
    "longitude": "107.1838287",
    "grade": 4,
-   "reviewRatingAvg": "4.5",
-   "reviewCount": 11,
+   "reviewRatingAvg": "4.3",
+   "reviewCount": 12,
    "displayDistanceStringSimple": "붕따우 시내 에서 39km  (50분)",
    "mainImg": "https://product.monkeytravel.com/1076864252/c0d54f1913167e57aafc780c9ba9905d.jpg_2.jpg",
    "lowPrice": "189861",
